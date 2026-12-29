@@ -1,0 +1,125 @@
+{%- comment -%}
+  Ninja Transfers / NT Offer — captured from https://ninjatransfers.com/pages/texas
+  Markup is kept verbatim (asset URLs resolved through asset_url).
+{%- endcomment -%}
+<div class="txlp-offer">
+  <div class="txlp-offer__inner container--large"><div class="txlp-offer__grid"><div class="txlp-offer__item" ><svg class="txlp-offer__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div class="txlp-offer__text"><span class="txlp-offer__label">FREE Next Day Delivery</span><span class="txlp-offer__detail">On orders over $99</span></div>
+          </div><div class="txlp-offer__item" ><svg class="txlp-offer__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 4h11v11H1z"/><path d="M12 8h4.5L21 11.5V15h-9"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div class="txlp-offer__text"><span class="txlp-offer__label">FREE 2-Day Delivery</span><span class="txlp-offer__detail">On orders over $75</span></div>
+          </div><div class="txlp-offer__item" ><svg class="txlp-offer__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div class="txlp-offer__text"><span class="txlp-offer__label">Order by 3 PM</span><span class="txlp-offer__detail">Prints and ships same day</span></div>
+          </div></div></div>
+</div>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --txlp-blue: #019AFF;
+    --txlp-band: #fafafa;
+    --txlp-line: #E4E4E6;
+    --txlp-ink: #2B2B2B;
+    --txlp-ink-muted: #5A5B60;
+    --txlp-ink-soft: #717278;
+  }
+
+  #shopify-section-{{ section.id }} .txlp-offer {
+    background: var(--txlp-band);
+    border-top: 1px solid var(--txlp-line);
+    border-bottom: 1px solid var(--txlp-line);
+    padding: 16px 0 14px;
+    color: var(--txlp-ink);
+  }
+  /* Band stays edge-to-edge; only the inner content is constrained, by the
+     theme's own .container--large. Horizontal padding belongs to the container. */
+  #shopify-section-{{ section.id }} .txlp-offer__inner {
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .txlp-offer__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #shopify-section-{{ section.id }} .txlp-offer__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #shopify-section-{{ section.id }} .txlp-offer__icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--txlp-blue);
+  }
+  #shopify-section-{{ section.id }} .txlp-offer__text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .txlp-offer__label {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  #shopify-section-{{ section.id }} .txlp-offer__detail {
+    font-size: 13px;
+    color: var(--txlp-ink-muted);
+  }
+
+  #shopify-section-{{ section.id }} .txlp-offer__cities {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--txlp-line);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--txlp-ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .txlp-offer {
+      padding: 20px 0 18px;
+    }
+    #shopify-section-{{ section.id }} .txlp-offer__grid {
+      flex-direction: row;
+      gap: 28px;
+      align-items: center;
+    }
+    #shopify-section-{{ section.id }} .txlp-offer__item {
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 12px;
+    }
+    #shopify-section-{{ section.id }} .txlp-offer__icon {
+      width: 22px;
+      height: 22px;
+    }
+    #shopify-section-{{ section.id }} .txlp-offer__label { font-size: 17px; }
+    #shopify-section-{{ section.id }} .txlp-offer__detail { font-size: 15px; }
+    #shopify-section-{{ section.id }} .txlp-offer__cities {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} { display: none; }
+  }
+
+</style>
+
+
+
+
+{% schema %}
+{
+  "name": "NT Offer",
+  "settings": [],
+  "tag": "section",
+  "presets": [
+    {
+      "name": "NT Offer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1230 @@
+      <script>
+        (function () {
+          var card = document.currentScript.parentElement.querySelector('[data-bsv4-gserr]');
+          if (!card || card.dataset.wired) return;
+          card.dataset.wired = '1';
+          var uploader = card.closest('.bsv4-uploader') || card.parentElement;
+          // Resolve the file input LAZILY: this <script> runs at parse time, BEFORE the
+          // input tag (later in the snippet) exists, so capturing it here returned null and
+          // silently broke browse + drop in the error card (Owen 2026-09-29).
+          function fileInputEl() { return uploader.querySelector('[data-bsv4-file-input]'); }
+          var dtfBtn = card.querySelector('[data-gserr-dtf]');
+          var builderBtn = card.querySelector('[data-gserr-builder]');
+          var previewEl = card.querySelector('[data-gserr-preview]');
+          var extEl = card.querySelector('[data-gserr-ext]');
+          var wEl = card.querySelector('[data-gserr-w]');   // width only (size banner)
+          var whEl = card.querySelector('[data-gserr-wh]'); // W x H (resize banner)
+          var artEl = card.querySelector('[data-gserr-art]');
+          var singleEl = card.querySelector('[data-gserr-single]'); // "an 8" × 8" JPEG" (OPTS banner)
+          var builderMsgEl = card.querySelector('[data-gserr-builder-msg]'); // gang-builder banner copy
+          var lastName = '';
+          var lastFileUrl = ''; // the rejected file's url (from the announce) — drives BOTH handoffs AND the preview
+          // "Close to square" cutoff: longest side <= 2x the shortest -> we can scale it down and
+          // pass it to By Size / the Builder. Longer than that = a long gang sheet -> kill the handoff.
+          var ASPECT_MAX = 2;
+          // "a"/"an" for a spelled-out file-type acronym (letters whose spoken name
+          // starts with a vowel sound take "an": AI, EPS, SVG, HEIC, AVIF ...).
+          function artFor(x) { return /^[AEFHILMNORSX]/.test(x || '') ? 'an' : 'a'; }
+          function extOf(name) { var m = String(name || '').match(/\.([a-z0-9]+)$/i); return m ? m[1].toUpperCase() : ''; }
+          // "an 8" × 8" JPEG" for the single-design (OPTS) banner.
+          function singleDesc(w, h, ext) {
+            var a = fmtIn(w), b = fmtIn(h);
+            var sz = (a && b) ? (a + '" × ' + b + '" ') : '';
+            var e = ext || 'file';
+            var art = sz ? (/^(8|11|18)/.test(a) ? 'an' : 'a') : artFor(e);
+            return art + ' ' + sz + e;
+          }
+          // Gang Sheet Builder (Printfly) deep link — builder PR #612 contract:
+          //   /apps/ninja-gang-sheet?add=[{k,n}]&type=<film>&return=<path>
+          // k = the imgix OBJECT KEY (pathname after our uploads host, no query); the
+          // builder resolves it against its own imgix host and rejects schemes/authorities.
+          // type = the builder transferType from the template family. Guest (logged-out)
+          // ?add= import ships in builder v0.215.0 — before that a logged-out tap bounces
+          // to customer login (their own redirect) then imports. Store link only (relative
+          // path resolves to ninjatransfers.com); never the gangsheet.* host.
+          var GSB_PATH = '/apps/ninja-gang-sheet';
+          var GSB_IMGIX_HOST = 'ninjauploads-production.imgix.net';
+          var GSB_S3_RE = /ninja-services-production-ninjauploadss3bucket-[a-z0-9]+\.s3\.amazonaws\.com/;
+          // UV from the template suffix (robust: matches the old uv-upload-gang-sheet-v4 AND
+          // the new uv-gang-upload-v2 — the exact-name check mislabeled the new UV template as
+          // dtf, so the builder got type=dtf for a UV sheet). Mirror edit.js's uv detector.
+          var GSB_TYPE = /(^|\s)template-product-uv-/.test(document.body.className) ? 'uv-dtf' : 'dtf';
+          function gsbKey(u) {
+            try {
+              var x = new URL(String(u || '').replace(GSB_S3_RE, GSB_IMGIX_HOST), window.location.origin);
+              if (x.host.toLowerCase() !== GSB_IMGIX_HOST) return '';
+              return x.pathname.replace(/^\//, '');
+            } catch (e) { return ''; }
+          }
+          // We decide over/under from OUR measurement and PASS it to the builder (Owen
+          // 2026-10-04): fit=width -> builder fits the art to 22" wide; fit=asis -> builder
+          // brings it in at its current size. '' = no hint (builder decides).
+          var gbuildFit = '';
+          function builderHref() {
+            var k = gsbKey(lastFileUrl);
+            if (!k) return '';
+            var n = lastName || decodeURIComponent(k.split('/').pop() || '');
+            var url = new URL(GSB_PATH, window.location.origin);
+            url.searchParams.set('add', JSON.stringify([{ k: k, n: n }])); // single-encode via searchParams
+            if (GSB_TYPE) url.searchParams.set('type', GSB_TYPE);
+            if (gbuildFit) url.searchParams.set('fit', gbuildFit);
+            url.searchParams.set('return', window.location.pathname);
+            return url.pathname + url.search;
+          }
+          // Big preview panel — the uploaded file via imgix (fm=png keeps transparency so the
+          // checkerboard shows through). Sourced from the announce url (present on every size reject).
+          function setPreview(u) {
+            if (!previewEl) return;
+            var k = gsbKey(u);
+            previewEl.style.setProperty('--pv', k ? ('url("https://' + GSB_IMGIX_HOST + '/' + k + '?fm=png&w=320&h=320&fit=max")') : 'none');
+          }
+          function fmtIn(n) { if (!isFinite(n)) return null; var r = Math.round(n * 10) / 10; return (r % 1 === 0) ? String(r) : r.toFixed(1); }
+          // The By Size handoff passes the uploaded file via ?file= — handoffs.js on the By Size
+          // product consumes amazonaws/imgix urls. We use the ANNOUNCE url (lastFileUrl), which is
+          // present for every size reject, NOT engine state's gangHandoffUrl (only set for small
+          // designs — our chooser now shows for any close-to-square design, not just small ones).
+          function bysizeHref() {
+            var base = (dtfBtn && dtfBtn.getAttribute('data-gserr-dtf-base')) || '/products/dtf-transfers';
+            return lastFileUrl ? base + (base.indexOf('?') > -1 ? '&' : '?') + 'file=' + encodeURIComponent(lastFileUrl) : base;
+          }
+          function clearState() {
+            card.classList.remove('uploadError--opts', 'uploadError--resize', 'uploadError--type', 'uploadError--tplopen', 'uploadError--gbuild', 'uploadError--long', 'uploadError--empty');
+            gbuildFit = '';
+          }
+          function openCard() { uploader.classList.add('bsv4-uploader--gserr'); }
+          function hide() {
+            uploader.classList.remove('bsv4-uploader--gserr');
+            clearState();
+            if (previewEl) previewEl.style.setProperty('--pv', 'none');
+          }
+          // OPTS mode — a design we can scale down: wire the two cards + preview from the announce
+          // url, then reveal. The Builder card self-hides if no imgix key can be derived.
+          function showOpts() {
+            if (dtfBtn) dtfBtn.href = bysizeHref();
+            var bh = builderHref();
+            if (builderBtn) { builderBtn.href = bh || '#'; builderBtn.hidden = !bh; }
+            setPreview(lastFileUrl);
+            card.classList.add('uploadError--opts');
+          }
+          document.addEventListener('bsv4:file-failed', function (e) {
+            var d = (e && e.detail) || {};
+            // gang-intent (template flag `gang_intent`): a mis-sized / wrong-type file the engine LANDED in
+            // the post-upload layout (d.landed) is handled by the Size element (guv2-card); this box stays
+            // out of it. Without the flag the engine never lands, so this never fires.
+            if (d.landed) { hide(); return; }
+            if (d.error === 'empty') { clearState(); openCard(); card.classList.add('uploadError--empty'); return; } // hard stop from the Size card's detect (guv2-card fixStopError)
+            if (d.error === 'long') { // 22-wide sheet longer than the longest tier (guv2-card fixStopError('long'), Owen 2026-10-21)
+              clearState(); openCard(); card.classList.add('uploadError--long');
+              var lw = +d.w, lh = +d.h, lmax = +d.maxLen;
+              var lwh = card.querySelector('[data-gserr-long-wh]'), lmx = card.querySelector('[data-gserr-long-max]');
+              if (lwh) lwh.textContent = (fmtIn(lw) && fmtIn(lh)) ? (fmtIn(lw) + '" × ' + fmtIn(lh) + '" (' + (Math.round(Math.max(lw, lh) / 12 * 10) / 10) + ' ft)') : 'longer than we print';
+              if (lmx && lmax > 0) lmx.textContent = (Math.round(lmax / 12 * 10) / 10) + ' ft';
+              return;
+            }
+            lastName = d.name || '';
+            lastFileUrl = d.s3 || d.imgix || '';
+            clearState();
+            openCard();
+            if (d.error === 'gang-builder') {
+              // Mis-sized gang sheet -> the SAME chooser as a single design (Owen 2026-10-05
+              // "this UI across the board"). We pass our over/under call as fit=width|asis.
+              gbuildFit = d.over ? 'width' : 'asis';
+              if (singleEl) singleEl.textContent = singleDesc(+d.w, +d.h, extOf(d.name));
+              showOpts(); // -> uploadError--opts, which shows the --single banner + two cards
+              return;
+            }
+            if (d.error === 'gang-size') {
+              // OVERSIZE = a sheet too long to produce (taller than the largest tier).
+              // Owen 2026-10-05: BLOCK it — a hard stop, no Order/Build options. The only
+              // two hard blocks are oversize + unsupported type; everything else is
+              // use-or-offer (mis-sized width goes to the chooser via gang-builder above).
+              var w = +d.w, h = +d.h;
+              if (wEl) wEl.textContent = fmtIn(w) || 'this size';
+              if (whEl) whEl.textContent = (fmtIn(w) && fmtIn(h)) ? (fmtIn(w) + '" × ' + fmtIn(h) + '"') : 'this size';
+              card.classList.add('uploadError--resize');
+            } else {
+              // generic engine error (no dimensions) -> the resize/upload fallback.
+              card.classList.add('uploadError--resize');
+            }
+          });
+          document.addEventListener('bsv4:file-rejected', function (e) {
+            var d = (e && e.detail) || {};
+            lastName = d.name || '';
+            lastFileUrl = d.s3 || d.imgix || '';
+            clearState();
+            openCard();
+            card.classList.add('uploadError--type');
+            var ex = extOf(d.name);
+            if (extEl) extEl.textContent = ex || 'file';
+            if (artEl) artEl.textContent = ex ? artFor(ex) : 'a';
+            if (singleEl) singleEl.textContent = singleDesc(+d.w, +d.h, ex);
+            // A wrong-type-but-usable file (JPG etc.) DID upload, so we can still hand it off. Type
+            // rejects carry no dimensions, so we can't aspect-test — show the chooser when we have a
+            // file, else the "upload a supported file" fallback + templates.
+            if (lastFileUrl) showOpts();
+          });
+          document.addEventListener('bsv4:file-uploaded', hide);
+          document.addEventListener('bsv4:reset', hide);
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('[data-gserr-close]')) { hide(); return; }
+            if (e.target.closest('[data-gserr-tpltoggle]')) {
+              // OPTS footer "download a template" -> reveal the template grid.
+              e.preventDefault();
+              card.classList.add('uploadError--tplopen');
+              var tpl = card.querySelector('[data-gserr-tpl]');
+              if (tpl) tpl.scrollIntoView({ block: 'nearest' });
+              return;
+            }
+            if (e.target.closest('[data-gserr-browse]')) { var fib = fileInputEl(); if (fib) fib.click(); return; }
+            if (e.target.closest('[data-gserr-dtf]')) {
+              // Hand off the current upload to By Size, resolved fresh from the announce url.
+              e.preventDefault();
+              window.location.href = bysizeHref();
+              return;
+            }
+            if (e.target.closest('[data-gserr-builder]')) {
+              // Push the upload into the Gang Sheet Builder, resolved fresh from state.
+              e.preventDefault();
+              var bh = builderHref();
+              if (bh) window.location.href = bh;
+              return;
+            }
+          });
+          var strip = card.querySelector('[data-gserr-drop]');
+          if (strip) {
+            ['dragenter', 'dragover'].forEach(function (t) { strip.addEventListener(t, function (e) { e.preventDefault(); strip.classList.add('dragover'); }); });
+            ['dragleave', 'dragend'].forEach(function (t) { strip.addEventListener(t, function () { strip.classList.remove('dragover'); }); });
+            strip.addEventListener('drop', function (e) {
+              e.preventDefault(); strip.classList.remove('dragover');
+              var fid = fileInputEl();
+              if (fid && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                try { fid.files = e.dataTransfer.files; } catch (_) {}
+                fid.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            });
+          }
+        })();
+      </script><div class="bsv4-perks bsv4-perks--inup bsv4-hide-uploaded" ><span class="bsv4-perks__item bsv4-perks__item--link">Buy More & Save Up To 67%</span><span class="bsv4-perks__vline" aria-hidden="true"></span><span class="bsv4-perks__item" data-bsv4-countdown>
+                  <svg class="bsv4-perks__cube" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--bsv4-blue)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+                  <span data-bsv4-countdown-text>Fastest Delivery [DATE] order in [TIME]</span>
+                </span><span class="bsv4-perks__vline" aria-hidden="true"></span><span class="bsv4-perks__item">No Minimum, Setup or Art Fees</span><div class="bsv4-perks__cards"><div class="bsv4-perks__cardrow" data-bsv4-cdcard data-tpl-title="Order in [TIME]" data-tpl-sub="For Fastest Delivery [DATE]">
+                    <span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05"/><path d="M12 22V12"/></svg></span>
+                    <span class="bsv4-perks__ctext">
+                      <b class="bsv4-perks__ctitle" data-bsv4-cd-title>Order in</b>
+                      <i class="bsv4-perks__csub" data-bsv4-cd-sub>For Fastest Delivery</i>
+                    </span>
+                  </div><div class="bsv4-perks__cardrow"><span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12"/><path d="M15.5 9.5a2.6 2.6 0 0 0-2.5-2h-2A2.5 2.5 0 0 0 8.5 10c0 1.4 1.1 2.5 2.5 2.5h2a2.5 2.5 0 1 1 0 5h-2A2.6 2.6 0 0 1 8.5 15.5"/></svg></span><span class="bsv4-perks__ctext"><b class="bsv4-perks__ctitle"><span class="bsv4-perks__t-m">No Minimums, Setup or Art Fees</span><span class="bsv4-perks__t-d">No Mins, Setup or Art Fees</span></b><i class="bsv4-perks__csub">The Ninja Guarantee</i></span></div><div class="bsv4-perks__cardrow">
+                    <span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L3 13V4h9l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+                    <span class="bsv4-perks__ctext">
+                      <b class="bsv4-perks__ctitle">Save Up to 67% off</b><i class="bsv4-perks__csub">Buy More And Save</i></span>
+                  </div></div>
+            </div>
+<script>(function(){try{if(!window.matchMedia('(min-width: 768px)').matches)return;var s=document.currentScript,p=s&&s.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('bsv4-perks')))p=p.previousElementSibling;if(!p||p.classList.contains('bsv4-perks--static'))return;var c=p.closest('[data-bsv4-block="upload_box"]');if(!c)return;c.after(p);p.classList.add('bsv4-perks--out');p.setAttribute('data-bsv4-perks-prehomed','');}catch(e){} })();</script><script>(function(){if(window.__ntUpfGa)return;window.__ntUpfGa=1;document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-ga-cta="fulfillment-app-link"]');if(!a||typeof gtag!=='function')return;gtag('event','fulfillment_app_click',{cta_location:'upload_box',cta_label:'Powered by Ninja Transfers Fulfillment App',cta_destination:a.getAttribute('href')||'',device_type:window.innerWidth<=767?'mobile':'desktop',environment:window.Shopify&&Shopify.theme&&Shopify.theme.role==='main'?'production':'staging'});},true);})();</script>
+<style>
+.bsv4 .bsv4-upfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:18px}
+.bsv4 .bsv4-upfoot .bsv4-uploader__qr-link{margin:0;padding:0}
+.bsv4 .bsv4-upfoot__pb{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:5px;min-width:0;margin-right:auto;font-size:calc(var(--bsv4-fs-14, 14px) * .75);line-height:16px;font-weight:500;color:var(--bsv4-ink-soft, #5b6470);text-decoration:none}
+.bsv4 .bsv4-upfoot__ico{flex:none;display:block;width:16px;height:16px;margin-right:2px;border-radius:50% }
+.bsv4 .bsv4-upfoot__name{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--bsv4-blue, #019aff)}
+.bsv4 .bsv4-upfoot__out{flex:none;display:block}
+.bsv4 .bsv4-upfoot__pb:hover .bsv4-upfoot__name, .bsv4 .bsv4-upfoot__pb:focus-visible .bsv4-upfoot__name{text-decoration:underline}
+.bsv4 .bsv4-upfoot__sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width: 720px){
+.bsv4 .bsv4-upfoot{justify-content:center;text-align:center}
+.bsv4 .bsv4-upfoot__pb{margin-right:0}
+}
+@media (max-width: 1023px){
+.bsv4[data-bsv4-stacked] .bsv4-uploader__panel[data-bsv4-panel=upload]:not([hidden]) > .bsv4-upfoot{order:4;justify-content:center;margin-top:14px;text-align:center}
+.bsv4[data-bsv4-stacked] .bsv4-upfoot__pb{margin-right:0}
+}
+</style>
+</div>
+
+  <input
+    class="bsv4-uploader__input"
+    aria-label="Upload your files"
+    type="file"
+    
+    data-bsv4-file-input
+    aria-hidden="true"
+    tabindex="-1"
+  ><script>(function(){try{
+  var s=document.currentScript, box=s&&s.closest('[data-bsv4-block="upload_box"]');
+  if(!box||box.dataset.bsv4InstantBrowse)return; box.dataset.bsv4InstantBrowse='1';
+  var zone=box.querySelector('[data-bsv4-dropzone]'), input=box.querySelector('[data-bsv4-file-input]');
+  if(!zone||!input)return;
+  var bound=function(){return box.dataset.bsv4UploaderBound==='1';};
+  var waiting=false, saved=[];
+  var copy=function(sel,txt){ Array.prototype.forEach.call(zone.querySelectorAll(sel),function(el){ saved.push([el,el.textContent]); el.textContent=txt; }); };
+  var restore=function(){ saved.forEach(function(x){x[0].textContent=x[1];}); saved=[]; };
+  var handOff=function(){
+    if(!waiting||!bound())return; waiting=false; restore(); zone.style.cursor=''; zone.removeAttribute('aria-busy');
+    if(input.files&&input.files.length)input.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  var queue=function(){
+    var f=input.files; if(!f||!f.length)return;
+    restore(); waiting=true; zone.style.cursor='progress'; zone.setAttribute('aria-busy','true');
+    copy('.bsv4-uploader__headline:not([data-bsv4-ehead]) span','Getting your file ready\u2026');
+    copy('.bsv4-uploader__hint:not([data-bsv4-esub]) span', f.length>1 ? f.length+' files' : f[0].name);
+  };
+  zone.addEventListener('click',function(e){ if(bound()||e.target.closest('[data-bsv4-errclose]'))return; input.click(); });
+  zone.addEventListener('keydown',function(e){ if(bound())return; if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();} });
+  zone.addEventListener('dragover',function(e){ if(!bound())e.preventDefault(); });
+  zone.addEventListener('drop',function(e){
+    if(bound())return; e.preventDefault();
+    var f=e.dataTransfer&&e.dataTransfer.files; if(!f||!f.length)return;
+    try{ if(!input.multiple&&f.length>1){var dt=new DataTransfer();dt.items.add(f[0]);input.files=dt.files;} else input.files=f; }catch(_){return;}
+    queue();
+  });
+  input.addEventListener('change',function(e){ if(!bound()&&e.isTrusted)queue(); });
+  new MutationObserver(function(_,o){ if(bound()){o.disconnect();handOff();} }).observe(box,{attributes:true,attributeFilter:['data-bsv4-uploader-bound']});
+}catch(_){} })();</script>
+<div class="bsv4-uploader__panel bsv4-uploader__panel--designs" data-bsv4-panel="previous" hidden><div class="bsv4-designs-login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="48" height="48" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <h3 class="bsv4-designs-login__title">Log in to see your designs</h3>
+          <p class="bsv4-designs-login__sub">Sign in to browse and re-use artwork from your previous orders and uploads.</p>
+          <a href="/customer_authentication/login?return_to=%2Fproducts%2Fpremium-dtf-gang-sheets" class="bsv4-btn bsv4-btn--primary bsv4-designs-login__btn">Login</a>
+        </div></div><div class="bsv4-ai bsv4-uploader__panel" data-bsv4-panel="ai" data-bsv4-ai data-bsv4-ai-chatcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-chat-chat.css?auto=format,compress&v=66127420736682848261797364858" data-bsv4-ai-css="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-create.css?auto=format,compress&v=7726102845096035501789072528" data-bsv4-ai-js="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-chat-sandbox.js?auto=format,compress&v=121307059067549276381797364866" aria-label="Create a design with AI" hidden style="opacity:0"><template data-bsv4-ai-tpl><div class="bsv4-ai__host dtfut__ai-host">  <!-- aiImageGenerator START -->
+    <link href="{{ 'generative-ai-image.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+    <div style="display: none;"><button id="generativeAiStart" type="button">CLICK ME</button></div>
+    <div class="generative-ai-area">
+      <div class="ai__wrapper">
+        <div class="ai__title">
+          Create a design with Ninja AI
+        </div>
+        <div class="ai__subtitle">
+          Unleash your creativity and design your vision effortlessly with Ninja AI
+        </div>
+        <div class="ai__btn">
+          Create an Image
+          <svg width="108px" height="108px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 108 108" enable-background="new 0 0 108 108" xml:space="preserve"><g><path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d="M16.84,57.274c2.74,1.481,4.071,2.358,5.518,2.954 c4.911,2.021,9.829,4.039,14.809,5.882c8.329,3.083,13.899,8.814,17.017,17.074c1.991,5.274,4.021,10.537,6.202,15.734 c0.451,1.074,1.644,1.837,2.495,2.744c0.833-0.928,1.987-1.72,2.446-2.807c2.387-5.65,4.586-11.379,6.87-17.073 c2.872-7.161,7.855-12.219,15.053-15.068c5.401-2.139,10.828-4.218,16.17-6.497c1.396-0.596,2.519-1.837,3.766-2.781 c-1.192-0.971-2.244-2.268-3.603-2.856c-5.329-2.31-10.737-4.44-16.147-6.555c-7.397-2.891-12.461-8.058-15.348-15.419 c-2.06-5.25-4.074-10.518-6.241-15.722c-0.635-1.524-1.726-2.858-3.179-5.2c-1.385,2.619-2.336,4.115-2.999,5.729 c-2.141,5.215-4.151,10.482-6.256,15.712C50.525,40.3,45.424,45.234,38.23,48.059c-5.098,2.002-10.183,4.039-15.244,6.131 C21.371,54.857,19.85,55.752,16.84,57.274z M18.3,5.473C14.839,14.063,8.464,18.958,0.815,23.2 c8.38,3.494,13.688,9.276,17.596,17.31c3.737-8.237,9.608-13.614,17.649-17.795C27.471,19.45,22.415,13.425,18.3,5.473z M2.283,90.626c3.949,3.917,8.151,8.085,11.999,11.901c3.999-3.926,8.307-8.156,12.086-11.865 c-4.045-4.024-8.243-8.202-12.072-12.01C10.455,82.48,6.263,86.66,2.283,90.626z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.84,57.274c3.01-1.521,4.531-2.417,6.146-3.084 c5.062-2.092,10.146-4.129,15.244-6.131c7.193-2.825,12.295-7.758,15.182-14.934c2.104-5.23,4.115-10.498,6.256-15.712 c0.663-1.614,1.614-3.109,2.999-5.729c1.453,2.342,2.544,3.676,3.179,5.2c2.167,5.204,4.182,10.472,6.241,15.722 c2.887,7.361,7.95,12.528,15.348,15.419c5.41,2.115,10.818,4.245,16.147,6.555c1.358,0.589,2.41,1.885,3.603,2.856 c-1.247,0.944-2.369,2.186-3.766,2.781c-5.342,2.279-10.769,4.358-16.17,6.497c-7.197,2.85-12.181,7.908-15.053,15.068 c-2.284,5.694-4.483,11.423-6.87,17.073c-0.459,1.086-1.613,1.879-2.446,2.807c-0.852-0.906-2.044-1.669-2.495-2.744 c-2.181-5.197-4.211-10.46-6.202-15.734c-3.117-8.26-8.688-13.991-17.017-17.074c-4.979-1.844-9.897-3.861-14.809-5.882 C20.911,59.632,19.58,58.755,16.84,57.274z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18.3,5.473c4.115,7.952,9.171,13.977,17.761,17.241 c-8.041,4.182-13.912,9.558-17.649,17.795C14.503,32.476,9.195,26.694,0.815,23.2C8.464,18.958,14.839,14.063,18.3,5.473z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M2.283,90.626c3.979-3.966,8.172-8.146,12.013-11.975 c3.829,3.809,8.027,7.986,12.072,12.01c-3.779,3.709-8.087,7.939-12.086,11.865C10.435,98.711,6.232,94.542,2.283,90.626z"/></g></svg>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="generative-ai-dialog">
+      <header>
+        <div>
+          <img src="{{ 'ai-generation-icon.png' | asset_url }}" width="48" height="48" alt="an icon of the ninja mascot on a colorful background">
+          <span>Ninja AI Image Creator</span>
+        </div>
+        <button><img src="{{ 'AI__ic_close.svg' | asset_url }}" alt="" width="12" height="12"></button>
+      </header>
+
+      <form>
+        <input type="search" name="prompt" id="AISearchInput" placeholder="Describe your design..." value="" required autocomplete="off">
+        <img src="{{ 'AI__ic_close.svg' | asset_url }}" class="searchCross" width="12" height="12">
+        <button type="submit">Generate <img src="{{ 'ai-magic.png' | asset_url }}" alt="" width="20"></button>
+        <div class="AISearchMenu" id="AISearchMenu"></div>
+      </form>
+
+      <p id="generative-ai-remaining-searches"></p>
+      <p id="generative-ai-generating"></p>
+
+      <div id="generative-ai-dialog-loader" chaa2><img src="{{ 'loader-2.gif' | asset_url }}" alt="loading animation"></div>
+
+      <section id="generative-ai-tips" class="generativeAItips">
+        <header>
+          Example Prompt
+        </header>
+        <div class="examplePrompt">
+          <img src="https://ninja-transfers-cdn.imgix.net/example.jpg?auto=format,compress&v=1747861546" class="examplePrompt__desktop">
+          <img src="https://ninja-transfers-cdn.imgix.net/Group_10.png?auto=format,compress&v=1747925994" class="examplePrompt__mobile">
+        </div>
+
+        <hr>
+
+        <header>
+          Example Output
+        </header>
+        <div class="exampleOutput">
+          <div class="exampleOutput__item" item="1">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0003_Layer_1.jpg?auto=format,compress&v=1747861649">
+          </div>
+          <div class="exampleOutput__item" item="2">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0001_a-logo-illustration-of-a-cha.jpg?auto=format,compress&v=1747861649">
+          </div>
+          <div class="exampleOutput__item" item="3">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0004_Background.jpg?auto=format,compress&v=1747861649">
+          </div></div>
+      </section><section id="generative-ai-images"></section>
+    </dialog>
+    <script src="{{ 'generative-ai-image-modal.js' | asset_url }}" type="text/javascript"></script>
+    <!-- aiImageGenerator END -->
+
+    <div class="ai-chat ai-chat--chat" data-ai-batch="4" data-ai-panel data-ai-showcase="https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-1-sunset.webp?auto=format,compress&v=177667226116064541311796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-2-ninja-badge.webp?auto=format,compress&v=158118657588465750741796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-3-ninja-crew.webp?auto=format,compress&v=36576322596527063101796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-4-wolves.webp?auto=format,compress&v=145282211839577538561796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-5-tiger-flames.webp?auto=format,compress&v=138332907012161388951796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-6-tiger-peony.webp?auto=format,compress&v=19008099625467173811796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-7-night-drive.webp?auto=format,compress&v=14128410558824636211796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-8-night-drive-2.webp?auto=format,compress&v=58707692016772930541796753732" data-ai-instance="dtfut" style="opacity:0"><div class="ai-chat-pophead"><span class="ai-chat-pophead__title">Create with AI</span><button type="button" class="ai-chat-startover" data-ai-startover><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3 3 3 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start Over</button></div>
+  <div class="ai-chat-composer">
+    <div class="ai-pop-error" data-ai-error></div>
+    <div class="ai-chat-input-wrap">
+      <textarea data-ai-prompt rows="1" maxlength="1000" aria-label="Describe your design"
+                placeholder="Describe your design"></textarea>
+      <div class="ai-chat-actions">
+        <button type="button" class="ai-chat-clear" data-ai-clear aria-label="Clear prompt" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <button type="button" class="ai-chat-send is-empty"
+              data-ai-generate data-ai-generate-label="Generate"
+              aria-label="Generate 4 concepts" disabled>
+        <svg class="ai-chat-send-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2l1.6 6.1L17.5 10l-5.9 1.9L10 18l-1.6-6.1L2.5 10l5.9-1.9z"/>
+        </svg>
+        <span class="ai-chat-send-label" data-loading="Generating&hellip;">Generate</span>
+        <span class="ai-pop-spin" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ai-chat-thread" data-ai-thread role="log" aria-label="Conversation"><div class="ai-chat-header" data-ai-starters>
+      <div class="ai-chat-starters__in"><p class="ai-chat-eyebrow">Welcome to Ninja AI</p>
+        <h2 class="ai-chat-title">What do you want to <span class="ai-chat-title__grad">create</span>?</h2>
+        <p class="ai-chat-subtitle">Describe your design and Ninja AI draws 4 options. Use one as is, or edit it until it&rsquo;s just right.</p><div class="ai-chat-pills" data-ai-pills>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A vintage 70s sunset badge with palm trees and rolling ocean waves in warm orange, magenta and teal with text that says &quot;Salt &amp; Sun Surf Club&quot; in bold retro letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A vintage surf club badge</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A fierce wolf head team mascot in a bold sports logo style in electric blue, silver and black with text that says &quot;Wolfpack&quot; in athletic block letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A fierce team mascot</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="An American traditional tattoo style eagle with spread wings, red roses and a banner in red, gold and teal with bold black outlines and text that says &quot;Born Free&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A tattoo-style eagle</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A playful food truck logo of a smiling taco wearing sunglasses with chili peppers in bright yellow, red and green with text that says &quot;Taco Loco&quot; in chunky hand lettering on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A food truck logo</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A hand drawn vintage coffee shop emblem with a steaming mug, coffee beans and laurel leaves in espresso brown, cream and copper with text that says &quot;Daily Grind Roasters&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A coffee shop emblem</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A retro synthwave design of a classic sports car driving into a neon sunset grid in hot pink, purple and cyan with chrome text that says &quot;Midnight Run&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A retro neon car</span></button>
+        </div>
+        <script>(function(){var s=document.currentScript,r=s&&s.previousElementSibling;if(!r||r.className.indexOf('ai-chat-pills')<0||r.className.indexOf('is-shuffled')>-1)return;var b=Array.prototype.slice.call(r.children);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}b.forEach(function(x,k){if(k<3)r.appendChild(x);else r.removeChild(x);});r.className+=' is-shuffled';})();</script>
+      </div>
+    </div>
+  </div>
+  <div class="ai-chat-history is-collapsed" data-ai-history>
+    <div class="ai-chat-history-head">
+      <h3 class="ai-chat-history-title">Previous Generations</h3>
+      <button type="button" class="ai-chat-history-toggle" data-ai-history-toggle aria-expanded="false" aria-label="Show recently generated">
+        <span class="ai-chat-history-toggle-label" data-ai-history-toggle-label>Show</span>
+        <svg class="ai-chat-history-toggle-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+      </button>
+    </div>
+    <div class="ai-chat-history-grid" data-ai-history-grid></div>
+    <div class="ai-chat-history-foot">
+      <button type="button" class="ai-chat-history-clear" data-ai-history-clear>Clear all</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+  </template>
+</div><script src="{{ 'sp-main-f2711d-j2.js' | asset_url }}"></script>
+</div>
+<dialog class="dsp-dialog" id="dsp-dialog" data-dsp-mode="" data-lenis-prevent>
+  <div class="dsp-host" id="dsp-host"></div>
+</dialog>
+
+<style>
+  .dsp-dialog {
+    width: 85vw;
+    height: 85vh;
+    max-width: 85vw;
+    max-height: 85vh;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+  }
+  .dsp-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+  /* The page behind stays put while the studio is open (Justin 11-27: scrolling on the dark sides of Add Text
+     scrolled the product page). showModal() blocks clicks behind a dialog, not scrolling, so the page's own
+     scroll is off while it is open: the same lock as the AI chat picker (bysize-v4.css). The studio's panes
+     keep their own scroll, and the page is back where it was on Exit / Use Design. */
+  html:has(#dsp-dialog[open]) { overflow: hidden !important; scrollbar-gutter: stable; }
+  html:has(#dsp-dialog[open]) body { overflow: hidden !important; }
+  .dsp-host { width: 100%; height: 100%; }
+  .dsp-host .nsv2 { height: 100%; }
+  @media (max-width: 767px) {
+    .dsp-dialog {
+      width: 100vw;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+  }
+</style>
+
+<script src="{{ 'sp-main-f2711d-j3.js' | asset_url }}"></script>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="cta" ><div class="bsv4-cta bsv4-only-uploaded"><div class="gsv4__rights">
+      <label class="gsv4__pr gsv4__pr--cta" data-gsv4-pr-wrap>
+        <input type="checkbox" autocomplete="off" class="gsv4__pr-input" data-gsv4-printready>
+        <span class="gsv4__pr-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="gsv4__pr-text">By checking this box, you agree that you have full rights or own this artwork. You also agree that you understand that the images uploaded are correct at the highest resolution and the printer is not responsible for any differences in color or artwork quality. We will print this EXACTLY as you see it here. Reprints can only be done on print quality issues and not artwork quality issues.</span>
+      </label>
+      <p class="gsv4__nudge gsv4__nudge--cta" data-gsv4-nudge hidden></p>
+    </div><h3 class="bsv4-step bsv4-step--plain">Add another Gang Sheet or Checkout</h3><div class="bsv4-cta__add-another bsv4-cta__add-another--inline" data-bsv4-add-another role="button" tabindex="0" aria-label="Upload your file"><span class="bsv4-cta__addmore-cloud" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none">
+            <path fill="#fff" d="M17.5 18.5a4.75 4.75 0 0 0 .95-9.4 6.2 6.2 0 0 0-12.1 1.15A4.1 4.1 0 0 0 7 18.5h10.5z"/>
+            <path d="M12 16v-4.8m0 0-2.1 2.1m2.1-2.1 2.1 2.1" stroke="#2f7de1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="bsv4-cta__addmore-txt"><p class="bsv4-cta__addmore-title">Upload your file</p>
+          <p class="bsv4-cta__addmore-sub">Drag and drop here or click to browse</p>
+          <p class="bsv4-cta__addmore-links">
+            <button type="button" data-bsv4-addlink="previous">Choose a previous design</button>
+              <span>or</span>
+              <button type="button" data-bsv4-addlink="ai">Create with AI</button>
+            
+          </p>
+        </span>
+        <span class="bsv4-btn bsv4-btn--primary bsv4-cta__addmore-browse">Browse</span><input class="bsv4-cta__add-input" type="file" hidden data-bsv4-add-input aria-hidden="true" tabindex="-1">
+    </div><dialog class="bsv4-cta__pickdlg" data-bsv4-pickdlg>
+      <button type="button" class="bsv4-cta__precut-modal__close bsv4-cta__pickdlg-close" data-bsv4-pickdlg-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg>
+      </button><div class="dtfut" data-bsv4-pickdlg-host></div>
+    </dialog><button type="button" class="bsv4-btn bsv4-btn--primary bsv4-cta__checkout" data-bsv4-checkout>
+    ADD TO CART
+  </button>
+  <p class="bsv4-cta__err" data-bsv4-cart-err hidden></p><style>
+  /* hairline under the row, separating it from the BNPL block (Justin 2026-09-18) */
+  .bsv4-cta .bsv4-cash { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 0; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; font-size: 13px; line-height: 1.3; color: #1f2937; }
+  .bsv4-cash__earn { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; min-width: 0; }
+  .bsv4-cash__earn b { color: #22a559; font-weight: 700; }
+  .bsv4-cash__ic { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: #22a559; color: #fff; font-size: 10px; font-weight: 700; font-style: normal; line-height: 18px; text-align: center; }
+  .bsv4-cash__tier { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; white-space: nowrap; }
+  /* the divider already separates the two blocks — drop the BNPL's own top margin
+     so the finance title sits close under the line (Justin 2026-09-18) */
+  .bsv4-cta .bsv4-bnpl { margin-top: 0; }
+  .bsv4-cash__more { color: #019aff; font-weight: 600; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+  .bsv4-cash__more:hover { text-decoration: underline; }
+  @media (max-width: 767px) {
+    .bsv4-cta .bsv4-cash { font-size: 12.5px; gap: 6px 12px; padding-bottom: 14px; }
+    .bsv4-cash__tier { font-size: 11.5px; white-space: normal; }
+  }
+</style>
+<div class="bsv4-cash" data-bsv4-rewards data-bsv4-tier-pct="10">
+  <span class="bsv4-cash__earn"><i class="bsv4-cash__ic" aria-hidden="true">$</i><span>Earn up to <b data-bsv4-reward-amt>$0.00</b> Ninja Cash on this item</span></span>
+  <span class="bsv4-cash__tier">Ninja Rewards &middot; up to 10% cashback <a href="/pages/ninja-rewards" target="_blank" rel="noopener" class="bsv4-cash__more">Learn <span aria-hidden="true">&rarr;</span></a></span>
+</div><div class="bsv4-bnpl">
+  <p class="bsv4-bnpl__title">Finance with Buy Now Pay Later options</p>
+  <img class="bsv4-bnpl__icons" src="https://ninja-transfers-cdn.imgix.net/transfer-installments-121724.png?auto=format,compress&v=1734458882" loading="lazy" alt="Shop Pay, Afterpay, Klarna, Sezzle and Affirm payment options" width="400" height="26"><div class="bsv4-bnpl__disclaimer" style="text-align:center;font-size:8px;line-height:1.35;color:#8a8a8a;max-width:520px;margin:6px auto 0;padding:0 12px;">Monthly financing through Klarna issued by WebBank. Other CA resident loans made or arranged pursuant to a California Financing Law license. NMLS # 1353190.</div>
+</div>
+</div>
+</div></div>
+  </div><div class="bsv4-card bsv4__upsell bsv4__upsell--full bsv4-only-uploaded" ><script>window.V4U_MONEY_FORMAT = "\u003cspan class=money\u003e${ {amount} }\u003c\/span\u003e";</script>
+
+<div class="v4u" data-v4u-root ><div class="v4u__head"><h2 class="v4u__title">Complete your order with Blanks</h2><div class="v4u__meta"><span class="v4u__meta-item"><img class="v4u__meta-icon" src="https://ninja-transfers-cdn.imgix.net/Check_fbb0947a-3ca6-47d1-90fe-c6e42a0b149c.png?auto=format,compress&v=1767631962&w=36" width="18" height="18" loading="lazy" alt=""><span>No Minimums</span>
+            </span><span class="v4u__meta-item"><img class="v4u__meta-icon" src="https://ninja-transfers-cdn.imgix.net/Check_fbb0947a-3ca6-47d1-90fe-c6e42a0b149c.png?auto=format,compress&v=1767631962&w=36" width="18" height="18" loading="lazy" alt=""><span>Earliest Delivery: Tomorrow</span>
+            </span></div></div><div class="v4u__tabs" role="tablist" aria-label="Product categories"><button class="v4u__tab v4u__tab--active"
+          role="tab" type="button" aria-selected="true"
+          aria-controls="v4u-panel-1" data-tab="1" id="v4u-tab-1">Popular</button><button class="v4u__tab"
+          role="tab" type="button" aria-selected="false"
+          aria-controls="v4u-panel-2" data-tab="2" id="v4u-tab-2">Tees</button><button class="v4u__tab"
+          role="tab" type="button" aria-selected="false"
+          aria-controls="v4u-panel-3" data-tab="3" id="v4u-tab-3">Sweatshirts</button><button class="v4u__tab"
+          role="tab" type="button" aria-selected="false"
+          aria-controls="v4u-panel-4" data-tab="4" id="v4u-tab-4">Hats</button><button class="v4u__tab"
+          role="tab" type="button" aria-selected="false"
+          aria-controls="v4u-panel-5" data-tab="5" id="v4u-tab-5">Bags</button></div><div class="v4u__panel" data-tab="1" id="v4u-panel-1"
+      role="tabpanel" aria-labelledby="v4u-tab-1"
+      data-fetch-url="/collections/blank-apparel?section_id=v4u-upsell-tab" data-loaded="false"><div class="v4u-skel" aria-hidden="true"><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div></div>
+</div><div class="v4u__panel" data-tab="2" id="v4u-panel-2"
+      role="tabpanel" aria-labelledby="v4u-tab-2"
+      data-fetch-url="/collections/t-shirts?section_id=v4u-upsell-tab" data-loaded="false" style="display:none"><div class="v4u-skel" aria-hidden="true"><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div></div>
+</div><div class="v4u__panel" data-tab="3" id="v4u-panel-3"
+      role="tabpanel" aria-labelledby="v4u-tab-3"
+      data-fetch-url="/collections/sweatshirts?section_id=v4u-upsell-tab" data-loaded="false" style="display:none"><div class="v4u-skel" aria-hidden="true"><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div></div>
+</div><div class="v4u__panel" data-tab="4" id="v4u-panel-4"
+      role="tabpanel" aria-labelledby="v4u-tab-4"
+      data-fetch-url="/collections/hats?section_id=v4u-upsell-tab" data-loaded="false" style="display:none"><div class="v4u-skel" aria-hidden="true"><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div></div>
+</div><div class="v4u__panel" data-tab="5" id="v4u-panel-5"
+      role="tabpanel" aria-labelledby="v4u-tab-5"
+      data-fetch-url="/collections/bags?section_id=v4u-upsell-tab" data-loaded="false" style="display:none"><div class="v4u-skel" aria-hidden="true"><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div></div>
+</div></div><script>
+(function () {
+  var css = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/v4u-upsell.css?auto=format,compress&v=146094729336607318231797543174", js = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/v4u-upsell.js?auto=format,compress&v=155559906093672777961797525911";
+  var me = document.currentScript, root = me && me.previousElementSibling;
+  while (root && !(root.hasAttribute && root.hasAttribute('data-v4u-root'))) root = root.previousElementSibling;
+  function load() {
+    if (window.__v4uLoaded) return;
+    window.__v4uLoaded = true;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css; document.head.appendChild(l);
+    var j = document.createElement('script'); j.src = js; j.async = true; document.head.appendChild(j);
+  }
+  var bs = root && root.closest ? root.closest('.bsv4') : null;
+  if (!bs) { load(); return; }
+  window.__v4uLazy = true;
+  var st = function () { var v = bs.getAttribute('data-state'); return v === 'uploading' || v === 'uploaded'; };
+  if (/[?&](file|my_designs_selection)=/.test(location.search) || st()) { load(); return; }
+  var zone = '[data-bsv4-block="upload_box"] .bsv4-uploader__zone, [data-bsv4-block="upload_box"] [data-bsv4-source="previous"], [data-bsv4-block="upload_box"] [data-bsv4-source="upload"]';
+  var done = function () {
+    load();
+    bs.removeEventListener('click', onClick, true);
+    document.removeEventListener('dragenter', done, true);
+    document.removeEventListener('bsv4:files-received', done);
+    document.removeEventListener('bsv4:file-uploaded', done);
+    mo.disconnect();
+  };
+  var onClick = function (e) { if (e.target && e.target.closest && e.target.closest(zone)) done(); };
+  var mo = new MutationObserver(function () { if (st()) done(); });
+  mo.observe(bs, { attributes: true, attributeFilter: ['data-state'] });
+  bs.addEventListener('click', onClick, true);
+  document.addEventListener('dragenter', done, true);
+  document.addEventListener('bsv4:files-received', done);
+  document.addEventListener('bsv4:file-uploaded', done);
+})();
+</script></div></section><script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('bsv4Aievt_ai_landed')) return;
+        sessionStorage.setItem('bsv4Aievt_ai_landed', '1');
+        var ver = 'v3'; // the only modal since 2026-08-31 (v1 deleted with the UI test)
+        var body = JSON.stringify({ f: 'ai-edits', e: 'ai_landed', ver: ver, env: (window.Shopify && Shopify.theme && Shopify.theme.role === 'main') ? 'production' : 'staging' });
+        var u = 'https://uszaouez69.execute-api.us-east-1.amazonaws.com/evt';
+        if (navigator.sendBeacon) navigator.sendBeacon(u, body);
+        else fetch(u, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+      } catch (e) { /* counting must never break the page */ }
+    })();
+  </script><script>
+    (function () {
+      var r = document.querySelector('[data-bsv4-root]');
+      if (r) r.classList.add('bsv4-aiedver-v3');
+    })();
+  </script><script type="application/json" id="bsv4-config">
+  {
+    "version": "v5-contracts",
+    "productId": 6932460994643,
+    "templateSuffix": "gang-upload-v3",
+    "customerId": null,"autoBgRemoveOff": false,
+    "family": "dtf","gangSheet": true,"gangAutosize": true,"gangIntent": true,"gangRotate": true,"dtfSuggestTypes": ["png","jpg","jpeg","svg","pdf","ai","eps","tif","tiff","webp","heic","heif","avif","psd","gif"],"glitter": false,
+    "tgaJs": "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-tga.js?auto=format,compress&v=162403288035556727251793376893",
+    "uploadBox": {
+      "headline": "Upload your gang sheet",
+      "hint": "Drag \u0026 drop your print-ready file, or browse",
+      "entries": {
+        "previousDesigns": true,
+        "aiCreate": true,
+        "designStudio": false,
+        "multiupload": false
+      },
+      "fileTypes": ["png","jpg","jpeg","jfif","svg","pdf","ai","eps","tif","tiff","webp","heic","heif","avif","psd","gif","bmp"],
+      "precutEnabled": true
+    },
+    "preview": {
+      "bgRemove": true,
+      "upscale": true,
+      "aiEdit": true,
+      "addText": true,
+      "recolor": true,
+      "eraser": false,
+      "eraserJs": "",
+      "stockEraserJs": "",
+      "shapes": false,
+      "outline": true,
+      "shapesJs": "",
+      "crop": true,
+      "filters": true,
+      "bgPreview": true,
+      "notes": true,
+      "history": true,
+      "zoom": true,
+      "softEdges": true,"imgixMatrix": "jpg: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\npng: preview=w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\nai: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\neps: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\npdf: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\ntif: preview=w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\nsvg: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=100; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false",
+      "imgixMatrixSingle": "jpg: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]trim=colorUnlessAlpha\u0026\u0026[S3]; bgRemover=true; superRes=true; bgRemoverDefault=true; superResDefault=false\npng: preview=trim=colorUnlessAlpha\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]trim=colorUnlessAlpha\u0026\u0026[S3]; bgRemover=true; superRes=true; bgRemoverDefault=true; superResDefault=false\nai: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\neps: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\npdf: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\ntif: preview=trim=colorUnlessAlpha\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]fm=png\u0026\u0026[S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\nsvg: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false"
+    },
+    "sizing": [{
+          "showWidth": true,
+          "showHeight": true,
+          "showVariantOptions": false,
+          "minW": 0,
+          "maxW": 22,
+          "minH": 0,
+          "maxH": 22,
+          "minQty": 1,
+          "popularEnabled": true,
+          "popularOnly": false,
+          "sendSizeProps": true,
+          "rowOption": "",
+          "singleSize": false,
+          "popularCaps": "",
+          "popularDescs": "2x2: Tag Print \/ Neck Label\n3x3: Small Tag\/Sleeve Icon\n4x2: Name Label\/Small Chest Text\n4x4: Left-Chest Logo\n5x3: Small Badge Logo\n5x5: Small Chest\/Youth Print\n6x6: Std Left-Chest\/Youth\n7x7: Small Front (Adult)\n8x8: Medium Front Print\n9x9: Large Chest\/Med Front\n9x11: Vertical Front\/Youth\n10x10: Standard Adult Front\n11x5: Chest Banner\/Sleeve\n11x11: Adult Full Front\n11x14: Tall Front\/Jersey\n12x17: Oversized Front\/Hoodie"
+        }],
+    "pricingTable": {
+      "headline": "Buy More \u0026 Save w\/ Cumulative Discounts",
+      "subtext": "We count every DTF Transfer \u0026 UV DTF Sticker in your order to ensure you receive the maximum discount per piece.",
+      "tierSource": "settings",
+      "tierScope": "cumulative",
+      "note": ""
+    },
+    "sizeGuide": {
+      "headline": "Ninja Size Guide",
+      "subtext": "Hover over any image to enlarge",
+      "garments": [{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/Adult_full_front.png?auto=format,compress&v=1732212393", "capW": 11.0, "capH": 20.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/Hat_750fc1a6-e948-4f65-895e-e157c1c62844.png?auto=format,compress&v=1732212392", "capW": 5.0, "capH": 2.5 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/polo_ecbd35c4-c646-4fe8-a667-25f899845222.png?auto=format,compress&v=1732212393", "capW": 3.5, "capH": 6.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/New_Tote.png?auto=format,compress&v=1732212393", "capW": 7.0, "capH": 9.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/New_Youth.png?auto=format,compress&v=1732212394", "capW": 11.0, "capH": 9.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/Apron.png?auto=format,compress&v=1732212393", "capW": 5.0, "capH": 10.0 }]
+    },
+    "treat": null,"edges": null,"cta": {
+      "buttonText": "ADD TO CART",
+      "addAnother": true
+    },
+    "modal": null,"bySize": { "productId": 6969285312595, "handle": "dtf-transfers" },"sheetProduct": { "productId": 6932460994643, "handle": "premium-dtf-gang-sheets" },"limits": {
+      "minIn": 0.25,
+      "maxIn": 22.0,
+      "minQty": 1,"noLimits": true,"longMax": 360
+    },
+    "toolsGate": {"maxArea": 509,"maxLong": 0,
+      "msg": "Not available for designs over [dim] inches tall or wide",
+      "fileMsg": "Not available for files this large"
+    },"filmPaint": { "Glitter": { "hex": "", "mode": "flat", "effect": "glitter" },"Glow in the Dark": { "hex": "#ECF4D6", "mode": "flat", "alpha": 14, "effect": "glow" },"Gold Foil": { "hex": "#D6B254", "mode": "flat", "effect": "gold" },"Silver Foil": { "hex": "#A8AEB4", "mode": "flat", "effect": "silver" } },"smartSizing": false,"falKey": "on","cartQty": 0,"precutEnabled": true,
+    "precutFee": "0.19",
+    "multiupload": false,
+    "tiers": [{ "qty": "1-14", "pct": 0 },{ "qty": "15-49", "pct": 20 },{ "qty": "50-99", "pct": 30 },{ "qty": "100-249", "pct": 40 },{ "qty": "250+", "pct": 50 }],
+    "variants": [{"id": 40776414298195,"option1": "Style #1-9","price": 0.37,"isCustom": true,"minIn": 1.0,"maxIn": 9.0
+},{"id": 42283996708947,"option1": "Style #10-19","price": 1.09,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 42283996774483,"option1": "Style #20-29","price": 1.9,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 42283996840019,"option1": "Style #30-39","price": 2.28,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 42283996905555,"option1": "Style #40-49","price": 3.33,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 42283996971091,"option1": "Style #50-59","price": 3.96,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 42283997036627,"option1": "Style #60-69","price": 4.28,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 42283997102163,"option1": "Style #70-79","price": 5.43,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 42283997167699,"option1": "Style #80-89","price": 5.81,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 42283997233235,"option1": "Style #90-99","price": 6.34,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 42283997298771,"option1": "Style #100-109","price": 7.39,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 42283997364307,"option1": "Style #110-119","price": 8.12,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 42283997429843,"option1": "Style #120-129","price": 8.65,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 42283997495379,"option1": "Style #130-139","price": 9.17,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 42283997560915,"option1": "Style #140-149","price": 9.7,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 42283997626451,"option1": "Style #150-159","price": 10.01,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 42283997691987,"option1": "Style #160-169","price": 10.26,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 42283997757523,"option1": "Style #170-179","price": 10.79,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 42283997823059,"option1": "Style #180-189","price": 11.31,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 42283997888595,"option1": "Style #190-199","price": 11.84,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 42283997954131,"option1": "Style #200-209","price": 12.36,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 42283998019667,"option1": "Style #210-219","price": 12.89,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 42283998085203,"option1": "Style #220-229","price": 13.41,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 42283998150739,"option1": "Style #230-239","price": 13.94,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 42283998216275,"option1": "Style #240-249","price": 14.46,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 42283998281811,"option1": "Style #250-259","price": 14.99,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 42283998347347,"option1": "Style #260-269","price": 15.51,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 42283998412883,"option1": "Style #270-279","price": 16.04,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 42283998478419,"option1": "Style #280-309","price": 16.56,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 42283998543955,"option1": "Style #310-349","price": 17.09,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 42283998609491,"option1": "Style #350-389","price": 17.61,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 42283998675027,"option1": "Style #390-429","price": 18.14,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 42283998740563,"option1": "Style #430-469","price": 18.66,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 42283998806099,"option1": "Style #470-509","price": 19.19,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 42283998871635,"option1": "2\" x 2\"","price": 0.37,"isPopular": true},{"id": 42283998937171,"option1": "3\" x 3\"","price": 0.91,"isPopular": true},{"id": 42283999002707,"option1": "4\" x 2\"","price": 0.75,"isPopular": true},{"id": 42283999068243,"option1": "4\" x 4\"","price": 1.09,"isPopular": true},{"id": 42283999133779,"option1": "5\" x 3\"","price": 0.98,"isPopular": true},{"id": 42283999199315,"option1": "5\" x 5\"","price": 1.9,"isPopular": true},{"id": 42283999264851,"option1": "6\" x 6\"","price": 2.28,"isPopular": true},{"id": 42283999330387,"option1": "7\" x 7\"","price": 3.33,"isPopular": true},{"id": 42283999395923,"option1": "8\" x 8\"","price": 4.28,"isPopular": true},{"id": 42283999461459,"option1": "9\" x 9\"","price": 5.43,"isPopular": true},{"id": 42283999526995,"option1": "9\" x 11\"","price": 6.34,"isPopular": true},{"id": 42283999592531,"option1": "10\" x 10\"","price": 6.59,"isPopular": true},{"id": 42283999658067,"option1": "11\" x 5\"","price": 3.75,"isPopular": true},{"id": 42283999723603,"option1": "11\" x 11\"","price": 8.12,"isPopular": true},{"id": 42283999789139,"option1": "11\" x 14\"","price": 10.26,"isPopular": true},{"id": 42283999854675,"option1": "12\" x 17\"","price": 12.28,"isPopular": true},{"id": 67708958834771,"option1": "Style #510-528","price": 19.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67708958867539,"option1": "Style #529-550","price": 20.82,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67708958900307,"option1": "Style #551-600","price": 22.72,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67708958933075,"option1": "Style #601-650","price": 24.61,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67708958965843,"option1": "Style #651-700","price": 26.51,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67708958998611,"option1": "Style #701-750","price": 28.4,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67708959031379,"option1": "Style #751-800","price": 30.29,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+},{"id": 67708959064147,"option1": "Style #801-850","price": 32.19,"isCustom": true,"minIn": 801.0,"maxIn": 850.0
+},{"id": 67708959096915,"option1": "Style #851-900","price": 34.08,"isCustom": true,"minIn": 851.0,"maxIn": 900.0
+},{"id": 67708959129683,"option1": "Style #901-950","price": 35.97,"isCustom": true,"minIn": 901.0,"maxIn": 950.0
+},{"id": 67708959162451,"option1": "Style #951-1000","price": 37.87,"isCustom": true,"minIn": 951.0,"maxIn": 1000.0
+},{"id": 67708959195219,"option1": "Style #1001-1050","price": 39.76,"isCustom": true,"minIn": 1001.0,"maxIn": 1050.0
+},{"id": 67708959227987,"option1": "Style #1051-1100","price": 41.66,"isCustom": true,"minIn": 1051.0,"maxIn": 1100.0
+},{"id": 67708959260755,"option1": "Style #1101-1150","price": 43.55,"isCustom": true,"minIn": 1101.0,"maxIn": 1150.0
+},{"id": 67708959293523,"option1": "Style #1151-1200","price": 45.44,"isCustom": true,"minIn": 1151.0,"maxIn": 1200.0
+},{"id": 67708959326291,"option1": "Style #1201-1250","price": 47.34,"isCustom": true,"minIn": 1201.0,"maxIn": 1250.0
+},{"id": 67708959359059,"option1": "Style #1251-1300","price": 49.23,"isCustom": true,"minIn": 1251.0,"maxIn": 1300.0
+},{"id": 67708959391827,"option1": "Style #1301-1320","price": 49.99,"isCustom": true,"minIn": 1301.0,"maxIn": 1320.0
+},{"id": 67708959424595,"option1": "Style #1321-1350","price": 51.13,"isCustom": true,"minIn": 1321.0,"maxIn": 1350.0
+},{"id": 67708959457363,"option1": "Style #1351-1400","price": 53.02,"isCustom": true,"minIn": 1351.0,"maxIn": 1400.0
+},{"id": 67708959490131,"option1": "Style #1401-1450","price": 54.91,"isCustom": true,"minIn": 1401.0,"maxIn": 1450.0
+},{"id": 67708959522899,"option1": "Style #1451-1500","price": 56.81,"isCustom": true,"minIn": 1451.0,"maxIn": 1500.0
+},{"id": 67708959555667,"option1": "Style #1501-1550","price": 58.7,"isCustom": true,"minIn": 1501.0,"maxIn": 1550.0
+},{"id": 67708959588435,"option1": "Style #1551-1600","price": 60.6,"isCustom": true,"minIn": 1551.0,"maxIn": 1600.0
+},{"id": 67708959621203,"option1": "Style #1601-1650","price": 62.49,"isCustom": true,"minIn": 1601.0,"maxIn": 1650.0
+},{"id": 67708959653971,"option1": "Style #1651-1700","price": 64.38,"isCustom": true,"minIn": 1651.0,"maxIn": 1700.0
+},{"id": 67708959686739,"option1": "Style #1701-1750","price": 66.28,"isCustom": true,"minIn": 1701.0,"maxIn": 1750.0
+},{"id": 67708959719507,"option1": "Style #1751-1800","price": 68.17,"isCustom": true,"minIn": 1751.0,"maxIn": 1800.0
+},{"id": 67708959752275,"option1": "Style #1801-1848","price": 69.99,"isCustom": true,"minIn": 1801.0,"maxIn": 1848.0
+},{"id": 67708959785043,"option1": "Style #1849-1900","price": 71.3,"isCustom": true,"minIn": 1849.0,"maxIn": 1900.0
+},{"id": 67708959817811,"option1": "Style #1901-2000","price": 73.83,"isCustom": true,"minIn": 1901.0,"maxIn": 2000.0
+},{"id": 67708959850579,"option1": "Style #2001-2100","price": 76.35,"isCustom": true,"minIn": 2001.0,"maxIn": 2100.0
+},{"id": 67708959883347,"option1": "Style #2101-2200","price": 78.88,"isCustom": true,"minIn": 2101.0,"maxIn": 2200.0
+},{"id": 67708959916115,"option1": "Style #2201-2300","price": 81.4,"isCustom": true,"minIn": 2201.0,"maxIn": 2300.0
+},{"id": 67708959948883,"option1": "Style #2301-2400","price": 83.93,"isCustom": true,"minIn": 2301.0,"maxIn": 2400.0
+},{"id": 67708959981651,"option1": "Style #2401-2500","price": 86.45,"isCustom": true,"minIn": 2401.0,"maxIn": 2500.0
+},{"id": 67708960014419,"option1": "Style #2501-2600","price": 88.98,"isCustom": true,"minIn": 2501.0,"maxIn": 2600.0
+},{"id": 67708960047187,"option1": "Style #2601-2640","price": 89.99,"isCustom": true,"minIn": 2601.0,"maxIn": 2640.0
+},{"id": 67708960079955,"option1": "Style #2641-2700","price": 90.9,"isCustom": true,"minIn": 2641.0,"maxIn": 2700.0
+},{"id": 67708960112723,"option1": "Style #2701-2800","price": 92.41,"isCustom": true,"minIn": 2701.0,"maxIn": 2800.0
+},{"id": 67708960145491,"option1": "Style #2801-2900","price": 93.93,"isCustom": true,"minIn": 2801.0,"maxIn": 2900.0
+},{"id": 67708960178259,"option1": "Style #2901-3000","price": 95.44,"isCustom": true,"minIn": 2901.0,"maxIn": 3000.0
+},{"id": 67708960211027,"option1": "Style #3001-3100","price": 96.96,"isCustom": true,"minIn": 3001.0,"maxIn": 3100.0
+},{"id": 67708960243795,"option1": "Style #3101-3200","price": 98.47,"isCustom": true,"minIn": 3101.0,"maxIn": 3200.0
+},{"id": 67708960276563,"option1": "Style #3201-3300","price": 99.99,"isCustom": true,"minIn": 3201.0,"maxIn": 3300.0
+},{"id": 67708960309331,"option1": "Style #3301-3400","price": 101.51,"isCustom": true,"minIn": 3301.0,"maxIn": 3400.0
+},{"id": 67708960342099,"option1": "Style #3401-3500","price": 103.02,"isCustom": true,"minIn": 3401.0,"maxIn": 3500.0
+},{"id": 67708960374867,"option1": "Style #3501-3600","price": 104.54,"isCustom": true,"minIn": 3501.0,"maxIn": 3600.0
+},{"id": 67708960407635,"option1": "Style #3601-3700","price": 106.05,"isCustom": true,"minIn": 3601.0,"maxIn": 3700.0
+},{"id": 67708960440403,"option1": "Style #3701-3800","price": 107.57,"isCustom": true,"minIn": 3701.0,"maxIn": 3800.0
+},{"id": 67708960473171,"option1": "Style #3801-3900","price": 109.08,"isCustom": true,"minIn": 3801.0,"maxIn": 3900.0
+},{"id": 67708960505939,"option1": "Style #3901-3960","price": 109.99,"isCustom": true,"minIn": 3901.0,"maxIn": 3960.0
+},{"id": 67708960538707,"option1": "Style #3961-4000","price": 110.6,"isCustom": true,"minIn": 3961.0,"maxIn": 4000.0
+},{"id": 67708960571475,"option1": "Style #4001-4200","price": 113.63,"isCustom": true,"minIn": 4001.0,"maxIn": 4200.0
+},{"id": 67708960604243,"option1": "Style #4201-4400","price": 116.66,"isCustom": true,"minIn": 4201.0,"maxIn": 4400.0
+},{"id": 67708960637011,"option1": "Style #4401-4600","price": 119.69,"isCustom": true,"minIn": 4401.0,"maxIn": 4600.0
+},{"id": 67708960669779,"option1": "Style #4601-4800","price": 122.72,"isCustom": true,"minIn": 4601.0,"maxIn": 4800.0
+},{"id": 67708960702547,"option1": "Style #4801-5000","price": 125.75,"isCustom": true,"minIn": 4801.0,"maxIn": 5000.0
+},{"id": 67708960735315,"option1": "Style #5001-5200","price": 128.78,"isCustom": true,"minIn": 5001.0,"maxIn": 5200.0
+},{"id": 67708960768083,"option1": "Style #5201-5280","price": 129.99,"isCustom": true,"minIn": 5201.0,"maxIn": 5280.0
+},{"id": 67708960800851,"option1": "Style #5281-5500","price": 134.16,"isCustom": true,"minIn": 5281.0,"maxIn": 5500.0
+},{"id": 67708960833619,"option1": "Style #5501-5750","price": 138.89,"isCustom": true,"minIn": 5501.0,"maxIn": 5750.0
+},{"id": 67708960866387,"option1": "Style #5751-6000","price": 143.63,"isCustom": true,"minIn": 5751.0,"maxIn": 6000.0
+},{"id": 67708960899155,"option1": "Style #6001-6250","price": 148.36,"isCustom": true,"minIn": 6001.0,"maxIn": 6250.0
+},{"id": 67708960931923,"option1": "Style #6251-6500","price": 153.1,"isCustom": true,"minIn": 6251.0,"maxIn": 6500.0
+},{"id": 67708960964691,"option1": "Style #6501-6750","price": 157.83,"isCustom": true,"minIn": 6501.0,"maxIn": 6750.0
+},{"id": 67708960997459,"option1": "Style #6751-7000","price": 162.57,"isCustom": true,"minIn": 6751.0,"maxIn": 7000.0
+},{"id": 67708961030227,"option1": "Style #7001-7250","price": 167.3,"isCustom": true,"minIn": 7001.0,"maxIn": 7250.0
+},{"id": 67708961062995,"option1": "Style #7251-7500","price": 172.04,"isCustom": true,"minIn": 7251.0,"maxIn": 7500.0
+},{"id": 67708961095763,"option1": "Style #7501-7750","price": 176.77,"isCustom": true,"minIn": 7501.0,"maxIn": 7750.0
+},{"id": 67708961128531,"option1": "Style #7751-7920","price": 179.99,"isCustom": true,"minIn": 7751.0,"maxIn": 7920.0
+}]
+,
+    "sheetVariants": [{"id": 45253159059539,"option1": "1 Foot","option2": "VIVID AF","price": 16.99,"isOther": true},{"id": 45253159092307,"option1": "1 Foot","option2": "Glitter","price": 21.24,"isOther": true},{"id": 45253159125075,"option1": "1 Foot","option2": "Glow in the Dark","price": 21.24,"isOther": true},{"id": 45253159157843,"option1": "1 Foot","option2": "Gold Foil","price": 21.24,"isOther": true},{"id": 45253159190611,"option1": "1 Foot","option2": "Silver Foil","price": 21.24,"isOther": true},{"id": 40497587716179,"option1": "2 Feet","option2": "VIVID AF","price": 19.99,"isOther": true},{"id": 41169635737683,"option1": "2 Feet","option2": "Glitter","price": 26.99,"isOther": true},{"id": 42151907655763,"option1": "2 Feet","option2": "Glow in the Dark","price": 26.99,"isOther": true},{"id": 42439210565715,"option1": "2 Feet","option2": "Gold Foil","price": 26.99,"isOther": true},{"id": 42439210598483,"option1": "2 Feet","option2": "Silver Foil","price": 26.99,"isOther": true},{"id": 40497587748947,"option1": "5 Feet","option2": "VIVID AF","price": 49.99,"isOther": true},{"id": 41169635770451,"option1": "5 Feet","option2": "Glitter","price": 67.49,"isOther": true},{"id": 42151907688531,"option1": "5 Feet","option2": "Glow in the Dark","price": 67.49,"isOther": true},{"id": 42439210631251,"option1": "5 Feet","option2": "Gold Foil","price": 67.49,"isOther": true},{"id": 42439210664019,"option1": "5 Feet","option2": "Silver Foil","price": 67.49,"isOther": true},{"id": 41728258015315,"option1": "7 Feet","option2": "VIVID AF","price": 69.99,"isOther": true},{"id": 41728258048083,"option1": "7 Feet","option2": "Glitter","price": 94.49,"isOther": true},{"id": 42151907721299,"option1": "7 Feet","option2": "Glow in the Dark","price": 94.49,"isOther": true},{"id": 42439210696787,"option1": "7 Feet","option2": "Gold Foil","price": 94.49,"isOther": true},{"id": 42439210729555,"option1": "7 Feet","option2": "Silver Foil","price": 94.49,"isOther": true},{"id": 40497587781715,"option1": "10 Feet","option2": "VIVID AF","price": 89.99,"isOther": true},{"id": 41169635803219,"option1": "10 Feet","option2": "Glitter","price": 121.49,"isOther": true},{"id": 42151907754067,"option1": "10 Feet","option2": "Glow in the Dark","price": 121.49,"isOther": true},{"id": 42439210762323,"option1": "10 Feet","option2": "Gold Foil","price": 121.49,"isOther": true},{"id": 42439210795091,"option1": "10 Feet","option2": "Silver Foil","price": 121.49,"isOther": true},{"id": 40502059794515,"option1": "15 Feet","option2": "VIVID AF","price": 109.99,"isOther": true},{"id": 41169635835987,"option1": "15 Feet","option2": "Glitter","price": 148.49,"isOther": true},{"id": 42151907786835,"option1": "15 Feet","option2": "Glow in the Dark","price": 148.49,"isOther": true},{"id": 42439210827859,"option1": "15 Feet","option2": "Gold Foil","price": 148.49,"isOther": true},{"id": 42439210860627,"option1": "15 Feet","option2": "Silver Foil","price": 148.49,"isOther": true},{"id": 40497587814483,"option1": "20 Feet","option2": "VIVID AF","price": 129.99,"isOther": true},{"id": 41169635868755,"option1": "20 Feet","option2": "Glitter","price": 175.49,"isOther": true},{"id": 42151907819603,"option1": "20 Feet","option2": "Glow in the Dark","price": 175.49,"isOther": true},{"id": 42439210893395,"option1": "20 Feet","option2": "Gold Foil","price": 175.49,"isOther": true},{"id": 42439210926163,"option1": "20 Feet","option2": "Silver Foil","price": 175.49,"isOther": true},{"id": 42254221738067,"option1": "30 Feet","option2": "VIVID AF","price": 179.99,"isOther": true},{"id": 42254221770835,"option1": "30 Feet","option2": "Glitter","price": 242.99,"isOther": true},{"id": 42254221803603,"option1": "30 Feet","option2": "Glow in the Dark","price": 242.99,"isOther": true},{"id": 42439210958931,"option1": "30 Feet","option2": "Gold Foil","price": 242.99,"isOther": true},{"id": 42439210991699,"option1": "30 Feet","option2": "Silver Foil","price": 242.99,"isOther": true},{"id": 68214334652499,"option1": "40 Feet","option2": "VIVID AF","price": 210.99,"isOther": true},{"id": 68214334685267,"option1": "40 Feet","option2": "Glitter","price": 263.74,"isOther": true},{"id": 68214334718035,"option1": "40 Feet","option2": "Glow in the Dark","price": 263.74,"isOther": true},{"id": 68214334750803,"option1": "40 Feet","option2": "Gold Foil","price": 263.74,"isOther": true},{"id": 68214334783571,"option1": "40 Feet","option2": "Silver Foil","price": 263.74,"isOther": true},{"id": 67679451283539,"option1": "Style #1-9","option2": "VIVID AF","price": 0.37,"isCustom": true,"minIn": 1.0,"maxIn": 9.0
+},{"id": 67679451316307,"option1": "Style #1-9","option2": "Glitter","price": 0.5,"isCustom": true,"minIn": 1.0,"maxIn": 9.0
+},{"id": 67679451349075,"option1": "Style #1-9","option2": "Glow in the Dark","price": 0.5,"isCustom": true,"minIn": 1.0,"maxIn": 9.0
+},{"id": 67679451381843,"option1": "Style #1-9","option2": "Gold Foil","price": 0.5,"isCustom": true,"minIn": 1.0,"maxIn": 9.0
+},{"id": 67679451414611,"option1": "Style #1-9","option2": "Silver Foil","price": 0.5,"isCustom": true,"minIn": 1.0,"maxIn": 9.0
+},{"id": 67679451840595,"option1": "Style #10-19","option2": "VIVID AF","price": 1.09,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 67679451873363,"option1": "Style #10-19","option2": "Glitter","price": 1.47,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 67679451906131,"option1": "Style #10-19","option2": "Glow in the Dark","price": 1.47,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 67679451938899,"option1": "Style #10-19","option2": "Gold Foil","price": 1.47,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 67679451971667,"option1": "Style #10-19","option2": "Silver Foil","price": 1.47,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 67679452004435,"option1": "Style #20-29","option2": "VIVID AF","price": 1.9,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 67679452037203,"option1": "Style #20-29","option2": "Glitter","price": 2.57,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 67679452069971,"option1": "Style #20-29","option2": "Glow in the Dark","price": 2.57,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 67679452102739,"option1": "Style #20-29","option2": "Gold Foil","price": 2.57,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 67679452135507,"option1": "Style #20-29","option2": "Silver Foil","price": 2.57,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 67679452168275,"option1": "Style #30-39","option2": "VIVID AF","price": 2.28,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 67679452201043,"option1": "Style #30-39","option2": "Glitter","price": 3.08,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 67679452233811,"option1": "Style #30-39","option2": "Glow in the Dark","price": 3.08,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 67679452266579,"option1": "Style #30-39","option2": "Gold Foil","price": 3.08,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 67679452299347,"option1": "Style #30-39","option2": "Silver Foil","price": 3.08,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 67679452332115,"option1": "Style #40-49","option2": "VIVID AF","price": 3.33,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 67679452364883,"option1": "Style #40-49","option2": "Glitter","price": 4.5,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 67679452397651,"option1": "Style #40-49","option2": "Glow in the Dark","price": 4.5,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 67679452430419,"option1": "Style #40-49","option2": "Gold Foil","price": 4.5,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 67679452463187,"option1": "Style #40-49","option2": "Silver Foil","price": 4.5,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 67679452495955,"option1": "Style #50-59","option2": "VIVID AF","price": 3.96,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 67679452528723,"option1": "Style #50-59","option2": "Glitter","price": 5.35,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 67679452561491,"option1": "Style #50-59","option2": "Glow in the Dark","price": 5.35,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 67679452594259,"option1": "Style #50-59","option2": "Gold Foil","price": 5.35,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 67679452627027,"option1": "Style #50-59","option2": "Silver Foil","price": 5.35,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 67679452659795,"option1": "Style #60-69","option2": "VIVID AF","price": 4.28,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 67679452692563,"option1": "Style #60-69","option2": "Glitter","price": 5.78,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 67679452725331,"option1": "Style #60-69","option2": "Glow in the Dark","price": 5.78,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 67679452758099,"option1": "Style #60-69","option2": "Gold Foil","price": 5.78,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 67679452790867,"option1": "Style #60-69","option2": "Silver Foil","price": 5.78,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 67679452823635,"option1": "Style #70-79","option2": "VIVID AF","price": 5.43,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 67679452856403,"option1": "Style #70-79","option2": "Glitter","price": 7.33,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 67679452889171,"option1": "Style #70-79","option2": "Glow in the Dark","price": 7.33,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 67679452921939,"option1": "Style #70-79","option2": "Gold Foil","price": 7.33,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 67679452954707,"option1": "Style #70-79","option2": "Silver Foil","price": 7.33,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 67679452987475,"option1": "Style #80-89","option2": "VIVID AF","price": 5.81,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 67679453020243,"option1": "Style #80-89","option2": "Glitter","price": 7.84,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 67679453053011,"option1": "Style #80-89","option2": "Glow in the Dark","price": 7.84,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 67679453085779,"option1": "Style #80-89","option2": "Gold Foil","price": 7.84,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 67679453118547,"option1": "Style #80-89","option2": "Silver Foil","price": 7.84,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 67679453151315,"option1": "Style #90-99","option2": "VIVID AF","price": 6.34,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 67679453184083,"option1": "Style #90-99","option2": "Glitter","price": 8.56,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 67679453216851,"option1": "Style #90-99","option2": "Glow in the Dark","price": 8.56,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 67679453249619,"option1": "Style #90-99","option2": "Gold Foil","price": 8.56,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 67679453282387,"option1": "Style #90-99","option2": "Silver Foil","price": 8.56,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 67679453315155,"option1": "Style #100-109","option2": "VIVID AF","price": 7.39,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 67679453347923,"option1": "Style #100-109","option2": "Glitter","price": 9.98,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 67679453380691,"option1": "Style #100-109","option2": "Glow in the Dark","price": 9.98,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 67679453413459,"option1": "Style #100-109","option2": "Gold Foil","price": 9.98,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 67679453446227,"option1": "Style #100-109","option2": "Silver Foil","price": 9.98,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 67679453478995,"option1": "Style #110-119","option2": "VIVID AF","price": 8.12,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 67679453511763,"option1": "Style #110-119","option2": "Glitter","price": 10.96,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 67679453544531,"option1": "Style #110-119","option2": "Glow in the Dark","price": 10.96,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 67679453577299,"option1": "Style #110-119","option2": "Gold Foil","price": 10.96,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 67679453610067,"option1": "Style #110-119","option2": "Silver Foil","price": 10.96,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 67679453642835,"option1": "Style #120-129","option2": "VIVID AF","price": 8.65,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 67679453675603,"option1": "Style #120-129","option2": "Glitter","price": 11.68,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 67679453708371,"option1": "Style #120-129","option2": "Glow in the Dark","price": 11.68,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 67679453741139,"option1": "Style #120-129","option2": "Gold Foil","price": 11.68,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 67679453773907,"option1": "Style #120-129","option2": "Silver Foil","price": 11.68,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 67679453806675,"option1": "Style #130-139","option2": "VIVID AF","price": 9.17,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 67679453839443,"option1": "Style #130-139","option2": "Glitter","price": 12.38,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 67679453872211,"option1": "Style #130-139","option2": "Glow in the Dark","price": 12.38,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 67679453904979,"option1": "Style #130-139","option2": "Gold Foil","price": 12.38,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 67679453937747,"option1": "Style #130-139","option2": "Silver Foil","price": 12.38,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 67679453970515,"option1": "Style #140-149","option2": "VIVID AF","price": 9.7,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 67679454003283,"option1": "Style #140-149","option2": "Glitter","price": 13.1,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 67679454036051,"option1": "Style #140-149","option2": "Glow in the Dark","price": 13.1,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 67679454068819,"option1": "Style #140-149","option2": "Gold Foil","price": 13.1,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 67679454101587,"option1": "Style #140-149","option2": "Silver Foil","price": 13.1,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 67679454134355,"option1": "Style #150-159","option2": "VIVID AF","price": 10.01,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 67679454167123,"option1": "Style #150-159","option2": "Glitter","price": 13.51,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 67679454199891,"option1": "Style #150-159","option2": "Glow in the Dark","price": 13.51,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 67679454232659,"option1": "Style #150-159","option2": "Gold Foil","price": 13.51,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 67679454265427,"option1": "Style #150-159","option2": "Silver Foil","price": 13.51,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 67679454298195,"option1": "Style #160-169","option2": "VIVID AF","price": 10.26,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 67679454330963,"option1": "Style #160-169","option2": "Glitter","price": 13.85,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 67679454363731,"option1": "Style #160-169","option2": "Glow in the Dark","price": 13.85,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 67679454396499,"option1": "Style #160-169","option2": "Gold Foil","price": 13.85,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 67679454429267,"option1": "Style #160-169","option2": "Silver Foil","price": 13.85,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 67679454462035,"option1": "Style #170-179","option2": "VIVID AF","price": 10.79,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 67679454494803,"option1": "Style #170-179","option2": "Glitter","price": 14.57,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 67679454527571,"option1": "Style #170-179","option2": "Glow in the Dark","price": 14.57,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 67679454560339,"option1": "Style #170-179","option2": "Gold Foil","price": 14.57,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 67679454593107,"option1": "Style #170-179","option2": "Silver Foil","price": 14.57,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 67679454625875,"option1": "Style #180-189","option2": "VIVID AF","price": 11.31,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 67679454658643,"option1": "Style #180-189","option2": "Glitter","price": 15.27,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 67679454691411,"option1": "Style #180-189","option2": "Glow in the Dark","price": 15.27,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 67679454724179,"option1": "Style #180-189","option2": "Gold Foil","price": 15.27,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 67679454756947,"option1": "Style #180-189","option2": "Silver Foil","price": 15.27,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 67679454789715,"option1": "Style #190-199","option2": "VIVID AF","price": 11.84,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 67679454822483,"option1": "Style #190-199","option2": "Glitter","price": 15.98,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 67679454855251,"option1": "Style #190-199","option2": "Glow in the Dark","price": 15.98,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 67679454888019,"option1": "Style #190-199","option2": "Gold Foil","price": 15.98,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 67679454920787,"option1": "Style #190-199","option2": "Silver Foil","price": 15.98,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 67679454953555,"option1": "Style #200-209","option2": "VIVID AF","price": 12.36,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 67679454986323,"option1": "Style #200-209","option2": "Glitter","price": 16.69,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 67679455019091,"option1": "Style #200-209","option2": "Glow in the Dark","price": 16.69,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 67679455051859,"option1": "Style #200-209","option2": "Gold Foil","price": 16.69,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 67679455084627,"option1": "Style #200-209","option2": "Silver Foil","price": 16.69,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 67679455215699,"option1": "Style #210-219","option2": "VIVID AF","price": 12.89,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 67679455248467,"option1": "Style #210-219","option2": "Glitter","price": 17.4,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 67679455281235,"option1": "Style #210-219","option2": "Glow in the Dark","price": 17.4,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 67679455314003,"option1": "Style #210-219","option2": "Gold Foil","price": 17.4,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 67679455346771,"option1": "Style #210-219","option2": "Silver Foil","price": 17.4,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 67679455379539,"option1": "Style #220-229","option2": "VIVID AF","price": 13.41,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 67679455412307,"option1": "Style #220-229","option2": "Glitter","price": 18.1,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 67679455445075,"option1": "Style #220-229","option2": "Glow in the Dark","price": 18.1,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 67679455477843,"option1": "Style #220-229","option2": "Gold Foil","price": 18.1,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 67679455510611,"option1": "Style #220-229","option2": "Silver Foil","price": 18.1,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 67679455543379,"option1": "Style #230-239","option2": "VIVID AF","price": 13.94,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 67679455576147,"option1": "Style #230-239","option2": "Glitter","price": 18.82,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 67679455608915,"option1": "Style #230-239","option2": "Glow in the Dark","price": 18.82,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 67679455641683,"option1": "Style #230-239","option2": "Gold Foil","price": 18.82,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 67679455674451,"option1": "Style #230-239","option2": "Silver Foil","price": 18.82,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 67679455707219,"option1": "Style #240-249","option2": "VIVID AF","price": 14.46,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 67679455739987,"option1": "Style #240-249","option2": "Glitter","price": 19.52,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 67679455772755,"option1": "Style #240-249","option2": "Glow in the Dark","price": 19.52,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 67679455805523,"option1": "Style #240-249","option2": "Gold Foil","price": 19.52,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 67679455838291,"option1": "Style #240-249","option2": "Silver Foil","price": 19.52,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 67679455871059,"option1": "Style #250-259","option2": "VIVID AF","price": 14.99,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 67679455903827,"option1": "Style #250-259","option2": "Glitter","price": 20.24,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 67679455936595,"option1": "Style #250-259","option2": "Glow in the Dark","price": 20.24,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 67679455969363,"option1": "Style #250-259","option2": "Gold Foil","price": 20.24,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 67679456002131,"option1": "Style #250-259","option2": "Silver Foil","price": 20.24,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 67679456034899,"option1": "Style #260-269","option2": "VIVID AF","price": 15.51,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 67679456067667,"option1": "Style #260-269","option2": "Glitter","price": 20.94,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 67679456100435,"option1": "Style #260-269","option2": "Glow in the Dark","price": 20.94,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 67679456133203,"option1": "Style #260-269","option2": "Gold Foil","price": 20.94,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 67679456165971,"option1": "Style #260-269","option2": "Silver Foil","price": 20.94,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 67679456198739,"option1": "Style #270-279","option2": "VIVID AF","price": 16.04,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 67679456231507,"option1": "Style #270-279","option2": "Glitter","price": 21.65,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 67679456264275,"option1": "Style #270-279","option2": "Glow in the Dark","price": 21.65,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 67679456297043,"option1": "Style #270-279","option2": "Gold Foil","price": 21.65,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 67679456329811,"option1": "Style #270-279","option2": "Silver Foil","price": 21.65,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 67679456362579,"option1": "Style #280-309","option2": "VIVID AF","price": 16.56,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 67679456395347,"option1": "Style #280-309","option2": "Glitter","price": 22.36,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 67679456428115,"option1": "Style #280-309","option2": "Glow in the Dark","price": 22.36,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 67679456460883,"option1": "Style #280-309","option2": "Gold Foil","price": 22.36,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 67679456493651,"option1": "Style #280-309","option2": "Silver Foil","price": 22.36,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 67679456526419,"option1": "Style #310-349","option2": "VIVID AF","price": 17.09,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 67679456559187,"option1": "Style #310-349","option2": "Glitter","price": 23.07,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 67679456591955,"option1": "Style #310-349","option2": "Glow in the Dark","price": 23.07,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 67679456624723,"option1": "Style #310-349","option2": "Gold Foil","price": 23.07,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 67679456657491,"option1": "Style #310-349","option2": "Silver Foil","price": 23.07,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 67679456690259,"option1": "Style #350-389","option2": "VIVID AF","price": 17.61,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 67679456723027,"option1": "Style #350-389","option2": "Glitter","price": 23.77,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 67679456755795,"option1": "Style #350-389","option2": "Glow in the Dark","price": 23.77,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 67679456788563,"option1": "Style #350-389","option2": "Gold Foil","price": 23.77,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 67679456821331,"option1": "Style #350-389","option2": "Silver Foil","price": 23.77,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 67679456854099,"option1": "Style #390-429","option2": "VIVID AF","price": 18.14,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 67679456886867,"option1": "Style #390-429","option2": "Glitter","price": 24.49,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 67679456919635,"option1": "Style #390-429","option2": "Glow in the Dark","price": 24.49,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 67679456952403,"option1": "Style #390-429","option2": "Gold Foil","price": 24.49,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 67679456985171,"option1": "Style #390-429","option2": "Silver Foil","price": 24.49,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 67679457017939,"option1": "Style #430-469","option2": "VIVID AF","price": 18.66,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 67679457050707,"option1": "Style #430-469","option2": "Glitter","price": 25.19,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 67679457083475,"option1": "Style #430-469","option2": "Glow in the Dark","price": 25.19,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 67679457116243,"option1": "Style #430-469","option2": "Gold Foil","price": 25.19,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 67679457149011,"option1": "Style #430-469","option2": "Silver Foil","price": 25.19,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 67679457181779,"option1": "Style #470-509","option2": "VIVID AF","price": 19.19,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 67679457214547,"option1": "Style #470-509","option2": "Glitter","price": 25.91,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 67679457247315,"option1": "Style #470-509","option2": "Glow in the Dark","price": 25.91,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 67679457280083,"option1": "Style #470-509","option2": "Gold Foil","price": 25.91,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 67679457312851,"option1": "Style #470-509","option2": "Silver Foil","price": 25.91,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 67679457345619,"option1": "Style #510-528","option2": "VIVID AF","price": 19.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67679457378387,"option1": "Style #510-528","option2": "Glitter","price": 26.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67679457411155,"option1": "Style #510-528","option2": "Glow in the Dark","price": 26.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67679457443923,"option1": "Style #510-528","option2": "Gold Foil","price": 26.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67679457476691,"option1": "Style #510-528","option2": "Silver Foil","price": 26.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67679457509459,"option1": "Style #529-550","option2": "VIVID AF","price": 20.82,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67679457542227,"option1": "Style #529-550","option2": "Glitter","price": 28.11,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67679457574995,"option1": "Style #529-550","option2": "Glow in the Dark","price": 28.11,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67679457607763,"option1": "Style #529-550","option2": "Gold Foil","price": 28.11,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67679457640531,"option1": "Style #529-550","option2": "Silver Foil","price": 28.11,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67679457673299,"option1": "Style #551-600","option2": "VIVID AF","price": 22.72,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67679457706067,"option1": "Style #551-600","option2": "Glitter","price": 30.67,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67679457738835,"option1": "Style #551-600","option2": "Glow in the Dark","price": 30.67,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67679457771603,"option1": "Style #551-600","option2": "Gold Foil","price": 30.67,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67679457804371,"option1": "Style #551-600","option2": "Silver Foil","price": 30.67,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67679457837139,"option1": "Style #601-650","option2": "VIVID AF","price": 24.61,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67679457869907,"option1": "Style #601-650","option2": "Glitter","price": 33.22,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67679457902675,"option1": "Style #601-650","option2": "Glow in the Dark","price": 33.22,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67679457935443,"option1": "Style #601-650","option2": "Gold Foil","price": 33.22,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67679457968211,"option1": "Style #601-650","option2": "Silver Foil","price": 33.22,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67679458000979,"option1": "Style #651-700","option2": "VIVID AF","price": 26.51,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67679458033747,"option1": "Style #651-700","option2": "Glitter","price": 35.79,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67679458066515,"option1": "Style #651-700","option2": "Glow in the Dark","price": 35.79,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67679458099283,"option1": "Style #651-700","option2": "Gold Foil","price": 35.79,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67679458132051,"option1": "Style #651-700","option2": "Silver Foil","price": 35.79,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67679458164819,"option1": "Style #701-750","option2": "VIVID AF","price": 28.4,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67679458197587,"option1": "Style #701-750","option2": "Glitter","price": 38.34,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67679458230355,"option1": "Style #701-750","option2": "Glow in the Dark","price": 38.34,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67679458263123,"option1": "Style #701-750","option2": "Gold Foil","price": 38.34,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67679458295891,"option1": "Style #701-750","option2": "Silver Foil","price": 38.34,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67679458328659,"option1": "Style #751-800","option2": "VIVID AF","price": 30.29,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+},{"id": 67679458361427,"option1": "Style #751-800","option2": "Glitter","price": 40.89,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+},{"id": 67679458394195,"option1": "Style #751-800","option2": "Glow in the Dark","price": 40.89,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+},{"id": 67679458426963,"option1": "Style #751-800","option2": "Gold Foil","price": 40.89,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+},{"id": 67679458459731,"option1": "Style #751-800","option2": "Silver Foil","price": 40.89,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+}],"sheetVariantPages": 3,"sheetVariantSection": "{{ section.id }}"
+}
+</script><script src="{{ 'sp-main-f2711d-j4.js' | asset_url }}"></script>
+

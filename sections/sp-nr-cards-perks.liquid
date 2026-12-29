@@ -1,0 +1,133 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_cards_perks)
+{%- endcomment -%}
+<link href="{{ 'nr-shell.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .nrk-{{ section.id }} .nrk__intro {
+    max-width: 680px;
+    margin: 0 auto 48px;
+  }
+  .nrk-{{ section.id }} .nrk__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    text-align: left;
+  }
+  .nrk-{{ section.id }} .nrk__card {
+    position: relative; overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e4e4e6;
+    border-radius: 18px;
+    padding: 24px 24px 28px;
+    display: flex; flex-direction: column;
+  }
+  .nrk-{{ section.id }} .nrk__icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 19px; font-weight: 800; margin-bottom: 16px;
+  }
+  .nrk-{{ section.id }} .nrk__icon img { width: 24px; height: 24px; object-fit: contain; }
+
+  /* artwork sits on the card itself, no tile behind it */
+  .nrk-{{ section.id }} .nrk__art {
+    width: 62px; height: 62px;
+    object-fit: contain; display: block; margin: 0 0 14px -4px;
+  }
+  /* the figure line — only cards that have a real number use it */
+  .nrk-{{ section.id }} .nrk__fig {
+    font-size: 30px; font-weight: 800; letter-spacing: -.02em;
+    line-height: 1; margin: 0 0 6px; color: #0f1928;
+  }
+  .nrk-{{ section.id }} .nrk__fig small {
+    font-size: 15px; font-weight: 700;
+    color: #8792a3; margin-left: 3px;
+  }
+  /* small status label in the corner */
+  .nrk-{{ section.id }} .nrk__chip {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 999px; background: #EEF3F9; color: #6b7787;
+  }
+  /* one card can be marked rare */
+  .nrk-{{ section.id }} .nrk__card--gold {
+    border-color: #F0C64A;
+    background: radial-gradient(120% 90% at 80% 0%, #FFF8E3 0%, #ffffff 62%);
+  }
+  .nrk-{{ section.id }} .nrk__card--gold .nrk__fig  { color: #8A6D00; }
+  .nrk-{{ section.id }} .nrk__title {
+    font-size: 17px; font-weight: 700;
+    margin: 0 0 8px; color: #0f1928;
+  }
+  .nrk-{{ section.id }} .nrk__body {
+    font-size: 14px; line-height: 1.55;
+    color: #5a5b60; margin: 0; text-wrap: pretty;
+  }
+  .nrk-{{ section.id }} .nrk__body p { margin: 0 0 8px; }
+  .nrk-{{ section.id }} .nrk__body p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 989px) {
+    .nrk-{{ section.id }} .nrk__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 599px) {
+    .nrk-{{ section.id }} .nrk__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .nrk-{{ section.id }} .nrk__card { padding: 22px 20px; }
+    .nrk-{{ section.id }} .nrk__intro { margin-bottom: 28px; }
+  }
+</style>
+
+<div class="nrk-{{ section.id }} nrx nrx--grey nrx--ovblack nrx--center"
+     style="
+       --nrx-g1:#233abd;
+       --nrx-g2:#0d1b4f;
+       --nrx-pt:76px;
+       --nrx-pb:76px;
+       --nrx-ptm:52px;
+       --nrx-pbm:52px;
+       --nrx-fx:50%;
+       --nrx-fy:50%;
+       --nrx-fxm:50%;
+       --nrx-fym:50%;
+       --nrx-zoom:1.0;
+       --nrx-zoomm:1.0;
+       --nrx-ova:0.5;
+       --nrx-max:1160px;
+       --nrx-hsize:34px;
+       --nrx-hsizem:26px;
+       --nrx-ssize:16px;
+       --nrx-ssizem:15px;
+     ">
+
+  
+
+  <div class="nrx-wrap"><div class="nrk__intro"><p class="nrx-eyebrow">Every member, every belt</p><h2 class="nrx-h">Cash Back Is Just the Start</h2><div class="nrx-sub"><p>Ninja Cash spends like money on anything we make — and being a member gets you more than a percentage.</p></div></div><div class="nrk__grid"><div class="nrk__card" ><span class="nrk__chip"
+                  style="background:#F4F6F9;
+                         color:#5A6473;
+                         border:1px solid rgba(15,25,40,.14);">Any order</span><img class="nrk__art" src="{{ 'cash_rewards-210226.png' | asset_url }}"
+                 alt="" width="62" height="62" loading="lazy"><h3 class="nrk__title">Spend It on Anything</h3><div class="nrk__body"><p>Apply Ninja Cash to any order; DTF transfers, PermaStickers™, supplies or blank apparel. It's store credit, not restricted points.</p></div></div><div class="nrk__card" ><span class="nrk__chip"
+                  style="background:#ffd52f;
+                         color:#4A3B00;
+                         border:1px solid rgba(15,25,40,.10);">Locked in</span><img class="nrk__art" src="https://ninja-transfers-cdn.imgix.net/Blue_Ninja.png?auto=format,compress&v=1773801932&w=200"
+                 alt="" width="62" height="62" loading="lazy"><h3 class="nrk__title">Your Belt Holds for a Year</h3><div class="nrk__body"><p>Level up once and you keep that rate and status for a full year — through busy season and slow season alike.</p></div></div><div class="nrk__card" ><span class="nrk__chip"
+                  style="background:#2b99ff;
+                         color:#FFFFFF;
+                         border:1px solid transparent;">Nothing to claim</span><img class="nrk__art" src="{{ 'reward-coin-241125.png' | asset_url }}"
+                 alt="" width="62" height="62" loading="lazy"><h3 class="nrk__title">Surprise Ninja Cash</h3><div class="nrk__body"><p>We drop bonus Ninja Cash into member accounts throughout the year, just because. Nothing to claim.</p></div></div><div class="nrk__card" ><span class="nrk__chip"
+                  style="background:#1B1E24;
+                         color:#FFFFFF;
+                         border:1px solid transparent;">Members only</span><img class="nrk__art" src="{{ 'Ninja_Avatar.png' | asset_url }}"
+                 alt="" width="62" height="62" loading="lazy"><h3 class="nrk__title">Member-Only Promos</h3><div class="nrk__body"><p>Promotional discounts and member offers land all year, stacking on the cash back you already earn.</p></div></div></div></div>
+</div>
+
+{% schema %}
+{
+  "name": "SP nr cards perks",
+  "tag": "section",
+  "class": "nr-cards-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr cards perks"
+    }
+  ]
+}
+{% endschema %}

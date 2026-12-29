@@ -1,0 +1,295 @@
+
+      @media (max-width: 767px) {
+        html.has-app-banner body { padding-top: 72px; }
+        html.has-app-banner #apploy-app-install-banner {
+          position: fixed !important;
+          top: 0 !important;
+          bottom: auto !important;
+          left: 0 !important;
+          right: 0 !important;
+          width: 100% !important;
+          margin: 0 !important;
+          border-radius: 0 0 10px 10px !important;
+          box-sizing: border-box !important;
+        }
+      }
+    
+
+
+ .apponlycss .intercom-lightweight-app:not(.show){display:none}
+/*** AAP Code only  ****/
+/* CLS 2026-11-13: in an app session (body.nt-app-chrome, set by layout/theme.liquid from snippets/nt-app-chrome.liquid)
+   Liquid already prints body.apponlycss and #site-header.appenable, so the first paint has the app layout
+   (60px top padding, app bar) and apponly_actions() at DOMContentLoaded no longer moves the page down 60px.
+   The two rules below do the same for the classes it adds to the cart form blocks. */
+body.nt-app-chrome .noappmodule{display:none !important;}
+body.nt-app-chrome .visibleonapp{display:block !important;}
+/* The 100px bottom spacer (.apponlycss::after) waits for DOMContentLoaded: drawn while the page is still
+   streaming in, it sat right under the app bar and was pushed down by every chunk (0.19-0.24 at Slow 4G). */
+body.nt-app-chrome:not(.nt-app-ready)::after{content:none;}
+body.apponlycss.klaviyo-prevent-body-scrolling {
+    overflow: auto !important;
+}
+.apponlyelements-rel.appenable{position: relative;}
+.apponlyelements:not(.appenable),.noappmodule.hideapp,.hideapponly,.visibleonapp:not(.appenable){display:none !important;}
+.appenable .apponlyelements{display:block !important;}
+#site-header .apponlyelements{}
+.appenable .apponlyelements-web-block{display: none !important;}
+
+/** Header change **/
+body.apponlycss{padding-top:60px;}
+.app-header{display: flex; align-items: center; gap: 8px; position: fixed; height: 60px; top: 0; z-index: 2222; left: 0; right: 0; background: #fff; padding:0 var(--gutter-container); box-shadow:0 -3px 12px rgba(0,0,0,0.5);}
+@media screen and (max-width: 375px) { .app-header { height: 50px; padding: 0 8px; } }
+.app-header > .flexnode{flex:1}
+.app-header-icon-wrapper{display:flex; justify-content:flex-end; gap:4px;}
+.backcta,.callcta{width: 32px; flex-shrink: 0;}
+.app-search-form{flex: 1; min-width: 0;}
+.appenable .appnodisplay{display:none}
+.callcta {text-align: center; display: flex; align-items: center; justify-content: center;}
+.app-logo-section{flex:1; text-align: center; display: flex; align-items: center; justify-content: center;}
+.app-logo-section .app-logo-block{width:100px; margin:auto;}
+.app-menu-arr-icon{transform: rotate(-90deg);}
+.apponlycss .shopify-section-group-footer-group,.apponlycss .footer-social-icon-apponly{display:none !important;}
+.apponlycss .anchor-disable{pointer-events:none;}
+.apponlycss::after {content: ""; height: 100px; display: block;}
+/*** ./AAP Code only  ****/
+
+
+
+
+  :root {
+
+    /* Font variables */
+
+    --font-stack-headings-primary: Inter, 'Inter Fallback', sans-serif;
+    --font-weight-headings-primary: 700;
+    --font-style-headings-primary: normal;
+
+    --font-stack-body-primary: Inter, 'Inter Fallback', sans-serif;
+    --font-weight-body-primary: 400;--font-weight-body-primary-bold: 600;--font-weight-body-primary-medium: 500;--font-style-body-primary: normal;
+
+    --font-stack-body-secondary: Inter, 'Inter Fallback', sans-serif;
+    --font-weight-body-secondary: 600;--font-weight-body-secondary-bold: 700;--font-style-body-secondary: normal;
+
+    --font-weight-menu: var(--font-weight-body-primary-medium);
+    --font-weight-buttons: var(--font-weight-body-primary-medium);
+
+    --base-headings-primary-size: 60;
+    --base-headings-secondary-size: ;
+    --base-headings-line: 1;
+    --base-headings-spacing: 0.0em;
+
+    --base-body-primary-size: 15;
+    --base-body-secondary-size: 16;
+    --base-body-line: 1.4;
+
+    /* Color variables */
+
+    --color-background-header: #ffffff;
+    --color-text-header: #000000;
+    --color-foreground-header: #fff;
+    --color-borders-header: rgba(0, 0, 0, 0.15);
+
+    --color-background-main: #ffffff;
+    --color-secondary-background-main: rgba(0, 0, 0, 0.08);
+    --color-third-background-main: rgba(0, 0, 0, 0.04);
+    --color-fourth-background-main: rgba(0, 0, 0, 0.02);
+    --color-opacity-background-main: rgba(255, 255, 255, 0);
+    --color-text-main: #000000;
+    --color-foreground-main: #fff;
+    --color-secondary-text-main: rgba(0, 0, 0, 0.6);
+    --color-borders-main: rgba(0, 0, 0, 0.1);
+    --color-background-main-alternate: #f2f2f2;
+
+    --color-background-product-card: #ffffff;
+    --color-background-cart-card: rgba(0,0,0,0);
+
+    --color-background-footer: #000000;
+    --color-text-footer: #b9b9b9;
+    --color-borders-footer: rgba(185, 185, 185, 0.15);
+
+    --color-borders-forms-primary: rgba(0, 0, 0, 0.3);
+    --color-borders-forms-secondary: rgba(0, 0, 0, 0.6);
+
+    /* Borders */
+
+    --border-width-cards: px;
+    --border-radius-cards: 0px;
+    --border-width-buttons: 1px;
+    --border-radius-buttons: 7px;
+    --border-width-forms: 1px;
+    --border-radius-forms: 7px;
+    --border-radius-widgets: 14px;
+    --border-radius-product-card: 14px;
+
+    /* Layout */
+    
+    --theme-max-width: 1400px;
+    --grid-gap-original-base: 32px;
+    --container-vertical-space-base: 140px;
+    --image-fit-padding: 0%;
+
+  }
+
+  .facets--horiz .facets__summary, #main select, .sidebar select {
+    background-image: url('data:image/svg+xml;utf8,<svg fill="none" height="7" viewBox="0 0 12 7" width="12" xmlns="http://www.w3.org/2000/svg"><g fill="%23000000"><path d="m1.2334.554688 5.65685 5.656852-.7071.70711-5.656858-5.65686z"/><path d="m11.8252 1.26221-5.65686 5.65685-.70711-.70711 5.65687-5.65685z"/></g></svg>');
+  }
+
+  .star-rating__stars {
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="14" viewBox="0 0 14 13" fill="rgba%280%2C+0%2C+0%2C+0.1%29" xmlns="http://www.w3.org/2000/svg"><path d="m7 0 1.572 4.837h5.085l-4.114 2.99 1.572 4.836L7 9.673l-4.114 2.99 1.571-4.837-4.114-2.99h5.085L7 0Z" stroke="rgba%280%2C+0%2C+0%2C+0.1%29" stroke-width="0"/></svg>');
+  }
+  .star-rating__stars-active {
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m7 0 1.572 4.837h5.085l-4.114 2.99 1.572 4.836L7 9.673l-4.114 2.99 1.571-4.837-4.114-2.99h5.085L7 0Z" fill="%23000000" stroke-width="0"/></svg>');
+  }
+
+  
+    .product-item__image-figure {
+      border: 1px solid #ffffff;
+    }
+  
+
+
+
+
+        #shopify-buyer-consent {
+  margin-top: 1em;
+  display: inline-block;
+  width: 100%;
+}
+
+#shopify-buyer-consent.hidden {
+  display: none;
+}
+
+#shopify-subscription-policy-button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+#shopify-subscription-policy-button::before {
+  box-shadow: none;
+}
+
+      
+
+
+      [is="party-button"]{visibility:hidden;}
+      @media(min-width:768px){
+          [is="party-button"]{visibility:hidden;}
+      }
+      #notifeed-number.notifeed-number{background-color:#42a9de;}
+      .grt-custom-style .notifeed-heading{font-weight:bold;}
+      .grt-custom-style .notifeed-p{line-height:normal;}
+      .newHomeBtn {
+        color: #ffffff;
+        background-color: #019aff;
+        transition: 0.2s all ease-in-out;
+        font-weight: 600;
+      }
+      .newHomeBtn svg path {
+        transition: 0.2s all ease-in-out;
+        stroke: #ffffff;
+      }
+      .newHomeBtn:hover {
+        color: #019aff;
+        background-color: #fff;
+        box-shadow: 0 0 3px #019aff;
+      }
+
+      .newHomeBtn:hover svg path {
+        stroke: #019aff;
+      }
+
+      @media(max-width:768px){
+        .notifeed-number{right:0; top:0;}
+
+        .area--notif{
+          grid-area: notif;
+          display: inline-flex !important;
+          justify-content: center;
+            align-items: center;
+        }
+        .header__top--logo-left .chat-button-clicked,
+        .header__top--logo-left a.login-box,
+        .header__top--logo-left .chat-button-clicked .deficon{
+          height:24px;
+        }
+        .header__top--logo-left .chat-button-clicked .deficon{
+          transform: scale(0.85);
+        }
+
+        .header__top--logo-left a.login-box svg{
+          transform: scale(1.2);
+        }
+      }
+      @media screen and (max-width: 576px) {
+        div.header__top--logo-left.notif_added {
+          grid-template-areas: "menu logo notif search sigup custom-icon cart" !important;
+          grid-template-columns: min-content auto repeat(5, minmax(max-content, 25px)) !important;
+        }
+        .header__top .area--notif [is="party-button"].active-party {
+          position: relative;
+          visibility: visible;
+          bottom: 0px;
+          right: 0;
+        }
+        .header__top .area--notif button[is=party-button]{
+          width: 20px;
+          height: 20px;
+          background-size: contain;
+        }
+        .notifeed-number{
+          font-size: 9px !important;
+          width: 13px !important;
+          height: 13px !important;
+          top: -4px !important;
+          right: -4px !important;
+        }
+        #notifeed{
+          bottom: unset !important;
+          z-index: 99999 !important;
+          top: 116px;
+        }
+      }
+    
+
+
+      .ninja_custom_font{font-family: "LIBRARY" !important;}
+      @font-face {
+        font-family: 'LIBRARY';
+        src: url("LIBRARY3AM.woff") format('woff'),url("LIBRARY3AM.woff2") format('woff2');
+        font-weight: normal; font-style: normal;
+      }
+    
+
+
+    .area--cart .icon-button__label {
+      background-color: #019AFF !important;
+      color: #fff !important;
+    }
+    /* The pinned account / Sign-In widget is JS-built into <body>, and the CSS
+       that keeps it hidden until the header locks lives in the lazy-loaded
+       component-cart.css. Hide it here on first paint so the pin (e.g. the
+       signed-out blue circle) can't flash in the full header before that
+       deferred CSS arrives. Overridden by component-cart.css's desktop
+       display:block !important once it loads. */
+    .nt-account-pin-wrap { display: none; }
+  
+
+.mp-mobile-avatar{background:transparent!important;color:transparent!important;}
+
+
+  :root {
+    --apploy-primary-background-color: #fff;
+    --apploy-primary-color: #019AFF;
+    --apploy-primary-color-foreground: #ffffff;
+    --apploy-secondary-color: #1f2225;
+    --apploy-secondary-color-foreground: #ffffff;
+  }
+
+
+@media (max-width:749px){.shopify-section.mount-announcement-bar{display:none!important}}

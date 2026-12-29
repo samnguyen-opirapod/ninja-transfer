@@ -1,0 +1,110 @@
+{%- comment -%}
+  Pure Shopify Liquid swatch color/pattern lookup (replaces non-existent parse_json filter).
+  Param: key (lowercased, stripped color name). Outputs '#HEX' or 'asset:<file>' or empty.
+{%- endcomment -%}
+{%- assign _k = key | downcase | strip -%}
+{%- case _k -%}
+  {%- when 'acid green' -%}#80AE4C
+  {%- when 'antiq cherry red' -%}#C93452
+  {%- when 'antiq heliconia' -%}#CB1A75
+  {%- when 'antiq irish grn' -%}#02A469
+  {%- when 'antiqu jade dome' -%}#00817F
+  {%- when 'antique gold' -%}#D58D27
+  {%- when 'antique orange' -%}#FC7154
+  {%- when 'antique royal' -%}#024492
+  {%- when 'antique sapphire' -%}#0F8FC0
+  {%- when 'antque cherry rd' -%}#C93452
+  {%- when 'antque sapphire' -%}#0F8FC0
+  {%- when 'apple green' -%}#C4E4A1
+  {%- when 'army brown' -%}#75675A
+  {%- when 'ash' -%}#D7D7D7
+  {%- when 'ash grey' -%}#D7D7D7
+  {%- when 'asphalt' -%}#616B6D
+  {%- when 'athletic heather' -%}#999999
+  {%- when 'athletic red' -%}#D02130
+  {%- when 'azalea' -%}#FF76A0
+  {%- when 'banana cream' -%}#FFEDA1
+  {%- when 'berry' -%}#F1457F
+  {%- when 'black heather' -%}#000000
+  {%- when 'black/ hthr grey' -%}#000000
+  {%- when 'blossom' -%}#F0ADC4
+  {%- when 'blue dusk' -%}#1D303F
+  {%- when 'blue jean' -%}#0A3C8D
+  {%- when 'bondi blue' -%}#0098B3
+  {%- when 'brown' -%}#664A28
+  {%- when 'burgundy' -%}#6D1D38
+  {%- when 'butter' -%}#FAE6B5
+  {%- when 'campus gold' -%}#ECB719
+  {%- when 'campus orange' -%}#E55335
+  {%- when 'campus purple' -%}#613081
+  {%- when 'cancun' -%}#A7ECF7
+  {%- when 'carbon' -%}#3D3C44
+  {%- when 'cardinal' -%}#870445
+  {%- when 'cardinal red' -%}#7C0025
+  {%- when 'carolina blue' -%}#7BA4DB
+  {%- when 'chalky mint' -%}#5DB0AA
+  {%- when 'chambray' -%}#B7D7E7
+  {%- when 'charcoal' -%}#606167
+  {%- when 'charcoal heather' -%}#46494E
+  {%- when 'charity pink' -%}#EA6FA8
+  {%- when 'cherry red' -%}#951C33
+  {%- when 'china blue' -%}#3B4763
+  {%- when 'cobalt' -%}#2445AB
+  {%- when 'columbia blue' -%}#3B6CA6
+  {%- when 'cranberry' -%}#990033
+  {%- when 'cream' -%}#D7CAB3
+  {%- when 'crimson' -%}#9E2828
+  {%- when 'daisy' -%}#F9F46F
+  {%- when 'dark chocolate' -%}#665542
+  {%- when 'dark gray' -%}#5B5659
+  {%- when 'dark grey' -%}#8E8E8E
+  {%- when 'dark heather' -%}#676769
+  {%- when 'dark navy' -%}#11134A
+  {%- when 'deep forest' -%}#1A3024
+  {%- when 'deep red' -%}#AE2A36
+  {%- when 'desert pink' -%}#F7CCC3
+  {%- when 'electric green' -%}#63A54C
+  {%- when 'forest green' -%}#22372B
+  {%- when 'graphite heather' -%}#707372
+  {%- when 'green camo' -%}#493C34
+  {%- when 'grey' -%}#A19F9F
+  {%- when 'heather gray' -%}#B1B3B6
+  {%- when 'heather grey' -%}#C2AF9F
+  {%- when 'heather white' -%}#FFFFFF
+  {%- when 'heavy metal' -%}#49484D
+  {%- when 'heliconia' -%}#C8287B
+  {%- when 'kelly green' -%}#009A63
+  {%- when 'khaki' -%}#D0C5B3
+  {%- when 'khaki/ forest' -%}#B5A177
+  {%- when 'khaki/ navy' -%}#B5A177
+  {%- when 'lemon' -%}#ECC200
+  {%- when 'maroon' -%}#88353C
+  {%- when 'midnight navy' -%}#091437
+  {%- when 'military green' -%}#66664C
+  {%- when 'navy' -%}#222953
+  {%- when 'neon green' -%}#A7E163
+  {%- when 'orange' -%}#FA8037
+  {%- when 'premium heather' -%}#6D6E71
+  {%- when 'purple' -%}#4D2379
+  {%- when 'red' -%}#B2000D
+  {%- when 'royal' -%}#0079DB
+  {%- when 'royal (disc)' -%}#224D8F
+  {%- when 'safety pink' -%}#E06287
+  {%- when 'sea foam' -%}#7ECECB
+  {%- when 'sport dark navy' -%}#0C2340
+  {%- when 'sport forest' -%}#115740
+  {%- when 'sport graphite' -%}#75787B
+  {%- when 'sport light blue' -%}#8BB8E8
+  {%- when 'sport red' -%}#BA0C2F
+  {%- when 'sport royal' -%}#284EB3
+  {%- when 'stone' -%}#EAE2DC
+  {%- when 'stone/ black' -%}#C0AF9F
+  {%- when 'stone/ forest' -%}#C0AF9F
+  {%- when 'tahiti blue' -%}#79CFE8
+  {%- when 'vintage black' -%}#000000
+  {%- when 'vintage navy' -%}#2A314D
+  {%- when 'vintage pink' -%}#FBD0E6
+  {%- when 'white' -%}#FFFFFF
+  {%- when 'black' -%}asset:black.png
+  {%- when 'gold' -%}asset:gold.png
+{%- endcase -%}

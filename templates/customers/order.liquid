@@ -1,0 +1,4 @@
+<div style="max-width:520px;margin:48px auto 72px;padding:32px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;">
+    <h1 style="margin:0 0 20px;font-size:28px;">Order {{ order.name }}</h1>
+    <p>Status: {{ order.financial_status_label }}</p><p>Total: {{ order.total_price | money }}</p>
+  </div>

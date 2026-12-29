@@ -1,0 +1,124 @@
+{%- comment -%}__chrome_guard{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign ba_is_blanks_chrome = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories' or ba_route == 'ba-product' or ba_route == 'ba-supplies'
+    assign ba_is_blanks_chrome = true
+  endif
+-%}
+{%- if ba_is_blanks_chrome == true -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (sections--19957079933011__grt_menu_7QKkqk.html).
+{%- endcomment -%}
+
+
+
+
+
+  
+  <style>
+    .grt-c-top-mobile-menu {display: flex; justify-content: space-around; align-items: center; padding: 12px 8px; padding-bottom:16px; gap: 0px; flex-wrap: wrap; background: #fff; position: fixed; bottom: 0; left: 0; right: 0; z-index: 9998; box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);}
+    .grt-c-top-mobile-menu__item {flex: 1; text-align: center;}
+    .grt-c-top-mobile-menu .app-menu-arr-icon{transform:rotate(-90deg);}
+    .grt-c-top-mobile-menu a,.grt-c-top-mobile-menu button {font-size: 16px; color: #000; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer; display: inline-block; width: 100%;}
+    .grt-c-top-mobile-menu img.main {width: 40px; height: 40px; margin-bottom: 4px; display: block; margin-left: auto; margin-right: auto; background: #dfdfdf; border-radius: 50%; padding: 7px;}
+    .grt-c-submenu-drawer {position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100vh; background: #fff; z-index: 9999; padding:10px 20px; display:block; flex-direction: column; overflow-y: auto; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-in-out;
+      transform: translateX(100%); opacity: 0; box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3); text-align:left;}
+    .grt-c-submenu-drawer.grt-c-active {transform: translateX(0); opacity: 1; right: 0;}
+    .grt-c-submenu-drawer.grt-c-active::before {content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; transition: background 0.4s ease-in-out;}
+    .grt-c-submenu-drawer .grt-c-close-btn {align-self: flex-end; font-size: 16px; cursor: pointer; margin-bottom: 10px; color: #000; position: absolute; top: 12px; right: 20px; z-index:24;}
+    .grt-c-submenu-drawer ul {list-style: none; padding: 0; margin: 0; display:block;}
+    .grt-c-submenu-drawer li{border-bottom:solid 1px #E4E4E4; line-height:20px; padding: 10px 0;}
+    .grt-c-submenu-drawer a{color: #000; text-decoration: none; display: block; line-height:24px;}
+    .grt-c-submenu-drawer {width: 100%; max-width: none;}
+    .grt-c-submenu-drawer li.sublink:not(.app-nav-heading){padding-left: 20px; margin-top:4px;}
+    .grt-c-submenu-drawer .app-nav-heading,.grt-c-submenu-drawer .app-nav-heading a{font-size:16px; display: flex; flex-flow: row; justify-content: space-between;}
+    .grt-c-submenu-drawer .hasmenu:not(.opened-state) > ul{display:none;}
+    .opened-state > ul {display: block; position: absolute; width: calc(100% - 40px); height: calc(100% - 40px); z-index: 22; background: #fff; top: 38px; overflow: hidden; overflow-y: auto; right:20px; left:20px;}
+    .opened-state > ul.fourmenu{top:0; left:0; width: 100%;}
+    .opened-state > ul.thirdmenu{top:50px;}
+    .submenuback .icon{transform:rotate(90deg); margin-right:4px; display:inline-block;}
+    .menu-head{line-height:30px; position:relative; z-index: 23; font-size:16px; padding-bottom:10px;}
+    .menu-head:after{left:-20px; right:-20px; bottom:0; height:1px; background:#E4E4E4; width:calc(100% + 40px); position:absolute; content:""; calc(100% + 40px)}
+    .grt-c-submenu-drawer .main-text{font-size:13px !important;}
+    .menu-flex-inline{display: inline-flex; align-items: center; gap: 16px;}
+    .menu-flex-inline .menu-flex-img{width:48px; height:48px; overflow:hidden; border-radius:8px;}
+    .menu-flex-inline .menu-flex-img img{max-width:100%;}
+  </style>
+  
+
+<template id="nt-grt-menu-tpl"></template>
+  <script>
+    /* Inside the app's web view only (same signal as before: window.ReactNativeWebView / window.NinjaApp, checked at
+       parse time, DOM ready and 2 s after load): fetch the menu markup and put it where the placeholder is. Its own
+       script is re-created so it runs, and if the app's apponly_actions() already ran (DOM ready), the classes it
+       adds are given to the new elements too. Web visitors never make the request. */
+    (function () {
+      var t = document.getElementById('nt-grt-menu-tpl');
+      if (!t || window.top !== window) return;
+      var busy = false;
+      function inApp() { try { return !!(window.ReactNativeWebView || window.NinjaApp); } catch (e) { return false; } }
+      function put() {
+        if (busy || !t.isConnected || !inApp()) return;
+        busy = true;
+        /* root: the home page, for pages whose own URL can't answer (404 pages render as /404, so the flag is lost) */
+        function get(root) {
+          var u = new URL(root ? '/' : location.href, location.href);
+          var pv = new URL(location.href).searchParams.get('preview_theme_id');
+          if (root && pv) u.searchParams.set('preview_theme_id', pv);
+          u.hash = '';
+          u.searchParams.set('section_id', "ba-menu");
+          u.searchParams.set('nt_menu', 'app');
+          return fetch(u.toString(), { credentials: 'same-origin' }).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.text();
+          }).then(function (html) {
+            var el = new DOMParser().parseFromString(html, 'text/html').getElementById('nt-grt-menu-tpl');
+            return el && el.content.querySelector('*') ? el : null;
+          });
+        }
+        get(false).then(function (el) { return el || get(true); }).then(function (src) {
+          if (!src || !t.isConnected) return;
+          var frag = document.importNode(src.content, true);
+          var ss = frag.querySelectorAll('script');
+          for (var i = 0; i < ss.length; i++) {
+            var n = document.createElement('script');
+            for (var a = 0; a < ss[i].attributes.length; a++) n.setAttribute(ss[i].attributes[a].name, ss[i].attributes[a].value);
+            n.text = ss[i].text;
+            ss[i].parentNode.replaceChild(n, ss[i]);
+          }
+          if (document.body.classList.contains('apponlycss')) {
+            var en = frag.querySelectorAll('.apponlyelements-rel, .visibleonapp');
+            for (var j = 0; j < en.length; j++) en[j].classList.add('appenable');
+            var hd = frag.querySelectorAll('.noappmodule');
+            for (var k = 0; k < hd.length; k++) hd[k].classList.add('hideapp');
+          }
+          t.parentNode.replaceChild(frag, t);
+        }).catch(function () { busy = false; });
+      }
+      put();
+      if (t.isConnected) { document.addEventListener('DOMContentLoaded', put); window.addEventListener('load', function () { setTimeout(put, 2000); }); }
+    })();
+  </script>
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Mobile Menu",
+  "settings": [],
+  "tag": "div",
+  "class": "shopify-section-group-footer-group",
+  "presets": [
+    {
+      "name": "BA Mobile Menu"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-banner-c0c433": {
+      "type": "sp-banner-c0c433",
+      "settings": {}
+    },
+    "ba-product-grid": {
+      "type": "ba-product-grid",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-banner-c0c433",
+    "ba-product-grid"
+  ]
+}

@@ -1,0 +1,23 @@
+<div class="container container--large" style="max-width:980px;margin:0 auto;padding:40px 20px 64px;">
+  <div style="margin-bottom:16px;font-size:13px;color:#6b7280;">
+    <a href="/blogs/dtf" style="color:#019aff;text-decoration:none;">DTF Blog</a> / <span>{{ article.title | escape }}</span>
+  </div>
+  <h1 class="heading-size--page-title" style="margin:0 0 12px;">{{ article.title | escape }}</h1>
+  <p style="margin:0 0 28px;font-size:14px;color:#6b7280;">{{ article.published_at | date: '%b %d, %Y' }} · {{ article.author | default: 'Ninja Transfers' }}</p>
+  <div class="rte article-body" style="line-height:1.7;font-size:16px;">
+    {{ article.content }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SP Article Body",
+  "tag": "article",
+  "class": "article",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP Article Body"
+    }
+  ]
+}
+{% endschema %}

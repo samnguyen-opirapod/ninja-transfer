@@ -1,0 +1,3993 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957075640403__main)
+{%- endcomment -%}
+<link href="{{ 'section-main-product.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ 'pdp.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .d-inline-flex-2{
+    display:inline-flex;
+  }
+  #product-{{ section.id }} .button--solid{
+    
+      background: #3eaeff !important;
+      color:  #ffffff !important;
+    
+  }
+  #product-{{ section.id }} .button--solid:hover{
+    
+      background: #3eaeff !important;
+      color:  #ffffff !important;
+    
+  }
+
+  
+  
+    @media ( min-width: 985px ) {
+      #shopify-section-{{ section.id }} .grid--layout {
+        grid-template-columns: 40% auto;
+      }
+      .grid--gap-xlarge {
+        --col-gap: calc(40px * .8);
+      }
+      .main-footer .grid--layout {
+        grid-template-columns: repeat(var(--visible-cols),var(--col-size));
+      }
+      .main-footer .grid--gap-xlarge {
+        --col-gap: calc(var(--gutter-xlarge) * .8);
+      }
+    }
+  
+</style>
+
+<script src="{{ 'sp-main-18801e-j1.js' | asset_url }}"></script><script>
+  function runVisibleGlightbox() {
+    // Destroy existing GLightbox instance if it exists
+    if (window.glightboxInstance && typeof window.glightboxInstance.destroy === 'function') {
+      window.glightboxInstance.destroy();
+    }
+
+    // Clear any previous 'glightbox-visible' classes
+    document.querySelectorAll('.glightbox-visible').forEach(el => {
+      el.classList.remove('glightbox-visible');
+    });
+
+    // Add 'glightbox-visible' class to visible elements
+    document.querySelectorAll('.glightbox').forEach(function(el) {
+      if (el.offsetParent !== null) {
+        el.classList.add('glightbox-visible');
+      }
+    });
+
+    const visibleElements = document.querySelectorAll('.glightbox-visible');
+    visibleElements.forEach(el => {
+      if (el.hasAttribute('tabindex')) {
+        el.removeAttribute('tabindex');
+      }
+    });
+    if (visibleElements.length > 0) {
+      const firstElement = visibleElements[0];
+      if (!firstElement.hasAttribute('tabindex')) {
+        firstElement.setAttribute('tabindex', '-1');
+      }
+      firstElement.focus();
+    }
+
+    if ( typeof GLightbox === 'function') {
+      // Initialize GLightbox only for visible elements
+      window.glightboxInstance = GLightbox({ selector: '.glightbox-visible' });
+    }
+  }
+
+  function _select_gallery_img(){
+    if($(window).outerWidth() > 768){
+      console.log(".variant-img click triggered")
+      setTimeout(function(){
+        $(".onecol-big-thumb .product-gallery-item").removeClass("first");
+        $(".onecol-big-thumb .product-gallery-item:visible").eq(0).addClass("first");
+        console.log(".variant-img click executed")
+        runVisibleGlightbox();
+      },200)
+    }
+  }
+  let ignoreNextMutation = false;
+
+  // Function you want to run on DOM change
+  function updateFirstVisibleItem() {
+    if (ignoreNextMutation) return;
+
+    ignoreNextMutation = true;
+
+    $(".onecol-big-thumb .product-gallery-item").removeClass("first");
+    $(".onecol-big-thumb .product-gallery-item:visible").eq(0).addClass("first");
+    console.log(".variant-img click executed");
+
+    // Allow mutations again after a brief moment
+    setTimeout(() => {
+      ignoreNextMutation = false;
+    }, 50);
+  }
+
+  // Observe DOM changes
+  const targetNode = document.querySelector(".onecol-big-thumb");
+  if (targetNode) {
+    const observer = new MutationObserver((mutationsList) => {
+      for (let mutation of mutationsList) {
+        if (mutation.type === "childList" || mutation.type === "attributes") {
+          updateFirstVisibleItem();
+          break;
+        }
+      }
+    });
+
+    observer.observe(targetNode, {
+      attributes: true,
+      childList: true,
+      subtree: true
+    });
+  }
+
+  // Optionally, trigger once on load
+  $(window).on("load", function () {
+    updateFirstVisibleItem();
+  });
+</script>
+
+
+
+
+<div class="container container--large container--vertical-space-small  container--no-space-mobile  "
+  style=""
+>
+
+  <product-page
+    id="product-{{ section.id }}"
+    class="grid grid--layout grid--gap-xlarge grid-2 grid-lap-1 grid--no-stretch main-product"
+    data-collection="" data-id="6984172011603"
+    data-availability="true"
+  >
+      <div class=" element--is-sticky">
+
+
+<div
+    class="posrel
+    gallery_position
+    product-gallery
+    product-gallery--slider
+    lap--grid--slider-container
+    
+  "
+  data-js-product-gallery
+  style="--border-radius: 0px"
+>
+  <article class="grt-image-gallery">
+    <div class="grt-main-image">
+  <style data-shopify>
+    #product-{{ section.id }} .product-gallery-item .lazy-image img {
+      padding: 0% !important;
+    }.thumbnail-bg-color {
+      background-color: #f6f6f6;
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      border-radius: 8px;
+    }
+    .no-touchevents .product-gallery-item__zoom:hover,
+    .product-gallery-item__zoom{
+      background-color: #f6f6f6 !important
+    }
+    .thumbnail-image {
+      mix-blend-mode: darken;
+    }
+    .product-gallery__thumbnails .thumbnail.active,
+    .no-touchevents .product-gallery__thumbnails .thumbnail:hover{
+      border-radius: 9px;
+    }
+  </style>
+
+  <!-- Gallery image hari --><style>
+      @media(max-width:768px){
+        .gallery_position{position:relative;}
+      }
+      .arrow-key{
+        display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; position: absolute; top: 50%; margin-top:-16px;
+        z-index: 3; background: #fff; border-radius: 50%; box-shadow:0 0.0625rem 0.125rem 0.0625rem #00000026; cursor:pointer;
+      }
+      .arrow-key.disable{opacity:0.5; pointer-events:none;}
+      .arrow-key.next{right:12px;}
+      .arrow-key.prev{left:12px; transform:rotate(180deg)}
+      .css-slider-navigation-container {
+        display: none !important;
+      }
+    </style>
+
+    <a class="arrow-key prev">
+      <svg width="7px" height="9px" viewBox="0 0 7 9" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <polygon id="Triangle" fill="#000000" transform="translate(3.5, 4.5) rotate(90) translate(-3.5, -4.5)" points="3.5 1 8 8 -1 8"></polygon>
+    </g>
+</svg>
+    </a>
+    <a class="arrow-key next">
+      <svg width="7px" height="9px" viewBox="0 0 7 9" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <polygon id="Triangle" fill="#000000" transform="translate(3.5, 4.5) rotate(90) translate(-3.5, -4.5)" points="3.5 1 8 8 -1 8"></polygon>
+    </g>
+</svg>
+    </a>
+
+    <script>
+      function setupThumbnailNavigation() {
+        var _thumb = $(".product-gallery__thumbnails-holder").find(".thumbnail");
+        var _thumbLength = _thumb.length;
+
+        function updateButtons() {
+          var _activeIndex = $(".product-gallery__thumbnails-holder").find(".thumbnail.active").index();
+
+          if (_activeIndex === 0) {
+            $(".arrow-key.prev").addClass("disable");
+          } else {
+            $(".arrow-key.prev").removeClass("disable");
+          }
+
+          if (_activeIndex === (_thumbLength - 1)) {
+            $(".arrow-key.next").addClass("disable");
+          } else {
+            $(".arrow-key.next").removeClass("disable");
+          }
+        }
+
+        function moveToNextSlide() {
+          var _active = $(".product-gallery__thumbnails-holder").find(".thumbnail.active");
+          var _next = _active.next(".thumbnail");
+
+          if (_next.length) {
+            _active.removeClass("active");
+            _next.addClass("active");
+            _next.trigger("click");
+          }
+
+          updateButtons();
+        }
+
+        function moveToPrevSlide() {
+          var _active = $(".product-gallery__thumbnails-holder").find(".thumbnail.active");
+          var _prev = _active.prev(".thumbnail");
+
+          if (_prev.length) {
+            _active.removeClass("active");
+            _prev.addClass("active");
+            _prev.trigger("click");
+          }
+
+          updateButtons();
+        }
+        updateButtons();
+
+       
+          $(".arrow-key.next").off("click").on("click", function () {
+            moveToNextSlide();
+          });
+
+          $(".arrow-key.prev").off("click").on("click", function () {
+            moveToPrevSlide();
+          });
+        
+      }
+      $(function(){
+        setupThumbnailNavigation();
+      });
+       
+    </script>
+  
+  <!-- ./Gallery image hari --><css-slider
+      data-options='
+        {
+          "selector": ".product-gallery-item",
+          "autoHeight": false,
+              "thumbnails": false,
+              "navigation": false,
+            
+"listenScroll": false
+        }
+      '
+      class="css-slider--bottom-navigation element--border-radius"
+    ><div
+    class="grid  grid--slider  grid-1 lap--grid--slider grid--gap-small"
+    style="--mobile-media-width: 100%"
+  ><div data-anim=""
+  id="FeaturedMedia-{{ section.id }}-31778587967571" 
+  class="product-gallery-item  element--border-radius  element--border-radius  hoverimage"
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31778587967571"
+  data-video
+  tabindex="0"
+  data-index="0"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation lazyloaded
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=240 240w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=360 360w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=420 420w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=480 480w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=640 640w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=840 840w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=1280 1280w"
+      class="img "
+	  width="1500"
+	  height="1500"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			fetchpriority="high"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28566299574355" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28566299574355"
+  data-video
+  tabindex="0"
+  data-index="1"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=240 240w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=360 360w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=420 420w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=480 480w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=640 640w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=840 840w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31782442827859" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31782442827859"
+  data-video
+  tabindex="0"
+  data-index="2"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=640 640w"
+      class="img "
+	  width="750"
+	  height="750"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28520509702227" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28520509702227"
+  data-video
+  tabindex="0"
+  data-index="3"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31779837313107" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31779837313107"
+  data-video
+  tabindex="0"
+  data-index="4"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=640 640w"
+      class="img "
+	  width="640"
+	  height="640"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28520509571155" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28520509571155"
+  data-video
+  tabindex="0"
+  data-index="5"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31779794944083" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31779794944083"
+  data-video
+  tabindex="0"
+  data-index="6"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=640 640w"
+      class="img "
+	  width="640"
+	  height="640"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28520509669459" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28520509669459"
+  data-video
+  tabindex="0"
+  data-index="7"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1500"
+	  height="1500"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28532461830227" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28532461830227"
+  data-video
+  tabindex="0"
+  data-index="8"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31778922790995" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31778922790995"
+  data-video
+  tabindex="0"
+  data-index="9"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=640 640w"
+      class="img "
+	  width="640"
+	  height="640"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31782954762323" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31782954762323"
+  data-video
+  tabindex="0"
+  data-index="10"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=640 640w"
+      class="img "
+	  width="750"
+	  height="750"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31782374801491" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31782374801491"
+  data-video
+  tabindex="0"
+  data-index="11"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=640 640w"
+      class="img "
+	  width="750"
+	  height="750"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28520509440083" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28520509440083"
+  data-video
+  tabindex="0"
+  data-index="12"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28520509538387" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28520509538387"
+  data-video
+  tabindex="0"
+  data-index="13"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28520509407315" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28520509407315"
+  data-video
+  tabindex="0"
+  data-index="14"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=480" alt="DTF Transfers By Size - Ninja Transfers"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=1280 1280w"
+      class="img "
+	  width="1280"
+	  height="1280"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27954856296531" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27954856296531"
+  data-video
+  tabindex="0"
+  data-index="15"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2001"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27954857672787" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27954857672787"
+  data-video
+  tabindex="0"
+  data-index="16"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2001"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27954859933779" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27954859933779"
+  data-video
+  tabindex="0"
+  data-index="17"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2000"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27954867142739" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27954867142739"
+  data-video
+  tabindex="0"
+  data-index="18"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2001"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27954868387923" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27954868387923"
+  data-video
+  tabindex="0"
+  data-index="19"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2000"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27954877825107" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27954877825107"
+  data-video
+  tabindex="0"
+  data-index="20"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2001"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-27955355287635" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="27955355287635"
+  data-video
+  tabindex="0"
+  data-index="21"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=1280 1280w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=1540 1540w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=1860 1860w"
+      class="img "
+	  width="2000"
+	  height="2000"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-32778737483859" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="32778737483859"
+  data-video
+  tabindex="0"
+  data-index="22"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=240 240w, https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=360 360w, https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=420 420w, https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=480 480w, https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=640 640w, https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=840 840w"
+      class="img "
+	  width="1000"
+	  height="1000"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31552090308691" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31552090308691"
+  data-video
+  tabindex="0"
+  data-index="23"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=240 240w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=360 360w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=420 420w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=480 480w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=640 640w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=840 840w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=1280 1280w"
+      class="img "
+	  width="1500"
+	  height="1500"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-31552111444051" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="31552111444051"
+  data-video
+  tabindex="0"
+  data-index="24"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=640 640w"
+      class="img "
+	  width="800"
+	  height="800"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28894436687955" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28894436687955"
+  data-video
+  tabindex="0"
+  data-index="25"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=1280 1280w"
+      class="img "
+	  width="1500"
+	  height="1500"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-28894437736531" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="28894437736531"
+  data-video
+  tabindex="0"
+  data-index="26"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=240 240w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=360 360w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=420 420w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=480 480w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=640 640w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=840 840w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=1280 1280w"
+      class="img "
+	  width="1500"
+	  height="1500"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-33189146329171" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="33189146329171"
+  data-video
+  tabindex="0"
+  data-index="27"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=480" alt="DTF Gang Sheet Builder"
+	  srcset="https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=240 240w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=360 360w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=420 420w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=480 480w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=640 640w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=840 840w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=1080 1080w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=1280 1280w"
+      class="img "
+	  width="1500"
+	  height="1500"
+		data-ratio="1"
+	  sizes="(max-width: 1279px) 215px, (max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div></div></css-slider></div><div
+      class="grt-thumbnails product-gallery__thumbnails "
+      aria-hidden="true"
+      style="--border-radius: 0px"
+    >
+      <div class="product-gallery__thumbnails-holder"><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="0"
+            
+              tabindex="0"
+            
+            data-thumb-id="31778587967571"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=56 100w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Builder.png?auto=format,compress&v=1767888806&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1500" height="1500"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="1"
+            
+              tabindex="0"
+            
+            data-thumb-id="28566299574355"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=56 100w, https://ninja-transfers-cdn.imgix.net/gangsheet-autobuild-V2.gif?auto=format,compress&v=1767888806&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="2"
+            
+              tabindex="0"
+            
+            data-thumb-id="31782442827859"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="750" height="750"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="3"
+            
+              tabindex="0"
+            
+            data-thumb-id="28520509702227"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="4"
+            
+              tabindex="0"
+            
+            data-thumb-id="31779837313107"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="640" height="640"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="5"
+            
+              tabindex="0"
+            
+            data-thumb-id="28520509571155"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="6"
+            
+              tabindex="0"
+            
+            data-thumb-id="31779794944083"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="640" height="640"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="7"
+            
+              tabindex="0"
+            
+            data-thumb-id="28520509669459"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1500" height="1500"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="8"
+            
+              tabindex="0"
+            
+            data-thumb-id="28532461830227"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="9"
+            
+              tabindex="0"
+            
+            data-thumb-id="31778922790995"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="640" height="640"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="10"
+            
+              tabindex="0"
+            
+            data-thumb-id="31782954762323"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="750" height="750"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="11"
+            
+              tabindex="0"
+            
+            data-thumb-id="31782374801491"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="750" height="750"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="12"
+            
+              tabindex="0"
+            
+            data-thumb-id="28520509440083"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="13"
+            
+              tabindex="0"
+            
+            data-thumb-id="28520509538387"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="14"
+            
+              tabindex="0"
+            
+            data-thumb-id="28520509407315"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=76 200w"
+        
+      
+      alt="DTF Transfers By Size - Ninja Transfers"
+      loading="lazy"
+      sizes="100px"
+      width="1280" height="1280"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="15"
+            
+              tabindex="0"
+            
+            data-thumb-id="27954856296531"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/22x2_2x-100.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2001"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="16"
+            
+              tabindex="0"
+            
+            data-thumb-id="27954857672787"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/22x5_2x-100.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2001"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="17"
+            
+              tabindex="0"
+            
+            data-thumb-id="27954859933779"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/22x7_2x-100.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2000"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="18"
+            
+              tabindex="0"
+            
+            data-thumb-id="27954867142739"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/22x10_2x-100.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2001"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="19"
+            
+              tabindex="0"
+            
+            data-thumb-id="27954868387923"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/22x15_2x-100.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2000"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="20"
+            
+              tabindex="0"
+            
+            data-thumb-id="27954877825107"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/22x20_2x-100.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2001"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="21"
+            
+              tabindex="0"
+            
+            data-thumb-id="27955355287635"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/20x30.jpg?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="2000" height="2000"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="22"
+            
+              tabindex="0"
+            
+            data-thumb-id="32778737483859"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=56 100w, https://ninja-transfers-cdn.imgix.net/40ftgang_7ed0bd41-09bd-4fd7-831e-6f0d868d9ce5.jpg?auto=format,compress&v=1778710846&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1000" height="1000"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="23"
+            
+              tabindex="0"
+            
+            data-thumb-id="31552090308691"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=56 100w, https://ninja-transfers-cdn.imgix.net/GlitterDTF1.png?auto=format,compress&v=1772039472&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1500" height="1500"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="24"
+            
+              tabindex="0"
+            
+            data-thumb-id="31552111444051"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_23.png?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="800" height="800"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="25"
+            
+              tabindex="0"
+            
+            data-thumb-id="28894436687955"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/Gold_Foil_2_1.png?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1500" height="1500"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="26"
+            
+              tabindex="0"
+            
+            data-thumb-id="28894437736531"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=56 100w, https://ninja-transfers-cdn.imgix.net/silver_foil_2_1.png?auto=format,compress&v=1767986176&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1500" height="1500"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="27"
+            
+              tabindex="0"
+            
+            data-thumb-id="33189146329171"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=56 100w, https://ninja-transfers-cdn.imgix.net/dtf-gang-sheetsninja-transfers-1-foot_3d075401-ec4d-4422-a376-72eb14b2e5a6.png?auto=format,compress&v=1784568090&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1500" height="1500"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button>
+      </div>
+    </div></article>
+
+</div>
+
+  <style>
+    .product-gallery{
+      display:block !important;
+    }
+  </style>
+
+
+<div class="ninja-pricingTier-from-product">
+  
+</div><style>
+    @media(max-width:768px){
+      .video-box.video-wrapper {display: none;}
+    }
+  </style><style>
+    .video-box {position: relative; width: 100%; margin: 0 auto; margin-top:16px;}
+    .productVideoModal__video {width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 2px; object-fit: cover;}
+  </style>
+  <div class="video-box">
+    
+      <style>
+        .video-box.nt-mp4-wrapper .nt-mp4-poster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;background-size:cover;background-position:center;background-repeat:no-repeat;cursor:pointer;border-radius:9px;}
+        .video-box.nt-mp4-wrapper video{width:100%;aspect-ratio:16/9;border-radius:9px;background:#000;object-fit:contain;display:block;}
+        .video-box.nt-mp4-wrapper.nt-mp4-playing .nt-mp4-poster{display:none;}
+        .video-box.nt-mp4-wrapper .video-play-icon{width:85px;max-height:100%;}
+        .nt-mp4-mobile-link{display:none;}
+        @media(max-width:768px){
+          .video-box .video-box.nt-mp4-wrapper{display:none;}
+          .nt-mp4-mobile-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:15px;color:#019AFF;text-decoration:none;}
+          .nt-mp4-mobile-link svg{flex:none;}
+        }
+        /* Mobile video lightbox (Owen 2026-10-16): the link opens the video
+           centered on a dark overlay, autoplaying (the tap is the gesture);
+           X, backdrop tap and Esc all close, which pauses + rewinds. */
+        .nt-mp4-lightbox{position:fixed;inset:0;z-index:9999999;display:flex;align-items:center;justify-content:center;}
+        .nt-mp4-lightbox[hidden]{display:none;}
+        .nt-mp4-lightbox__overlay{position:absolute;inset:0;background:rgba(0,0,0,0.8);cursor:pointer;}
+        .nt-mp4-lightbox video{position:relative;width:min(92vw,900px);aspect-ratio:16/9;border-radius:9px;background:#000;z-index:1;}
+        .nt-mp4-lightbox__close{position:absolute;z-index:2;top:calc(50% - min(92vw,900px)*9/32 - 42px);right:calc((100% - min(92vw,900px))/2);width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+      </style>
+      <div class="video-box nt-mp4-wrapper" style="margin:0;">
+        <div class="nt-mp4-poster nt-mp4-poster-{{ section.id }}" style="background-image:url('https://i.ytimg.com/vi/jU-9YoAafcg/maxresdefault.jpg')">
+          
+            <img src="https://ninja-transfers-cdn.imgix.net/play_button.png?auto=format,compress&v=1745436450" class="video-play-icon" alt="Play video" />
+          
+        </div>
+        <video controls preload="metadata" playsinline class="nt-mp4-video-{{ section.id }}" src="https://cdn.shopify.com/videos/c/o/v/cfdefc50839041559d0747e41042ad9c.mp4" muted></video>
+      </div>
+      <a href="javascript:void(0)" class="nt-mp4-mobile-link nt-mp4-mobile-link-{{ section.id }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor"/></svg>
+        Watch: How to Create a Gang Sheet</a>
+      <div class="nt-mp4-lightbox nt-mp4-lightbox-{{ section.id }}" hidden>
+        <div class="nt-mp4-lightbox__overlay"></div>
+        <span class="nt-mp4-lightbox__close" aria-label="Close video"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path style="fill:none" d="M6 6L18 18" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><path style="fill:none" d="M18 6L6.00001 18" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg></span>
+        <video controls playsinline preload="none" src="https://cdn.shopify.com/videos/c/o/v/cfdefc50839041559d0747e41042ad9c.mp4" muted></video>
+      </div>
+      <script>
+        (function () {
+          function ntMp4Init() {
+            var poster = document.querySelector('.nt-mp4-poster-{{ section.id }}');
+            if (!poster || poster.__ntWired) return;
+            poster.__ntWired = true;
+            poster.addEventListener('click', function () {
+              var wrap = poster.closest('.nt-mp4-wrapper');
+              if (wrap) wrap.classList.add('nt-mp4-playing');
+              var v = document.querySelector('.nt-mp4-video-{{ section.id }}');
+              if (v) v.play();
+            });
+          }
+          function ntMp4LinkInit() {
+            var link = document.querySelector('.nt-mp4-mobile-link-{{ section.id }}');
+            var box = document.querySelector('.nt-mp4-lightbox-{{ section.id }}');
+            if (!link || !box || link.__ntWired) return;
+            link.__ntWired = true;
+            var vid = box.querySelector('video');
+            function closeBox() {
+              box.hidden = true;
+              if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
+            }
+            link.addEventListener('click', function () {
+              box.hidden = false;
+              if (vid) vid.play().catch(function () {});
+            });
+            box.querySelector('.nt-mp4-lightbox__close').addEventListener('click', closeBox);
+            box.querySelector('.nt-mp4-lightbox__overlay').addEventListener('click', closeBox);
+            document.addEventListener('keydown', function (e) {
+              if (e.key === 'Escape' && !box.hidden) closeBox();
+            });
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ ntMp4Init(); ntMp4LinkInit(); });
+          else { ntMp4Init(); ntMp4LinkInit(); }
+        })();
+      </script>
+    
+  </div>
+<script>
+  $(function(){
+    if($(window).outerWidth() > 768){
+      var videoURL = 'https://cdn.shopify.com/videos/c/o/v/cfdefc50839041559d0747e41042ad9c.mp4|https://i.ytimg.com/vi/jU-9YoAafcg/maxresdefault.jpg|Watch: How to Create a Gang Sheet</iframe>';
+      $(".videoURL").append(videoURL);
+      console.log(videoURL, "videoURL")
+    }
+
+    $(".product-gallery__thumbnails .thumbnail").click(function(){
+      var _type = $(this).attr("data-media-type");
+      if(_type == "video"){
+        setTimeout(function(){
+          $(".product-gallery-item.css-slide-active").find(".video-popup__play").trigger("click");
+        },1000)
+      }
+    })
+  })
+  $( document )
+  .on(`click`, `video-popup .video-popup__container .video-popup__play`, function( e ) {
+    try {
+      e.stopImmediatePropagation();
+      const getVideoHTML = $( this ).closest( `video-popup` ).find( `template` ).html();
+      const isIframeAvailable = $( this ).closest( `video-popup` ).find( `iframe` ).length;
+
+      if ( isIframeAvailable == 0 ) {
+        $( this ).closest( `video-popup` )
+          .find( `.video-popup__container` )
+          .append( `${ getVideoHTML }` );
+      }
+    } catch ( err ) {
+      console.log( `ERROR video-popup .video-popup__container .video-popup__play`, err.message );
+    }
+  })
+  ;
+</script>
+</div>
+    
+
+    <div class="product-text  element--is-sticky remove-empty-space">
+      <div class="element--hide-on-portable gutter-bottom--small"></div><h1 class="product__title heading-size--page-title __product-title"  >
+              DTF Gang Sheet Builder<span class="titleBadge">FREE Upgrade to VIVID AF</span>
+            </h1>
+
+            <div  data-js-product-price-compact><div class="product-price" data-varies=""><span class="product-price--original pps " data-js-product-price-original><span class=money>$21.24</span></span>
+    
+    <del class="product-price--compare" data-js-product-price-compare></del>
+<span class="product-price--unit pps text-size--regular" data-js-product-price-unit></span>
+
+</div></div><div class=" has-bg-style--primary"><div id="shopify-block-ARnBZQWpzWkZTWHVsN__yotpo_product_photo_reviews_star_rating_fXAVU9" class="shopify-block shopify-app-block">
+
+
+<div class="yotpo-widget-instance"
+    data-yotpo-instance-id="447610"
+    data-yotpo-product-id="6984172011603"
+    data-yotpo-cart-product-id=""
+    data-yotpo-section-id="product"
+    data-yotpo-preloaded-data="">
+</div>
+
+
+
+</div></div><style>
+              ._flex-box{font-size: calc(20px / 16 * 15 + 0px);}
+              ._styledtext{font-size:0.9rem; line-height:normal;}
+            </style>
+            <div class="_flex-box">
+              <strong class="_cost_value">As Low As&nbsp;</strong><span class="_styledtext"><strong>-&nbsp;</strong><strong>$0.02 per square inch.</strong></span>
+            </div><p class="__prematched-text">Add a DTF Sample Pack to Cart - $0.01 -&nbsp;<a href="javascript:void(0)" title="Add to Cart" data-vrntid="41248996819027"><strong>Add to Cart</strong></a></p>
+
+            <style>
+              .__prematched-text:not(.gads){display:none}
+            </style>
+            <script>
+              function getQuerystringNameValue(name) {
+                name = name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");
+                var regexS = "[\\?&]"+name+"=([^&#]*)";
+                var regex = new RegExp( regexS );
+                var results = regex.exec( window.location.href );
+                if( results == null )
+                  return "null";
+                else
+                  return decodeURIComponent(results[1].replace(/\+/g, " "));
+              }
+
+              var __smp = getQuerystringNameValue("smp");
+              var __rtype = getQuerystringNameValue("rtype");
+              $(function(){
+                if(__rtype == "another"){
+                  $(window).on("load",function(){
+                    $( `html, body` ).animate({
+                        scrollTop: $( `.product-variant__container[option="1"]` ).offset().top - 180
+                    }, 500);  
+                  })
+                }
+                if(__smp == "true"){
+                  var _variantID = '41248996819027';
+                  $(".__prematched-text").addClass("gads");
+                  var _vid = _variantID.replace("id=","");
+                  $(".__prematched-text").find("a").attr({"href":"javascript:void(0)","data-vrntid":_vid});
+                }
+
+                $(".__prematched-text").find("a").click(function(){
+                  var _data_vrntid = $(this).attr("data-vrntid");
+                  let formData = {
+                    'items': [{
+                      'id': _data_vrntid,
+                      'quantity': 1
+                    }]
+                  };
+
+                  fetch(window.Shopify.routes.root + 'cart/add.js', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                  })
+                  .then(response => {
+                    window.refreshCart()
+                    return response.json();
+                  })
+                  .catch((error) => {
+                    console.error('Error:', error);
+                  });
+                })
+              })
+
+              function _changeURL(currentVariant){
+                var _vid = currentVariant.id
+                var __addCTAurl = "/cart/add?id="+ _vid +"&quantity=1";
+                $(".__prematched-text").find("a").attr({"href":"javascript:void(0)","data-vrntid":_vid});
+                $("[data-js-product-price-compact]").show();
+                if(__smp == "true"){
+                }
+              }
+            </script>
+            
+
+            
+
+            
+            
+
+            
+              <style data-shopify>
+                .iconTextBlock__iconWrap {
+                  background-color: unset !important;
+                }
+              </style>
+              <div class="iconTextBlock" data-mf-size="4">
+                
+                  <div class="iconTextBlock__item">
+                    <div class="iconTextBlock__iconWrap">
+                      <img src="{{ 'Any_Color_or_Fabric.svg' | asset_url }}" alt="Works on Any Fabric or Color">
+                    </div>
+                    <div class="iconTextBlock__iconText">
+                      Works on Any Fabric or Color
+                      
+                    </div>
+                  </div>
+                
+                  <div class="iconTextBlock__item">
+                    <div class="iconTextBlock__iconWrap">
+                      <img src="{{ 'Color_and_Detail.svg' | asset_url }}" alt="Vibrant Colors & Ultra-fine Details">
+                    </div>
+                    <div class="iconTextBlock__iconText">
+                      Vibrant Colors & Ultra-fine Details
+                      
+                    </div>
+                  </div>
+                
+                  <div class="iconTextBlock__item">
+                    <div class="iconTextBlock__iconWrap">
+                      <img src="{{ 'Wash-Tested.svg' | asset_url }}" alt="Certified for 100+ Washes">
+                    </div>
+                    <div class="iconTextBlock__iconText">
+                      Certified for 100+ Washes
+                      
+                        <div style="display: inline;">
+                          <a class="openmodalbox" data-target=".icon-text-modal3" href="javascript:void(0)">
+                            <img src="https://ninja-transfers-cdn.imgix.net/info_da70c6e6-1e86-41d3-9035-2bf57d01d406_medium.svg?auto=format,compress&v=1678797665" class="infoIcon infoModal" style="position: relative; top: 3px; width: 18px;">
+                          </a>
+                        </div>
+                      
+                    </div>
+                  </div>
+                
+                  <div class="iconTextBlock__item">
+                    <div class="iconTextBlock__iconWrap">
+                      <img src="{{ '100_Satisfaction.svg' | asset_url }}" alt="100% Satisfaction Guaranteed">
+                    </div>
+                    <div class="iconTextBlock__iconText">
+                      100% Satisfaction Guaranteed
+                      
+                    </div>
+                  </div>
+                 
+              </div>
+            
+      
+            
+                <!-- Modal HTML -->
+                
+                  
+                
+                  
+                
+                  
+                  <div class="customTabelPopup__overlay icon-text-modal3" style="display:none">
+                     <div class="customTabelPopup">
+                        <span class="customTabelPopup__close">
+                           <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M6 6L18 18" stroke="#000" stroke-linecap="round"></path>
+                              <path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"></path>
+                           </svg>
+                        </span>
+                      
+                        <div class="">
+                           <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-549133.png?auto=format,compress&v=1756498647" alt="image" />
+                        </div>
+                      
+                       
+                        <div class="mrg24">
+                           <p>Ninja Transfers Easy Peel DTF Transfers have been rigorously tested to ensure long-lasting durability. After undergoing 100 machine wash cycles (80°F, normal cycle, line dry) on a 100% cotton shirt, the transfers were evaluated for color retention, peeling, cracking, and overall integrity. The results were overwhelmingly positive, with a "Satisfactory" grade across all criteria, including negligible hand-feel change and no significant signs of delamination or print detachment.</p>
+                        </div>
+                       
+                       
+                     </div>
+                  </div>
+                    
+                
+                  
+                
+                <!-- ./Modal HTML -->
+              
+            <style>
+              .iconTextBlock {
+                --icon-size: 20px;
+                --icon-padding: 4px;
+                --icon-container-size: calc(var(--icon-size) + (var(--icon-padding) * 2));
+              
+                display: flex;
+                align-items: center;
+                column-gap: 20px;
+                row-gap: 6px;
+                flex-wrap: wrap;
+              }
+              .iconTextBlock__item {
+                width: 100%;
+                max-width: calc(50% - 10px);
+                display: grid;
+                grid-template-columns: var(--icon-container-size) auto;
+                align-items: center;
+                gap: 8px 14px;
+                column-gap: 8px;
+              }
+              .iconTextBlock__iconWrap {
+                width: var(--icon-container-size);
+                height: var(--icon-container-size);
+                border-radius: 999px;
+                display: grid;
+                align-items: center;
+                justify-content: center;
+                background-color: #063156;
+              }
+              .iconTextBlock__iconWrap img {
+                width: var(--icon-size);
+                height: var(--icon-size);
+              }
+              .iconTextBlock__iconText {
+                margin-bottom: 0;
+                font-size: 14px;
+                font-weight: 500;
+                color: #000000;
+              }
+              @media (max-width: 450px) {
+                .iconTextBlock__item {
+                  max-width: 100%;
+                }
+              }
+            </style>
+              <style>
+                .buyMoreSave {
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  font-size: 13px;
+                  padding: 14px 0;
+                  border-top: 1px solid #b9b9b9;
+                  border-bottom: 1px solid #b9b9b9;
+                  gap: 12px;
+                  /* justify-content: space-between; */
+                  margin-bottom: 20px !important;
+                }
+                .buyMoreSave__title {
+                  font-size: 14px;
+                  color: #019aff;
+                }
+                .buyMoreSave__title.openPriceCalculator,
+                .buyMoreSave__title.openTextBasedPopup {
+                  cursor: pointer;
+                }
+                fastest-deliver-placeholder {
+                  font-size: 14px;
+                  font-weight: 400;
+                }
+                .buyMoreSave .delivery-block {
+                  line-height: 1;
+                  padding: 0;
+                  margin: 0;
+                  border: 0;
+                  border-radius: 0;
+                  background-color: #fff;
+                  text-align-last: left;
+                }
+                .buyMoreSave #delivery-block .del-sh-text::before {
+                  display: none;
+                }
+                .buyMoreSave__noMinimum {
+                  font-size: 14px;
+                  color: #000000;
+                }
+                .buyMoreSave__vLine {
+                  border-left: 1px solid lightgray;
+                }
+                @media (max-width: 1350px) {
+                  .buyMoreSave__noMinimum {
+                    width: 100%;
+                  }
+                  .buyMoreSave__vLine[line="2"] {
+                    display: none;
+                  }
+                }
+                @media (max-width: 1024px) {
+                  fastest-deliver-placeholder {
+                    width: 100%;
+                    display: block;
+                  }
+                  .buyMoreSave__vLine[line="1"] {
+                    display: none;
+                  }
+                }
+                @media (max-width: 768px) {
+                  fastest-deliver-placeholder {
+                    width: auto;
+                  }
+                  .buyMoreSave__vLine[line="1"] {
+                    display: inline-block;
+                  }
+                }
+                @media (max-width: 600px) {
+                  fastest-deliver-placeholder {
+                    width: 100%;
+                  }
+                  .buyMoreSave__vLine[line="1"] {
+                    display: none;
+                  }
+                }
+              </style>
+
+              <div class="buyMoreSave">
+                <div class="buyMoreSave__title openTextBasedPopup">
+                  <strong>Buy More & Save Up To 67%</strong>
+                </div>
+                <div class="buyMoreSave__vLine" line="1">&nbsp;</div>
+                <fastest-deliver-placeholder>
+                  Fastest Delivery <strong><date></date></strong> order in <strong><time></time></strong>
+                  <div class="delivery-block" id="delivery-block" style="display: none;">
+                    <span class="textinfodel" style="display:none">Fastest Delivery <strong><date></date></strong> if ordered in <strong><time></time></strong></span>
+                  </div>
+                </fastest-deliver-placeholder>
+                <div class="buyMoreSave__vLine" line="2">&nbsp;</div>
+                <div class="buyMoreSave__noMinimum">
+                  No Minimums, Setup or Art Fees
+                </div>
+              </div>
+              
+                <script>
+                  $( document )
+                  .ready(function () {
+                    setInterval(() => {
+                      // getEvtDate comes from the nt-geo countdown shim, which is US-market only
+// (nt-geo-config gate) — without it there is nothing to fill, so bail.
+if (window.getEvtDate) {
+// TBT 2026-11-16: write only changed text, in place (window.__ntPatchText in
+// countdown.liquid). jQuery .text() emptied and re-filled every target every
+// 2 s even when nothing changed: 2 childList mutations per call, each a
+// whole-page restyle on BYO, and it broke countdown.liquid's cached <time>.
+var __ntPut = function ( sel, v ) {
+  $( sel ).each( function () {
+    if ( window.__ntPatchText ) { window.__ntPatchText( this, v ); }
+    else if ( this.textContent !== v ) { this.textContent = v; }
+  } );
+};
+__ntPut( `.buyMoreSave fastest-deliver-placeholder date`, String( getEvtDate ) );
+var time_node = $(  `announcement-bar custom-annoucement-bar .contentMsg .__desk  time` ).clone();
+$(time_node).find(".grt-announce,.grt-countdonw-dot").remove();
+__ntPut( `.buyMoreSave fastest-deliver-placeholder time`, $(time_node).text() );
+}
+                    }, 2000);
+                  })
+                  .on(`click`, `.pricingTable, .openPriceCalculator`, function( e ) {
+                    try {
+                      e.stopImmediatePropagation();
+                      const isPopupElementAvailable = $( `.customTabelPopup__overlay.pricing-table` ).length;
+                      if ( isPopupElementAvailable > 0 ) {
+                        $( `.customTabelPopup__overlay.pricing-table` ).fadeIn();
+                        //$( `.product.container.container--large` ).css( `z-index`, `9999` );
+                        $( `body` ).css( `overflow`, `hidden` );
+                      }
+                    } catch ( err ) {
+                      console.log( `ERROR .pricingTable, .openPriceCalculator`, err.message );
+                    }
+                  })
+                  ;
+                </script>
+              
+
+              
+<script>
+                  $( document )
+                  .on(`click`, `.openTextBasedPopup`, function( e ) {
+                    try {
+                      e.stopImmediatePropagation();
+                      const popupHTML = `<popup-textbased class="open">
+                    <svg class="closePopup" width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18" stroke="#000" stroke-linecap="round"></path><path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"></path></svg>
+                    
+
+                    <div class="templatesList">
+                      
+                    </div>
+                  </popup-textbased>`;
+                      $( `body` ).append( popupHTML );
+                    } catch ( err ) {
+                      console.log( `ERROR .openTextBasedPopup`, err.message );
+                    }
+                  })
+                  .on(`click`, `popup-textbased .closePopup`, function( e ) {
+                    try {
+                      e.stopImmediatePropagation();
+                      $( this ).closest( `popup-textbased` ).remove();
+                    } catch ( err ) {
+                      console.log( `ERROR popup-textbased .closePopup`, err.message );
+                    }
+                  })
+                  ;
+                </script>
+              
+            
+
+            
+<link rel="stylesheet" href="{{ 'sp-main-18801e-s1.css' | asset_url }}" media="all">
+            <script>
+              // MODAL EVENTS START
+              $( document )
+              .on(`click`, `.customBadgesPlace__item[popup="true"]`, function( e ) {
+                try {
+                  e.stopImmediatePropagation();
+                  const getBlockID = $( this ).attr( `block` );
+                  $( `.modalDialog[block="${ getBlockID }"]` ).fadeIn();
+                  const isIframeAvailable = $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe` ).length;
+                  const isIframeOldSrcAvailable = $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe[src-old]` ).length;
+                  if ( isIframeAvailable > 0 && isIframeOldSrcAvailable > 0 ) {
+                    const videoSrc = $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe` ).attr( `src-old` );
+                    $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe` )
+                      .removeAttr( `src-old` )
+                      .attr( `src`, videoSrc );
+                  }
+                } catch ( err ) {
+                  //console.log( `ERROR .customBadgesPlace__item[popup="true"]`, err.message );
+                }
+              })
+              .on(`click`, `.modalDialog__centerCenter__close`, function( e ) {
+                try {
+                  e.stopImmediatePropagation();
+                  $( this ).closest( `.modalDialog` ).fadeOut();
+                  const isIframeAvailable = $( this ).closest( `.modalDialog` ).find( `.modalDialog__centerCenter__content--detail iframe` ).length;
+                  if ( isIframeAvailable > 0 ) {
+                    const videoSrc = $( this ).closest( `.modalDialog` ).find( `.modalDialog__centerCenter__content--detail iframe` ).attr( `src` );
+                    $( this ).closest( `.modalDialog` ).find( `.modalDialog__centerCenter__content--detail iframe` )
+                      .removeAttr( `src` )
+                      .attr( `src-old`, videoSrc );
+                  }
+                } catch ( err ) {
+                  //console.log( `ERROR .modalDialog__centerCenter__close`, err.message );
+                }
+              })
+              ;
+              // MODAL EVENTS END
+            </script>
+
+              <style>
+                .product-variant__item--radio label {
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 6px;
+                }
+                .product-variant__item--radio label.variant-img{border-color:transparent;}
+                .product-variant__item--radio label > img:not(.vrnt-img) {}
+              </style>
+            
+<div class="sidebar-widget sidebar-widget--none"
+              
+              
+            ><div class="sidebar-widget__content">
+                
+
+                <product-variants
+                  data-main-product-variants
+                  data-variants="2"
+                  data-hide-variants="hide"
+                  data-url="/products/build-your-own-gang-sheet" data-id="{{ section.id }}"
+                  data-style="radio"
+                   class="product-variants--hide-unavailable" 
+                  
+                   data-has-variants 
+                  
+                >
+                  
+
+                  
+                  <div class="product-variants no-js-hidden"
+                    
+                    
+                  >
+
+                      <div class="product-variant" data-name="product-size (all sizes are 22 inches wide)-{{ section.id }}" data-js-product-variant>
+
+                      
+                        <span class="product-variant__name text-size--small">Select size (all sizes are 22 inches wide)</span>
+                      
+
+                          
+                          
+
+                          <div class="product-variant__container product-variant__container--radio product-variant__container--radio--wrap" data-js-product-variant-container="radio" option="1">
+                            
+                            
+                            
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="1"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-1-{{ section.id }}" value="1 Foot" checked class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-1-{{ section.id }}" class="product-variant__label text-size--small  " title="1 Foot">
+                                    
+                                      
+                                        
+                                      
+                                      1 Foot
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="3"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-3-{{ section.id }}" value="2 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-3-{{ section.id }}" class="product-variant__label text-size--small  " title="2 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      2 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="5"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-5-{{ section.id }}" value="5 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-5-{{ section.id }}" class="product-variant__label text-size--small  " title="5 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      5 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  dtf-gang-sheet-discount"
+                                  data-index="6"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-6-{{ section.id }}" value="7 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-6-{{ section.id }}" class="product-variant__label text-size--small  " title="7 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      7 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  dtf-gang-sheet-discount"
+                                  data-index="8"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-8-{{ section.id }}" value="10 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-8-{{ section.id }}" class="product-variant__label text-size--small  " title="10 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      10 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  dtf-gang-sheet-discount"
+                                  data-index="10"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-10-{{ section.id }}" value="15 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-10-{{ section.id }}" class="product-variant__label text-size--small  " title="15 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      15 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  dtf-gang-sheet-discount"
+                                  data-index="12"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-12-{{ section.id }}" value="20 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-12-{{ section.id }}" class="product-variant__label text-size--small  " title="20 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      20 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  dtf-gang-sheet-discount"
+                                  data-index="14"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-14-{{ section.id }}" value="30 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-14-{{ section.id }}" class="product-variant__label text-size--small  " title="30 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      30 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  dtf-gang-sheet-discount"
+                                  data-index="15"
+                                >
+
+                                  <input type="radio" name="product-size (all sizes are 22 inches wide)-{{ section.id }}" id="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-15-{{ section.id }}" value="40 Feet"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-size (all sizes are 22 inches wide)-15-{{ section.id }}" class="product-variant__label text-size--small  " title="40 Feet">
+                                    
+                                      
+                                        
+                                      
+                                      40 Feet
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+                              
+                              
+                              
+</div></div>
+
+                      <div class="d-inline-flex-2 btngroup8 msg_option1" style="margin-top:-10px; font-size:13px;">
+                        <span class="fctrl">
+                          <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="18px" height="18px" viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+                            <path fill="none" d="M0,0h48v48H0V0z"/>
+                            <path fill="#40ABDF" d="M24,4C12.95,4,4,12.95,4,24s8.95,20,20,20s20-8.95,20-20S35.05,4,24,4z M26,34h-4V22h4V34z M26,18h-4v-4h4 V18z"/>
+                          </svg>
+                        </span>
+                        
+                          <div></div>
+                          <style>
+                            .msg_option1 svg path + path{
+                              fill:#40abdf;
+                            }
+                          </style>
+                        
+                        
+                        
+                      </div>
+                      <style>
+                        .vividAF {
+                        }
+                        @media (max-width: 768px) {
+                          .printType__first {
+                            margin-bottom: 8px;
+                          }
+                        }.msg_option1{display:none !important;}
+                        
+
+.msg_option3{display:none !important;}
+                        
+</style>
+                      
+                        <style>
+                          .msg_option2{
+                            display:none;
+                          }
+                        </style>
+                        <script>
+                          var split_val = "Gold Foil,Silver Foil".split(",");
+                          function loadMsg(val){
+                            if(split_val.includes(val)){
+                                $(".msg_option2").css({"display":"inline-flex"});
+                            }else{
+                                $(".msg_option2").hide();
+                            }
+                          }
+                          $(`body`).on("click", `product-variants [option="2"] input`, function(){
+                            loadMsg($(this).val());
+                          });
+                          loadMsg($('product-variants [option="2"] input:checked').val());
+                        </script>
+                      
+
+
+                      <div class="product-variant" data-name="product-film style-{{ section.id }}" data-js-product-variant>
+
+                      
+                        <span class="product-variant__name text-size--small">Select film style</span>
+                      
+
+                          
+                          
+
+                          <div class="product-variant__container product-variant__container--radio product-variant__container--radio--wrap" data-js-product-variant-container="radio" option="2">
+                            
+                            
+                            
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="1" data-nt-fsc-photo="https://ninja-transfers-cdn.imgix.net/Silver_Foil_DTF_Transfers_8ab73b11-f935-4f73-9e38-49cedc582b2a.png?auto=format,compress&v=1764863273&w=420"
+                                >
+
+                                  <input type="radio" name="product-film style-{{ section.id }}" id="build-your-own-gang-sheet-option-film style-1-{{ section.id }}" value="Silver Foil" checked class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-film style-1-{{ section.id }}" class="product-variant__label text-size--small  " title="Silver Foil">
+                                    
+                                      
+                                        
+                                          <img src="{{ 'Silver.jpg' | asset_url }}">
+                                        
+                                      
+                                      Silver Foil
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="2" data-nt-fsc-photo="https://ninja-transfers-cdn.imgix.net/Golf_Foil_DTF_Transfers_b4af6094-f737-4cb7-830d-3e2713032263.png?auto=format,compress&v=1764863291&w=420"
+                                >
+
+                                  <input type="radio" name="product-film style-{{ section.id }}" id="build-your-own-gang-sheet-option-film style-2-{{ section.id }}" value="Gold Foil"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-film style-2-{{ section.id }}" class="product-variant__label text-size--small  " title="Gold Foil">
+                                    
+                                      
+                                        
+                                          <img src="{{ 'Gold.jpg' | asset_url }}">
+                                        
+                                      
+                                      Gold Foil
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="3" data-nt-fsc-photo="https://ninja-transfers-cdn.imgix.net/Glow_in_Dark_DTF_Transfers_11_8b61663a-c977-432b-a0c4-41da850dc66c.png?auto=format,compress&v=1765383755&w=420"
+                                >
+
+                                  <input type="radio" name="product-film style-{{ section.id }}" id="build-your-own-gang-sheet-option-film style-3-{{ section.id }}" value="Glow in the Dark"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-film style-3-{{ section.id }}" class="product-variant__label text-size--small  " title="Glow in the Dark">
+                                    
+                                      
+                                        
+                                          <img src="{{ 'Glow.jpg' | asset_url }}">
+                                        
+                                      
+                                      Glow in the Dark
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  
+                                  
+                                  "
+                                  data-index="4" data-nt-fsc-photo="https://ninja-transfers-cdn.imgix.net/Glitter_DTF_Transfers_729fc116-4412-4ba9-978c-d56f40d5738c.png?auto=format,compress&v=1773163155&w=420"
+                                >
+
+                                  <input type="radio" name="product-film style-{{ section.id }}" id="build-your-own-gang-sheet-option-film style-4-{{ section.id }}" value="Glitter"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-film style-4-{{ section.id }}" class="product-variant__label text-size--small  " title="Glitter">
+                                    
+                                      
+                                        
+                                          <img src="{{ 'Glitter.jpg' | asset_url }}">
+                                        
+                                      
+                                      Glitter
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+
+<div class="product-variant__item product-variant__item--radio
+                                  vividAF
+                                  
+                                  "
+                                  data-index="5" data-nt-fsc-photo="https://ninja-transfers-cdn.imgix.net/vivid_417d1d61-ce31-462d-bf82-09a0d11ad5ef.png?auto=format,compress&v=1764176334&w=420"
+                                >
+
+                                  <input type="radio" name="product-film style-{{ section.id }}" id="build-your-own-gang-sheet-option-film style-5-{{ section.id }}" value="VIVID AF"  class="product-variant__input product-variant-value">
+                                  <label for="build-your-own-gang-sheet-option-film style-5-{{ section.id }}" class="product-variant__label text-size--small  " title="VIVID AF">
+                                    
+                                      
+                                        
+                                          <img class="vividAF-swatch" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23fe01fe'/><stop offset='35%25' stop-color='%23832be2'/><stop offset='70%25' stop-color='%234cb5bf'/><stop offset='100%25' stop-color='%232ecb67'/></linearGradient></defs><circle cx='30' cy='30' r='30' fill='url(%23g)'/></svg>">
+                                        
+                                      
+                                      VIVID AF
+                                    
+
+                                  </label>
+
+                                  
+                                    <span class="nt-vp-compare"></span>
+                                    <span class="nt-vp-price"></span>
+                                  
+                                  <span class="saving-info" style="color: #35a92a; font-weight:600; font-size:12px; padding-top:6px;"></span>
+                                </div>
+                              
+                              
+                              
+                              
+</div></div>
+
+                      <div class="d-inline-flex-2 btngroup8 msg_option2" style="margin-top:-10px; font-size:13px;">
+                        <span class="fctrl">
+                          <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="18px" height="18px" viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+                            <path fill="none" d="M0,0h48v48H0V0z"/>
+                            <path fill="#40ABDF" d="M24,4C12.95,4,4,12.95,4,24s8.95,20,20,20s20-8.95,20-20S35.05,4,24,4z M26,34h-4V22h4V34z M26,18h-4v-4h4 V18z"/>
+                          </svg>
+                        </span>
+                        
+                        
+                          <div><p><strong>For Foil Prints</strong>, we recommend using single-color designs with clean edges, as all foil prints are limited to one color</p></div>
+                          <style>
+                            .msg_option2 svg path + path{
+                              fill:#e89839;
+                            }
+                          </style>
+                        
+                        
+                      </div>
+                      <style>
+                        .vividAF {
+                        }
+                        @media (max-width: 768px) {
+                          .printType__first {
+                            margin-bottom: 8px;
+                          }
+                        }.msg_option1{display:none !important;}
+                        
+
+.msg_option3{display:none !important;}
+                        
+</style>
+                      
+                        <style>
+                          .msg_option2{
+                            display:none;
+                          }
+                        </style>
+                        <script>
+                          var split_val = "Gold Foil,Silver Foil".split(",");
+                          function loadMsg(val){
+                            if(split_val.includes(val)){
+                                $(".msg_option2").css({"display":"inline-flex"});
+                            }else{
+                                $(".msg_option2").hide();
+                            }
+                          }
+                          $(`body`).on("click", `product-variants [option="2"] input`, function(){
+                            loadMsg($(this).val());
+                          });
+                          loadMsg($('product-variants [option="2"] input:checked').val());
+                        </script>
+                      
+</div>
+
+                  <noscript>
+                    <label for="Variants-{{ section.id }}" class="text-size--small" style="display:block;margin-bottom:.75rem">Variants</label>
+                    <select name="id" id="Variants-{{ section.id }}" class="productSelect"
+                      
+                      form="product-form-{{ section.id }}"
+                    ><option data-sq="45253166039123" data-sq-content="null"
+                          selected="selected"
+                          
+                          value="45253166039123"
+                        >
+                          1 Foot / Silver Foil
+                          
+                          - $21.24
+                        </option><option data-sq="45253166006355" data-sq-content="null"
+                          
+                          
+                          value="45253166006355"
+                        >
+                          1 Foot / Gold Foil
+                          
+                          - $21.24
+                        </option><option data-sq="45253165973587" data-sq-content="null"
+                          
+                          
+                          value="45253165973587"
+                        >
+                          1 Foot / Glow in the Dark
+                          
+                          - $21.24
+                        </option><option data-sq="45253165940819" data-sq-content="null"
+                          
+                          
+                          value="45253165940819"
+                        >
+                          1 Foot / Glitter
+                          
+                          - $21.24
+                        </option><option data-sq="45253165908051" data-sq-content="null"
+                          
+                          
+                          value="45253165908051"
+                        >
+                          1 Foot / VIVID AF
+                          
+                          - $16.99
+                        </option><option data-sq="42439211155539" data-sq-content="null"
+                          
+                          
+                          value="42439211155539"
+                        >
+                          2 Feet Add-on / Silver Foil
+                          
+                          - $17.55
+                        </option><option data-sq="42439211122771" data-sq-content="null"
+                          
+                          
+                          value="42439211122771"
+                        >
+                          2 Feet Add-on / Gold Foil
+                          
+                          - $17.55
+                        </option><option data-sq="42154438590547" data-sq-content="null"
+                          
+                          
+                          value="42154438590547"
+                        >
+                          2 Feet Add-on / Glow in the Dark
+                          
+                          - $17.55
+                        </option><option data-sq="41169746034771" data-sq-content="null"
+                          
+                          
+                          value="41169746034771"
+                        >
+                          2 Feet Add-on / Glitter
+                          
+                          - $17.55
+                        </option><option data-sq="40774372163667" data-sq-content="null"
+                          
+                          
+                          value="40774372163667"
+                        >
+                          2 Feet Add-on / VIVID AF
+                          
+                          - $12.99
+                        </option><option data-sq="42439211221075" data-sq-content="null"
+                          
+                          
+                          value="42439211221075"
+                        >
+                          2 Feet / Silver Foil
+                          
+                          - $26.99
+                        </option><option data-sq="42439211188307" data-sq-content="null"
+                          
+                          
+                          value="42439211188307"
+                        >
+                          2 Feet / Gold Foil
+                          
+                          - $26.99
+                        </option><option data-sq="42154438819923" data-sq-content="null"
+                          
+                          
+                          value="42154438819923"
+                        >
+                          2 Feet / Glow in the Dark
+                          
+                          - $26.99
+                        </option><option data-sq="41528719179859" data-sq-content="null"
+                          
+                          
+                          value="41528719179859"
+                        >
+                          2 Feet / Glitter
+                          
+                          - $26.99
+                        </option><option data-sq="41528719147091" data-sq-content="null"
+                          
+                          
+                          value="41528719147091"
+                        >
+                          2 Feet / VIVID AF
+                          
+                          - $19.99
+                        </option><option data-sq="42439211352147" data-sq-content="null"
+                          
+                          
+                          value="42439211352147"
+                        >
+                          5 Feet Add-on / Silver Foil
+                          
+                          - $43.87
+                        </option><option data-sq="42439211319379" data-sq-content="null"
+                          
+                          
+                          value="42439211319379"
+                        >
+                          5 Feet Add-on / Gold Foil
+                          
+                          - $43.87
+                        </option><option data-sq="42154438852691" data-sq-content="null"
+                          
+                          
+                          value="42154438852691"
+                        >
+                          5 Feet Add-on / Glow in the Dark
+                          
+                          - $43.87
+                        </option><option data-sq="41528719245395" data-sq-content="null"
+                          
+                          
+                          value="41528719245395"
+                        >
+                          5 Feet Add-on / Glitter
+                          
+                          - $43.87
+                        </option><option data-sq="41528719212627" data-sq-content="null"
+                          
+                          
+                          value="41528719212627"
+                        >
+                          5 Feet Add-on / VIVID AF
+                          
+                          - $32.47
+                        </option><option data-sq="42439211286611" data-sq-content="null"
+                          
+                          
+                          value="42439211286611"
+                        >
+                          5 Feet / Silver Foil
+                          
+                          - $67.49
+                        </option><option data-sq="42439211253843" data-sq-content="null"
+                          
+                          
+                          value="42439211253843"
+                        >
+                          5 Feet / Gold Foil
+                          
+                          - $67.49
+                        </option><option data-sq="42154438623315" data-sq-content="null"
+                          
+                          
+                          value="42154438623315"
+                        >
+                          5 Feet / Glow in the Dark
+                          
+                          - $67.49
+                        </option><option data-sq="41169746067539" data-sq-content="null"
+                          
+                          
+                          value="41169746067539"
+                        >
+                          5 Feet / Glitter
+                          
+                          - $67.49
+                        </option><option data-sq="40774372196435" data-sq-content="null"
+                          
+                          
+                          value="40774372196435"
+                        >
+                          5 Feet / VIVID AF
+                          
+                          - $49.99
+                        </option><option data-sq="42439211417683" data-sq-content="null"
+                          
+                          
+                          value="42439211417683"
+                        >
+                          7 Feet / Silver Foil
+                          
+                          - $94.49
+                        </option><option data-sq="42439211384915" data-sq-content="null"
+                          
+                          
+                          value="42439211384915"
+                        >
+                          7 Feet / Gold Foil
+                          
+                          - $94.49
+                        </option><option data-sq="42154438656083" data-sq-content="null"
+                          
+                          
+                          value="42154438656083"
+                        >
+                          7 Feet / Glow in the Dark
+                          
+                          - $94.49
+                        </option><option data-sq="41169746100307" data-sq-content="null"
+                          
+                          
+                          value="41169746100307"
+                        >
+                          7 Feet / Glitter
+                          
+                          - $94.49
+                        </option><option data-sq="40774372229203" data-sq-content="null"
+                          
+                          
+                          value="40774372229203"
+                        >
+                          7 Feet / VIVID AF
+                          
+                          - $69.99
+                        </option><option data-sq="42439211483219" data-sq-content="null"
+                          
+                          
+                          value="42439211483219"
+                        >
+                          7 Feet Add-on / Silver Foil
+                          
+                          - $61.42
+                        </option><option data-sq="42439211450451" data-sq-content="null"
+                          
+                          
+                          value="42439211450451"
+                        >
+                          7 Feet Add-on / Gold Foil
+                          
+                          - $61.42
+                        </option><option data-sq="42154438885459" data-sq-content="null"
+                          
+                          
+                          value="42154438885459"
+                        >
+                          7 Feet Add-on / Glow in the Dark
+                          
+                          - $61.42
+                        </option><option data-sq="41528719310931" data-sq-content="null"
+                          
+                          
+                          value="41528719310931"
+                        >
+                          7 Feet Add-on / Glitter
+                          
+                          - $61.42
+                        </option><option data-sq="41528719278163" data-sq-content="null"
+                          
+                          
+                          value="41528719278163"
+                        >
+                          7 Feet Add-on / VIVID AF
+                          
+                          - $45.46
+                        </option><option data-sq="42439211548755" data-sq-content="null"
+                          
+                          
+                          value="42439211548755"
+                        >
+                          10 Feet / Silver Foil
+                          
+                          - $121.49
+                        </option><option data-sq="42439211515987" data-sq-content="null"
+                          
+                          
+                          value="42439211515987"
+                        >
+                          10 Feet / Gold Foil
+                          
+                          - $121.49
+                        </option><option data-sq="42154438688851" data-sq-content="null"
+                          
+                          
+                          value="42154438688851"
+                        >
+                          10 Feet / Glow in the Dark
+                          
+                          - $121.49
+                        </option><option data-sq="41169746133075" data-sq-content="null"
+                          
+                          
+                          value="41169746133075"
+                        >
+                          10 Feet / Glitter
+                          
+                          - $121.49
+                        </option><option data-sq="40774372261971" data-sq-content="null"
+                          
+                          
+                          value="40774372261971"
+                        >
+                          10 Feet / VIVID AF
+                          
+                          - $89.99
+                        </option><option data-sq="42439211614291" data-sq-content="null"
+                          
+                          
+                          value="42439211614291"
+                        >
+                          10 Feet Add-on / Silver Foil
+                          
+                          - $87.74
+                        </option><option data-sq="42439211581523" data-sq-content="null"
+                          
+                          
+                          value="42439211581523"
+                        >
+                          10 Feet Add-on / Gold Foil
+                          
+                          - $87.74
+                        </option><option data-sq="42154438918227" data-sq-content="null"
+                          
+                          
+                          value="42154438918227"
+                        >
+                          10 Feet Add-on / Glow in the Dark
+                          
+                          - $87.74
+                        </option><option data-sq="41528719376467" data-sq-content="null"
+                          
+                          
+                          value="41528719376467"
+                        >
+                          10 Feet Add-on / Glitter
+                          
+                          - $87.74
+                        </option><option data-sq="41528719343699" data-sq-content="null"
+                          
+                          
+                          value="41528719343699"
+                        >
+                          10 Feet Add-on / VIVID AF
+                          
+                          - $64.94
+                        </option><option data-sq="42439211745363" data-sq-content="null"
+                          
+                          
+                          value="42439211745363"
+                        >
+                          15 Feet / Silver Foil
+                          
+                          - $148.49
+                        </option><option data-sq="42439211712595" data-sq-content="null"
+                          
+                          
+                          value="42439211712595"
+                        >
+                          15 Feet / Gold Foil
+                          
+                          - $148.49
+                        </option><option data-sq="42154438721619" data-sq-content="null"
+                          
+                          
+                          value="42154438721619"
+                        >
+                          15 Feet / Glow in the Dark
+                          
+                          - $148.49
+                        </option><option data-sq="41391065923667" data-sq-content="null"
+                          
+                          
+                          value="41391065923667"
+                        >
+                          15 Feet / Glitter
+                          
+                          - $148.49
+                        </option><option data-sq="41391065890899" data-sq-content=""0.02""
+                          
+                          
+                          value="41391065890899"
+                        >
+                          15 Feet / VIVID AF
+                          
+                          - $109.99
+                        </option><option data-sq="42439211679827" data-sq-content="null"
+                          
+                          
+                          value="42439211679827"
+                        >
+                          15 Feet Add-on / Silver Foil
+                          
+                          - $131.61
+                        </option><option data-sq="42439211647059" data-sq-content="null"
+                          
+                          
+                          value="42439211647059"
+                        >
+                          15 Feet Add-on / Gold Foil
+                          
+                          - $131.61
+                        </option><option data-sq="42154438950995" data-sq-content="null"
+                          
+                          
+                          value="42154438950995"
+                        >
+                          15 Feet Add-on / Glow in the Dark
+                          
+                          - $131.61
+                        </option><option data-sq="41528719442003" data-sq-content="null"
+                          
+                          
+                          value="41528719442003"
+                        >
+                          15 Feet Add-on / Glitter
+                          
+                          - $131.61
+                        </option><option data-sq="41528719409235" data-sq-content="null"
+                          
+                          
+                          value="41528719409235"
+                        >
+                          15 Feet Add-on / VIVID AF
+                          
+                          - $97.42
+                        </option><option data-sq="42439211876435" data-sq-content="null"
+                          
+                          
+                          value="42439211876435"
+                        >
+                          20 Feet / Silver Foil
+                          
+                          - $175.49
+                        </option><option data-sq="42439211843667" data-sq-content="null"
+                          
+                          
+                          value="42439211843667"
+                        >
+                          20 Feet / Gold Foil
+                          
+                          - $175.49
+                        </option><option data-sq="42154438754387" data-sq-content="null"
+                          
+                          
+                          value="42154438754387"
+                        >
+                          20 Feet / Glow in the Dark
+                          
+                          - $175.49
+                        </option><option data-sq="41169746165843" data-sq-content="null"
+                          
+                          
+                          value="41169746165843"
+                        >
+                          20 Feet / Glitter
+                          
+                          - $175.49
+                        </option><option data-sq="40789399601235" data-sq-content=""0.02""
+                          
+                          
+                          value="40789399601235"
+                        >
+                          20 Feet / VIVID AF
+                          
+                          - $129.99
+                        </option><option data-sq="42439211810899" data-sq-content="null"
+                          
+                          
+                          value="42439211810899"
+                        >
+                          20 Feet Add-on / Silver Foil
+                          
+                          - $175.49
+                        </option><option data-sq="42439211778131" data-sq-content="null"
+                          
+                          
+                          value="42439211778131"
+                        >
+                          20 Feet Add-on / Gold Foil
+                          
+                          - $175.49
+                        </option><option data-sq="42254171734099" data-sq-content="null"
+                          
+                          
+                          value="42254171734099"
+                        >
+                          20 Feet Add-on / Glow in the Dark
+                          
+                          - $175.49
+                        </option><option data-sq="42254171701331" data-sq-content="null"
+                          
+                          
+                          value="42254171701331"
+                        >
+                          20 Feet Add-on / Glitter
+                          
+                          - $175.49
+                        </option><option data-sq="42254171668563" data-sq-content=""0.02""
+                          
+                          
+                          value="42254171668563"
+                        >
+                          20 Feet Add-on / VIVID AF
+                          
+                          - $129.99
+                        </option><option data-sq="42439211941971" data-sq-content="null"
+                          
+                          
+                          value="42439211941971"
+                        >
+                          30 Feet / Silver Foil
+                          
+                          - $242.99
+                        </option><option data-sq="42439211909203" data-sq-content="null"
+                          
+                          
+                          value="42439211909203"
+                        >
+                          30 Feet / Gold Foil
+                          
+                          - $242.99
+                        </option><option data-sq="42154438787155" data-sq-content="null"
+                          
+                          
+                          value="42154438787155"
+                        >
+                          30 Feet / Glow in the Dark
+                          
+                          - $242.99
+                        </option><option data-sq="42109543022675" data-sq-content="null"
+                          
+                          
+                          value="42109543022675"
+                        >
+                          30 Feet / Glitter
+                          
+                          - $242.99
+                        </option><option data-sq="42109542989907" data-sq-content=""0.02""
+                          
+                          
+                          value="42109542989907"
+                        >
+                          30 Feet / VIVID AF
+                          
+                          - $179.99
+                        </option><option data-sq="44612475715667" data-sq-content="null"
+                          
+                          
+                          value="44612475715667"
+                        >
+                          40 Feet / Silver Foil
+                          
+                          - $263.74
+                        </option><option data-sq="44612475682899" data-sq-content="null"
+                          
+                          
+                          value="44612475682899"
+                        >
+                          40 Feet / Gold Foil
+                          
+                          - $263.74
+                        </option><option data-sq="44612475650131" data-sq-content="null"
+                          
+                          
+                          value="44612475650131"
+                        >
+                          40 Feet / Glow in the Dark
+                          
+                          - $263.74
+                        </option><option data-sq="44612475617363" data-sq-content="null"
+                          
+                          
+                          value="44612475617363"
+                        >
+                          40 Feet / Glitter
+                          
+                          - $263.74
+                        </option><option data-sq="44612475584595" data-sq-content=""0.02""
+                          
+                          
+                          value="44612475584595"
+                        >
+                          40 Feet / VIVID AF
+                          
+                          - $210.99
+                        </option><option data-sq="44612475879507" data-sq-content="null"
+                          
+                          disabled
+                          value="44612475879507"
+                        >
+                          50 Feet / Silver Foil
+                           - Sold out
+                          - $324.99
+                        </option><option data-sq="44612475846739" data-sq-content="null"
+                          
+                          disabled
+                          value="44612475846739"
+                        >
+                          50 Feet / Gold Foil
+                           - Sold out
+                          - $324.99
+                        </option><option data-sq="44612475813971" data-sq-content="null"
+                          
+                          disabled
+                          value="44612475813971"
+                        >
+                          50 Feet / Glow in the Dark
+                           - Sold out
+                          - $324.99
+                        </option><option data-sq="44612475781203" data-sq-content="null"
+                          
+                          disabled
+                          value="44612475781203"
+                        >
+                          50 Feet / Glitter
+                           - Sold out
+                          - $324.99
+                        </option><option data-sq="44612475748435" data-sq-content=""0.02""
+                          
+                          disabled
+                          value="44612475748435"
+                        >
+                          50 Feet / VIVID AF
+                           - Sold out
+                          - $259.99
+                        </option></select>
+                  </noscript>
+
+
+{%- render 'sp-main-18801e-p1', section: section, product: product -%}
+{% schema %}
+{
+  "name": "SP main 18801e",
+  "tag": "div",
+  "class": "mount-css-slider mount-toggles mount-product-page mount-show-more",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP main 18801e"
+    }
+  ]
+}
+{% endschema %}

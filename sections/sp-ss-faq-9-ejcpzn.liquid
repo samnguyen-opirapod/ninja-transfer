@@ -1,0 +1,667 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957060501587__ss_faq_9_ejcpzN)
+{%- endcomment -%}
+<style data-shopify>@font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+
+  .section-{{ section.id }} {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+    border-radius: 8px;
+    border: 0px solid #000000;
+    overflow: hidden;
+  }
+
+  .section-{{ section.id }}-settings {
+    margin: 0 auto;
+    padding-top: 45px;
+    padding-bottom: 45px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .faq-body-{{ section.id }} {
+    display: grid;
+    gap: 20px;
+  }
+
+  .faq-item-{{ section.id }} {
+    padding: 20px 20px;
+    border-radius: 10px;
+    border: 0px solid #000000;
+    background-color: #ffffff;
+    position: relative;
+  }
+
+  .faq-item-{{ section.id }}:not(:first-child) {
+    margin-top: 14px;
+  }
+
+  .faq-toggle-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 12px;
+  }
+
+  .faq-arrow-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    height: 24px;
+    transition: all 0.3s ease 0s;
+    transform: rotate(var(--rotate));
+    border-radius: 50%;
+    border: 0px solid #6c584c;
+  }
+
+  .faq-arrow-{{ section.id }} svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .faq-arrow-{{ section.id }} svg path {
+    fill: #757575;
+  }
+
+  .faq-question-{{ section.id }} {
+    margin: 0px;
+    font-size: 14px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+    font-weight: 700;
+  }
+
+  .faq-answer-{{ section.id }} {
+    transition: all 0.2s ease-in-out;
+    overflow: hidden;
+  }
+
+  .faq-answer-{{ section.id }} * {
+    margin: 0px;
+    font-size: 12px;
+    color: #000000;
+    line-height: 170%;
+    text-transform: unset;
+  }
+
+  .faq-answer-{{ section.id }} p {
+    min-height: 10px;
+  }
+
+  .faq-answer-{{ section.id }} p:not(:first-child ) {
+    margin-top: 10px;
+  }
+
+  .faq-height-cal-{{ section.id }} {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% - 40px);
+    padding-top: 16px;
+  }
+
+  .faq-height-cal-{{ section.id }} * {
+    margin: 0px;
+    font-size: 12px;
+    color: #000000;
+    line-height: 170%;
+    text-transform: unset;
+  }
+
+  .faq-height-cal-{{ section.id }} p {
+    min-height: 10px;
+  }
+
+  .faq-height-cal-{{ section.id }} p:not(:first-child ) {
+    margin-top: 10px;
+  }
+  .faq-answer-{{ section.id }} {
+    margin-top: 10px;
+  }
+  @media(min-width: 1024px) {
+
+    .section-{{ section.id }} {
+      margin-top: 16px;
+      margin-bottom: 16px;
+      margin-left: 11rem;
+      margin-right: 11rem;
+    }
+
+    .section-{{ section.id }}-settings {
+      padding: 0 5rem;
+      padding-top: 60px;
+      padding-bottom: 60px;
+      padding-left: 6rem;
+      padding-right: 6rem;
+    }
+
+    .faq-body-{{ section.id }} {
+      gap: 20px;
+    }
+
+    .faq-item-{{ section.id }} {
+      padding: 20px 20px;
+    }
+    
+    .faq-item-{{ section.id }}:not(:first-child) {
+      margin-top: 18px;
+    }
+
+    .faq-question-{{ section.id }} {
+      font-size: 18px;
+    }
+
+    .faq-answer-{{ section.id }} * {
+      font-size: 16px;
+    }
+
+    .faq-arrow-{{ section.id }} {
+      flex: 0 0 24px;
+      height: 24px;
+    }
+  
+    .faq-arrow-{{ section.id }} svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .faq-height-cal-{{ section.id }} {
+      width: calc(100% - 40px);
+    }
+
+    .faq-height-cal-{{ section.id }} * {
+      font-size: 16px;
+    }
+  }</style>
+
+
+
+
+
+
+  <style>
+    .faq-items-{{ section.id }} {
+      order: 2;
+    }
+
+    .faq-content-{{ section.id }} {
+      order: 1;
+    }
+  </style>
+
+
+
+  <style>
+    @media(min-width: 1024px) {
+
+      .faq-items-{{ section.id }} {
+        order: 2;
+      }
+  
+      .faq-content-{{ section.id }} {
+        order: 1;
+      }
+    }
+  </style>
+
+
+
+  <style>
+    .faq-item-{{ section.id }} {
+      box-shadow: rgba(18, 18, 23, 0.08) 0px 6px 4px -1px;
+    }
+  </style>
+
+
+
+  
+    <style>
+      @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+      
+      .faq-heading-heading_pCy63f {
+        text-align: center;
+        margin-top: 0px;
+      }
+
+      .faq-heading-heading_pCy63f * {
+        margin: 0;
+        font-size: 30px;
+        color: #000000;
+        line-height: 130%;
+        text-transform: unset;
+      }
+
+      @media(min-width: 1024px) {
+        
+        .faq-heading-heading_pCy63f {
+          text-align: center;
+          margin-top: 0px;
+        }
+  
+        .faq-heading-heading_pCy63f * {
+          font-size: 30px;
+        }
+      }
+    </style>
+
+    
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+  
+
+  <style>
+    .faq-answer-{{ section.id }} .faqAnswerLink {
+      margin-top: 6px;
+    }
+    .faq-answer-{{ section.id }} .faqAnswerLink a {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000000;
+    }
+  </style>
+
+
+<div class="section-{{ section.id }} faq-{{ section.id }}" style="background-color:#fafafa; background-image: ;">
+    <div class="section-{{ section.id }}-settings">
+      <div class="faq-body-{{ section.id }}">
+        <div class="faq-content-{{ section.id }}">
+          
+            
+              <div class="faq-heading-heading_pCy63f">
+                <h2>Frequently Asked Questions</h2>
+              </div>
+            
+            
+
+            
+          
+            
+            
+
+            
+          
+            
+            
+
+            
+          
+            
+            
+
+            
+          
+            
+            
+
+            
+          
+            
+            
+
+            
+          
+            
+            
+
+            
+          
+        </div>
+        <div class="faq-items-{{ section.id }}">
+          
+            
+          
+            
+              <div class="faq-item-{{ section.id }}">
+                <div class="faq-toggle-{{ section.id }}">
+                  <p class="faq-question-{{ section.id }}">What is the minimum order quantity?</p>
+                  <div class="faq-arrow-{{ section.id }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 143.000000 83.000000" preserveAspectRatio="xMidYMid meet">
+                      <g transform="translate(0.000000,83.000000) scale(0.100000,-0.100000)" fill="" stroke="none">
+                      <path d="M57 772 l-57 -57 360 -360 360 -360 357 357 358 358 -63 62 -62 63 -298 -298 -297 -297 -295 295 c-162 162 -297 295 -300 295 -3 0 -31 -26 -63 -58z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="faq-answer-{{ section.id }}" style="display: none; height: 0px; padding-top: 0px; padding-bottom: 0px;">
+                  <p>Minimum order quantity varies depending on type. For standard custom stickers, the MOQ is 100 pieces. For bumper and truck stickers, their minimum order quantities are 50 and 2 respectively. Magnets carry an MOQ of 20 pieces.</p>
+                  
+                </div>
+                <div class="faq-height-cal-{{ section.id }}">
+                  <p>Minimum order quantity varies depending on type. For standard custom stickers, the MOQ is 100 pieces. For bumper and truck stickers, their minimum order quantities are 50 and 2 respectively. Magnets carry an MOQ of 20 pieces.</p>
+                  
+                </div>
+              </div>
+            
+          
+            
+              <div class="faq-item-{{ section.id }}">
+                <div class="faq-toggle-{{ section.id }}">
+                  <p class="faq-question-{{ section.id }}">Can I see a proof before final printing?</p>
+                  <div class="faq-arrow-{{ section.id }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 143.000000 83.000000" preserveAspectRatio="xMidYMid meet">
+                      <g transform="translate(0.000000,83.000000) scale(0.100000,-0.100000)" fill="" stroke="none">
+                      <path d="M57 772 l-57 -57 360 -360 360 -360 357 357 358 358 -63 62 -62 63 -298 -298 -297 -297 -295 295 c-162 162 -297 295 -300 295 -3 0 -31 -26 -63 -58z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="faq-answer-{{ section.id }}" style="display: none; height: 0px; padding-top: 0px; padding-bottom: 0px;">
+                  <p>We do not currently offer proofs for custom stickers or magnets. We do, however, offer it for our <a href="https://ninjapatches.com/" title="Shop Patch Types">custom patches</a>.</p>
+                  
+                </div>
+                <div class="faq-height-cal-{{ section.id }}">
+                  <p>We do not currently offer proofs for custom stickers or magnets. We do, however, offer it for our <a href="https://ninjapatches.com/" title="Shop Patch Types">custom patches</a>.</p>
+                  
+                </div>
+              </div>
+            
+          
+            
+              <div class="faq-item-{{ section.id }}">
+                <div class="faq-toggle-{{ section.id }}">
+                  <p class="faq-question-{{ section.id }}">What file formats do you accept for custom designs?</p>
+                  <div class="faq-arrow-{{ section.id }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 143.000000 83.000000" preserveAspectRatio="xMidYMid meet">
+                      <g transform="translate(0.000000,83.000000) scale(0.100000,-0.100000)" fill="" stroke="none">
+                      <path d="M57 772 l-57 -57 360 -360 360 -360 357 357 358 358 -63 62 -62 63 -298 -298 -297 -297 -295 295 c-162 162 -297 295 -300 295 -3 0 -31 -26 -63 -58z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="faq-answer-{{ section.id }}" style="display: none; height: 0px; padding-top: 0px; padding-bottom: 0px;">
+                  <p>We accept various file formats, including PNG, JPEG, AI, and PDF.</p>
+                  
+                </div>
+                <div class="faq-height-cal-{{ section.id }}">
+                  <p>We accept various file formats, including PNG, JPEG, AI, and PDF.</p>
+                  
+                </div>
+              </div>
+            
+          
+            
+              <div class="faq-item-{{ section.id }}">
+                <div class="faq-toggle-{{ section.id }}">
+                  <p class="faq-question-{{ section.id }}">How is pricing determined for stickers and magnets?</p>
+                  <div class="faq-arrow-{{ section.id }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 143.000000 83.000000" preserveAspectRatio="xMidYMid meet">
+                      <g transform="translate(0.000000,83.000000) scale(0.100000,-0.100000)" fill="" stroke="none">
+                      <path d="M57 772 l-57 -57 360 -360 360 -360 357 357 358 358 -63 62 -62 63 -298 -298 -297 -297 -295 295 c-162 162 -297 295 -300 295 -3 0 -31 -26 -63 -58z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="faq-answer-{{ section.id }}" style="display: none; height: 0px; padding-top: 0px; padding-bottom: 0px;">
+                  <p>Pricing for stickers and magnets are determined by size and quantity. We offer bulk discounts for each sticker type we offer. The more you buy, the more you save!</p>
+                  
+                </div>
+                <div class="faq-height-cal-{{ section.id }}">
+                  <p>Pricing for stickers and magnets are determined by size and quantity. We offer bulk discounts for each sticker type we offer. The more you buy, the more you save!</p>
+                  
+                </div>
+              </div>
+            
+          
+            
+              <div class="faq-item-{{ section.id }}">
+                <div class="faq-toggle-{{ section.id }}">
+                  <p class="faq-question-{{ section.id }}">What materials are used for your custom magnets?</p>
+                  <div class="faq-arrow-{{ section.id }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 143.000000 83.000000" preserveAspectRatio="xMidYMid meet">
+                      <g transform="translate(0.000000,83.000000) scale(0.100000,-0.100000)" fill="" stroke="none">
+                      <path d="M57 772 l-57 -57 360 -360 360 -360 357 357 358 358 -63 62 -62 63 -298 -298 -297 -297 -295 295 c-162 162 -297 295 -300 295 -3 0 -31 -26 -63 -58z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="faq-answer-{{ section.id }}" style="display: none; height: 0px; padding-top: 0px; padding-bottom: 0px;">
+                  <p>Our custom magnets are crafted from premium, weatherproof vinyl, ensuring vibrant, high-resolution designs that are durable for over two years, even in outdoor conditions.</p>
+                  
+                </div>
+                <div class="faq-height-cal-{{ section.id }}">
+                  <p>Our custom magnets are crafted from premium, weatherproof vinyl, ensuring vibrant, high-resolution designs that are durable for over two years, even in outdoor conditions.</p>
+                  
+                </div>
+              </div>
+            
+          
+            
+              <div class="faq-item-{{ section.id }}">
+                <div class="faq-toggle-{{ section.id }}">
+                  <p class="faq-question-{{ section.id }}">How long does production and shipping take?</p>
+                  <div class="faq-arrow-{{ section.id }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 143.000000 83.000000" preserveAspectRatio="xMidYMid meet">
+                      <g transform="translate(0.000000,83.000000) scale(0.100000,-0.100000)" fill="" stroke="none">
+                      <path d="M57 772 l-57 -57 360 -360 360 -360 357 357 358 358 -63 62 -62 63 -298 -298 -297 -297 -295 295 c-162 162 -297 295 -300 295 -3 0 -31 -26 -63 -58z"></path>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="faq-answer-{{ section.id }}" style="display: none; height: 0px; padding-top: 0px; padding-bottom: 0px;">
+                  <p>All magnets orders are processed and shipped within 7-8 business days. For all sticker types, it takes 2-3 business days.</p>
+                  
+                </div>
+                <div class="faq-height-cal-{{ section.id }}">
+                  <p>All magnets orders are processed and shipped within 7-8 business days. For all sticker types, it takes 2-3 business days.</p>
+                  
+                </div>
+              </div>
+            
+          
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  function initFAQ9() {
+    const answerPaddingTop = 16;
+    const answerPaddingBottom = 0;
+
+    const faqs = document.querySelectorAll(
+      '.faq-item-{{ section.id }}'
+    );
+    const buttons = document.querySelectorAll(
+      '.faq-toggle-{{ section.id }}'
+    );
+    const answers = document.querySelectorAll(
+      '.faq-answer-{{ section.id }}'
+    );
+    const answersHeightCalElements = document.querySelectorAll(
+      '.faq-height-cal-{{ section.id }}'
+    );
+    const icons = document.querySelectorAll(
+      '.faq-arrow-{{ section.id }}'
+    );
+
+    let activeIndex = -1;
+
+    function openAnswer(index) {
+      console.log( answersHeightCalElements[index]);
+      const height = answersHeightCalElements[index].offsetHeight;
+
+      answers[index].style.display = 'block';
+      setTimeout(() => {
+        answers[index].style.paddingTop = `${answerPaddingTop}px`;
+        answers[index].style.paddingBottom = `${answerPaddingBottom}px`;
+        answers[index].style.height = `${height }px`;
+        icons[index].style.setProperty('--rotate', '180deg');
+      });
+    }
+    function closeAnswer(index) {
+      answers[index].style.paddingTop = 0;
+      answers[index].style.paddingBottom = 0;
+      answers[index].style.height = 0;
+      icons[index].style.setProperty('--rotate', '0deg');
+
+      setTimeout(() => {
+        answers[index].style.display = 'none';
+      }, 300);
+    }
+    function toggleAnswer(index) {
+      if (answers[index].style.display === 'none') {
+        openAnswer(index);
+        activeIndex = index;
+      } else {
+        closeAnswer(index);
+        activeIndex = -1;
+      }
+    }
+    function closeAllAnswerBut(index) {
+      answers.forEach((answer, i) => {
+        if (i !== index) {
+          closeAnswer(i);
+        }
+      });
+    }
+
+    // When clicked, toggle the answer, animate the answer's height:
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        toggleAnswer(index);
+        // closeAllAnswerBut(index);
+      });
+    });
+
+    // When the window is resized, debounce the answer's height:
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (activeIndex !== -1) {
+          const height = answersHeightCalElements[activeIndex].offsetHeight;
+          answers[activeIndex].style.height = `${height}px`;
+        }
+      }, 250);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initFAQ9);
+  if (Shopify.designMode) {
+    document.addEventListener('shopify:section:unload', initFAQ9);
+    document.addEventListener('shopify:section:load', initFAQ9);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "SP ss faq 9",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP ss faq 9"
+    }
+  ]
+}
+{% endschema %}

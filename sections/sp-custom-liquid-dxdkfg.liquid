@@ -1,0 +1,36 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957066072147__custom_liquid_Dxdkfg)
+{%- endcomment -%}
+<div class="container  container--vertical-space   container--large ">
+  <div style="text-align: center; margin-top: 4px;">
+  <button type="button" data-ntt-second-upload style="background-color: #10A9EA; color: white; padding: 20px 40px; border: none; border-radius: 12px; cursor: pointer;font-size: 18px; font-weight: 500;">
+    Choose file...
+  </button>
+</div>
+<script>
+(function () {
+  /* Justin 2026-12-14: opens the tool's file picker (sections/nt-tool-v2.liquid) and scrolls back up to it */
+  var b = document.currentScript && document.currentScript.previousElementSibling.querySelector('[data-ntt-second-upload]');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var root = document.querySelector('[data-ntt]'), input = root && root.querySelector('[data-ntt-file]');
+    if (!input) return;
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    input.click();
+  });
+})();
+</script>
+</div>
+
+{% schema %}
+{
+  "name": "SP custom liquid dxdkfg",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP custom liquid dxdkfg"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "sp-0855e586-3c66-4b76-bfd8-39e50cf3": {
+      "type": "sp-0855e586-3c66-4b76-bfd8-39e50cf3",
+      "settings": {}
+    },
+    "sp-748b43e3-59c5-4ecd-be78-7ab6db62": {
+      "type": "sp-748b43e3-59c5-4ecd-be78-7ab6db62",
+      "settings": {}
+    },
+    "sp-c96c5eb1-a349-4454-9905-ba54b706": {
+      "type": "sp-c96c5eb1-a349-4454-9905-ba54b706",
+      "settings": {}
+    },
+    "sp-6121276f-1291-4e95-a0dd-c2c44913": {
+      "type": "sp-6121276f-1291-4e95-a0dd-c2c44913",
+      "settings": {}
+    },
+    "sp-bee277e8-e550-4a84-8c7c-d01760d8": {
+      "type": "sp-bee277e8-e550-4a84-8c7c-d01760d8",
+      "settings": {}
+    },
+    "sp-1691778678369a9d5c": {
+      "type": "sp-1691778678369a9d5c",
+      "settings": {}
+    },
+    "sp-159c2a0e-ac64-47f6-b11f-22bd8a07": {
+      "type": "sp-159c2a0e-ac64-47f6-b11f-22bd8a07",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-0855e586-3c66-4b76-bfd8-39e50cf3",
+    "sp-748b43e3-59c5-4ecd-be78-7ab6db62",
+    "sp-c96c5eb1-a349-4454-9905-ba54b706",
+    "sp-6121276f-1291-4e95-a0dd-c2c44913",
+    "sp-bee277e8-e550-4a84-8c7c-d01760d8",
+    "sp-1691778678369a9d5c",
+    "sp-159c2a0e-ac64-47f6-b11f-22bd8a07"
+  ]
+}

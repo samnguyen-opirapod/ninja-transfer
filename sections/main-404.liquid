@@ -1,0 +1,23 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- if ba_route != 'none' -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- else -%}
+<main id="main" class="main-content ninja-simple">
+  <h1>Page not found</h1>
+  <p>The page you were looking for does not exist.</p>
+  <p><a class="ninja-button" href="{{ routes.root_url }}">Back to home</a></p>
+</main>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [],
+  "presets": [
+    {
+      "name": "404"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,865 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957066072147__nt_tool_v2)
+{%- endcomment -%}
+<link href="{{ 'nt-tool-v2.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<div class="ntt ntt--split" data-ntt data-tool="bg" data-editor="false" data-proc="Removing background…"><div class="ntt-row">
+    <div class="ntt-work">
+      <div class="ntt-head">
+        <div class="ntt-head__l">
+          <div class="ntt-head__row">
+            <span class="ntt-name" data-ntt-name>Upload</span>
+            <span class="ntt-badge" data-ntt-done-only hidden>Background removed</span>
+          </div><div class="ntt-seg" data-ntt-done-only hidden role="group" aria-label="View">
+              <button type="button" data-view="compare" aria-pressed="true">Compare</button><button type="button" data-view="side" aria-pressed="false">Side by side</button>
+            </div></div><div class="ntt-head__r" data-ntt-done-only hidden><div class="ntt-bgp">
+            <span class="ntt-bgp__t">Background Preview</span>
+            <div class="ntt-bgp__row" role="group" aria-label="Background Preview">
+              <button type="button" class="ntt-bgp__sw ntt-bgp__sw--checker" data-bg="none" aria-pressed="true" title="Checkerboard" aria-label="Checkerboard"></button>
+              <button type="button" class="ntt-bgp__sw" data-bg="#000000" aria-pressed="false" style="background:#000" title="Black" aria-label="Black"></button>
+              <button type="button" class="ntt-bgp__sw" data-bg="#ffffff" aria-pressed="false" style="background:#fff" title="White" aria-label="White"></button>
+              <button type="button" class="ntt-bgp__sw" data-bg="#5cff5c" aria-pressed="false" style="background:#5cff5c" title="Green" aria-label="Green"></button>
+              <label class="ntt-bgp__sw ntt-bgp__sw--wheel" title="Custom color" aria-pressed="false" data-bg-custom><input type="color" value="#f5f5f5" aria-label="Custom background color"></label>
+            </div>
+          </div>
+        </div></div>
+
+      <div class="ntt-stage"><div class="ntt-empty ntt-split w3_bg" data-ntt-empty>
+          <div class="ntt-split__l">
+            <h1>Ninja Background Remover</h1>
+            <p class="ntt-split__sub">Instantly erase backgrounds from images with our AI-powered ninja precision background remover tool.</p>
+            <ul class="ntt-checks"><li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#22C55E"/><path d="M7.5 13.4l3.6 3.5 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free</li><li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#22C55E"/><path d="M7.5 13.4l3.6 3.5 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-powered</li><li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#22C55E"/><path d="M7.5 13.4l3.6 3.5 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Works in seconds</li></ul>
+            <div class="ntt-split__act">
+              <div class="ntt-split__btnwrap">
+                <button type="button" class="ntt-btn ntt-btn--primary ntt-split__btn" data-ntt-pick><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Upload image</button>
+                <span class="ntt-split__drop">or drop any file type anywhere</span>
+              </div></div>
+            <p class="ntt-err" data-ntt-err hidden></p>
+          </div>
+          <div class="ntt-split__r">
+            <div class="ntt-cmp" data-ntt-demo style="--split:50%" role="img" aria-label="Before and after: Background Remover"><img src="https://ninjatransfers.com/cdn/shop/t/1064/assets/nt-tool-demo-before.webp?auto=format,compress&v=29103605180386149861797276502" alt="" width="800" height="400" loading="eager"><img class="ntt-top ntt-yellow" src="https://ninjatransfers.com/cdn/shop/t/1064/assets/nt-tool-demo-before.webp?auto=format,compress&v=29103605180386149861797276502" alt="" width="800" height="400" loading="eager"><span class="ntt-split__clip ntt-split__clip--b"><span class="ntt-split__lab ntt-split__lab--b">Before</span></span><span class="ntt-split__clip ntt-split__clip--a"><span class="ntt-split__lab ntt-split__lab--a">After</span></span>
+              <span class="ntt-line"></span>
+              <span class="ntt-knob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg></span>
+            </div>
+          </div>
+          <input type="file" data-ntt-file hidden accept="image/*,.png,.jpg,.jpeg,.jfif,.webp,.heic,.heif,.avif,.gif,.bmp,.svg,.pdf,.ai,.eps,.psd,.tif,.tiff,.tga">
+        </div><div class="ntt-proc" data-ntt-proc hidden>
+          <div class="ntt-proc__img"><img data-ntt-proc-img alt=""><span class="ntt-proc__scan"></span></div>
+          <div class="ntt-progress"><span data-ntt-bar></span></div>
+          <span class="ntt-proc__label">Removing background…</span>
+          <button type="button" class="ntt-btn ntt-btn--secondary ntt-btn--sm ntt-cancel" data-ntt-cancel>Cancel</button>
+        </div><div class="ntt-done" data-ntt-donebox hidden>
+          <div class="ntt-cmp ntt-big" data-ntt-cmp style="--split:50%"><img data-ntt-res alt="Image with background removed"><img class="ntt-top" data-ntt-orig alt="Original image">
+              <span class="ntt-tag ntt-tag--l">Original</span><span class="ntt-tag ntt-tag--r">Removed</span><span class="ntt-proc__scan ntt-scanline" aria-hidden="true"></span>
+            <span class="ntt-scanlbl" aria-live="polite"><span class="ntt-progress"><span data-ntt-bar2></span></span>Removing background…</span>
+            <span class="ntt-line"></span>
+            <span class="ntt-knob"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg></span>
+          </div><div class="ntt-side" data-ntt-side hidden>
+              <figure><figcaption>Original</figcaption><div class="ntt-pane"><img data-ntt-orig2 alt="Original image"></div></figure>
+              <figure><figcaption>Removed</figcaption><div class="ntt-pane" data-ntt-sidebg><img data-ntt-res2 alt="Image with background removed"></div></figure>
+            </div></div>
+      </div>
+    </div>
+
+    <div class="ntt-aside"><div class="ntt-cta is-off" data-ntt-gate>
+        <div class="ntt-cta__h">
+          <img src="https://ninjatransfers.com/cdn/shop/t/1064/assets/nt-tool-mascot.webp?auto=format,compress&v=110244888271155165831797032279" alt="" width="56" height="56" loading="lazy">
+          <div><p class="ntt-cta__t">Ready to print?</p><p class="ntt-cta__s">Turn your clean PNG into a DTF transfer.</p></div>
+        </div>
+        <div class="ntt-cta__stack">
+          <a class="ntt-btn ntt-btn--primary" href="/products/dtf-transfers" data-ntt-dtf>Use as DTF Transfer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="ntt-btn ntt-btn--secondary" href="#" data-ntt-oo>Other Ordering Options</a>
+        </div>
+        <hr>
+        <div class="ntt-util">
+          <button type="button" class="ntt-btn ntt-btn--secondary ntt-btn--sm" data-ntt-dl><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download</button>
+          <button type="button" class="ntt-btn ntt-btn--secondary ntt-btn--sm" data-ntt-save><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Save to My Account</span></button>
+        </div>
+      </div>
+      <button type="button" class="ntt-again" data-ntt-again hidden>Start over</button>
+      <button type="button" class="ntt-again" data-ntt-cancel2 hidden>Cancel</button>
+    </div>
+  </div></div>
+<link rel="stylesheet" href="{{ 'nt-oo-modal.css' | asset_url }}">
+<script src="{{ 'nt-oo-modal.js' | asset_url }}" defer></script>
+<div class="nt-oo" data-nt-oo hidden role="dialog" aria-modal="true" aria-labelledby="nt-oo-title">
+  <div class="nt-oo__backdrop"></div>
+  <div class="nt-oo__dialog">
+    <div class="nt-oo__head">
+      <div class="nt-oo__thumb is-empty" aria-hidden="true">
+        <img src="" alt="">
+        <span class="nt-oo__thumb-label">design</span>
+      </div>
+      <div class="nt-oo__titles">
+        <h2 class="nt-oo__title" id="nt-oo-title">Order this design</h2>
+      </div>
+      <button type="button" class="nt-oo__close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nt-oo__body">
+      <nav class="nt-oo__side" aria-label="Product categories">
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="transfers" data-nt-oo-catalog="bysize" aria-selected="true">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Transfers</span><span class="nt-oo__cat-sub">Heat-applied to garments</span></span>
+          <span class="nt-oo__count">4</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="build" data-nt-oo-catalog="bysize" aria-selected="false">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Gang sheets</span><span class="nt-oo__cat-sub">Build a sheet from this artwork</span></span>
+          <span class="nt-oo__count">6</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="stickers" data-nt-oo-catalog="bysize" aria-selected="false">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Stickers &amp; more</span><span class="nt-oo__cat-sub">Vinyl, magnets and keychains</span></span>
+          <span class="nt-oo__count">5</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="signage" data-nt-oo-catalog="bysize" aria-selected="false">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Signage &amp; graphics</span><span class="nt-oo__cat-sub">Floors, windows and walls</span></span>
+          <span class="nt-oo__count">4</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="gang" data-nt-oo-catalog="gangsheet" aria-selected="false" hidden>
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Gang sheets</span><span class="nt-oo__cat-sub">Specialty films, full-sheet layout</span></span>
+          <span class="nt-oo__count">5</span>
+        </button>
+      </nav>
+      <div class="nt-oo__main">
+        <div class="nt-oo__panel" data-nt-oo-cat="transfers" hidden>
+  <h3 class="nt-oo__panel-title">Transfers</h3>
+  <p class="nt-oo__panel-sub">Heat-applied to garments</p>
+  <div class="nt-oo__grid"><a href="#" class="nt-oo-card" data-handle="dtf-transfers" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/DTF-by-size.png?auto=format,compress&v=1772055886" alt="" loading="lazy"><span class="nt-oo-card__pill">Most popular</span></span>
+      <span class="nt-oo-card__name">DTF By Size</span>
+      <span class="nt-oo-card__desc">One transfer, sized to your design.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="uv-dtf-stickers-decals-by-size" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">UV By Size</span>
+      <span class="nt-oo-card__desc">For hard goods: bottles, phones.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="3d-puff-transfers">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/3d_Puff_Transfer_2700f976-338f-45e1-8cbb-21e2e08ac09e.png?auto=format,compress&v=1764968108" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Puff Transfer</span>
+      <span class="nt-oo-card__desc">Raised, soft 3D texture.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="3d-glitter-puff-transfers">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/Glitter_puff_Transfers.png?auto=format,compress&v=1764968777" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">3D Glitter Puff</span>
+      <span class="nt-oo-card__desc">Puff with sparkle finish.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="spangle-transfers">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/DTF_Spangle_Transfers_579ce79c-f7e0-4ad4-a21e-96c57347c601.png?auto=format,compress&v=1764969544" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Spangle Transfer</span>
+      <span class="nt-oo-card__desc">Sequin-style shimmer.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div><div class="nt-oo__panel" data-nt-oo-cat="build" hidden>
+  <h3 class="nt-oo__panel-title">Gang sheets</h3>
+  <p class="nt-oo__panel-sub">Lay this artwork out in the Gang Sheet Builder</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-gsb-type="dtf" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/DTF_Gang_Sheet_Builder.png" alt="" loading="lazy"><span class="nt-oo-card__pill">Most popular</span></span>
+      <span class="nt-oo-card__name">DTF Gang Sheet</span>
+      <span class="nt-oo-card__desc">Fill a sheet, save per transfer.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="uv-dtf" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/UV-product-hero-build-gangsheet-V3.jpg" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">UV DTF Gang Sheet</span>
+      <span class="nt-oo-card__desc">Stickers for hard goods, by the sheet.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="glitter" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/GlitterDTF1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glitter Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glitter film finish.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="glow-dark" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Glow_in_Dark_DTF_Transfers_22.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glow Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glow-in-the-dark film.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="gold-foil" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Gold_Foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Gold Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic gold foil.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="silver-foil" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/silver_foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Silver Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic silver foil.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+  </div>
+</div>
+
+<div class="nt-oo__panel" data-nt-oo-cat="stickers" hidden>
+  <h3 class="nt-oo__panel-title">Stickers &amp; more</h3>
+  <p class="nt-oo__panel-sub">Die-cut vinyl, magnets and keychains</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-handle="vinyl-stickers">
+      <span class="nt-oo-card__img"><img src="{{ 'custom-vinyl-stickersninja-patches-908980_f29ff6f7-f571-4590-87eb-ce843f30eb01.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Vinyl Stickers</span>
+      <span class="nt-oo-card__desc">Weatherproof, any shape.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="bumper-stickers">
+      <span class="nt-oo-card__img"><img src="{{ 'bumper_f0bb10a4-3a50-4ff4-a493-b1dc779138d0.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Bumper Stickers</span>
+      <span class="nt-oo-card__desc">Rectangular, outdoor-rated.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="truck-stickers">
+      <span class="nt-oo-card__img"><img src="{{ 'custom-truck-stickersninja-patches-210263_fdeaed45-98d7-461a-bae8-71e097e9afd3.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Truck Stickers</span>
+      <span class="nt-oo-card__desc">Large format for vehicles.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="custom-magnets">
+      <span class="nt-oo-card__img"><img src="{{ 'Magnet_Fridge_9f32cd25-d6a2-46a7-a496-d1a06e0addc5.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Custom Magnets</span>
+      <span class="nt-oo-card__desc">Die-cut, fridge-ready.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="custom-soft-vinyl-keychains">
+      <span class="nt-oo-card__img"><img src="{{ 'custom_keychain_duo-181225.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Soft Vinyl Keychains</span>
+      <span class="nt-oo-card__desc">Molded rubber on a ring.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div>
+
+<div class="nt-oo__panel" data-nt-oo-cat="signage" hidden>
+  <h3 class="nt-oo__panel-title">Signage &amp; graphics</h3>
+  <p class="nt-oo__panel-sub">Floors, windows and walls</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-handle="indoor-floor-graphics">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/Indoor_floor_graphics.png?auto=format,compress&v=1765488325" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Indoor Floor Graphics</span>
+      <span class="nt-oo-card__desc">Slip-resistant laminate.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="outdoor-floor-graphics">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/Outdoor_floor_graphics.png?auto=format,compress&v=1765488305" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Outdoor Floor Graphics</span>
+      <span class="nt-oo-card__desc">Rated for pavement.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="window-clings">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/ieAHVtChyFCyct5VAWi6n.png?auto=format,compress&v=1767630230" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Window Clings</span>
+      <span class="nt-oo-card__desc">Static, no adhesive residue.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="low-tac-wall-graphics">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/wallgraphic02.png?auto=format,compress&v=1766507125" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Low Tac Wall Graphics</span>
+      <span class="nt-oo-card__desc">Removable, repositionable.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div><div class="nt-oo__panel" data-nt-oo-cat="gang" data-nt-oo-catalog="gangsheet" hidden>
+  <h3 class="nt-oo__panel-title">Gang sheets</h3>
+  <p class="nt-oo__panel-sub">Specialty films for your full-sheet layout</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-handle="uv-dtf-gang-sheets">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/UV-product-hero-upload-gangsheet-V3.jpg?auto=format,compress&v=1762457677" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">UV Gang Sheet</span>
+      <span class="nt-oo-card__desc">UV DTF for hard goods.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="41169635737683">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/GlitterDTF1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glitter Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glitter film finish.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="42151907655763">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Glow_in_Dark_DTF_Transfers_22.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glow Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glow-in-the-dark film.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="42439210565715">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Gold_Foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Gold Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic gold foil.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="42439210598483">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/silver_foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Silver Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic silver foil.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var me = document.currentScript;
+  var sec = me && (me.closest('.shopify-section') || me.parentElement);
+  var root = sec && sec.querySelector('[data-ntt]:not([data-ntt-ready])');
+  if (!root) return;
+  root.setAttribute('data-ntt-ready', '1');
+  var TOOL = root.dataset.tool;
+  var EDITOR = root.dataset.editor === 'true';
+  var AIEDIT = TOOL === 'aiedit';
+  /* Editor tools run on this page through assets/nt-free-tools-host.js (the same tool files DTF By Size runs) */
+  var HOST_JS = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-free-tools-host.js?auto=format,compress&v=108499119153479251661797274163";
+  var TOOL_ASSETS = {
+    recolor: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/studio-recolor.js?auto=format,compress&v=35362881607500834391797545782", stage: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-stage-tools.js?auto=format,compress&v=132674498762740755771797541750",
+    stageCss: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-stage-tools.css?auto=format,compress&v=43848124555145108941797223899", eraser: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-eraser.js?auto=format,compress&v=176576537827078286571797277780",
+    stockEraser: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-stock-eraser.js?auto=format,compress&v=25774697276853456751795206301", shapes: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-shapes.js?auto=format,compress&v=30517451043530530201797223929",
+    filters: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-filters.js?auto=format,compress&v=12436050488016300991795559286"
+  };
+  var CUSTOMER = null;
+  var UP = 'https://ninjauploads-production.imgix.net/';
+  var API = 'https://hpz51rjda5.execute-api.us-east-1.amazonaws.com/production/uploads/';
+  var q = function (s) { return root.querySelector(s); };
+  var qa = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var st = { phase: 'empty', gen: 0, file: null, name: '', srcUrl: '', resultUrl: '', bg: 'none', view: 'compare', zoom: 1, ow: 0, oh: 0, rw: 0, rh: 0 };
+
+  /* FAQ accordion: snippets/nt-tool-v2-faq.liquid */
+
+  /* Upscaler demo: a small copy of the demo logo (keeps its 2:1 shape), drawn pixelated */
+  var low = q('[data-ntt-lowres]');
+  if (low) {
+    var mk = function () { try { var c = document.createElement('canvas'); c.width = 80; c.height = Math.max(1, Math.round(80 * low.naturalHeight / low.naturalWidth)); c.getContext('2d').drawImage(low, 0, 0, c.width, c.height); low.src = c.toDataURL('image/png'); } catch (e) {} };
+    if (low.complete && low.naturalWidth) mk(); else low.addEventListener('load', mk, { once: true });
+  }
+
+  /* Slider: drag with pointer capture */
+  function slider(el, onDrag) {
+    var dragging = false, moved = false, x0 = 0;
+    function set(e) { var r = el.getBoundingClientRect(); var p = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); el.style.setProperty('--split', p + '%'); }
+    el.addEventListener('pointerdown', function (e) { dragging = true; moved = false; x0 = e.clientX; e.stopPropagation(); try { el.setPointerCapture(e.pointerId); } catch (_) {} onDrag && onDrag(true); });
+    el.addEventListener('pointermove', function (e) { if (!dragging) return; if (Math.abs(e.clientX - x0) > 4) moved = true; if (moved) set(e); });
+    function end() { if (!dragging) return; dragging = false; onDrag && onDrag(false); }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    /* Justin 12-11: a tap without a drag on the empty-state demo opens the file browser like the rest of the box */
+    el.addEventListener('click', function (e) { if (moved || !el.closest('[data-ntt-empty]')) { if (!el.closest('[data-ntt-empty]')) set(e); e.stopPropagation(); } });
+  }
+
+  /* Empty-state demo: auto sweep 8%..92%, pauses while dragged, resumes 2.5s later */
+  var demo = q('[data-ntt-demo]'), held = false, resumeT = 0, t0 = performance.now();
+  if (demo) {
+    slider(demo, function (down) { if (down) { held = true; clearTimeout(resumeT); } else { resumeT = setTimeout(function () { held = false; t0 = performance.now(); }, 2500); } });
+    if (!reduce) (function loop(now) {
+      if (!held && st.phase === 'empty' && root.offsetParent !== null) {
+        var s = (Math.sin((now - t0) / 1000 * 1.1) + 1) / 2;
+        var e = s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+        demo.style.setProperty('--split', (8 + e * 84).toFixed(2) + '%');
+      }
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+  var cmp = q('[data-ntt-cmp]'), sweepId = 0;
+  /* Justin 12-11: a side's label shows only while some of that side is visible */
+  if (cmp && window.MutationObserver) {
+    var tagSync = function () {
+      var v = parseFloat(cmp.style.getPropertyValue('--split')); if (isNaN(v)) v = 50;
+      cmp.classList.toggle('is-l-gone', v <= 1); cmp.classList.toggle('is-r-gone', v >= 99);
+    };
+    new MutationObserver(tagSync).observe(cmp, { attributes: true, attributeFilter: ['style'] }); tagSync();
+  }
+  if (cmp) { slider(cmp); cmp.addEventListener('pointerdown', function () { sweepId++; }); }
+  /* Justin 12-11: BG result reveal — the slider swings right, then glides all the way left in one smooth move so the cut-out shows */
+  function revealSweep() {
+    if (!cmp) return;
+    var id = ++sweepId;
+    if (reduce) { cmp.style.setProperty('--split', '0%'); return; }
+    var keys = [[0, 100], [1700, 0]], t0 = 0; /* one continuous glide from all-original to all-removed */
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    setTimeout(function () {
+      requestAnimationFrame(function step(now) {
+        if (id !== sweepId || st.phase !== 'done') return;
+        if (!t0) t0 = now;
+        var t = now - t0, i = 1;
+        while (i < keys.length - 1 && t > keys[i][0]) i++;
+        var a = keys[i - 1], b = keys[i], f = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0])));
+        cmp.style.setProperty('--split', (a[1] + (b[1] - a[1]) * ease(f)).toFixed(2) + '%');
+        if (t < keys[keys.length - 1][0]) requestAnimationFrame(step);
+      });
+    }, 350);
+  }
+
+  /* Upload: picker, drop, paste */
+  var empty = q('[data-ntt-empty]'), input = q('[data-ntt-file]'), err = q('[data-ntt-err]');
+  var TYPES = /^(image\/|application\/pdf|application\/postscript|application\/(x-)?photoshop|application\/vnd\.adobe\.photoshop|application\/illustrator)/;
+  var EXT = /\.(png|jpe?g|jfif|webp|heic|heif|avif|gif|bmp|svg|pdf|ai|eps|psd|tiff?|tga)$/i;
+  empty.addEventListener('click', function (e) { if (st.phase !== 'empty') return; if (root.classList.contains('ntt--split') && !e.target.closest('[data-ntt-demo]')) return; input.click(); });
+  empty.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === empty) { e.preventDefault(); input.click(); } });
+  q('[data-ntt-pick]').addEventListener('click', function (e) { e.stopPropagation(); input.click(); });
+  input.addEventListener('change', function () { if (input.files[0]) start(input.files[0]); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (t) { empty.addEventListener(t, function (e) { e.preventDefault(); empty.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { empty.addEventListener(t, function (e) { e.preventDefault(); empty.classList.remove('is-over'); }); });
+  empty.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) start(f); });
+  /* Justin 12-11: drag & drop works anywhere on the page (only the visible tool takes it) */
+  /* Justin 12-11: whole screen lights up on drag, same overlay markup as By Size (bsv4-dropscreen) */
+  var showDrop = function () {
+    if (document.querySelector('.bsv4-dropscreen')) return;
+    var el = document.createElement('div'); el.className = 'bsv4-dropscreen';
+    el.innerHTML = '<div class="bsv4-dropscreen__inner"><div class="bsv4-dropscreen__glyph w3_bg" aria-hidden="true"></div><div class="bsv4-dropscreen__title">Drop your file</div><div class="bsv4-dropscreen__sub">anywhere to upload</div></div>';
+    document.body.appendChild(el);
+  };
+  var clearDrop = function () { var el = document.querySelector('.bsv4-dropscreen'); if (el) el.remove(); empty.classList.remove('is-over'); };
+  window.addEventListener('dragend', clearDrop, true);
+  var hasFiles = function (e) { return e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') > -1; };
+  /* WINDOW capture, like artwork-library-v2.js / dash-home-upload.js: a site-wide script stops drops at the window→document boundary */
+  ['dragenter', 'dragover'].forEach(function (t) { window.addEventListener(t, function (e) {
+    if (root.offsetParent === null || !hasFiles(e) || st.phase === 'processing') return;
+    e.preventDefault(); if (st.phase === 'empty') empty.classList.add('is-over'); showDrop();
+  }, true); });
+  window.addEventListener('dragleave', function (e) { if (!e.relatedTarget) clearDrop(); }, true);
+  window.addEventListener('drop', function (e) {
+    if (root.offsetParent === null || !hasFiles(e)) return;
+    e.preventDefault(); clearDrop();
+    if (st.phase === 'processing') return; /* one intake for the page, the box included (its own handler never sees the drop) */
+    var f = e.dataTransfer.files[0]; if (f) { e.stopPropagation(); start(f); }
+  }, true);
+  document.addEventListener('paste', function (e) {
+    if (root.offsetParent === null || st.phase !== 'empty') return; // only the visible pane
+    var a = e.target; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+    var f = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0];
+    if (f) { e.preventDefault(); start(f); }
+  });
+
+  function show(phase) {
+    st.phase = phase;
+    root.classList.toggle('is-working', phase !== 'empty'); /* hero (H1, subtext, checks) hides once an image is in */
+    empty.hidden = phase !== 'empty';
+    /* Justin 12-11: while it runs, the user is already on the result layout — the scan plays over their picture
+       and the controls + Ready-to-print card show greyed out until it is done */
+    var lay = phase === 'done' || phase === 'processing' || phase === 'ready';
+    root.classList.toggle('is-scan', phase === 'processing');
+    root.classList.toggle('is-await', phase === 'ready'); /* Edit with AI / editor tools: picture in, no result yet */
+    qa('[data-ntt-empty-only]').forEach(function (n) { n.hidden = phase !== 'empty'; });
+    if (tCard) {
+      tCard.hidden = phase === 'empty';
+      q('[data-ntt-tool-note]').hidden = phase !== 'done';
+      q('[data-ntt-tool-open]').textContent = (phase === 'done' ? 'Edit again with ' : 'Open ') + null;
+    }
+    if (pForm) {
+      pForm.hidden = phase === 'empty';
+      pIn.disabled = q('[data-ntt-prompt-go]').disabled = phase === 'processing';
+      qa('[data-ntt-idea]').forEach(function (b) { b.disabled = phase === 'processing'; });
+      q('[data-ntt-prompt-note]').hidden = phase !== 'done';
+      if (phase === 'empty') pErr.hidden = true;
+    }
+    q('[data-ntt-proc]').hidden = true;
+    q('[data-ntt-donebox]').hidden = !lay;
+    qa('[data-ntt-done-only]').forEach(function (n) { n.hidden = !lay; });
+    qa('[data-ntt-gate]').forEach(function (n) { n.classList.toggle('is-off', !lay || phase === 'ready'); });
+    q('[data-ntt-again]').hidden = phase !== 'done' && phase !== 'ready'; /* Start over only once there is a result; Cancel shows while it runs */
+    q('[data-ntt-cancel2]').hidden = phase !== 'processing';
+    q('[data-ntt-name]').textContent = phase === 'empty' ? 'Upload' : st.name;
+  }
+
+  var barT = 0;
+  function progress(on) {
+    var bars = [q('[data-ntt-bar]'), q('[data-ntt-bar2]')], p = 0; clearInterval(barT);
+    var w = function (v) { bars.forEach(function (b) { if (b) b.style.width = v; }); };
+    if (!on) { w('100%'); return; }
+    w('0%');
+    barT = setInterval(function () { p += (0.92 - p) * 0.06; w((p * 100).toFixed(1) + '%'); }, 250);
+  }
+
+  var tgaLoad = null;
+  function loadTga() {
+    if (window.NtTga) return Promise.resolve(window.NtTga);
+    if (!tgaLoad) tgaLoad = new Promise(function (resolve, reject) {
+      var src = window.NT_TGA_SRC, fail = function () { reject(new Error('We couldn\u2019t read that TGA file. Please upload a PNG.')); };
+      if (!src) { fail(); return; }
+      var s = document.createElement('script'); s.src = src;
+      s.onload = function () { window.NtTga ? resolve(window.NtTga) : fail(); }; s.onerror = fail;
+      document.head.appendChild(s);
+    }).catch(function (e) { tgaLoad = null; throw e; });
+    return tgaLoad;
+  }
+  function browserCanShow(f) { return /^image\/(png|jpe?g|gif|webp|avif|bmp|svg\+xml)$/.test(f.type); }
+  function safeStem(n) { return (n.split('.')[0].replace(/[^a-z0-9\s]/gi, '').replace(/[_\s]/g, '-') || 'image'); }
+  function presign(name, type) {
+    return fetch(API + 'getPresignedUploadUrl?file_name=' + encodeURIComponent(name) + '&file_type=' + encodeURIComponent(type))
+      .then(function (r) { return r.json(); });
+  }
+  function put(name, blob) {
+    return presign(name, blob.type).then(function (t) {
+      if (!t || !t.url) throw new Error('Upload failed.');
+      return fetch(t.url, { method: 'PUT', body: blob }).then(function (r) { if (!r.ok) throw new Error('Upload failed.'); return UP + name; });
+    });
+  }
+  /* QA-027: an animated GIF/WebP/AVIF goes in as a still PNG of its first frame, the way a TGA goes in as a PNG:
+     background removal and the upscaler can't use the animation (wrong frame, background left in, not upscaled),
+     and the Original side then shows the same still picture the result is made from */
+  function animated(file) {
+    return file.arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf), s = function (o, n) { return String.fromCharCode.apply(null, b.subarray(o, o + n)); };
+      if (s(0, 3) === 'GIF') { /* a second image descriptor = a second frame */
+        var p = 13, frames = 0;
+        if (b[10] & 128) p += 3 << ((b[10] & 7) + 1);
+        while (p < b.length) {
+          if (b[p] === 0x2C) { if (++frames > 1) return true; p += 10; if (b[p - 1] & 128) p += 3 << ((b[p - 1] & 7) + 1); p++; }
+          else if (b[p] === 0x21) p += 2;
+          else break;
+          while (p < b.length && b[p]) p += b[p] + 1;
+          p++;
+        }
+        return false;
+      }
+      if (s(0, 4) === 'RIFF' && s(8, 4) === 'WEBP') return s(12, 4) === 'VP8X' && !!(b[20] & 2); /* VP8X animation flag */
+      if (s(4, 4) === 'ftyp') return s(8, Math.min(b.length, 72, ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0) - 8).indexOf('avis') > -1; /* AVIF image sequence */
+      return false;
+    });
+  }
+  function stillPng(file) {
+    var name = (file.name || 'image').replace(/\.[^.]+$/, '') + '.png';
+    var toFile = function (src, w, h) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(src, 0, 0);
+      return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(new File([b], name, { type: 'image/png' })) : no(new Error('png')); }, 'image/png'); });
+    };
+    if (window.createImageBitmap) return createImageBitmap(file).then(function (bm) { var f = toFile(bm, bm.width, bm.height); if (bm.close) bm.close(); return f; });
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), i = new Image();
+      i.onload = function () { toFile(i, i.naturalWidth, i.naturalHeight).then(ok, no); URL.revokeObjectURL(u); };
+      i.onerror = function () { URL.revokeObjectURL(u); no(new Error('decode')); };
+      i.src = u;
+    });
+  }
+  function decode(url) { var i = new Image(); i.crossOrigin = 'anonymous'; i.src = url; return i.decode().then(function () { return i; }); }
+
+  function start(file) {
+    if (!file.__nttStill && (/^image\/(gif|webp|avif)$/.test(file.type) || /\.(gif|webp|avif)$/i.test(file.name || ''))) {
+      file.__nttStill = 1; /* QA-027: animated → still PNG first (see animated()); a still one goes on as it is */
+      animated(file).then(function (a) { return a ? stillPng(file) : file; }).then(start, function () { start(file); });
+      return;
+    }
+    if (!(TYPES.test(file.type) || EXT.test(file.name || ''))) { err.textContent = 'That file type isn’t supported. Try a PNG, JPG, PDF, PSD, TIFF, AI or EPS.'; err.hidden = false; return; }
+    err.hidden = true;
+    /* QA-026: imgix can't decode TGA, so turn it into a PNG first with the shared converter (nt-tga.js, lazy) */
+    if (/\.tga$/i.test(file.name || '')) {
+      loadTga().then(function (t) { return t.toPng(file); }).then(start, function (e) {
+        err.textContent = (e && e.message) || 'We couldn\u2019t read that TGA file. Please upload a PNG.'; err.hidden = false;
+      });
+      return;
+    }
+    var gen = ++st.gen;
+    st.file = file; st.name = file.name || 'pasted-image.png'; st.resultUrl = '';
+    var procImg = q('[data-ntt-orig]'), resImg = q('[data-ntt-res]'), cbox = q('[data-ntt-cmp]');
+    procImg.removeAttribute('src'); resImg.removeAttribute('src');
+    if (browserCanShow(file)) procImg.src = URL.createObjectURL(file);
+    sweepId++; cbox.style.setProperty('--split', '100%'); setZoom(1);
+    var sideV = q('[data-ntt-side]'); if (sideV) { sideV.hidden = true; cbox.hidden = false; }
+    show('processing'); progress(true); bringIntoView();
+    var stem = safeStem(st.name), ext = (st.name.split('.').pop() || 'png').toLowerCase();
+    var upName = stem + '____image_' + Date.now() + '_' + Math.floor(Math.random() * 1000) + '.' + ext;
+    if (EDITOR) {
+      /* editor tools: upload, show the picture, open the tool on it (openTool) */
+      put(upName, file).then(function (original) {
+        try { window.NTDesignSync && window.NTDesignSync.saveUpload(file, original); } catch (e) {}
+        if (gen !== st.gen) return;
+        st.srcUrl = original + '?fm=png';
+        return decode(st.srcUrl).then(function (img) { if (gen !== st.gen) return; progress(false); st.ow = img.naturalWidth; st.oh = img.naturalHeight; aiReady(img); openTool(); });
+      }).catch(function () {
+        if (gen !== st.gen) return;
+        clearInterval(barT); show('empty');
+        err.textContent = 'Upload failed. Please try again.'; err.hidden = false;
+      });
+      return;
+    }
+    if (AIEDIT) {
+      /* Edit with AI: upload, then wait for the prompt (aiReady) */
+      put(upName, file).then(function (original) {
+        try { window.NTDesignSync && window.NTDesignSync.saveUpload(file, original); } catch (e) {}
+        if (gen !== st.gen) return;
+        st.srcUrl = original + '?fm=png';
+        return decode(st.srcUrl).then(function (img) { if (gen !== st.gen) return; progress(false); aiReady(img); });
+      }).catch(function () {
+        if (gen !== st.gen) return;
+        clearInterval(barT); show('empty');
+        err.textContent = 'Your file could not be processed. Choose it again to retry.'; err.hidden = false;
+      });
+      return;
+    }
+    var run = put(upName, file).then(function (original) {
+      try { window.NTDesignSync && window.NTDesignSync.saveUpload(file, original); } catch (e) {}
+      if (gen !== st.gen) throw 'stale';
+      st.srcUrl = original + '?fm=png';
+      if (!procImg.getAttribute('src')) procImg.src = original + '?fm=png&w=800';
+      return TOOL === 'upscale' ? doUpscale(original, upName) : doRemove(original, upName);
+    });
+    run.then(function (url) {
+      if (gen !== st.gen) return;
+      st.resultUrl = url;
+      return Promise.all([decode(url), decode(st.srcUrl).catch(function () { return null; })]).then(function (imgs) {
+        if (gen !== st.gen) return;
+        progress(false);
+        done(imgs[0], imgs[1]);
+      });
+    }).catch(function (e) {
+      if (e === 'stale' || gen !== st.gen) return;
+      clearInterval(barT);
+      show('empty');
+      err.textContent = 'Your file could not be processed. Choose it again to retry.'; err.hidden = false;
+    });
+  }
+
+  /* Background removal: same path as the old widget (Ninja AI ranked job → imgix fallback → exact PNG re-saved) */
+  var ninjaClient = null;
+  function ninjaRemove(uploadName) {
+    try {
+      if (!window.NinjaBackgroundRemoval) return Promise.resolve(null);
+      ninjaClient = ninjaClient || window.NinjaBackgroundRemoval.create();
+      return ninjaClient.remove({ id: 'bg-remover-' + Date.now(), name: uploadName, imgixUrl: UP + uploadName }, {})
+        .then(function (res) {
+          var best = res && (res.winner && res.winner.persistentUrl ? res.winner : (res.all || []).find(function (c) { return c.persistentUrl; }));
+          return best ? best.persistentUrl : null;
+        }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function doRemove(original, upName) {
+    return ninjaRemove(upName).then(function (saved) {
+      var out = new URL(saved || original);
+      if (saved) { if (!out.searchParams.has('rect')) { out.searchParams.set('trim', 'colorUnlessAlpha'); out.searchParams.set('trim-tol', '10'); } }
+      else { out.searchParams.set('bg-remove', 'true'); out.searchParams.set('trim', 'auto'); }
+      out.searchParams.set('fm', 'png');
+      return fetch(out.href).then(function (r) { if (!r.ok) throw new Error('Rendering failed.'); return r.blob(); });
+    }).then(function (png) {
+      if (!png.size || png.type.split(';')[0] !== 'image/png') throw new Error('Invalid image.');
+      return put('artwork-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now()) + '.png', png);
+    });
+  }
+  /* Edit with AI (Justin 12-14): the same request as DTF By Size's Edit with AI (nt-bgr-common.js nbEdit, Ideogram 4.5).
+     Each edit builds on the last result; the compare is always Original vs the latest edit. */
+  var AI_API = 'https://ruhg140mmf.execute-api.us-east-1.amazonaws.com/';
+  var pForm = q('[data-ntt-prompt]'), pIn = q('[data-ntt-prompt-in]'), pErr = q('[data-ntt-prompt-err]');
+  function aiReady(img) {
+    var box = q('[data-ntt-cmp]'), w = img.naturalWidth, h = img.naturalHeight, aspect = w / h || 1;
+    box.style.aspectRatio = w + ' / ' + h;
+    box.style.setProperty('--bw', Math.round(440 * Math.max(0.6, Math.min(aspect, 2.4))) + 'px');
+    box.style.setProperty('--split', '100%');
+    q('[data-ntt-orig]').src = st.srcUrl; q('[data-ntt-res]').src = st.srcUrl;
+    show('ready');
+    try { pIn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function aiEdit(prompt) {
+    prompt = String(prompt || '').trim();
+    if (!prompt) { pIn.focus(); return; }
+    if (st.phase !== 'ready' && st.phase !== 'done') return;
+    var gen = st.gen, back = st.phase, from = (st.resultUrl || st.srcUrl).split('?')[0];
+    pErr.hidden = true;
+    show('processing'); progress(true);
+    fetch(AI_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gram-edit-45g', imageUrl: from, prompt: prompt, transparency: 'AUTO' }) })
+      .then(function (r) { if (!r.ok) throw new Error('edit'); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.url) throw new Error('edit');
+        var url = d.url + (d.url.indexOf('?') >= 0 ? '&' : '?') + 'cs=strip';
+        return Promise.all([decode(url), decode(st.srcUrl).catch(function () { return null; })]).then(function (imgs) {
+          if (gen !== st.gen) return;
+          st.resultUrl = url; progress(false);
+          try { window.gtag && gtag('event', 'free_tool_ai_edit', { prompt_length: prompt.length }); } catch (e) {}
+          done(imgs[0], imgs[1]);
+          pIn.value = '';
+        });
+      })
+      .catch(function () {
+        if (gen !== st.gen) return;
+        clearInterval(barT); show(back);
+        pErr.textContent = 'That edit didn\u2019t work. Try wording it another way.'; pErr.hidden = false;
+      });
+  }
+  /* editor tools */
+  var hostLoad = null, tCard = q('[data-ntt-toolcard]'), tErr = q('[data-ntt-tool-err]');
+  function openTool() {
+    if (!EDITOR || (st.phase !== 'ready' && st.phase !== 'done')) return;
+    tErr.hidden = true;
+    var btn = q('[data-ntt-tool-open]'); btn.disabled = true; setTimeout(function () { btn.disabled = false; }, 1500);
+    if (!hostLoad) hostLoad = new Promise(function (ok, no) {
+      if (window.NTFreeTools) { ok(); return; }
+      var s = document.createElement('script'); s.src = HOST_JS; s.onload = ok; s.onerror = function () { hostLoad = null; no(new Error('host')); };
+      document.head.appendChild(s);
+    });
+    var gen = st.gen;
+    hostLoad.then(function () {
+      return window.NTFreeTools.open({ tool: TOOL, url: st.resultUrl || st.srcUrl, name: st.name, w: st.ow, h: st.oh, assets: TOOL_ASSETS,
+        onResult: function (url) {
+          if (gen !== st.gen) return;
+          st.resultUrl = url;
+          Promise.all([decode(url), decode(st.srcUrl).catch(function () { return null; })]).then(function (imgs) {
+            if (gen !== st.gen) return;
+            done(imgs[0], imgs[1]);
+          });
+        } });
+    }).catch(function () { tErr.textContent = 'That tool didn\u2019t open. Please try again.'; tErr.hidden = false; });
+  }
+  if (tCard) q('[data-ntt-tool-open]').addEventListener('click', openTool);
+  if (pForm) {
+    pForm.addEventListener('submit', function (e) { e.preventDefault(); aiEdit(pIn.value); });
+    qa('[data-ntt-idea]').forEach(function (b) { b.addEventListener('click', function () { pIn.value = b.textContent; aiEdit(b.textContent); }); });
+  }
+
+  /* Upscale: same path as the old widget */
+  function doUpscale(original) {
+    var still = /\.(gif|webp|avif)$/i.test(original);
+    var p = window.NtStorefrontArtwork ? window.NtStorefrontArtwork.upscale(original) : Promise.resolve({ url: original + '?upscale=true' + (still ? '&fm=png' : '') });
+    return p.then(function (r) { return r.url; });
+  }
+
+  function done(res, orig) {
+    st.rw = res.naturalWidth; st.rh = res.naturalHeight;
+    st.ow = orig ? orig.naturalWidth : 0; st.oh = orig ? orig.naturalHeight : 0;
+    var aspect = st.rw / st.rh || 1;
+    var box = q('[data-ntt-cmp]');
+    box.style.aspectRatio = st.rw + ' / ' + st.rh;
+    box.style.setProperty('--bw', Math.round(440 * Math.max(0.6, Math.min(aspect, 2.4))) + 'px');
+    box.style.setProperty('--split', TOOL === 'upscale' ? '50%' : '100%');
+    q('[data-ntt-res]').src = st.resultUrl;
+    if (!q('[data-ntt-orig]').getAttribute('src')) q('[data-ntt-orig]').src = st.srcUrl;
+    var r2 = q('[data-ntt-res2]'); if (r2) { r2.src = st.resultUrl; q('[data-ntt-orig2]').src = st.srcUrl; }
+    var dims = q('[data-ntt-dims]');
+    if (dims) dims.textContent = (st.ow ? st.ow + ' × ' + st.oh + ' → ' : '') + st.rw + ' × ' + st.rh + ' px';
+    q('[data-ntt-dtf]').href='/products/dtf-transfers?' + new URLSearchParams({ file: st.resultUrl });
+    var oo = q("[data-ntt-oo]"); oo.setAttribute("data-nt-oo-file", st.resultUrl); oo.setAttribute("data-nt-oo-thumb", st.resultUrl);
+    setBg(st.bg); setView(st.view); setZoom(1);
+    var sv = q('[data-ntt-save] span'); if (sv) sv.textContent = 'Save to My Account';
+    q('[data-ntt-save]').disabled = false;
+    show('done');
+    if (TOOL !== 'upscale') revealSweep();
+  }
+  /* Phones (Justin 12-11): bring the picture into view as soon as it is uploading, just under whatever header is pinned at the top */
+  function bringIntoView() {
+    if (root.clientWidth < 750) requestAnimationFrame(function () {
+      var target = q('[data-ntt-cmp]:not([hidden])') || q('[data-ntt-donebox]');
+      var off = 0;
+      document.querySelectorAll('header, .header, .site-header, .dts-mobile-header, .mp-mobile-header, [class*="sticky"]').forEach(function (h) {
+        var cs = getComputedStyle(h), r = h.getBoundingClientRect();
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && r.top <= 1 && r.bottom > 0 && r.height < innerHeight / 2) off = Math.max(off, r.bottom);
+      });
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - off - 12, behavior: 'smooth' });
+    });
+  }
+
+  /* BG: background swatches + Compare / Side by side */
+  function setBg(bg) {
+    st.bg = bg;
+    qa('[data-bg]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.bg === bg)); });
+    var cust = q('[data-bg-custom]'); if (cust) cust.setAttribute('aria-pressed', String(bg !== 'none' && !q('[data-bg="' + bg + '"]')));
+    [q('[data-ntt-cmp]'), q('[data-ntt-sidebg]')].forEach(function (n) {
+      if (!n) return;
+      n.classList.toggle('has-bg', bg !== 'none');
+      n.style.background = bg === 'none' ? '' : bg;
+    });
+  }
+  function setView(v) {
+    st.view = v;
+    qa('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+    var side = q('[data-ntt-side]'); if (!side) return;
+    side.hidden = v !== 'side'; q('[data-ntt-cmp]').hidden = v === 'side';
+  }
+  function setZoom(z) {
+    st.zoom = z;
+    qa('[data-zoom]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.zoom === z)); });
+    var c = q('[data-ntt-cmp]'); if (c) c.style.setProperty('--zoom', z);
+  }
+  qa('[data-bg]').forEach(function (b) { b.addEventListener('click', function () { setBg(b.dataset.bg); }); });
+  var custIn = q('[data-bg-custom] input');
+  if (custIn) ['input', 'change'].forEach(function (t) { custIn.addEventListener(t, function () { setBg(custIn.value); }); });
+  qa('[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+  qa('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { setZoom(+b.dataset.zoom); }); });
+
+  /* Download: transparent PNG, or flattened onto the chosen colour (BG) */
+  q('[data-ntt-dl]').addEventListener('click', function () {
+    if (!st.resultUrl) return;
+    var stem = safeStem(st.name) + (TOOL === 'upscale' ? '-upscaled' : TOOL === 'bg' ? '-no-bg' : '-' + TOOL);
+    var save = function (blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = stem + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); };
+    if (st.bg !== 'none') {
+      decode(st.resultUrl).then(function (img) {
+        var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        var x = c.getContext('2d'); x.fillStyle = st.bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0);
+        c.toBlob(save, 'image/png');
+      });
+      return;
+    }
+    var u = new URL(st.resultUrl); if (!u.searchParams.has('fm')) u.searchParams.set('fm', 'png');
+    fetch(u.href).then(function (r) { return r.blob(); }).then(save);
+  });
+
+  /* Save to My Account: the same uploads saveData call the old widgets used; signed out → log in first */
+  q('[data-ntt-save]').addEventListener('click', function () {
+    var btn = this, lab = btn.querySelector('span');
+    if (!st.resultUrl) return;
+    if (!CUSTOMER) { window.location.href='/account/login?return_url=' + encodeURIComponent(location.pathname + location.search); return; }
+    btn.disabled = true; lab.textContent = 'Saving…';
+    fetch(API + 'saveData', { method: 'POST', body: JSON.stringify([{ variant_title: '2x2', file: st.resultUrl, customer_id: CUSTOMER, file_name: st.name, file_crc: '', gangsheet: false }]) })
+      .then(function () { lab.textContent = 'Saved'; }, function () { lab.textContent = 'Try again'; btn.disabled = false; });
+  });
+
+  /* Other Ordering Options = the shared nt-oo modal (opens from [data-nt-oo-file]) */
+  q('[data-ntt-oo]').addEventListener('click', function (e) { e.preventDefault(); });
+
+  function reset() { st.gen++; clearInterval(barT); st.resultUrl = ''; err.hidden = true; show('empty'); }
+  q('[data-ntt-again]').addEventListener('click', reset);
+  q('[data-ntt-cancel]').addEventListener('click', reset);
+  q('[data-ntt-cancel2]').addEventListener('click', reset);
+
+  /* Justin 12-11: "or choose a previous design" — the shared My Designs picker (same modal as the dashboard and
+     Design Studio); the pick runs through this tool like a fresh upload. Window-capture so the dashboard's own
+     picker handler (it redirects to DTF By Size) never sees picks made from here. */
+  var prevLink = q('[data-ntt-prev]'), pickMine = false;
+  if (prevLink) {
+    prevLink.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!(window.NTArtworkLibrary && window.NTArtworkLibrary.open)) { location.href='/pages/welcome?tab=my-designs'; return; }
+      document.querySelectorAll('[data-alv2-modal] [data-alv2-root]').forEach(function (lib) { lib.setAttribute('data-forced-type', 'bysize'); lib.removeAttribute('data-allow-multi'); });
+      pickMine = true; window.NTArtworkLibrary.open();
+    });
+    window.addEventListener('md-picker:use-designs', function (e) {
+      if (!pickMine || root.offsetParent === null || window.__studioPickActive) return;
+      pickMine = false;
+      e.stopImmediatePropagation();
+      var it = (e.detail && e.detail.items || [])[0]; if (!it || !it.file) return;
+      try { window.NTArtworkLibrary.close && window.NTArtworkLibrary.close(); } catch (_) {}
+      var url = String(it.file), name = (it.fileName || url.split('?')[0].split('/').pop() || 'design.png');
+      var ext = (name.split('.').pop() || '').toLowerCase();
+      if (!/^(png|jpe?g|webp|gif)$/.test(ext)) { url = url.split('?')[0] + '?fm=png'; name = name.replace(/\.[^.]+$/, '') + '.png'; }
+      fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        start(new File([b], name, { type: b.type || 'image/png' }));
+      }).catch(function () { err.textContent = 'That design could not be loaded. Try another one.'; err.hidden = false; });
+    }, true);
+    /* closed without a pick → this tool no longer owns the next pick (the pick itself lands before the shell hides) */
+    var watchShell = function () {
+      var sh = document.querySelector('[data-alv2-modal]'); if (!sh || sh.__nttWatch) return; sh.__nttWatch = true;
+      new MutationObserver(function () { if (sh.hidden) setTimeout(function () { pickMine = false; }, 0); }).observe(sh, { attributes: true, attributeFilter: ['hidden'] });
+    };
+    prevLink.addEventListener('click', watchShell);
+  }
+
+  show('empty');
+})();
+</script>
+
+{% schema %}
+{
+  "name": "SP nt tool v2",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nt tool v2"
+    }
+  ]
+}
+{% endschema %}

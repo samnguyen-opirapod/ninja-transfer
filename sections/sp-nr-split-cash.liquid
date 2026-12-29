@@ -1,0 +1,123 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_split_cash)
+{%- endcomment -%}
+<link href="{{ 'nr-shell.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .nrsp-{{ section.id }} .nrsp__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.0fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }.nrsp-{{ section.id }} .nrsp__list {
+    display: flex; flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+    margin-top: 28px;
+  }
+  .nrsp-{{ section.id }}.nrx--center .nrsp__list { margin-left: auto; margin-right: auto; }
+  .nrsp-{{ section.id }} .nrsp__item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; font-weight: 600;
+    color: #0f1928;
+    text-align: left;
+  }
+
+  /* --- the picture, in its own card --------------------------------------
+     Two independent sizes on purpose: the CARD (the panel the photo sits in)
+     and the IMAGE inside it. Change one without disturbing the other. */
+  .nrsp-{{ section.id }} .nrsp__media {
+    display: flex; justify-content: center;
+    align-items: center;
+  }
+  .nrsp-{{ section.id }} .nrsp__card {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    padding: 28px;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }.nrsp-{{ section.id }} .nrsp__card { background: linear-gradient(135deg, #33aeff 0%, #019AFF 100%); border: 1px solid rgba(255,255,255,.18); }.nrsp-{{ section.id }} .nrsp__img {
+    display: block; height: auto;
+    width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: translate(40px, 40px) scale(1.0);
+    border-radius: 0px;
+  }
+
+  @media (max-width: 989px) {
+    .nrsp-{{ section.id }} .nrsp__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .nrsp-{{ section.id }} .nrsp__copy,
+    .nrsp-{{ section.id }} .nrsp__media { order: 0; }
+    .nrsp-{{ section.id }} .nrsp__list { max-width: none; }
+  }
+  @media (max-width: 767px) {
+    .nrsp-{{ section.id }} .nrsp__card { max-width: 300px; padding: 20px; }
+    .nrsp-{{ section.id }} .nrsp__img {
+      width: 92%;
+      transform: translate(24px, 20px) scale(1.0);
+    }
+    .nrsp-{{ section.id }} .nrsp__media { justify-content: center; }
+  }
+</style>
+
+<div class="nrsp-{{ section.id }} nrx nrx--white nrx--ovblack nrx--left"
+     style="
+       --nrx-g1:#233abd;
+       --nrx-g2:#0d1b4f;
+       --nrx-pt:72px;
+       --nrx-pb:72px;
+       --nrx-ptm:48px;
+       --nrx-pbm:40px;
+       --nrx-fx:50%;
+       --nrx-fy:50%;
+       --nrx-fxm:50%;
+       --nrx-fym:50%;
+       --nrx-zoom:1.0;
+       --nrx-zoomm:1.0;
+       --nrx-ova:0.5;
+       --nrx-max:1160px;
+       --nrx-measure:480px;
+       --nrx-hsize:44px;
+       --nrx-hsizem:28px;
+       --nrx-ssize:17px;
+       --nrx-ssizem:16px;
+     ">
+
+  
+
+  <div class="nrx-wrap">
+    <div class="nrsp__grid">
+
+      <div class="nrsp__copy"><h2 class="nrx-h">How to Use Your Ninja Cash</h2><div class="nrx-sub nrx-measure"><p>Your store credit shows up automatically at checkout. No codes to copy, no extra steps, just savings.</p></div><div class="nrsp__list"><div class="nrsp__item" >
+                <span class="nrx-check nrx-check--sm">✓</span>Applies as Shopify store credit
+              </div><div class="nrsp__item" >
+                <span class="nrx-check nrx-check--sm">✓</span>Spend it on any order — transfers, supplies or blanks
+              </div><div class="nrsp__item" >
+                <span class="nrx-check nrx-check--sm">✓</span>One checkbox at checkout, done
+              </div></div></div><div class="nrsp__media">
+          <div class="nrsp__card"><img class="nrsp__img" src="https://ninja-transfers-cdn.imgix.net/how_to_use_ninja_cash.png?auto=format,compress&v=1782766292&w=1200"
+                   srcset="https://ninja-transfers-cdn.imgix.net/how_to_use_ninja_cash.png?auto=format,compress&v=1782766292&w=600 600w, https://ninja-transfers-cdn.imgix.net/how_to_use_ninja_cash.png?auto=format,compress&v=1782766292&w=900 900w, https://ninja-transfers-cdn.imgix.net/how_to_use_ninja_cash.png?auto=format,compress&v=1782766292&w=1200 1200w"
+                   sizes="(max-width: 767px) 80vw, 450px"
+                   alt="Applying Ninja Cash at checkout on a phone" width="1200" height="1816" loading="lazy"></div>
+        </div></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP nr split cash",
+  "tag": "section",
+  "class": "nr-split-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr split cash"
+    }
+  ]
+}
+{% endschema %}

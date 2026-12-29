@@ -1,0 +1,9 @@
+{%- comment -%}
+  Blank-apparel-only behaviour (jQuery itself is loaded synchronously in the head
+  because the captured header/announcement/footer inline scripts call $ during parse).
+{%- endcomment -%}
+{{ 'global.js' | asset_url | script_tag }}
+{{ 'component-blanks-home.js' | asset_url | script_tag }}
+{{ 'bh-quick-buy.js' | asset_url | script_tag }}
+{{ 'component-facets.js' | asset_url | script_tag }}
+{{ 'blanks-collection-tracking.js' | asset_url | script_tag }}

@@ -1,0 +1,97 @@
+
+.nt-lib{box-sizing:border-box;width:100%;margin:0;container:nt-lib / inline-size;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.nt-lib--unplaced{display:none!important}
+.nt-lib *{box-sizing:border-box}
+/* mobile (handoff "Mobile") */
+.nt-lib__in{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #E6E7EA;border-radius:16px;background:#fff;cursor:pointer;text-align:left;box-shadow:var(--bsv4-shadow-lift,0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08))}
+.nt-lib__body{display:flex;flex-direction:column;gap:14px;padding:16px}
+.nt-lib__txt{min-width:0}
+.nt-lib .nt-lib__h{display:flex;align-items:center;gap:6px;margin:0;padding:0;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:normal;color:#111827}
+.nt-lib__tag{flex:none;padding:2px 6px;border-radius:4px;background:#019AFF;color:#fff;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.04em}
+.nt-lib .nt-lib__sub{margin:4px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:normal;color:#6B7280;text-wrap:pretty}
+.nt-lib__btn{display:flex;align-items:center;justify-content:center;flex:none;height:46px;padding:0 20px;border:1.5px solid #019AFF;border-radius:10px;background:#fff;color:#0A84F0;font-family:inherit;font-size:15px;font-weight:600;line-height:1;text-decoration:none!important;white-space:nowrap;transition:background-color .15s ease}
+.nt-lib__arr{margin-left:8px}
+.nt-lib__btn:focus-visible{outline:2px solid #019AFF;outline-offset:2px}
+@media (hover: hover){.nt-lib__in:hover .nt-lib__btn{background:#EAF4FE} }
+.nt-lib__wall{position:relative;order:2;overflow:hidden;background:#fff;pointer-events:none}
+.nt-lib__rows{display:flex;flex-direction:column;justify-content:center;gap:10px;height:150px}
+.nt-lib__cols{display:none}
+.nt-lib__row{display:flex;gap:10px;width:max-content;animation:ntLibLeft linear infinite}
+.nt-lib__row:nth-child(1){animation-duration:35s}
+.nt-lib__row:nth-child(2){animation-duration:41s;animation-direction:reverse;margin-left:-40px}
+.nt-lib__t{position:relative;flex:none;width:70px;height:70px;overflow:hidden;border:2px solid #fff;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.nt-lib__t img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s ease}
+.nt-lib__t img.is-in{opacity:1}
+.nt-lib__t--art img{object-fit:contain;padding:8% }
+/* one set = 6 tiles x (70 + 10) */
+@keyframes ntLibLeft{from{transform:translateX(0)}to{transform:translateX(-480px)} }
+@keyframes ntLibUp{from{transform:translateY(0)}to{transform:translateY(-448px)} }
+@keyframes ntLibDown{from{transform:translateY(-448px)}to{transform:translateY(0)} }
+/* desktop "1d", scaled to the PDP column (the banner is ~760px wide there) */
+@container nt-lib (min-width: 640px){
+  /* same border as the perks strip above it; the lift (--bsv4-shadow-lift) is on at every width */
+  .nt-lib__in{flex-direction:row;min-height:150px;border-radius:22px;border-color:#E3E8EF}
+  .nt-lib__wall{flex:none;order:-1;width:250px}
+  .nt-lib__rows{display:none}
+  .nt-lib__cols{position:absolute;left:20px;top:-80px;display:flex;gap:12px;height:340px;overflow:hidden;transform:rotate(-10deg)}
+  .nt-lib__col{display:flex;flex-direction:column;gap:12px;animation:ntLibUp linear infinite}
+  .nt-lib__col:nth-child(1){animation-duration:30s}
+  .nt-lib__col:nth-child(2){animation-name:ntLibDown;animation-duration:35s}
+  .nt-lib__col:nth-child(3){animation-duration:40s}
+  .nt-lib__cols .nt-lib__t{width:100px;height:100px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .nt-lib__body{flex:1;flex-direction:row;align-items:center;gap:20px;min-width:0;padding:16px 26px}
+  .nt-lib__txt{flex:1}
+  .nt-lib .nt-lib__h{gap:8px;font-size:17px}
+  .nt-lib__tag{padding:2px 7px;border-radius:5px;font-size:11.5px}
+  .nt-lib .nt-lib__sub{margin-top:6px;font-size:13.5px}
+  .nt-lib__btn{height:44px;padding:0 20px;border-radius:11px;font-size:15px}
+}
+/* desktop "1d" at the handoff's sizes */
+@container nt-lib (min-width: 900px){
+  .nt-lib__in{height:150px;border-radius:28px}
+  .nt-lib__wall{width:360px}
+  .nt-lib__cols{left:24px}
+  .nt-lib__body{gap:28px;padding:0 36px}
+  .nt-lib .nt-lib__h{gap:10px;font-size:24px}
+  .nt-lib__tag{padding:2px 9px;font-size:15px}
+  .nt-lib .nt-lib__sub{font-size:18px}
+  .nt-lib__btn{height:60px;padding:0 28px;border-radius:14px;font-size:20px}
+}
+.nt-lib.is-off .nt-lib__row,.nt-lib.is-off .nt-lib__col{animation-play-state:paused}
+/* Justin 12-14: desktop — NEW badge on its own line above the title, title on one line */
+@container nt-lib (min-width: 640px){
+  .nt-lib .nt-lib__h{flex-direction:column;align-items:flex-start;gap:6px;white-space:nowrap}
+  .nt-lib__tag{align-self:flex-start}
+}
+@container nt-lib (min-width: 900px){.nt-lib .nt-lib__h{gap:8px} }
+/* widths where one line would reach the Explore button: let the title wrap there */
+@container nt-lib (min-width: 640px) and (max-width: 745px){.nt-lib .nt-lib__h{white-space:normal} }
+/* 900-1129: the full-size text ran taller than the 150px banner and was cut off; one step smaller fits (Justin 12-16) */
+@container nt-lib (min-width: 900px) and (max-width: 1129.98px){
+  .nt-lib__wall{width:300px}
+  .nt-lib__body{gap:24px;padding:0 28px}
+  .nt-lib .nt-lib__h{font-size:20px}
+  .nt-lib__tag{font-size:13px}
+  .nt-lib .nt-lib__sub{font-size:15px}
+  .nt-lib__btn{height:50px;padding:0 22px;font-size:17px}
+}
+@media (prefers-reduced-motion: reduce){.nt-lib__row,.nt-lib__col{animation:none!important} }
+/* phones: the perks sit inside the upload card, whose pieces are ordered (perks 5): same slot as the strip */
+.bsv4 [data-bsv4-block=upload_box] .nt-lib{order:5!important;margin-top:10px}
+html.ntbsh-on .bsv4 .bsv4__info > .nt-lib{order:0;margin-top:8px}
+/* the library modal: a fixed overlay, not a top-layer <dialog>, so the library's own design popup (.ndl-ov, z 9999)
+   and Other Ordering Options still open above it */
+.nt-libdlg{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center}
+.nt-libdlg[hidden]{display:none}
+.nt-libdlg__scrim{position:absolute;inset:0;background:rgba(17,24,39,.55)}
+.nt-libdlg__box{position:relative;display:flex;flex-direction:column;width:min(1280px,calc(100vw - 48px));height:calc(100dvh - 48px);border-radius:16px;background:#fff;box-shadow:0 24px 60px rgba(17,24,39,.3);overflow:hidden}
+.nt-libdlg__bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid #e5e7eb}
+.nt-libdlg__t{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111827}
+.nt-libdlg__x{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f3f4f6;color:#111827;cursor:pointer}
+.nt-libdlg__x:hover{background:#e5e7eb}
+.nt-libdlg__body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.nt-libdlg__load{padding:64px 16px;text-align:center;color:#6b7280}
+html.nt-libdlg-open, html.nt-libdlg-open body{overflow:hidden}
+/* the Apploy "Get our free app" bar (Android, z 999999) would cover the modal's title bar and close button */
+html.nt-libdlg-open #apploy-app-install-banner{display:none!important}
+@media (max-width: 767px){.nt-libdlg__box{width:100vw;height:100dvh;border-radius:0} }

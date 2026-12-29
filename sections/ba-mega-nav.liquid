@@ -1,0 +1,610 @@
+{%- comment -%}__chrome_guard{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign ba_is_blanks_chrome = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories' or ba_route == 'ba-product' or ba_route == 'ba-supplies'
+    assign ba_is_blanks_chrome = true
+  endif
+-%}
+{%- if ba_is_blanks_chrome == true -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (sections--19957079965779__mega_nav.html).
+{%- endcomment -%}
+
+
+<style>:root{--nb-col-hd-color:#000000;--nb-tab-line:#fba500;--nb-tab-btn-color:;--nb-cta-color:#019aff;}</style><div id="nb-overlay"></div><nav class="nb-nav" id="nb-navbar" role="navigation" aria-label="Main navigation">
+  <div class="nb-nav-inner">
+    <div class="nb-nav-items">{% if section.settings.use_shopify_menu and linklists[section.settings.shopify_menu].links.size > 0 %}{% for link in linklists[section.settings.shopify_menu].links %}<div class="nb-nav-item"><a href="{{ link.url }}">{{ link.title | escape }}{% if link.links.size > 0 %}<span class="nb-arr">▼</span>{% endif %}</a>{% if link.links.size > 0 %}<template class="nb-mega-tpl"><div class="nb-mega"><div class="nb-mega-body"><div class="nb-cols">{% for child in link.links %}<a href="{{ child.url }}" class="nb-link" style="display:block;padding:6px 12px">{{ child.title | escape }}</a>{% endfor %}</div></div></div></template>{% endif %}</div>{% endfor %}{% else %}{% if section.settings.show_nav_1 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: T-Shirts" href="{{ section.settings.nav_1_url }}">{{ section.settings.nav_1_label | escape }}<span class="nb-arr">▼</span></a><template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_2 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Sweatshirts" href="{{ section.settings.nav_2_url }}">{{ section.settings.nav_2_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_3 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Polos" href="{{ section.settings.nav_3_url }}">{{ section.settings.nav_3_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_4 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Hats" href="{{ section.settings.nav_4_url }}">{{ section.settings.nav_4_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_5 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Jackets" href="{{ section.settings.nav_5_url }}">{{ section.settings.nav_5_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_6 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Bags" href="{{ section.settings.nav_6_url }}">{{ section.settings.nav_6_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_7 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Brands" href="{{ section.settings.nav_7_url }}">{{ section.settings.nav_7_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_8 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Categories" href="{{ section.settings.nav_8_url }}">{{ section.settings.nav_8_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_9 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: Support & Tools" href="{{ section.settings.nav_9_url }}">{{ section.settings.nav_9_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}{% if section.settings.show_nav_10 %}<div class="nb-nav-item"><a data-ga-cta="nav-link" data-ga-location="menu" data-ga-label="Mega Nav: DTF Transfers" href="{{ section.settings.nav_10_url }}">{{ section.settings.nav_10_label | escape }}<span class="nb-arr">▼</span></a>
+<template class="nb-mega-tpl" data-nb-r="ba-mega-nav"></template>
+</div><!-- /nb-nav-item -->{% endif %}
+{% endif %}</div>
+    <div class="atomato-bell-wrap">
+      <div class="atomato-bell-wrap--fake"></div>
+    </div></div>
+</nav><div class="nb-mob-trigger" id="nb-mob-trigger">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="nb-mob-ham" id="nb-mob-ham" aria-label="Open menu" aria-expanded="false" aria-controls="nb-mob-drawer">
+      <span></span><span></span><span></span>
+    </button></div>
+  <div class="nb-mob-trigger-actions">
+  </div>
+</div><template id="nb-mob-search-tpl">
+<div class="nb-mob-search-overlay" id="nb-mob-search-overlay" role="dialog" aria-label="Search">
+  <div class="nb-mob-search-inner">
+    <input type="text" placeholder="Search products, brands, styles…">
+    <button class="nb-mob-search-close" id="nb-mob-search-close" aria-label="Close search">✕</button>
+  </div><div class="nb-mob-search-section">Trending searches</div><div class="nb-mob-search-item">
+          <span class="s-icon">🔥</span>
+          <span class="s-text">Gildan G500 Heavy Cotton Tee</span><span class="s-badge">Hot</span></div><div class="nb-mob-search-item">
+          <span class="s-icon">👕</span>
+          <span class="s-text">Bella+Canvas 3001 Unisex Tee</span></div><div class="nb-mob-search-item">
+          <span class="s-icon">🧥</span>
+          <span class="s-text">Comfort Colors 1566 Hoodie</span><span class="s-badge">New</span></div><div class="nb-mob-search-item">
+          <span class="s-icon">🧢</span>
+          <span class="s-text">Yupoong 6606 Dad Cap</span></div><div class="nb-mob-search-item">
+          <span class="s-icon">📦</span>
+          <span class="s-text">Blank hoodies under $10</span></div><div class="nb-mob-search-item">
+          <span class="s-icon">📦</span>
+          <span class="s-text">Wholesale tees no minimum</span></div></div></template>
+<div class="nb-mob-drawer-overlay" id="nb-mob-overlay"></div><script>
+      /* Phones: the header's magnifier opens this menu with the search field focused, instead of the theme's
+         search sidebar. Capture phase so it runs before the theme's own opener; once per page (two mega navs). */
+      (function () {
+        if (window.__nbm2SearchHook) return; window.__nbm2SearchHook = true;
+        var mq = window.matchMedia('(max-width: 749px)');
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest && e.target.closest('.mobile-search-btn');
+          if (!btn || !mq.matches) return;
+          /* the header's burger (.nb-header-ham, id nb-mob-ham) is the toggle the drawer script binds to */
+          var ham = document.querySelector('.nb-header-ham') || document.querySelector('.nb-mob-ham');
+          /* the drawer may still be in its <template>: the burger's click builds it (mega-nav.js) */
+          if (!ham || !(document.querySelector('.nbm2-search') || document.getElementById('nb-mob-drawer-tpl'))) return;
+          e.preventDefault(); e.stopPropagation();
+          if (ham.getAttribute('aria-expanded') !== 'true') ham.click();
+          var input = document.querySelector('.nb-mob-drawer.open .nbm2-search input[type="search"]');
+          if (input) input.focus({ preventScroll: true });
+        }, true);
+      })();
+    </script><script>
+  (function () {
+    if (window.__shinobiChatCtaWired) return;
+    window.__shinobiChatCtaWired = true;
+    var WAIT_MS = 3000, STEP_MS = 100;
+
+    function ready() {
+      var sc = window.ShinobiChat;
+      return !!(sc && sc.launcherControl === true && typeof sc.open === 'function');
+    }
+    function openChat(el) {
+      window.ShinobiChat.open({
+        home: el.getAttribute('data-shinobi-home') === 'true',
+        source: el.getAttribute('data-shinobi-source') || 'app_home_cta'
+      });
+    }
+    function fallback(el) {
+      var href = el.getAttribute('href');
+      if (href) { window.location.href = href; return; }
+      console.warn('Shinobi chat unavailable (loader not ready); the floating launcher is still available.');
+    }
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-shinobi-chat-cta]');
+      if (!el) return;
+      /* cmd/ctrl/shift/alt or non-left clicks keep the browser default (e.g. open the fallback link in a new tab) */
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (ready()) { openChat(el); return; }
+      if (el.getAttribute('aria-busy') === 'true') return; /* already waiting from an earlier tap */
+      el.setAttribute('aria-busy', 'true');
+      el.style.opacity = '0.6';
+      var waited = 0;
+      var timer = setInterval(function () {
+        waited += STEP_MS;
+        if (ready() || waited >= WAIT_MS) {
+          clearInterval(timer);
+          el.removeAttribute('aria-busy');
+          el.style.opacity = '';
+          if (ready()) openChat(el); else fallback(el);
+        }
+      }, STEP_MS);
+    });
+  })();
+</script>
+<template id="nb-mob-drawer-tpl"><div class="nb-mob-drawer" id="nb-mob-drawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+
+  <div class="nb-mob-drawer-header">
+    <strong>MENU</strong>
+    <button class="nb-mob-close" id="nb-mob-close" aria-label="Close menu">✕</button>
+  </div><form class="nbm2-search" action="/search" method="get" role="search">
+      <label for="nbm2-q-ba-mega-nav" class="visually-hidden">Search</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+      <input id="nbm2-q-ba-mega-nav" type="search" name="q" placeholder="Search products…" autocomplete="off"><input type="hidden" name="ctx" value="blanks"></form><a data-ga-cta="nav-link" data-ga-location="menu_drawer" data-ga-label="Mega Nav: Log in" href="/customer_authentication/login?return_to=%2Fpages%2Fwelcome" class="nb-mob-account-block">
+      <div class="nb-mob-account-avatar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" fill="#fff" />
+          <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="nb-mob-account-body">
+        <span class="nb-mob-account-heading">My Account</span>
+        <span class="nb-mob-account-sub">Start earning with <span class="nb-rewards-label">Ninja Rewards</span></span>
+      </div>
+      <span class="nb-mob-account-cta">Log in</span>
+    </a><div class="nb-mob-account-divider"></div><div class="nb-mob-nav-stage">
+    <div class="nb-mob-panel-wrap" id="nb-panel-wrap"><div class="nb-mob-panel" id="nb-panel-1"><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_tshirts" data-label="T-Shirts">
+                <span class="nb-mob-lvl1-label">T-Shirts</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_hoodies" data-label="Sweatshirts">
+                <span class="nb-mob-lvl1-label">Sweatshirts</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_polos" data-label="Polos">
+                <span class="nb-mob-lvl1-label">Polos</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_hats" data-label="Hats">
+                <span class="nb-mob-lvl1-label">Hats</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_jackets" data-label="Jackets">
+                <span class="nb-mob-lvl1-label">Jackets</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_bags" data-label="Bags">
+                <span class="nb-mob-lvl1-label">Bags</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_brands" data-label="Brands">
+                <span class="nb-mob-lvl1-label">Brands</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="mega_panel_XAL89g" data-label="Categories">
+                <span class="nb-mob-lvl1-label">Categories</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="nb_more" data-label="Support & Tools">
+                <span class="nb-mob-lvl1-label">Support &amp; Tools</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><div class="nb-mob-lvl1-item" role="button" tabindex="0" data-block="mega_panel_jHw4hM" data-label="DTF Transfers">
+                <span class="nb-mob-lvl1-label">DTF Transfers</span>
+                <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+              </div><a href="/pages/contact" class="nb-mob-lvl1-item nbm2-chat" data-shinobi-chat-cta="" data-shinobi-source="menu_drawer" data-shinobi-home="true" onclick="var h=document.querySelector('.nb-header-ham')||document.querySelector('.nb-mob-ham');if(h&&h.getAttribute('aria-expanded')==='true'){h.click();}">
+            <span class="nb-mob-lvl1-label">Chat with us</span>
+            <span class="nb-mob-lvl1-chevron" aria-hidden="true">›</span>
+          </a><div class="nbm2-more"><p class="nbm2-label">More Ninja Products</p>
+            <div class="nbm2-grid"><a class="nbm2-store" href="/"><span class="nbm2-store__i"><img src="{{ 'ba-ninja-transfers-icon.png' | asset_url }}" alt="" width="30" height="30" loading="lazy"></span>Transfers</a><a class="nbm2-store" href="https://ninjapatches.com/" target="_blank" rel="noopener"><span class="nbm2-store__i"><img src="{{ 'ba-ninja-patches-icon.png' | asset_url }}" alt="" width="30" height="30" loading="lazy"></span>Patches</a><a class="nbm2-store" href="https://www.ninjaprinthouse.com/" target="_blank" rel="noopener"><span class="nbm2-store__i"><img src="{{ 'ba-ninja-printhouse-icon.png' | asset_url }}" alt="" width="30" height="30" loading="lazy"></span>Printhouse</a><a class="nbm2-store" href="https://ninjaprintondemand.com/" target="_blank" rel="noopener"><span class="nbm2-store__i"><img src="{{ 'ba-ninja-pod-icon.png' | asset_url }}" alt="" width="30" height="30" loading="lazy"></span>POD</a></div>
+          </div>
+          <style>
+            .nbm2-search, .nbm2-more, .nbm2-chat { display: none; }
+            @media (max-width: 749px) {
+              .nbm2-search { display: flex; align-items: center; gap: 10px; margin: 10px 16px 6px; height: 44px; padding: 0 12px; border: 1px solid #cdd1d8; border-radius: 10px; background: #fff; }
+              .nbm2-search svg { width: 20px; height: 20px; flex: none; fill: none; stroke: #5d6270; stroke-width: 2; stroke-linecap: round; }
+              .nbm2-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 16px; color: #16181d; padding: 0; }
+              .nbm2-search input, .nbm2-search input:focus { -webkit-appearance: none; appearance: none; height: auto; margin: 0; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
+              .nbm2-more { display: block; padding: 0 16px 16px; }
+              .nb-mob-lvl1-item.nbm2-chat { display: flex; }
+              .nbm2-label { display: block; margin: 14px 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #70737b; }
+              .nbm2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+              .nbm2-store { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 10px; border: 1px solid #e3e5e9; border-radius: 10px; background: #fff; font-size: 14.5px; font-weight: 700; color: #16181d; text-decoration: none; }
+              .nbm2-store__i { width: 40px; height: 40px; border-radius: 10px; background: #eaf2fb; display: grid; place-items: center; flex: none; }
+              .nbm2-store__i img { width: 30px; height: 30px; object-fit: contain; }
+            }
+          </style></div><!-- /nb-panel-1 --><div class="nb-mob-panel" id="nb-panel-2"><template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_tshirts"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_hoodies"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_polos"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_hats"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_jackets"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_bags"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_brands"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="mega_panel_XAL89g"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="nb_more"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p2-pane" data-p="mega_panel_jHw4hM"></template></div><!-- /nb-panel-2 --><div class="nb-mob-panel" id="nb-panel-3">
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_tshirts-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_tshirts-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_tshirts-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_tshirts-4"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hoodies-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hoodies-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hoodies-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hoodies-4"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_polos-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_polos-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_polos-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_polos-4"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hats-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hats-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hats-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_hats-4"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_jackets-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_jackets-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_jackets-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_jackets-4"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_bags-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_bags-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_bags-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_more-1"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_more-2"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_more-3"></template>
+<template class="nb-mob-pane-tpl" data-nb-r="ba-mega-nav" data-c="nb-mob-p3-pane" data-p="nb_more-4"></template></div><!-- /nb-panel-3 -->
+
+    </div><!-- /nb-panel-wrap -->
+  </div><!-- /nb-mob-nav-stage -->
+
+  <div class="nb-mob-drawer-footer"><div class="nb-mob-footer-utils"></div>
+  </div>
+
+</div><!-- /nb-mob-drawer -->
+</template><div class="nb-seo-links" hidden aria-hidden="true" style="display:none"><a href="/collections/short-sleeve-t-shirts">Short Sleeve</a><a href="/collections/long-sleeve-t-shirts">Long Sleeve</a><a href="/collections/three-quarter-sleeve-shirts">3/4 Sleeve</a><a href="/collections/raglan-shirts">Raglan T-Shirts</a><a href="/collections/pocket-shirts">Pocket T-Shirts</a><a href="/collections/performance-shirts">Performance Shirts</a><a href="/collections/safety-shirts">Safety Shirts</a><a href="/collections/tank-tops">Tank Tops</a><a href="/collections/crop-tops">Crop Tops</a><a href="/collections/tie-dye-shirts">Tie-Dye</a><a href="/collections/woven-shirts">Woven Shirts</a><a href="/collections/unisex-t-shirts">Unisex</a><a href="/collections/mens-t-shirts">Men's</a><a href="/collections/womens-t-shirts">Women's</a><a href="/collections/youth-t-shirts">Youth</a><a href="/collections/toddler-t-shirts">Toddler</a><a href="/collections/babies">Infant</a><a href="/collections/cotton-shirts">100% Cotton</a><a href="/collections/polyester-shirts">100% Polyester</a><a href="/collections/cotton-poly-blend-shirts">Cotton/Poly Blend</a><a href="/collections/tri-blend-shirts">Tri-Blend</a><a href="/collections/heavyweight-shirts">Heavyweight</a><a href="/collections/moisture-wicking-shirts">Moisture Wicking</a><a href="/collections/gildan-shirts">Gildan</a><a href="/collections/bella-canvas-shirts">Bella + Canvas</a><a href="/collections/next-level-t-shirts">Next Level</a><a href="/collections/comfort-colors-shirts">Comfort Colors</a><a href="/collections/jerzees-t-shirts">Jerzees</a><a href="/collections/hanes-t-shirts">Hanes</a><a href="/collections/team-365-shirts">Team 365</a><a href="/collections/lat-shirts">LAT</a><a href="/collections/devon-jones-shirts">Devon &amp; Jones</a><a href="/collections/core-365-shirts">Core 365</a><a href="/products/gildan-g500">Gildan Adult Heavy Cotton 5.3 oz. T-Shirt From $2.26 / unit</a><a href="/collections/crewneck-sweatshirts">Crewnecks</a><a href="/collections/pullover-hoodies">Pullover Hoodies</a><a href="/collections/full-zip-hoodies">Full-Zip Hoodies</a><a href="/collections/performance-sweatshirts">Performance Sweatshirts</a><a href="/collections/lightweight-hoodies">Lightweight Hoodies</a><a href="/collections/safety-sweatshirts">Safety Sweatshirts</a><a href="/collections/multicolored-hoodies">Multicolored Hoodies</a><a href="/collections/eco-friendly-hoodies">Eco-Friendly</a><a href="/collections/unisex-sweatshirts">Unisex</a><a href="/collections/mens-sweatshirts">Men's</a><a href="/collections/womens-sweatshirts">Women's</a><a href="/collections/youth-sweatshirts">Youth</a><a href="/collections/cotton-hoodies">100% Cotton</a><a href="/collections/polyester-hoodies">100% Polyester</a><a href="/collections/cotton-polyester-blend-sweatshirts">Cotton/Poly Blend</a><a href="/collections/gildan-sweatshirts">Gildan</a><a href="/collections/hanes-sweatshirts">Hanes</a><a href="/collections/jerzees-sweatshirts">Jerzees</a><a href="/collections/bella-canvas-sweatshirts">Bella + Canvas</a><a href="/collections/next-level-hoodie-sweatshirts">Next Level</a><a href="/collections/j-america-sweatshirts">J America</a><a href="/collections/comfort-colors-sweatshirts">Comfort Colors</a><a href="/products/gildan-g185">Gildan Adult Heavy Blend 50/50 Hooded Sweatshirt From $11.57 / unit</a><a href="/collections/short-sleeve-polos">Short Sleeve</a><a href="/collections/long-sleeve-polos">Long Sleeve</a><a href="/collections/performance-polos">Performance</a><a href="/collections/moisture-wicking-polos">Moisture Wicking</a><a href="/collections/unisex-polos">Unisex</a><a href="/collections/mens-polos">Men's</a><a href="/collections/womens-polos">Women's</a><a href="/collections/blank-youth-polos">Youth</a><a href="/collections/cotton-polos">100% Cotton</a><a href="/collections/polyester-polos">100% Polyester</a><a href="/collections/blank-cotton-poly-blend-polos">Cotton/Poly Blend</a><a href="/collections/gildan-polo-shirts">Gildan</a><a href="/collections/team-365-polo-shirts">Team 365</a><a href="/collections/blank-ultraclub-polos">UltraClub</a><a href="/collections/blank-harriton-polos">Harriton</a><a href="/collections/jerzees-polo-shirts">Jerzees</a><a href="/collections/devon-jones-polo-shirts">Devon &amp; Jones</a><a href="/collections/hanes-polo-shirts">Hanes</a><a href="/collections/core-365-polo-shirts">Core 365</a><a href="/collections/holloway-polos">Holloway</a><a href="/products/gildan-g880">Gildan Adult 50/50 Jersey Polo From $7.58 / unit</a><a href="/collections/baseball-caps">Baseball</a><a href="/collections/trucker-hats">Trucker</a><a href="/collections/performance-hats">Performance</a><a href="/collections/snapback-hats">Snapbacks</a><a href="/collections/blank-fitted-hats">Fitted</a><a href="/collections/5-panel-hats">5-Panel</a><a href="/collections/6-panel-hats">6-Panel</a><a href="/collections/beanies">Beanies</a><a href="/collections/blank-visors">Visors</a><a href="/collections/blank-safety-hats">Safety</a><a href="/collections/blank-unisex-hats">Unisex</a><a href="/collections/blank-mens-hats">Men's</a><a href="/collections/blank-womens-hats">Women's</a><a href="/collections/blank-youth-hats">Youth</a><a href="/collections/flat-bill-hats">Flat</a><a href="/collections/blank-curved-hats">Curved</a><a href="/collections/big-accessories-hats">Big Accessories</a><a href="/collections/yupoong-hats">Yupoong</a><a href="/collections/flexfit-hats">Flexfit</a><a href="/collections/adams-hats">Adams</a><a href="/collections/blank-authentic-pigment-hats">Authentic Pigment</a><a href="/collections/team-365-hats">Team 365</a><a href="/collections/richardson">Richardson</a><a href="/collections/imperial">Imperial</a><a href="/collections/valucap">Valucap</a><a href="/products/adams-ad969">Adams Optimum Pigment Dyed-Cap From $8.28 / unit</a><a href="/collections/blank-full-zip-jackets">Full-Zip</a><a href="/collections/blank-quarter-zips">Quarter-Zip</a><a href="/collections/blank-performance-jackets">Performance</a><a href="/collections/fleece-jackets">Fleece</a><a href="/collections/hooded-jackets">Hooded Jackets</a><a href="/collections/workwear-jackets">Workwear</a><a href="/collections/blank-vests">Vests</a><a href="/collections/blank-safety-jackets">Safety</a><a href="/collections/blank-unisex-jackets">Unisex</a><a href="/collections/blank-mens-jackets">Men's</a><a href="/collections/blank-womens-jackets">Women's</a><a href="/collections/blank-youth-jackets">Youth</a><a href="/collections/blank-100-cotton-jackets">100% Cotton</a><a href="/collections/blank-100-polyester-jackets">100% Polyester</a><a href="/collections/core-365-jackets">Core 365</a><a href="/collections/ultraclub-jackets">UltraClub</a><a href="/collections/north-end-jackets">North End</a><a href="/collections/devon-jones-jackets">Devon &amp; Jones</a><a href="/collections/dri-duck-jackets">Dri Duck</a><a href="/collections/weatherproof">Weatherproof</a><a href="/collections/berne">Berne</a><a href="/products/core-365-88183">Core 365 Men's Motivate Unlined Lightweight Jacket From $23.20 / unit</a><a href="/collections/tote-bags">Totes</a><a href="/collections/drawstring-bags">Drawstring</a><a href="/collections/backpacks">Backpacks</a><a href="/collections/duffel-bags">Duffel</a><a href="/collections/sling-bags">Sling</a><a href="/collections/cooler-bags">Cooler Bags</a><a href="/collections/cotton-bags">100% Cotton</a><a href="/collections/polyester-bags">100% Polyester</a><a href="/collections/canvas-bags">Canvas</a><a href="/collections/liberty-bags">Liberty Bags</a><a href="/collections/bagedge">BAGedge</a><a href="/collections/qtees">Q-Tees</a><a href="/collections/gemline">Gemline</a><a href="/collections/oad">OAD</a><a href="/products/liberty-bags-8502">Liberty Bags 6 oz. Canvas Promo Tote From $1.96 / unit</a><a href="/collections/adams">Adams</a><a href="/collections/allmade">AllMade</a><a href="/collections/atlantis-headwear">Atlantis</a><a href="/collections/augusta-sportswear">Augusta</a><a href="/collections/authentic-pigment">Authentic Pigment</a><a href="/collections/badger">Badger</a><a href="/collections/bayside">Bayside</a><a href="/collections/big-accessories">Big Accessories</a><a href="/collections/bulwark">Bulwark</a><a href="/collections/c2-sport">C2 Sport</a><a href="/collections/canvas-for-good">Canvas for Good</a><a href="/collections/cap-america">CAP America</a><a href="/collections/colortone">Colortone</a><a href="/collections/core-365">Core 365</a><a href="/collections/cornerstone">CornerStone</a><a href="/collections/devon-jones">Devon &amp; Jones</a><a href="/collections/district">District</a><a href="/collections/dri-duck">Dri Duck</a><a href="/collections/harriton">Harriton</a><a href="/collections/holloway">Holloway</a><a href="/collections/independent-trading-co">Independent Trading</a><a href="/collections/j-america">J. America</a><a href="/collections/jerzees">Jerzees</a><a href="/collections/kati">Kati</a><a href="/collections/kishigo">Kishigo</a><a href="/collections/lat">LAT</a><a href="/collections/legacy">Legacy</a><a href="/collections/mo">M&amp;O</a><a href="/collections/mercermettle">Mercer+Mettle</a><a href="/collections/north-end">North End</a><a href="/collections/port-co">Port &amp; Co</a><a href="/collections/port-authority">Port Authority</a><a href="/collections/red-kap">Red Kap</a><a href="/collections/spacecraft">Spacecraft</a><a href="/collections/sportsman">Sportsman</a><a href="/collections/sport-tek">Sport-Tek</a><a href="/collections/sublivie">Sublivie</a><a href="/collections/top-of-the-world">Top of the World</a><a href="/collections/volunteer-knitwear">Volunteer Knitwear</a><a href="/collections/wink">Wink</a><a href="/collections/accessories">Accessories</a><a href="/collections/drinkware">Drinkware &amp; Hard Goods</a><a href="/collections/infants-toddlers">Toddler &amp; Infant</a><a href="/collections/pants">Pants</a><a href="/collections/shorts">Shorts</a><a href="/collections/women">Women's Apparel</a><a href="/collections/blank-apparel-categories">View All</a><a href="/pages/contact">Contact Us</a><a href="/pages/order-issue">Submit an Order Issue</a><a href="/pages/returnsensei">Blank Apparel Return</a><a href="/pages/tax-exemption-form">Tax Exemption</a><a href="/pages/apply">Pressing &amp; Video Instructions</a><a href="/pages/ninja-university">Ninja University</a><a href="/pages/blog">Blog</a><a href="/a/faq">FAQ</a><a href="/pages/ai-image-generator">AI Image Generator</a><a href="/pages/background-remover">Background Remover</a><a href="/pages/upscale">Image Upscaler</a><a href="/pages/dtf-transfers-ready-to-press">Ready to Press Design Library</a><a href="/pages/ninja-design-studio">Ninja Design Studio</a><a href="/pages/ninja-rewards">Ninja Rewards</a><a href="/pages/avatar">My Ninja Avatar</a><a href="/pages/influencer">Social Media Influencer Program</a><a href="/pages/ninja-transfers-merch">Ninja Merch</a><a href="/pages/events-expos-trade-shows">Trade Show Schedule</a><a href="/pages/ninja-transfers-fulfillment-app">Ninja Fulfillment App</a><a href="/products/dtf-transfers">Most Popular DTF Transfers by Size Upload any design. Press on any material</a><a href="/products/build-your-own-gang-sheet">For All Skill Levels Build a DTF Gang Sheet Easily Design &amp; Build Online</a><a href="/products/premium-dtf-gang-sheets">For Pros Upload a DTF Gang Sheet Upload a print-ready file</a><a href="/customer_authentication/login?return_to=%2Fpages%2Fwelcome">My Account Start earning with Ninja Rewards Log in</a><a href="/">Transfers</a><a href="https://ninjapatches.com/">Patches</a><a href="https://www.ninjaprinthouse.com/">Printhouse</a><a href="https://ninjaprintondemand.com/">POD</a><a href="/collections/t-shirts">Shop All T-Shirts →</a><a href="/collections/sweatshirts">Shop All Sweatshirts →</a><a href="/collections/polos">Shop All Polos →</a><a href="/collections/hats">Shop All Hats →</a><a href="/collections/jackets-coats">Shop All Jackets →</a><a href="/collections/bags">Shop All Bags →</a><a href="/collections/blank-apparel-brands">Shop All Brands →</a><a href="/collections/gildan">Gildan Apparel</a><a href="/collections/bella-canvas">Bella + Canvas Apparel</a><a href="/collections/next-level">Next Level Apparel</a><a href="/collections/comfort-colors">Comfort Colors Apparel</a><a href="/collections/hanes">Hanes Apparel</a><a href="/collections/team-365">Team 365 Apparel</a><a href="/collections/ultraclub">Ultraclub Apparel</a><a href="/collections/tultex">Tultex</a><a href="/collections/champion">Champion Apparel</a><a href="/collections/allpro">AllPro</a></div>
+
+<script>
+/* ── Slot mega nav into the theme's header__bottom container ── */
+(function () {
+  var hb  = document.querySelector('.header__bottom');
+  var nav = document.getElementById('nb-navbar');
+  if (hb && nav) {
+    hb.parentNode.insertBefore(nav, hb);
+    hb.style.display = 'none';
+  }
+}());
+</script><script>
+/* ── Desktop mega panels on demand: the panels are built from their <template>s the first time the pointer enters
+   the nav bar, or one of its top links is focused (keyboard / screen reader) or pressed. All panels of that bar are
+   built in one go: on heavy pages any DOM insertion costs one page-wide style pass (~30 ms at 4x CPU on the DTF
+   page, whatever the size), so one batch on the first hover beats paying it again on every panel (and on mouse
+   desktops the batch runs in idle time after load, below). mouseover /
+   focusin fire before mouseenter, so mega-nav.js's positioning (on mouseenter) already finds the panel. Fires
+   nb:mega-built on each item so mega-nav.js can wire its tabs. ── */
+(function () {
+  if (window.NBMega) return;
+  /* Yottaa's lazy-background CSS hides background images on any div/section without .w3_bg, and its script only
+     tags what was in the page at load, so built markup gets the class the same way. */
+  function tag(frag) {
+    var els = frag.querySelectorAll('div, section');
+    for (var i = 0; i < els.length; i++) els[i].classList.add('w3_bg');
+    return frag;
+  }
+  /* Empty templates (data-nb-r = section id, "Menu templates fetched" above) are filled from
+     ?section_id=<id>&nt_menu=desk|mob, once per page (the promise is kept; a failed request is retried on the next
+     call). desk: panels matched to their nav item by the item's top link (href + text). mob: panes matched by pane
+     class + data-panel, wherever they are (still inside the drawer template, or in the built drawer). */
+  var reqs = {}, failed = {};
+  function fill(kind, sid) {
+    var key = kind + '|' + sid;
+    if (reqs[key]) return reqs[key];
+    /* after a failed request, wait a second before asking again (hover / tap retries) */
+    if (failed[key] && Date.now() - failed[key] < 1000) return Promise.reject(new Error('menu retry later'));
+    /* root: the home page, for pages whose own URL can't answer (404 pages render as /404, so the flag is lost) */
+    function get(root) {
+      var u = new URL(root ? '/' : location.href, location.href);
+      var pv = new URL(location.href).searchParams.get('preview_theme_id');
+      if (root && pv) u.searchParams.set('preview_theme_id', pv);
+      u.hash = '';
+      u.searchParams.set('section_id', sid);
+      u.searchParams.set('nt_menu', kind);
+      return fetch(u.toString(), { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) throw new Error('menu ' + r.status);
+        return r.text();
+      }).then(function (html) { return new DOMParser().parseFromString(html, 'text/html'); });
+    }
+    function ok(doc) {
+      if (kind === 'desk') return !!doc.getElementById('nb-src-desk');
+      var d = doc.getElementById('nb-mob-drawer-tpl');
+      return !!(d && d.content.querySelector('template.nb-mob-pane-tpl:not([data-nb-r])'));
+    }
+    reqs[key] = get(false).then(function (doc) { return ok(doc) ? doc : get(true); }).then(function (doc) {
+      var sel = '[data-nb-r="' + sid + '"]';
+      var i, k;
+      if (kind === 'desk') {
+        var map = {};
+        var rItems = doc.querySelectorAll('#nb-src-desk .nb-nav-item');
+        for (i = 0; i < rItems.length; i++) {
+          var ra = rItems[i].querySelector(':scope > a'), rt = rItems[i].querySelector(':scope > template.nb-mega-tpl');
+          if (ra && rt) map[ra.getAttribute('href') + '|' + ra.textContent.trim()] = rt;
+        }
+        var loc = document.querySelectorAll('template.nb-mega-tpl' + sel);
+        for (i = 0; i < loc.length; i++) {
+          var la = loc[i].parentNode && loc[i].parentNode.querySelector(':scope > a');
+          var m = la && map[la.getAttribute('href') + '|' + la.textContent.trim()];
+          if (m) { loc[i].content.appendChild(m.content); loc[i].removeAttribute('data-nb-r'); }
+        }
+      } else {
+        var dt = doc.getElementById('nb-mob-drawer-tpl');
+        var panes = {};
+        var rp = dt ? dt.content.querySelectorAll('template.nb-mob-pane-tpl') : [];
+        for (i = 0; i < rp.length; i++) {
+          var el = rp[i].content.firstElementChild;
+          if (el) panes[(el.classList.contains('nb-mob-p2-pane') ? 'nb-mob-p2-pane' : 'nb-mob-p3-pane') + '|' + el.getAttribute('data-panel')] = rp[i];
+        }
+        var roots = [document], ldt = document.getElementById('nb-mob-drawer-tpl');
+        if (ldt) roots.push(ldt.content);
+        for (k = 0; k < roots.length; k++) {
+          var lp = roots[k].querySelectorAll('template.nb-mob-pane-tpl' + sel);
+          for (i = 0; i < lp.length; i++) {
+            var mp = panes[lp[i].getAttribute('data-c') + '|' + lp[i].getAttribute('data-p')];
+            if (mp) { lp[i].content.appendChild(mp.content); lp[i].removeAttribute('data-nb-r'); }
+          }
+        }
+      }
+      /* anything left empty (unexpected answer): let the next call ask again */
+      var left = (kind === 'desk' ? 'template.nb-mega-tpl' : 'template.nb-mob-pane-tpl') + sel, ldt2 = document.getElementById('nb-mob-drawer-tpl');
+      if (document.querySelector(left) || (ldt2 && ldt2.content.querySelector(left))) delete reqs[key];
+    });
+    reqs[key].catch(function () { delete reqs[key]; failed[key] = Date.now(); });
+    return reqs[key];
+  }
+  function build(item) {
+    var tpl = item && item.querySelector(':scope > template.nb-mega-tpl');
+    if (!tpl) return;
+    if (tpl.hasAttribute('data-nb-r')) {
+      /* not filled yet: fill, then build (mega-nav.js positions a panel built while its item is hovered) */
+      fill('desk', tpl.getAttribute('data-nb-r')).then(function () { if (!tpl.hasAttribute('data-nb-r')) build(item); }, function () {});
+      return;
+    }
+    tpl.parentNode.replaceChild(tag(tpl.content), tpl);
+    item.dispatchEvent(new CustomEvent('nb:mega-built', { bubbles: true }));
+  }
+  function buildAll(nav) {
+    var items = nav.querySelectorAll('.nb-nav-item');
+    for (var i = 0; i < items.length; i++) build(items[i]);
+  }
+  var types = ['mouseover', 'focusin', 'pointerdown'];
+  function on(e) {
+    var nav = e.target && e.target.closest && e.target.closest('.nb-nav');
+    if (!nav) return;
+    buildAll(nav);
+    /* every bar built: stop listening */
+    if (!document.querySelector('.nb-nav template.nb-mega-tpl')) types.forEach(function (t) { document.removeEventListener(t, on, true); });
+  }
+  window.NBMega = { build: build, buildAll: buildAll, tag: tag, fill: fill };
+  types.forEach(function (t) { document.addEventListener(t, on, true); });
+  /* Mouse desktops: build the panels in idle time after load, so the first hover costs what it costs on a page
+     whose panels were always there (the batch above stays as the fallback for an early hover or keyboard focus).
+     Only for a nav bar that is shown; touch devices and phone widths keep building on demand. */
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var idle = function () {
+      var navs = document.querySelectorAll('.nb-nav');
+      for (var i = 0; i < navs.length; i++) if (navs[i].getClientRects().length && navs[i].querySelector('template.nb-mega-tpl')) on({ target: navs[i] });
+    };
+    var later = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(idle, { timeout: 4000 }); else idle(); }, 1000); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  } else {
+    /* Touch screens wide enough for the nav bar (tablets): fetch the panels' markup in idle time after load (no
+       build), so the first tap on a top link builds them without waiting on the network. */
+    var warm = function () {
+      var navs = document.querySelectorAll('.nb-nav');
+      for (var i = 0; i < navs.length; i++) {
+        var t = navs[i].getClientRects().length && navs[i].querySelector('template.nb-mega-tpl[data-nb-r]');
+        if (t) fill('desk', t.getAttribute('data-nb-r')).catch(function () {});
+      }
+    };
+    var laterWarm = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else warm(); }, 1000); };
+    if (document.readyState === 'complete') laterWarm(); else window.addEventListener('load', laterWarm);
+  }
+}());
+</script>
+
+
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Mega Nav",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_shopify_menu",
+      "label": "Use Shopify Navigation menu",
+      "default": false
+    },
+    {
+      "type": "link_list",
+      "id": "shopify_menu",
+      "label": "Shopify Navigation menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_1",
+      "label": "Show T-Shirts",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_1_label",
+      "label": "Nav 1 label",
+      "default": "T-Shirts"
+    },
+    {
+      "type": "text",
+      "id": "nav_1_url",
+      "label": "Nav 1 URL",
+      "default": "/collections/t-shirts"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_2",
+      "label": "Show Sweatshirts",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_2_label",
+      "label": "Nav 2 label",
+      "default": "Sweatshirts"
+    },
+    {
+      "type": "text",
+      "id": "nav_2_url",
+      "label": "Nav 2 URL",
+      "default": "/collections/sweatshirts"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_3",
+      "label": "Show Polos",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_3_label",
+      "label": "Nav 3 label",
+      "default": "Polos"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_url",
+      "label": "Nav 3 URL",
+      "default": "/collections/polos"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_4",
+      "label": "Show Hats",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_4_label",
+      "label": "Nav 4 label",
+      "default": "Hats"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_url",
+      "label": "Nav 4 URL",
+      "default": "/collections/hats"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_5",
+      "label": "Show Jackets",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_5_label",
+      "label": "Nav 5 label",
+      "default": "Jackets"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_url",
+      "label": "Nav 5 URL",
+      "default": "/collections/jackets-coats"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_6",
+      "label": "Show Bags",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_6_label",
+      "label": "Nav 6 label",
+      "default": "Bags"
+    },
+    {
+      "type": "text",
+      "id": "nav_6_url",
+      "label": "Nav 6 URL",
+      "default": "/collections/bags"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_7",
+      "label": "Show Brands",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_7_label",
+      "label": "Nav 7 label",
+      "default": "Brands"
+    },
+    {
+      "type": "text",
+      "id": "nav_7_url",
+      "label": "Nav 7 URL",
+      "default": "/collections/blank-apparel-brands"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_8",
+      "label": "Show Categories",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_8_label",
+      "label": "Nav 8 label",
+      "default": "Categories"
+    },
+    {
+      "type": "text",
+      "id": "nav_8_url",
+      "label": "Nav 8 URL",
+      "default": "/collections/blank-apparel-categories"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_9",
+      "label": "Show Support & Tools",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_9_label",
+      "label": "Nav 9 label",
+      "default": "Support & Tools"
+    },
+    {
+      "type": "text",
+      "id": "nav_9_url",
+      "label": "Nav 9 URL",
+      "default": "#"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav_10",
+      "label": "Show DTF Transfers",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_10_label",
+      "label": "Nav 10 label",
+      "default": "DTF Transfers"
+    },
+    {
+      "type": "text",
+      "id": "nav_10_url",
+      "label": "Nav 10 URL",
+      "default": "/products/dtf-transfers"
+    }
+  ],
+  "tag": "div",
+  "class": "shopify-section-group-header-group nb-nav-section",
+  "presets": [
+    {
+      "name": "BA Mega Nav"
+    }
+  ]
+}
+{% endschema %}

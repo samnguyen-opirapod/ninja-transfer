@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "sp-nr-hero-v4": {
+      "type": "sp-nr-hero-v4",
+      "settings": {}
+    },
+    "sp-nr-tiers-table": {
+      "type": "sp-nr-tiers-table",
+      "settings": {}
+    },
+    "sp-greeting-replace-liq": {
+      "type": "sp-greeting-replace-liq",
+      "settings": {}
+    },
+    "sp-nr-steps-how": {
+      "type": "sp-nr-steps-how",
+      "settings": {}
+    },
+    "sp-nr-split-cash": {
+      "type": "sp-nr-split-cash",
+      "settings": {}
+    },
+    "sp-nr-cards-perks": {
+      "type": "sp-nr-cards-perks",
+      "settings": {}
+    },
+    "sp-nr-cta-signin": {
+      "type": "sp-nr-cta-signin",
+      "settings": {}
+    },
+    "sp-nr-faq-out": {
+      "type": "sp-nr-faq-out",
+      "settings": {}
+    },
+    "sp-nr-cta-final": {
+      "type": "sp-nr-cta-final",
+      "settings": {}
+    },
+    "sp-nr-terms": {
+      "type": "sp-nr-terms",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-nr-hero-v4",
+    "sp-nr-tiers-table",
+    "sp-greeting-replace-liq",
+    "sp-nr-steps-how",
+    "sp-nr-split-cash",
+    "sp-nr-cards-perks",
+    "sp-nr-cta-signin",
+    "sp-nr-faq-out",
+    "sp-nr-cta-final",
+    "sp-nr-terms"
+  ]
+}

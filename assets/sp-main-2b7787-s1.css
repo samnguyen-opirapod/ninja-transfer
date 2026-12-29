@@ -1,0 +1,119 @@
+
+        .tierPricingGridTable {
+          width:100%;
+        }
+
+        .tierPricingRetailGridTable, .tierPricingBulkGridTable {
+          width:100%;
+        }
+
+        .tierPricingBulkGridTable .percentOff {
+          font-weight:bold;
+          color:#019AFF;
+          font-size:0.7em;
+        }
+
+        .tierPricingBulkGridTable tbody td {
+          border:none;
+          border-bottom:2px solid #eeeeee;
+          padding-top:5px;
+          padding-bottom:5px;
+        }
+
+        .tierPricingBulkGridTable tbody tr.active td {
+            background-color: #e4f4fe;
+            border: none;
+            border-radius: 5px;
+            padding: 15px;
+        }
+        .tierPricingBulkGridTable tbody tr.active td:first-child {
+          border-radius: 5px 0px 0px 5px;
+       }
+           .tierPricingBulkGridTable tbody tr.active td:nth-child(2) {
+          border-radius: 0px 0px 0px 0px;
+       }
+           .tierPricingBulkGridTable tbody tr.active td:last-child {
+          border-radius: 0px 5px 5px 0px;
+       }
+        .tierPricingBulkGridTable tbody tr td {
+            padding: 15px;
+        }
+
+        .tierPricingBulkGridTable td {
+          width:25%;
+        }
+
+        .tierPricingRetailGridTable td {
+          width:25%;
+        }
+
+        .tierPricingGridTable td {
+          border:none;
+          border-bottom:2px solid #f3f3f3;
+          padding:3px;
+        }
+
+        .tierPricingGridTable thead td {
+          font-weight:bold;
+        }
+
+        .tierPricingGridTable .percentOff {
+          font-weight:bold;
+          color:#019AFF;
+          font-size:0.7em;
+        }
+
+        .tierPricingBulkGridTable .tierRow td {
+          border-bottom:1px solid ##eeeeee;
+          padding-top:15px;
+          padding-bottom:15px;
+        }
+
+        .tierPricingBulkGridTable {
+          font-weight:bold;
+        }
+        .ninja-tierPricing-title{
+          font-weight:700;
+          font-size:22px;
+          margin: 40px 0 6px 0;
+          padding-left: 15px;
+        }
+        .ninja-tierPricing-title .ninja-tp-highlight{
+          color:#019AFF;
+        }
+        .ninja-tierPricing-subtext{
+          font-size:13px;
+          font-weight:400;
+          color:#888;
+          margin: 4px 0 8px 0;
+          padding-left: 15px;
+        }
+        .ninja-tierPricing-subtext .ninja-tp-bold{
+          font-weight:500;
+        }
+        .ninja-tierPricing-wrapper {
+          margin-right: 4rem;
+          margin-left: -15px;
+        }
+        @media(max-width:767px){
+        .ninja-tierPricing-wrapper {
+            margin-right: 0;
+            margin-left: 0;
+            margin-bottom: -30px !important;
+        }
+          .ninja-pricingTier-from-product{
+            display:none;
+          }
+          .product-custom-liquid:has(.product-uploadBtn-wrapper) {
+            margin: 0 !important;
+          }
+        }
+       @media(min-width:768px){
+         .ninja-pricingTier-from-product{
+            display:block;
+          }
+        .product-text .ninja-tierPricing-wrapper{
+           display:none
+         }
+      }
+  

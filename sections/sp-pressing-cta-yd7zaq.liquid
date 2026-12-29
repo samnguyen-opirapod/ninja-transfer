@@ -1,0 +1,79 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--28272363929683__pressing_cta_yD7zaQ)
+{%- endcomment -%}
+<style>
+  .pcta-{{ section.id }} {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 0; /* top = inter-section rhythm (matches engine .pg-container 3.5rem); separates from the troubleshooting card above */
+  }
+  .pcta-{{ section.id }}, .pcta-{{ section.id }} *, .pcta-{{ section.id }} *::before, .pcta-{{ section.id }} *::after { box-sizing: border-box; }
+  .pcta-{{ section.id }} .pcta__card {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 2.5rem;
+  }
+  .pcta-{{ section.id }} .pcta__title {
+    margin: 0 0 0.75rem;
+    color: #1a1a1a;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .pcta-{{ section.id }} .pcta__body {
+    margin: 0 0 1.5rem;
+    color: #555555;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .pcta-{{ section.id }} .pcta__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .pcta-{{ section.id }} .pcta__btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.25rem; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 700; text-decoration: none;
+    min-height: 44px; cursor: pointer; transition: all 0.2s;
+  }
+  .pcta-{{ section.id }} .pcta__btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .pcta-{{ section.id }} .pcta__btn--primary {
+    background: var(--pg-brand); color: #fff; border: 1px solid var(--pg-brand);
+    box-shadow: 0 4px 14px rgba(62,174,255,0.3);
+  }
+  .pcta-{{ section.id }} .pcta__btn--primary:hover,
+  .pcta-{{ section.id }} .pcta__btn--primary:focus-visible { filter: brightness(0.96); outline: none; }
+  .pcta-{{ section.id }} .pcta__btn--secondary {
+    background: transparent; color: var(--pg-brand); border: 1px solid var(--pg-brand);
+  }
+  .pcta-{{ section.id }} .pcta__btn--secondary:hover,
+  .pcta-{{ section.id }} .pcta__btn--secondary:focus-visible { background: rgba(62,174,255,0.08); outline: none; }
+
+  @media (max-width: 749px) {
+    .pcta-{{ section.id }} { padding: 2rem 1.25rem 0; }
+    .pcta-{{ section.id }} .pcta__card { padding: 1.5rem; }
+    .pcta-{{ section.id }} .pcta__cta { flex-direction: column; align-items: stretch; }
+    .pcta-{{ section.id }} .pcta__btn { justify-content: center; }
+  }
+</style>
+
+<div class="pcta-{{ section.id }}" style="--pg-brand: #3eaeff;">
+  <div class="pcta__card"><h3 class="pcta__title">Need Additional Help?</h3><p class="pcta__body">Our support team is ready to assist with any questions about applying your DTF transfers.</p><div class="pcta__cta"><a href="tel:8883563665" class="pcta__btn pcta__btn--secondary">
+          <span>Contact Support</span>
+        </a></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP pressing cta yd7zaq",
+  "tag": "section",
+  "class": "section--pressing-cta",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP pressing cta yd7zaq"
+    }
+  ]
+}
+{% endschema %}

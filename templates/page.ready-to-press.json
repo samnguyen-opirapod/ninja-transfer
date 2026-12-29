@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "sp-rtp-library": {
+      "type": "sp-rtp-library",
+      "settings": {}
+    },
+    "sp-rtp-seo": {
+      "type": "sp-rtp-seo",
+      "settings": {}
+    },
+    "sp-custom-liquid-98ez7h": {
+      "type": "sp-custom-liquid-98ez7h",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-rtp-library",
+    "sp-rtp-seo",
+    "sp-custom-liquid-98ez7h"
+  ]
+}

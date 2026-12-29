@@ -1,0 +1,185 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--28272363929683__pressing_video_e6CCkn)
+{%- endcomment -%}
+<style>
+  .pv-{{ section.id }} {
+    background: #ffffff;
+    padding: 0px 24px 0px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .pv-{{ section.id }} .pv__panel {
+    background: #ffffff;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0px 40px 20px;
+    border-radius: 24px;
+  }
+  .pv-{{ section.id }} .pv__inner { max-width: 900px; margin: 0 auto; }
+  .pv-{{ section.id }} .pv__head { margin-bottom: 36px; }
+  .pv-{{ section.id }} .pv__kicker {
+    color: #fde047;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; margin: 0 0 14px;
+  }
+  .pv-{{ section.id }} .pv__heading {
+    color: #000000;
+    font-size: 1.5rem; font-weight: 700;
+    line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 16px;
+  }
+  .pv-{{ section.id }} .pv__subheading {
+    color: #464646;
+    font-size: 1rem; line-height: 1.6; margin: 0;
+  }
+
+  .pv-{{ section.id }} .pv__player {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 16px; overflow: hidden; background: #1a1f2e;
+  }
+  .pv-{{ section.id }} .pv__poster,
+  .pv-{{ section.id }} .pv__media {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border: 0;
+  }
+  /* Poster/placeholder sit ABOVE the pre-play <video muted playsinline>/<iframe>; otherwise the
+     later-in-DOM, z-index:auto media paints over the poster and the player shows
+     black. .is-playing hides these to reveal the media on play. */
+  .pv-{{ section.id }} .pv__poster,
+  .pv-{{ section.id }} .pv__placeholder { z-index: 1; }
+  .pv-{{ section.id }} .pv__placeholder {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg,#161b27,#161b27 20px,#1c2230 20px,#1c2230 40px);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.22); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; padding: 0 16px;
+  }
+  .pv-{{ section.id }} .pv__play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 88px; height: 88px; border-radius: 50%; background: #fff; border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease;
+    z-index: 3; box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .pv-{{ section.id }} .pv__play:hover,
+  .pv-{{ section.id }} .pv__play:focus-visible { transform: translate(-50%,-50%) scale(1.06); outline: none; }
+  .pv-{{ section.id }} .pv__play[disabled] { opacity: 0.5; cursor: default; }
+  .pv-{{ section.id }} .pv__play svg { width: 28px; height: 28px; color: #0a0a0a; margin-left: 4px; }
+  .pv-{{ section.id }} .pv__caption {
+    position: absolute; bottom: 16px; left: 20px; color: #fff; font-size: 14px; font-weight: 500;
+    z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  }
+  .pv-{{ section.id }} .pv__duration {
+    position: absolute; bottom: 16px; right: 20px; background: rgba(0,0,0,0.7); color: #fff;
+    padding: 4px 10px; border-radius: 4px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; z-index: 2;
+  }
+  .pv-{{ section.id }} .pv__player.is-playing .pv__poster,
+  .pv-{{ section.id }} .pv__player.is-playing .pv__placeholder,
+  .pv-{{ section.id }} .pv__player.is-playing .pv__play,
+  .pv-{{ section.id }} .pv__player.is-playing .pv__caption,
+  .pv-{{ section.id }} .pv__player.is-playing .pv__duration { display: none; }
+
+  @media (max-width: 749px) {
+    .pv-{{ section.id }} { padding-left: 1.25rem; padding-right: 1.25rem; } /* match the steps' 1.25rem rail so the player width = step-image width */
+    .pv-{{ section.id }} .pv__panel { padding-left: 0; padding-right: 0; border-radius: 14px; } /* no card side-padding on mobile so the player fills the rail (aspect-ratio 16/9 keeps height proportional) */
+    .pv-{{ section.id }} .pv__head { margin-bottom: 24px; }
+    .pv-{{ section.id }} .pv__heading { font-size: 26px; }
+    .pv-{{ section.id }} .pv__subheading { font-size: 14px; }
+    .pv-{{ section.id }} .pv__play { width: 64px; height: 64px; }
+    .pv-{{ section.id }} .pv__play svg { width: 22px; height: 22px; }
+    .pv-{{ section.id }} .pv__caption { font-size: 12px; bottom: 12px; left: 14px; }
+    .pv-{{ section.id }} .pv__duration { font-size: 11px; bottom: 12px; right: 14px; }
+  }
+</style>
+
+<div class="pv-{{ section.id }}">
+  <div class="pv__panel">
+   <div class="pv__inner">
+    <div class="pv__head"><h2 class="pv__heading">Video Tutorial</h2><p class="pv__subheading">Watch our step-by-step DTF Pressing Tutorial to ensure you get a perfect press every time.</p></div><div class="pv__player" data-pv-player data-video-source="heat-press" ><img
+            class="pv__poster"
+            src="https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb.jpg?auto=format,compress&v=1746125275&w=1600"
+            srcset="https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb.jpg?auto=format,compress&v=1746125275&w=800 800w, https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb.jpg?auto=format,compress&v=1746125275&w=1200 1200w, https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb.jpg?auto=format,compress&v=1746125275&w=1600 1600w"
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            alt=""
+            loading="lazy"
+            width="1600"
+            height="900"><video class="pv__media" data-pv-media playsinline preload="none" controls muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/19906f6073f441f2b341baed9f98b0c9/19906f6073f441f2b341baed9f98b0c9.m3u8?auto=format,compress&v=0" type="application/x-mpegURL"><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/19906f6073f441f2b341baed9f98b0c9/19906f6073f441f2b341baed9f98b0c9.HD-720p-2.1Mbps-75073054.mp4?auto=format,compress&v=0" type="video/mp4"></video><button class="pv__play" type="button" aria-label="Play video">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button><div class="pv__duration">1:23</div></div><div class="pv__player" data-pv-player data-video-source="iron" hidden ><img
+            class="pv__poster"
+            src="https://ninja-transfers-cdn.imgix.net/Iron_Instructions_Thumbnail.png?auto=format,compress&v=1772836797&w=1600"
+            srcset="https://ninja-transfers-cdn.imgix.net/Iron_Instructions_Thumbnail.png?auto=format,compress&v=1772836797&w=800 800w, https://ninja-transfers-cdn.imgix.net/Iron_Instructions_Thumbnail.png?auto=format,compress&v=1772836797&w=1200 1200w, https://ninja-transfers-cdn.imgix.net/Iron_Instructions_Thumbnail.png?auto=format,compress&v=1772836797&w=1600 1600w"
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            alt=""
+            loading="lazy"
+            width="1600"
+            height="900"><video class="pv__media" data-pv-media playsinline preload="none" controls muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/ede4e474c2f64f33922dcaf47eb2749a/ede4e474c2f64f33922dcaf47eb2749a.m3u8?auto=format,compress&v=0" type="application/x-mpegURL"><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/ede4e474c2f64f33922dcaf47eb2749a/ede4e474c2f64f33922dcaf47eb2749a.HD-1080p-4.8Mbps-77338619.mp4?auto=format,compress&v=0" type="video/mp4"></video><button class="pv__play" type="button" aria-label="Play video">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button><div class="pv__duration">1:24</div></div><div class="pv__player" data-pv-player data-video-source="cricut" hidden ><img
+            class="pv__poster"
+            src="https://ninja-transfers-cdn.imgix.net/YT-thumbnail-pressing-tutorial-cricut.png?auto=format,compress&v=1772661341&w=1600"
+            srcset="https://ninja-transfers-cdn.imgix.net/YT-thumbnail-pressing-tutorial-cricut.png?auto=format,compress&v=1772661341&w=800 800w, https://ninja-transfers-cdn.imgix.net/YT-thumbnail-pressing-tutorial-cricut.png?auto=format,compress&v=1772661341&w=1200 1200w, https://ninja-transfers-cdn.imgix.net/YT-thumbnail-pressing-tutorial-cricut.png?auto=format,compress&v=1772661341&w=1600 1600w"
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            alt=""
+            loading="lazy"
+            width="1600"
+            height="900"><video class="pv__media" data-pv-media playsinline preload="none" controls muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/842215f822f847588f3cd376ed87a1b0/842215f822f847588f3cd376ed87a1b0.m3u8?auto=format,compress&v=0" type="application/x-mpegURL"><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/842215f822f847588f3cd376ed87a1b0/842215f822f847588f3cd376ed87a1b0.HD-1080p-4.8Mbps-77156371.mp4?auto=format,compress&v=0" type="video/mp4"></video><button class="pv__play" type="button" aria-label="Play video">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button><div class="pv__duration">1:39</div></div></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.pv-{{ section.id }}');
+    if (!root || root.__pvInit) return;
+    root.__pvInit = true;
+    var players = Array.prototype.slice.call(root.querySelectorAll('[data-pv-player]'));
+
+    function resetPlayer(p) {
+      p.classList.remove('is-playing');
+      var v = p.querySelector('[data-pv-media]');
+      if (v && v.tagName === 'VIDEO') { try { v.pause(); v.currentTime = 0; } catch (e) {} }
+      var f = p.querySelector('[data-pv-iframe]');
+      if (f) f.setAttribute('src', 'about:blank');
+    }
+
+    players.forEach(function (p) {
+      var btn = p.querySelector('.pv__play');
+      if (btn && !btn.disabled) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          // scope to THIS player only — there are multiple <video muted playsinline> on the page
+          p.classList.add('is-playing');
+          var media = p.querySelector('[data-pv-media]');
+          var iframe = p.querySelector('[data-pv-iframe]');
+          if (media && media.tagName === 'VIDEO') {
+            media.play();
+          } else if (iframe) {
+            var lazySrc = iframe.getAttribute('data-src');
+            if (lazySrc) iframe.setAttribute('src', lazySrc);
+          }
+        });
+      }
+      // The engine's switchSource toggles [hidden] on tab change. Pause + reset a
+      // player the instant it becomes hidden so a hidden tab never keeps playing
+      // (covers click, arrow-key, and programmatic source switches).
+      if ('MutationObserver' in window) {
+        new MutationObserver(function () {
+          if (p.hidden) resetPlayer(p);
+        }).observe(p, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SP pressing video e6cckn",
+  "tag": "section",
+  "class": "section--pressing-video",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP pressing video e6cckn"
+    }
+  ]
+}
+{% endschema %}

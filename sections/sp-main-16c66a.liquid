@@ -1,0 +1,2310 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957076590675__main)
+{%- endcomment -%}
+<script src="{{ 'nt-print-ready.js' | asset_url }}" defer></script><script>
+  (function () {
+    var KEY = 'bsv4_back_top:' + location.pathname;
+    function take() {
+      try { var v = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); return v === '1'; } catch (e) { return false; }
+    }
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var added = take();
+    if (added && 'scrollRestoration' in history) {
+      if (nav && nav.type === 'back_forward') window.scrollTo(0, 0);
+      window.addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 0); });
+    }
+    document.addEventListener('bsv4:added-to-cart', function () {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      /* kept with this history entry: on Back the browser scrolls before this script is parsed */
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !take()) return;
+      window.scrollTo(0, 0);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
+  })();
+</script>
+
+<script src="{{ 'nt-edit-design.js' | asset_url }}" defer></script>
+<script>(function(){try{
+  var keys=new URLSearchParams(location.search).get('edit_design');if(!keys)return;
+  var h=document.documentElement,c=document.createElement('div'),img='';
+  try{var k=JSON.parse(sessionStorage.getItem('nt_ed_img')||'null');if(k&&k.k===keys&&/^https:\/\//.test(k.u))img=k.u;}catch(e){}
+  c.className='nt-ed-cover';c.setAttribute('role','status');
+  c.innerHTML='<style>html.nt-ed-opening [data-bsv4-root]{visibility:hidden!important}html.nt-ed-opening [data-bsv4-root] *{visibility:hidden!important}'
+    +'.shopify-section:has(> .nt-ed-cover){background:#f2f2f2}'
+    +'.nt-ed-cover{position:absolute;left:0;right:0;z-index:3;box-sizing:border-box;padding:32px 15px;transition:opacity .2s ease}'
+    +'.nt-ed-cover.is-done{opacity:0;pointer-events:none}'
+    +'.nt-ed-cover__card{box-sizing:border-box;width:100%;max-width:634px;margin:0 auto;padding:20px;border-radius:16px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08)}'
+    +'.nt-ed-cover__t{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:18px;line-height:1.3;font-weight:700;color:#111827}'
+    +'.nt-ed-cover__spin{flex:none;width:18px;height:18px;border:3px solid #D6ECFF;border-top-color:#019AFF;border-radius:50%;animation:ntEdSpin .8s linear infinite}'
+    +'.nt-ed-cover__pic{display:flex;align-items:center;justify-content:center;height:clamp(244px,44vw,400px);border-radius:10px;background:repeating-conic-gradient(#e3e3e3 0% 25%,#f3f3f3 0% 50%) 0 0/16px 16px}'
+    +'.nt-ed-cover__pic img{display:block;width:72%;height:72%;object-fit:contain}'
+    +'@keyframes ntEdSpin{to{transform:rotate(360deg)} }@media (prefers-reduced-motion:reduce){.nt-ed-cover__spin{animation-duration:2.4s} }</style>'
+    +'<div class="nt-ed-cover__card"><p class="nt-ed-cover__t"><span class="nt-ed-cover__spin" aria-hidden="true"></span>Opening your design</p><div class="nt-ed-cover__pic"></div></div>';
+  if(img){var i=new Image();i.alt='';i.onerror=function(){i.remove();};i.src=img;c.querySelector('.nt-ed-cover__pic').appendChild(i);}
+  h.classList.add('nt-ed-opening');
+  document.currentScript.after(c);
+  var over=false;
+  function done(){if(over)return;over=true;h.classList.remove('nt-ed-opening');c.classList.add('is-done');setTimeout(function(){c.remove();},250);}
+  window.__ntEdCover={done:done,cart:fetch("\/".replace(/\/?$/,'/')+'cart.js',{headers:{Accept:'application/json'} }).then(function(r){if(!r.ok)throw new Error('cart '+r.status);return r.json();})};
+  window.__ntEdCover.cart.catch(function(){});
+  setTimeout(done,12000);
+}catch(e){document.documentElement.classList.remove('nt-ed-opening');} })();</script>
+
+<link href="{{ 'bysize-v4.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'nt-measure.js' | asset_url }}" defer></script>
+
+
+  
+    <script>window.__ntUpscaleEnabled = true;</script>
+    <script src="{{ 'nt-upscale.js' | asset_url }}" defer></script>
+  
+
+
+<script>
+window.__ntBgrProductionConfig = {
+  mode:'live',activation:'default',enabled:true,themeId:String(window.Shopify?.theme?.id || ''),productId:7563553898579,experimentKey:'nt_bgr_v1',
+  templateActivation:true,templateSuffix:"custom-stickers-2",builderEngine:"stock",
+  optimizely:{"projectId":"26142430456","campaignId":"4771607703453696","experimentId":"4640327313653760","variationIds":{"control":"6152193181483008","ninja_ai":"4780337073487872"} },
+  assets:{original:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/bysize-v4.js?auto=format,compress&v=153808746638333539231797022906",common:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-common.js?auto=format,compress&v=84660731387404460041797271319",
+    control:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-control.js?auto=format,compress&v=9453285013040216761797440994",treatment:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-treatment.js?auto=format,compress&v=17768007237296289061797538147",
+    client:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-client.js?auto=format,compress&v=158821756018256436401797019560",provider:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-stock-provider.js?auto=format,compress&v=154261482369871856151797456471",legacy:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/bg-removal-multi.js?auto=format,compress&v=83654854035013791401795023134"}
+};
+</script>
+<link rel="preload" as="script" href="{{ 'nt-bgr-stock-provider.js' | asset_url }}">
+<link rel="preload" as="script" href="{{ 'bysize-v4.js' | asset_url }}">
+<script src="{{ 'nt-bgr-production-scope.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-runtime.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-theme-hooks.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-decision.js' | asset_url }}" defer></script>
+
+<script src="{{ 'nt-bgr-production-boot.js' | asset_url }}" defer></script>
+
+<link href="{{ 'bysize-v4-size-gate.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'bysize-v4-size-gate.js' | asset_url }}" defer></script><script src="{{ 'bysize-v4-print-big.js' | asset_url }}" defer></script><style>
+.bsv4-ptop-head, .bsv4-ptop-or, .bsv4-ptop-btn{display: none}
+@media (max-width: 1023px){
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4-card[data-bsv4-block=upload_box]{padding: 0;border: 0;border-radius: 0;box-shadow: none;background: none}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup{margin-top: 16px;padding: 0 0 8px;border: 1px solid #dcdde0;border-radius: 14px;overflow: hidden;background: #fff}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__cards{display: flex;flex-direction: column;gap: 0;margin: 0;padding: 0}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__cardrow{align-items: center;gap: 10px;margin: 0;padding: 5px 14px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__cardrow + .bsv4-perks__cardrow{border-top: 0;border-left: 0}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__cardrow[data-bsv4-cdcard]{align-items: flex-start;gap: 10px;margin-bottom: 6px;padding: 12px 14px;background: #f3f4f6;border-bottom: 1px solid #dcdde0}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__chip{display: grid;place-items: center;flex: none;flex-basis: 24px;width: 24px;height: 20px;margin: 0;border: 0;border-radius: 0;background: none}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__chip svg{display: none}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__chip::before{content: "";width: 6px;height: 11px;margin-top: -3px;border-right: 2px solid #3f9c55;border-bottom: 2px solid #3f9c55;transform: rotate(45deg)}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__chip{height: 22px;margin-top: -2px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__chip::before{width: 24px;height: 22px;margin: 0;border: 0;transform: none;background: #019aff;-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(3 0)'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/%3E%3Cpath d='M15 18H9'/%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3Ccircle cx='7' cy='18' r='2'/%3E%3C/g%3E%3Cpath d='M1 9h3M1 13h2'/%3E%3C/svg%3E") center / contain no-repeat;mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(3 0)'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/%3E%3Cpath d='M15 18H9'/%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3Ccircle cx='7' cy='18' r='2'/%3E%3C/g%3E%3Cpath d='M1 9h3M1 13h2'/%3E%3C/svg%3E") center / contain no-repeat}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__ctext{flex-direction: column;align-items: flex-start;row-gap: 0}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__ctitle{font-size: 15px;line-height: 20px;font-weight: 600}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__t-m{display: inline}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__t-d{display: none}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__csub{display: none}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__ctitle{font-size: 16px;font-weight: 700}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__csub{display: block;margin-top: 2px;font-size: 14px;line-height: 20px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__cd-time{display: inline-block;min-width: 0;width: 6.2em;white-space: nowrap;font-variant-numeric: tabular-nums}
+}
+@media (min-width: 768px) and (max-width: 1023px){
+.bsv4[data-bsv4-stacked][data-state=empty] [data-bsv4-block=upload_box]{margin-top: 20px}
+}
+@media (max-width: 767px){
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__title{font-size: 26px;margin-top: 8px}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta{align-items: center;flex-wrap: wrap;gap: 4px 6px;margin-top: -5px;padding-bottom: 10px;font-size: 13px}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta-rating{flex: none}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta-rating .yotpo-reviews-star-ratings-widget{zoom: 0.75}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta-rating .yotpo-sr-bottom-line-text{white-space: normal !important;width: min-content;height: 28px;overflow: hidden}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta-lead{color: var(--bsv4-ink);font-weight: 400}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta-cell strong{font-weight: 700;color: var(--bsv4-ink)}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4-ptop-unit{font-weight: 400}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons{grid-template-columns: 56% minmax(0, 1fr);gap: 8px 12px;padding-top: 0}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons li{gap: 6px;font-size: 13px;white-space: nowrap}
+body:not(.template-product-by-size-v5) .bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons li{white-space: normal}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons .bsv4__icon-svg{width: 22px;height: 22px}
+.bsv4[data-bsv4-stacked][data-state=empty] [data-bsv4-block=upload_box]{margin-top: 8px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__csub{font-size: 13px;line-height: 18px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__ctitle, .bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__ctitle{font-size: 13px;line-height: 18px}
+}
+@media (min-width: 600px) and (max-width: 767px){
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__grid{grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);column-gap: 24px;align-items: start}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__media{display: block}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__info{display: flex;flex-direction: column;min-width: 0}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4-gallery__stage{height: auto;aspect-ratio: 1 / 1}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4-gallery__slide{max-height: 100% }
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__title{margin-top: 0}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons{grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 369px){
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__meta{gap: 4px 5px;font-size: 12px}
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons li{font-size: 12px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__csub{font-size: 12px}
+.bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup .bsv4-perks__ctitle, .bsv4[data-bsv4-stacked] .bsv4-perks.bsv4-perks--inup [data-bsv4-cdcard] .bsv4-perks__ctitle{font-size: 12px}
+}
+@media (max-width: 339px){
+.bsv4[data-bsv4-stacked][data-state=empty] .bsv4__icons li:nth-child(even):not(:has(.bsv4__icon-info)){white-space: normal}
+}
+</style>
+<section class="bsv4" data-bsv4-root data-bsv4-stacked data-bsv4-ab="a" data-bsv4-perks="out" data-bsv4-bgr-single="1" data-section-id="{{ section.id }}" data-state="empty" data-mode="single" data-bsv4-editjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-edit.js?auto=format,compress&v=182827080240508641451796944975" data-bsv4-addtextjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-addtext.js?auto=format,compress&v=71515839476822250041795559286" data-bsv4-aiedcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-aied.css?auto=format,compress&v=168704793571087066011789140079" data-bsv4-bgrjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-bgr.js?auto=format,compress&v=90254263215266392701797456478" data-bsv4-calcjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-calc.js?auto=format,compress&v=74957919906511900421794343738" data-bsv4-calccss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-calc.css?auto=format,compress&v=80647865410066985711783957002" data-bsv4-qrjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-qr.js?auto=format,compress&v=147371851327431756521793735754" data-bsv4-njqr="https://ninjatransfers.com/cdn/shop/t/1064/assets/ninja-qr-upload.js?auto=format,compress&v=172880546915821525931785182637" data-bsv4-qrlib="https://ninjatransfers.com/cdn/shopifycloud/storefront/assets/themes_support/vendor/qrcode-1f6c2eb7.js" data-bsv4-qr-page="/pages/phone-upload" style="--bsv4-step-fs: 20px; --bsv4-step-fs-m: 18px"><div class="bsv4__grid">
+    <div class="bsv4__media"><div data-bsv4-block="upload_preview" ><div class="bsv4-preview bsv4-preview--stagetools" style="--bsv4-mgal-h: 220px" data-bsv4-desktop-tools="stage"><div class="bsv4-only-empty">
+    <div class="bsv4-gallery" data-bsv4-gallery>
+      <div class="bsv4-gallery__stage"><img
+            class="bsv4-gallery__slide is-active"
+            src="https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers"
+            width="1100"
+            height="1100"
+            loading="eager"
+            fetchpriority="high"
+            data-bsv4-slide="0"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="1"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="2"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="3"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="4"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="5"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="6"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=375 375w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=440 440w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=660 660w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=750 750w, https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Vinyl Stickers - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="7"
+          ><button type="button" class="bsv4-gallery__arrow bsv4-gallery__arrow--prev" data-bsv4-gal-prev aria-label="Previous image">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="bsv4-gallery__arrow bsv4-gallery__arrow--next" data-bsv4-gal-next aria-label="Next image">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div><div class="bsv4-gallery__thumbs" data-bsv4-gal-thumbs><button type="button" class="bsv4-gallery__thumb is-active" data-bsv4-thumb="0" aria-label="Image 1">
+            <img src="https://ninja-transfers-cdn.imgix.net/Custom_Vinyl_Stickers.jpg?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="1" aria-label="Image 2">
+            <img src="https://ninja-transfers-cdn.imgix.net/Ninja_Custom_Vinyl_Stickers.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="2" aria-label="Image 3">
+            <img src="https://ninja-transfers-cdn.imgix.net/glass.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="3" aria-label="Image 4">
+            <img src="https://ninja-transfers-cdn.imgix.net/ChatGPT_Image_Oct_7_2025_03_38_24_PM.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="4" aria-label="Image 5">
+            <img src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-813474.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="5" aria-label="Image 6">
+            <img src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-360776.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="6" aria-label="Image 7">
+            <img src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-908980.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="7" aria-label="Image 8">
+            <img src="https://ninja-transfers-cdn.imgix.net/custom-vinyl-stickersninja-patches-165187.png?auto=format,compress&v=1759871344&w=160" alt="" width="80" height="80" loading="lazy"></button></div>
+    </div></div><h3 class="bsv4-only-uploaded bsv4-step"><span>Step 1:</span> Customize Your Image</h3><div class="bsv4-only-uploaded bsv4-preview__mobtabs" data-bsv4-mobtabs role="tablist">
+    <button type="button" class="bsv4-preview__mobtab is-active" data-bsv4-mobtab="customize" role="tab">Your Image</button>
+    <button type="button" class="bsv4-preview__mobtab" data-bsv4-mobtab="guide" role="tab">Size Guide</button>
+  </div>
+  <div class="bsv4-only-uploaded bsv4-preview__body">
+    <div class="bsv4-preview__tools-col"><p class="bsv4-preview__eyebrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="11" height="11"><path fill="#00C5FF" d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>
+        <span>AI TOOLS</span>
+      </p>
+      <div class="bsv4-preview__tools" data-bsv4-bgr-host></div><div class="bsv4-only-uploading bsv4-preview__tools-skel" aria-hidden="true">
+        <span class="bsv4-skel"></span>
+        <span class="bsv4-skel"></span>
+        <span class="bsv4-skel"></span>
+      </div>
+
+    </div><div class="bsv4-preview__stagewrap"><div class="bsv4-preview__stage-col" data-bsv4-canvas></div><span class="bsv4-ct-orig" data-bsv4-treat-preview></span><p class="nt-stk-note" data-nt-stk-note><strong>NOTE:</strong> Your sticker will print as you see above.</p></div><div class="bsv4-cta__notes bsv4-preview__notes"><div class="nt-design-note" data-collapsed="true">
+  <button type="button" class="nt-design-note__header" aria-expanded="false">
+    <span class="nt-design-note__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+    </span><span class="nt-design-note__title">
+      <strong>Need more than AI Edits? Add Design Notes</strong><span class="nt-design-note__sub">We'll handle the rest before printing</span></span>
+    <span class="nt-design-note__chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </span>
+  </button>
+  <div class="nt-design-note__body">
+    <textarea name="properties[Design Notes]" maxlength="300" placeholder="i.e. Keep the white inside of the text. Change the border of the logo to blue."></textarea>
+  </div>
+</div><style>
+    /* Lives as a sibling AFTER .multiupload-rebuild-tools-inner (which
+       stays a single horizontal row with Remove BG | Upscale | Edit-with-AI).
+       Selector intentionally NOT scoped under .multiupload-rebuild-tools-inner
+       since the element is now outside that container. */
+    /* Parent grid + bottom separator. Defined inline here (not in
+       bySize.css) because some templates (spangle, puff, etc.) load
+       transferBySize.css INSTEAD of bySize.css, so external rules
+       wouldn't reach them. Inline `<style>` from this snippet is
+       guaranteed to render anywhere the snippet is rendered. */
+    .designerNote_and_preCut {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: stretch;
+      /* Only horizontal gap — never vertical. When the wrapper drops to
+         1 column on mobile (or when precut-wrapper is empty on puff /
+         glitter-puff), the empty/second grid row still inherits any
+         `row-gap`, which leaks ~20px of dead space below the design-
+         note inside the framed area. `gap: 0 20px` keeps the 20px
+         column-gap between design-note + precut on desktop while
+         collapsing row-gap to 0 when the second cell is empty or
+         wraps. */
+      gap: 0 20px;
+      /* DO NOT force `order` here. On spangle (and other layouts that
+         render `+ Add another size of this design` as a sibling
+         .add-more-block right after this wrapper) the legacy rule
+         `.fileupload_notes_for_designer { order: 1 }` (inlined by the
+         spangle content block in __multipleSnippets.liquid) is what
+         pushes design-note to render AFTER add-more-block visually.
+         That's the intended layout — add-more-block sits above the
+         framed design-note block, with the design-note's own
+         border-bottom acting as the section's lower divider and the
+         add-more-block's border-bottom acting as the upper divider. */
+      /* No border-top — the add-more-block above renders its own
+         border-bottom which serves as this section's top separator
+         (or, when add-more-block is absent, a parent element draws
+         one). Only the container's border-bottom + equal 16px padding
+         top/bottom frames the design-note row visually. */
+      padding: 16px 0 !important;
+      margin: 0 !important;
+      border-bottom: 1px solid #ddd !important;
+    }
+    .designerNote_and_preCut + .add-more-block {
+      border-top: 0 !important;
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+    @media (max-width: 768px) {
+      .designerNote_and_preCut { grid-template-columns: 1fr; }
+    }
+
+    /* FIXED 56px height on both .nt-design-note + <precut> sibling.
+       Using !important to defeat ANY theme rule that's adding padding
+       or sizing. When expanded (data-collapsed="false"), height auto
+       so body can grow below. */
+    .nt-design-note {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 14px !important;
+      border: 1px dashed #d0d0d0;
+      border-radius: 12px;
+      background: #fff;
+      box-sizing: border-box !important;
+      height: 48px !important;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .nt-design-note[data-collapsed="false"] {
+      height: auto !important;
+      padding: 10px 14px !important;
+      justify-content: flex-start;
+    }
+    /* Font-size 13px matches the <precut> sibling so both rows read
+       as the same UI weight. */
+    .nt-design-note__header { display: flex; align-items: center; width: 100%; background: transparent; border: 0; padding: 0; font-family: inherit; font-size: 13px; color: #111; cursor: pointer; gap: 10px; text-align: left; }
+    .nt-design-note__icon { width: 28px; height: 28px; display: grid; place-items: center; background: #f4f4f4; border-radius: 8px; flex-shrink: 0; color: #444; }
+    .nt-design-note__title { flex: 1; line-height: 1.2; min-width: 0; font-size: 13px; }
+    .nt-design-note__title strong { font-weight: 600; }
+    .nt-design-note__sub { color: #777; font-weight: 400; font-size: 13px; }
+    .nt-design-note__chevron { color: #666; flex-shrink: 0; display: inline-flex; }
+    .nt-design-note[data-collapsed="false"] .nt-design-note__chevron { transform: rotate(180deg); transition: transform 0.1s ease; }
+    /* Default state (collapsed): NO transition on max-height so closing
+       is instant. The transition is applied ONLY in the expanded state,
+       so opening animates smoothly but closing snaps shut. Chevron
+       follows the same asymmetric pattern. */
+    .nt-design-note__body { max-height: 0; overflow: hidden; }
+    .nt-design-note[data-collapsed="false"] .nt-design-note__body { max-height: 240px; transition: max-height 0.12s ease-out; }
+    .nt-design-note__body textarea { width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid #d8d8d8; border-radius: 8px; resize: vertical; min-height: 70px; font-family: inherit; font-size: 14px; box-sizing: border-box; line-height: 1.4; }
+    .nt-design-note__body textarea:focus { outline: none; border-color: #42a9de; box-shadow: 0 0 0 3px rgba(66,169,222,0.15); }
+  </style>
+  <script>
+    (function () {
+      if (window.__ntDesignNoteBound) return;
+      window.__ntDesignNoteBound = true;
+      document.addEventListener('click', function (e) {
+        var hdr = e.target.closest('.nt-design-note__header');
+        if (!hdr) return;
+        var box = hdr.closest('.nt-design-note');
+        if (!box) return;
+        var collapsed = box.getAttribute('data-collapsed') !== 'false';
+        box.setAttribute('data-collapsed', collapsed ? 'false' : 'true');
+        hdr.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+      }, false);
+    })();
+  </script></div></div>
+</div></div></div>
+
+    <div class="bsv4__info"><h1 class="bsv4__title bsv4-hide-uploaded" >
+              Custom Vinyl Stickers
+</h1><div class="bsv4__meta bsv4-hide-uploaded" style="--bsv4-meta-fs: 14px; --bsv4-meta-fs-m: 11px; --bsv4-meta-zoom: 0.875; --bsv4-meta-zoom-m: 0.6875" ><span class="bsv4__meta-cell"><span class="bsv4__meta-lead"><span class="bsv4__d">As Low As</span><span class="bsv4__m">From</span></span> <strong><span class=money>$0.22</span><span class="bsv4-ptop-unit"> per piece</span></strong></span><span class="bsv4__meta-divider" aria-hidden="true">|</span>
+                <span class="bsv4__meta-cell"><span class="bsv4__d">Free Shipping in 3 Business Days from</span><span class="bsv4__m">Free Shipping from</span> <span class="bsv4__meta-flag"><svg class="nt-flag-us" width="1.15em" height=".805em" viewBox="0 0 20 14" role="img" aria-label="United States" focusable="false" style="display:inline-block;vertical-align:-.08em;border-radius:2px;flex-shrink:0"><rect width="20" height="14" fill="#B22234"/><path fill="#fff" d="M0 1.077h20v1.077H0zM0 3.231h20v1.077H0zM0 5.385h20v1.077H0zM0 7.538h20v1.077H0zM0 9.692h20v1.077H0zM0 11.846h20v1.077H0z"/><rect width="8" height="7.538" fill="#3C3B6E"/></svg>
+</span></span><span class="bsv4__meta-divider" aria-hidden="true">|</span>
+                <span class="bsv4__meta-cell bsv4__meta-rating"><div id="shopify-block-ARXJZRnl6aDZZaWQvT__rating" class="shopify-block shopify-app-block">
+
+
+<div class="yotpo-widget-instance"
+    data-yotpo-instance-id="447610"
+    data-yotpo-product-id="7563553898579"
+    data-yotpo-cart-product-id=""
+    data-yotpo-section-id="product"
+    data-yotpo-preloaded-data="">
+</div>
+
+
+
+</div></span></div><ul class="bsv4__icons bsv4-hide-uploaded" ></ul><div class="bsv4-card dtfut bsv4-hide-uploaded" data-bsv4-block="upload_box" ><style>
+.ntub-card, .ntub-frame, .ntub-pop, .ntub-sub, .ntub-badge, .ntub-chev{display:none}
+.bsv4 .ntub .bsv4-uploader__source[hidden], .bsv4 .ntub .ntub-t[hidden]{display:none !important}
+/* once a file is in, the box is gone: the card + frame follow the engine's bsv4-only-empty (their display rules above outrank it) */
+.bsv4:not([data-state=empty]) .ntub :is(.ntub-card,.ntub-frame){display:none !important}
+.bsv4 .ntub .ntub-nw{white-space:nowrap}
+.bsv4 .ntub .bsv4-uploader__source[data-bsv4-source=upload].is-active{display:none}
+.bsv4 .ntub .bsv4-uploader__source :is(.ntub-ico,.bsv4-uploader__source-icon){flex:none;display:block;width:var(--ntub-ico,12px);height:var(--ntub-ico,12px);transition:transform 320ms cubic-bezier(.2,.9,.25,1.2)}
+.bsv4 .ntub .ntub-lbl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.bsv4 .ntub .ntub-lbl__t{white-space:nowrap}
+.bsv4 .ntub .ntub-thumbs{position:relative;flex:none;display:block}
+.bsv4 .ntub .ntub-t{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(17,24,39,.18);background:var(--nt-checker-base,#f2f2f2) var(--nt-checker-image,none) center/var(--nt-checker-size,10px);color:#9ca3af;transition:all 320ms cubic-bezier(.2,.9,.25,1.2)}
+.bsv4 .ntub .ntub-t img{display:block;width:100%;height:100%;object-fit:contain}
+.bsv4 .ntub .ntub-t svg{width:55%;height:55% }
+/* the signed-out picture icon is not artwork: flat tile like the hover cart's non-upload thumbs, so the icon stays readable */
+.bsv4 .ntub .ntub-t:has(> svg){background:#f3f5f7}
+.bsv4 .ntub .ntub-pop__card{grid-area:1/1;width:100%;max-width:420px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(0,61,166,.16),0 0 0 1px rgba(1,154,255,.18);text-align:left;opacity:0;transform:translateY(8px) scale(.97);transition:opacity 0s linear 200ms,transform 0s linear 200ms}
+.bsv4 .ntub .ntub-pop__t{font:700 14px/1.3 var(--bsv4-font);letter-spacing:-.01em;color:#111827}
+.bsv4 .ntub .ntub-pop__d{font:400 11.5px/1.45 var(--bsv4-font);color:#48494b;text-wrap:pretty}
+
+@media (max-width: 1023px){
+.bsv4 .ntub{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "zone" "or" "src";isolation:isolate}
+.bsv4 .ntub .bsv4-uploader__head{display:contents}
+.bsv4 .ntub .bsv4-uploader__panel[data-bsv4-panel=upload]:not([hidden]){display:contents}
+.bsv4 .ntub > *, .bsv4 .ntub .bsv4-uploader__panel[data-bsv4-panel=upload] > *{grid-column:1/-1;min-width:0}
+.bsv4 .ntub :is(.bsv4-uploader__title,.bsv4-ptop-head){grid-area:head}
+.bsv4 .ntub .bsv4-uploader__zone{grid-area:zone}
+.bsv4 .ntub .bsv4-ptop-or{grid-area:or}
+.bsv4 .ntub .bsv4-uploader__sources{grid-area:src}
+.bsv4 .ntub :is(.bsv4-uploader__studio,.bsv4-uploader__panel:not([data-bsv4-panel=upload])){grid-area:zone}
+.bsv4 .ntub .bsv4-uploader__divider{display:none}
+.bsv4 .ntub .ntub-frame{display:block;grid-row:zone-start/src-end;grid-column:1/-1;z-index:-1;border:2px dotted #019aff;border-radius:16px;background:#ebf5ff;transition:background-color .15s ease}
+.bsv4 .ntub:has(.bsv4-uploader__panel[data-bsv4-panel=upload][hidden]) .ntub-frame, .bsv4 .ntub:has(.bsv4-uploader__zone.is-error) .ntub-frame{display:none}
+.bsv4 .ntub:has(.bsv4-uploader__zone.is-dragover) .ntub-frame{background:#dceeff}
+.bsv4 .ntub .bsv4-ptop-or{display:flex;align-items:center;gap:10px;margin:0;font:600 10px/12px var(--bsv4-font);letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.bsv4 .ntub .bsv4-ptop-or::before, .bsv4 .ntub .bsv4-ptop-or::after{content:"";flex:1;height:1px;background:#b9daf7}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error){padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.bsv4 .ntub .bsv4-uploader__sources{display:flex;gap:8px;width:auto;max-width:none;padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.bsv4 .ntub .bsv4-uploader__source{display:flex;align-items:center;min-width:0;margin:0;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.06);color:#111827;text-align:left;white-space:normal;transition:all 200ms cubic-bezier(.2,.8,.2,1)}
+.bsv4 .ntub .bsv4-uploader__source::before, .bsv4 .ntub .bsv4-uploader__source::after{content:none}
+.bsv4 .ntub .bsv4-uploader__source.is-active, .bsv4 .ntub .bsv4-uploader__source:active{box-shadow:0 0 0 1.5px #019aff}
+.bsv4 .ntub .bsv4-uploader__source :is(.ntub-ico,.bsv4-uploader__source-icon){color:#019aff}
+.bsv4 .ntub .ntub-lbl{flex:0 1 auto}
+.bsv4 .ntub .ntub-sub{display:block;min-height:1.2em;font-weight:600;line-height:1.2;color:#6b7280;transition:color 320ms cubic-bezier(.2,.9,.25,1.2)}
+.bsv4 .ntub .ntub-thumbs{width:61px;height:44px}
+.bsv4 .ntub .ntub-t{top:5px;width:33px;height:33px;border-radius:6px;transform-origin:50% 100% }
+/* Rest = Justin's 12-07 mock (image 1), phones and desktop B: a three-card staircase, the back card leaning left, the
+   newest (slot 4) upright in front. Slot 2 waits under slot 3 until the desktop hover deals it out (image 2). */
+.bsv4 .ntub .ntub-t:nth-child(1){left:2px;transform:rotate(-10deg)}
+.bsv4 .ntub .ntub-t:nth-child(2){left:15px;transform:rotate(-5deg);transition-delay:25ms}
+.bsv4 .ntub .ntub-t:nth-child(3){left:15px;transform:rotate(-5deg);transition-delay:50ms}
+.bsv4 .ntub .ntub-t:nth-child(4){left:28px;transform:rotate(0deg);transition-delay:75ms}
+.bsv4 .ntub .ntub-card{display:block;grid-row:head-start/src-end;grid-column:1/-1;z-index:-2;border:1px solid #e5e7eb;border-radius:20px;background:#fff;box-shadow:var(--bsv4-shadow-lift,0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08))}
+/* phones too (Justin 12-10): the Order in box under the card gets the same lift as the card and the Design Library banner */
+.bsv4 .bsv4-perks.bsv4-perks--inup{box-shadow:var(--bsv4-shadow-lift,0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08))}
+.bsv4 .ntub .bsv4-uploader__title{display:none}
+.bsv4 .ntub .bsv4-ptop-head{display:block;margin:17px 17px 14px;font:700 16px/20px var(--bsv4-font);letter-spacing:0;color:#111827}
+.bsv4 .ntub .ntub-frame{margin:0 17px 17px}
+.bsv4 .ntub .bsv4-uploader__zone{margin:22px 35px 0}
+.bsv4 .ntub .bsv4-uploader__zone.is-error, .bsv4 .ntub :is(.bsv4-uploader__studio,.bsv4-uploader__panel:not([data-bsv4-panel=upload])){margin:0 17px}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error){display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"cloud head" "cloud hint" "browse browse";column-gap:14px;row-gap:3px;align-items:center;justify-items:stretch;text-align:left}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__cloud{width:48px;height:48px;background:linear-gradient(180deg,#25aaff 0%,#0a85ec 100%)}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__ico{width:20px;height:20px}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__headline{align-self:end;margin:0;font:700 16px/20px var(--bsv4-font);letter-spacing:0;color:#111827}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__hint{align-self:start;margin:0;font:400 13px/18px var(--bsv4-font);color:#6b7280}
+.bsv4 .ntub .bsv4-uploader__zone :is(.bsv4-uploader__headline,.bsv4-uploader__hint) .bsv4-uploader__copy-d{display:none}
+.bsv4 .ntub .bsv4-uploader__zone :is(.bsv4-uploader__headline,.bsv4-uploader__hint) .bsv4-uploader__copy-m{display:inline}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__browse{grid-area:browse;display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin:11px 0 0;padding:0 16px;border:0;border-radius:10px;background:#019aff;box-shadow:none;filter:none;font:700 15px/1 var(--bsv4-font);letter-spacing:0;color:#fff;transform:none}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error):active .bsv4-uploader__browse{background:#0072c2}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__browse > :is(.bsv4-uploader__copy-d,.bsv4-uploader__copy-m){display:none}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-ptop-btn{display:inline}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__types{display:none}
+.bsv4 .ntub .bsv4-ptop-or{margin:14px 35px 0}
+.bsv4 .ntub .bsv4-uploader__sources{flex-direction:column;margin:14px 35px 35px}
+.bsv4 .ntub:has(.bsv4-uploader__panel[data-bsv4-panel=upload][hidden]) :is(.bsv4-ptop-or,.bsv4-uploader__sources){margin-left:17px;margin-right:17px}
+.bsv4 .ntub:has(.bsv4-uploader__panel[data-bsv4-panel=upload][hidden]) .bsv4-uploader__sources{margin-bottom:17px}
+.bsv4 .ntub .bsv4-uploader__source{--ntub-ico:16px;flex:none;gap:12px;width:100%;height:52px;min-height:0;padding:0 14px;font:600 14px/1.2 var(--bsv4-font);letter-spacing:0}
+.bsv4 .ntub .bsv4-uploader__source[data-bsv4-source=previous]{height:60px}
+.bsv4 .ntub .ntub-chev{display:block;flex:none;width:16px;height:16px;margin-left:auto;color:#9ca3af}
+.bsv4 .ntub .ntub-sub{font-size:12px}
+.bsv4 .ntub .bsv4-uploader__qr-link, .bsv4 .ntub .bsv4-upfoot{display:none}
+.bsv4 .ntub .bsv4-perks.bsv4-perks--inup{margin-top:16px}
+.bsv4 .ntub:not(:has(.bsv4-uploader__browse)){grid-template-rows:auto 132px}
+.bsv4 .ntub:not(:has(.bsv4-ptop-or)){grid-template-rows:auto auto 26px}
+.bsv4 .ntub:not(:has(.bsv4-ptop-or)):not(:has(.bsv4-uploader__browse)){grid-template-rows:auto 132px 26px}
+}
+@media (max-width: 359px){
+.bsv4 .ntub .bsv4-ptop-head{margin:13px 13px 14px}
+.bsv4 .ntub .ntub-frame{margin:0 13px 13px}
+.bsv4 .ntub .bsv4-uploader__zone{margin:22px 27px 0}
+.bsv4 .ntub .bsv4-ptop-or{margin:14px 27px 0}
+.bsv4 .ntub .bsv4-uploader__sources{margin:14px 27px 27px}
+.bsv4 .ntub .bsv4-uploader__source{gap:10px;padding:0 12px}
+}
+
+@media (min-width: 1024px){
+.bsv4 .ntub .bsv4-ptop-head, .bsv4 .ntub .bsv4-ptop-btn{display:none}
+.bsv4 .ntub .bsv4-uploader__title{font:700 14px/20px var(--bsv4-font);letter-spacing:0;color:#111827}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error){column-gap:18px;row-gap:5px;padding:24px 24px 20px;border:2px dotted #019aff;border-radius:16px;background:#ebf5ff;box-shadow:none}
+.bsv4 .ntub .bsv4-uploader__zone.is-dragover:not(.is-error){background:#dceeff}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__cloud{width:56px;height:56px;background:linear-gradient(180deg,#25aaff 0%,#0a85ec 100%)}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__ico{width:22px;height:22px}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__headline{font:700 18px/1.3 var(--bsv4-font);letter-spacing:0;color:#111827}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__hint{font:400 12px/1.4 var(--bsv4-font);color:#6b7280}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__browse{display:inline-flex;align-items:center;justify-content:center;height:39px;padding:0 25px;border:0;border-radius:9px;background:#019aff;box-shadow:none;filter:none;font:700 14px/1 var(--bsv4-font);letter-spacing:0;color:#fff;transition:all 180ms ease}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__types{margin-top:17px}
+.bsv4 .ntub .bsv4-uploader__pills{gap:4px}
+.bsv4 .ntub .bsv4-uploader__pill{padding:4px;border-radius:4px;background:#fff;font:700 9px/1 var(--bsv4-font);letter-spacing:0;color:#111827}
+.bsv4 .ntub .bsv4-uploader__pill--more{padding:4px 0 4px 4px;background:none;font-weight:600;color:#6b7280}
+.bsv4 .ntub .bsv4-uploader__qr-link{gap:8px;margin:12px auto 0;padding:4px 8px;font:600 12px/1.2 var(--bsv4-font);color:#019aff}
+.bsv4 .ntub .bsv4-uploader__qr-link svg{width:14px;height:14px}
+.bsv4 .ntub .ntub-pop{display:grid;place-items:center;position:absolute;z-index:5;padding:16px;border-radius:14px;background:rgba(235,245,255,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:none;opacity:0;transition:opacity 200ms ease}
+
+/* A (1d) */
+.bsv4 .ntub[data-ntub-arm=a]{margin-bottom:-4px}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__head{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:0}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__divider{display:none}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__sources{flex:0 1 auto;flex-wrap:wrap;gap:6px;width:auto;max-width:100%;margin:0;padding:0;border-radius:0;background:none}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source{display:inline-flex;flex:none;align-items:center;gap:6px;height:32px;min-height:0;padding:0 12px;border:1px solid #d1d5db;border-radius:999px;background:#fff;box-shadow:none;font:600 11px/1 var(--bsv4-font);letter-spacing:0;color:#111827;transition:all 180ms ease}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source[data-bsv4-source=previous]{gap:7px;padding:0 10px 0 6px}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source.is-active{border-color:#019aff;background:#f0f8ff;color:#0072c2}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source:active{transform:translateY(0);box-shadow:none}
+.bsv4 .ntub[data-ntub-arm=a][data-ntub-n] .ntub-badge{display:inline-block;padding:1px 6px;border-radius:999px;background:#019aff;font:700 10px/1.4 var(--bsv4-font);color:#fff;transition:transform 320ms cubic-bezier(.2,.9,.25,1.2)}
+.bsv4 .ntub[data-ntub-arm=a] .ntub-thumbs{width:43px;height:22px;transition:width 320ms cubic-bezier(.2,.9,.25,1.2)}
+.bsv4 .ntub[data-ntub-arm=a] .ntub-t{top:0;width:22px;height:22px;border-radius:50% }
+.bsv4 .ntub[data-ntub-arm=a] .ntub-t:nth-child(2){left:7px;transition-delay:30ms}
+.bsv4 .ntub[data-ntub-arm=a] .ntub-t:nth-child(3){left:14px;transition-delay:60ms}
+.bsv4 .ntub[data-ntub-arm=a] .ntub-t:nth-child(4){left:21px;transition-delay:90ms}
+.bsv4 .ntub[data-ntub-arm=a] .ntub-t:nth-child(1){left:0}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__zone:not(.is-error){overflow:hidden}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__types-label{display:none}
+.bsv4 .ntub[data-ntub-arm=a] .ntub-pop{inset:0}
+
+/* B (1e) */
+.bsv4 .ntub[data-ntub-arm=b]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "zone" "or" "src";isolation:isolate}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__head{display:contents}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__panel[data-bsv4-panel=upload]:not([hidden]){display:contents}
+.bsv4 .ntub[data-ntub-arm=b] > *, .bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__panel[data-bsv4-panel=upload] > *{grid-column:1/-1;min-width:0}
+.bsv4 .ntub[data-ntub-arm=b] :is(.bsv4-uploader__title,.bsv4-ptop-head){grid-area:head}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__zone{grid-area:zone}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-ptop-or{grid-area:or}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__sources{grid-area:src}
+.bsv4 .ntub[data-ntub-arm=b] :is(.bsv4-uploader__studio,.bsv4-uploader__panel:not([data-bsv4-panel=upload])){grid-area:zone}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__divider{display:none}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-frame{display:block;grid-row:zone-start/src-end;grid-column:1/-1;z-index:-1;border:2px dotted #019aff;border-radius:16px;background:#ebf5ff;transition:background-color .15s ease}
+.bsv4 .ntub[data-ntub-arm=b]:has(.bsv4-uploader__panel[data-bsv4-panel=upload][hidden]) .ntub-frame, .bsv4 .ntub[data-ntub-arm=b]:has(.bsv4-uploader__zone.is-error) .ntub-frame{display:none}
+.bsv4 .ntub[data-ntub-arm=b]:has(.bsv4-uploader__zone.is-dragover) .ntub-frame{background:#dceeff}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-ptop-or{display:flex;align-items:center;gap:10px;margin:0;font:600 10px/12px var(--bsv4-font);letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-ptop-or::before, .bsv4 .ntub[data-ntub-arm=b] .bsv4-ptop-or::after{content:"";flex:1;height:1px;background:#b9daf7}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__zone:not(.is-error){padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__sources{display:flex;gap:8px;width:auto;max-width:none;padding:0;border:0;border-radius:0;background:none;overflow:visible}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source{display:flex;align-items:center;min-width:0;margin:0;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.06);color:#111827;text-align:left;white-space:normal;transition:all 200ms cubic-bezier(.2,.8,.2,1)}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source::before, .bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source::after{content:none}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source.is-active, .bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source:active{box-shadow:0 0 0 1.5px #019aff}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source :is(.ntub-ico,.bsv4-uploader__source-icon){color:#019aff}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-lbl{flex:0 1 auto}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-sub{display:block;min-height:1.2em;font-weight:600;line-height:1.2;color:#6b7280;transition:color 320ms cubic-bezier(.2,.9,.25,1.2)}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-thumbs{width:61px;height:44px}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-t{top:5px;width:33px;height:33px;border-radius:6px;transform-origin:50% 100% }
+/* Rest = Justin's 12-07 mock (image 1), phones and desktop B: a three-card staircase, the back card leaning left, the
+   newest (slot 4) upright in front. Slot 2 waits under slot 3 until the desktop hover deals it out (image 2). */
+.bsv4 .ntub[data-ntub-arm=b] .ntub-t:nth-child(1){left:2px;transform:rotate(-10deg)}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-t:nth-child(2){left:15px;transform:rotate(-5deg);transition-delay:25ms}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-t:nth-child(3){left:15px;transform:rotate(-5deg);transition-delay:50ms}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-t:nth-child(4){left:28px;transform:rotate(0deg);transition-delay:75ms}
+.bsv4 .ntub[data-ntub-arm=b]{margin:2px 0 4px}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__title{margin:0 0 14px}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__zone{margin:26px 26px 0}
+.bsv4 .ntub[data-ntub-arm=b] :is(.bsv4-uploader__zone.is-error,.bsv4-uploader__studio,.bsv4-uploader__panel:not([data-bsv4-panel=upload])){margin:0}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__zone:not(.is-error) .bsv4-uploader__types{margin-top:13px;gap:9px}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__types-label{font:600 9px/1 var(--bsv4-font);letter-spacing:.08em;color:#6b7280}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-ptop-or{margin:18px 26px 0}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__sources{flex-wrap:wrap;margin:18px 26px 22px}
+.bsv4 .ntub[data-ntub-arm=b]:has(.bsv4-uploader__panel[data-bsv4-panel=upload][hidden]) :is(.bsv4-ptop-or,.bsv4-uploader__sources){margin-left:0;margin-right:0}
+.bsv4 .ntub[data-ntub-arm=b]:has(.bsv4-uploader__panel[data-bsv4-panel=upload][hidden]) .bsv4-uploader__sources{margin-bottom:0}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source{--ntub-ico:14px;flex:1 1 0;justify-content:center;gap:8px;height:60px;min-height:0;padding:0 12px;font:600 12px/1.2 var(--bsv4-font);letter-spacing:0}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source[data-bsv4-source=previous]{justify-content:flex-start;gap:10px;padding-left:10px}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-sub{font-size:10.5px}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__qr-link{justify-self:center;margin-top:14px}
+.bsv4 .ntub[data-ntub-arm=b] .ntub-pop{top:-24px;left:-24px;right:-24px;bottom:-30px;padding:10px;border-radius:14px 14px 0 0}
+@container bsv4-upl (max-width: 639px){
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source[data-bsv4-source=previous]{flex-basis:100% }
+}
+}
+
+@media (min-width: 1024px) and (hover: hover){
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error):hover .bsv4-uploader__browse{background:#0089e5;box-shadow:0 6px 18px rgba(1,154,255,.4)}
+.bsv4 .ntub .bsv4-uploader__qr-link:hover{color:#0072c2}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source:hover{border-color:#019aff;background:#f0f8ff;color:#0072c2;box-shadow:0 4px 12px rgba(1,154,255,.18)}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source:hover{box-shadow:0 0 0 1.5px #019aff,0 8px 20px rgba(1,154,255,.2);color:#0072c2}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source:hover .ntub-sub{color:#019aff}
+.bsv4 .ntub:is(:has([data-bsv4-source=previous]:hover),:has([data-bsv4-source=ai]:hover),:has([data-bsv4-source=studio]:hover)) .ntub-pop{opacity:1}
+.bsv4 .ntub:has(.bsv4-uploader__source:hover) .ntub-pop__card{transition:none}
+.bsv4 .ntub:has([data-bsv4-source=previous]:hover) .ntub-pop__card[data-k=previous], .bsv4 .ntub:has([data-bsv4-source=ai]:hover) .ntub-pop__card[data-k=ai], .bsv4 .ntub:has([data-bsv4-source=studio]:hover) .ntub-pop__card[data-k=studio]{opacity:1;transform:none;transition:transform 260ms cubic-bezier(.2,.9,.25,1.2)}
+}
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference){
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error):hover .bsv4-uploader__browse{transform:translateY(-1px)}
+.bsv4 .ntub .bsv4-uploader__zone:not(.is-error):active .bsv4-uploader__browse{transform:scale(.98)}
+/* The lift (and arm b's press shrink) moves a button out from under a pointer resting on its edge: :hover drops,
+   the button falls back, :hover returns, and the overlay card flickers (Justin 2026-12-07). A clear 3px ring,
+   there only while hovered or pressed, keeps the pointer on the button where it sat before it moved. */
+.bsv4 .ntub[data-ntub-arm] .bsv4-uploader__source:is(:hover,:active)::after{content:'';position:absolute;inset:-3px;border-radius:inherit;background:none}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source:hover{transform:translateY(-1px)}
+.bsv4 .ntub[data-ntub-arm=a] .bsv4-uploader__source:active{transform:translateY(0)}
+.bsv4 .ntub[data-ntub-arm=a] [data-bsv4-source=previous]:hover .ntub-thumbs{width:73px}
+.bsv4 .ntub[data-ntub-arm=a] [data-bsv4-source=previous]:hover .ntub-t:nth-child(2){left:17px}
+.bsv4 .ntub[data-ntub-arm=a] [data-bsv4-source=previous]:hover .ntub-t:nth-child(3){left:34px}
+.bsv4 .ntub[data-ntub-arm=a] [data-bsv4-source=previous]:hover .ntub-t:nth-child(4){left:51px}
+.bsv4 .ntub[data-ntub-arm=a] [data-bsv4-source=previous]:hover .ntub-badge{transform:scale(1.12)}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source:hover{transform:translateY(-2px)}
+.bsv4 .ntub[data-ntub-arm=b] .bsv4-uploader__source:active{transform:translateY(0) scale(.98);box-shadow:0 0 0 1.5px #019aff}
+/* hover = the mock's image 2: all four cards fanned like a hand, the front one tipped right */
+.bsv4 .ntub[data-ntub-arm=b] [data-bsv4-source=previous]:hover .ntub-t:nth-child(1){left:1px;transform:rotate(-14deg)}
+.bsv4 .ntub[data-ntub-arm=b] [data-bsv4-source=previous]:hover .ntub-t:nth-child(2){left:11px;transform:rotate(-8deg)}
+.bsv4 .ntub[data-ntub-arm=b] [data-bsv4-source=previous]:hover .ntub-t:nth-child(3){left:22px;transform:rotate(-3deg)}
+.bsv4 .ntub[data-ntub-arm=b] [data-bsv4-source=previous]:hover .ntub-t:nth-child(4){left:33px;transform:rotate(6deg)}
+.bsv4 .ntub [data-bsv4-source=ai]:hover .ntub-ico{transform:rotate(90deg) scale(1.25)}
+.bsv4 .ntub [data-bsv4-source=studio]:hover .ntub-ico{transform:rotate(-14deg) translate(1px,-1px)}
+}
+</style>
+<div class="bsv4-uploader ntub" data-ntub-arm="a"><script>(function(){var m=/[?&]ntub=([ab])(?:[&#]|$)/.exec(location.search),c=document.documentElement.classList,a=m?m[1]:c.contains('ntub-b')?'b':c.contains('ntub-a')?'a':'';if(a)document.currentScript.parentNode.setAttribute('data-ntub-arm',a);})();</script><div class="bsv4-uploader__head">
+    <h2 class="bsv4-uploader__title" data-bsv4-title>Start your order</h2>
+    <p class="bsv4-ptop-head" aria-hidden="true">Start your order</p><span class="ntub-card bsv4-only-empty" aria-hidden="true"></span><span class="ntub-frame bsv4-only-empty" aria-hidden="true"></span>
+    <div class="bsv4-uploader__sources">
+      <button type="button" class="bsv4-uploader__source is-active" data-bsv4-source="upload" data-bsv4-title-text="Start your order">
+        <span class="bsv4-uploader__source-icon" aria-hidden="true"></span>
+        <span class="ntub-lbl"><span class="ntub-lbl__t">Upload</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+      </button><button type="button" class="bsv4-uploader__source" data-bsv4-source="previous" data-bsv4-title-text="Your Previous Designs">
+          <span class="ntub-thumbs" data-ntub-thumbs aria-hidden="true"><i class="ntub-t"></i><i class="ntub-t"></i><i class="ntub-t"></i><i class="ntub-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></i></span>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Previous Uploads</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button><script>(function(){try{var r=JSON.parse(sessionStorage.getItem('rtpo:edit')||'null');if(!r)return;sessionStorage.removeItem('rtpo:edit');
+var n=function(u){u=String(u||'').split('?')[0].split('/').pop();try{u=decodeURIComponent(u);}catch(e){}return u;};
+if(r.path!==location.pathname||Date.now()-r.t>600000||!r.result||n(new URLSearchParams(location.search).get('file'))!==n(r.file))return;
+var go=function(){window.RTPOrder.applyOnPage(r).catch(function(){});};if(window.RTPOrder)return go();
+var s=document.createElement('script');s.src="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/rtp-order.js?auto=format,compress&v=115221607447508742501797014061";s.onload=go;document.head.appendChild(s);}catch(e){} })();</script><div class="nt-lib nt-lib--unplaced bsv4-hide-uploaded" data-nt-lib>
+  <div class="nt-lib__in">
+    <div class="nt-lib__wall" aria-hidden="true"><div class="nt-lib__cols"></div><div class="nt-lib__rows"></div></div>
+    <div class="nt-lib__body">
+      <div class="nt-lib__txt">
+        <p class="nt-lib__h"><span class="nt-lib__tag">NEW</span>Ready to Press Design Library</p>
+        <p class="nt-lib__sub">Browse holiday, seasonal and everyday designs. Customize any of them and add them to your order.</p>
+      </div>
+      <a class="nt-lib__btn" href="/pages/dtf-transfers-ready-to-press" data-nt-lib-open>Explore designs<span class="nt-lib__arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+<style>
+.nt-lib{box-sizing:border-box;width:100%;margin:0;container:nt-lib / inline-size;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.nt-lib--unplaced{display:none!important}
+.nt-lib *{box-sizing:border-box}
+/* mobile (handoff "Mobile") */
+.nt-lib__in{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #E6E7EA;border-radius:16px;background:#fff;cursor:pointer;text-align:left;box-shadow:var(--bsv4-shadow-lift,0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08))}
+.nt-lib__body{display:flex;flex-direction:column;gap:14px;padding:16px}
+.nt-lib__txt{min-width:0}
+.nt-lib .nt-lib__h{display:flex;align-items:center;gap:6px;margin:0;padding:0;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:normal;color:#111827}
+.nt-lib__tag{flex:none;padding:2px 6px;border-radius:4px;background:#019AFF;color:#fff;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.04em}
+.nt-lib .nt-lib__sub{margin:4px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.45;letter-spacing:normal;color:#6B7280;text-wrap:pretty}
+.nt-lib__btn{display:flex;align-items:center;justify-content:center;flex:none;height:46px;padding:0 20px;border:1.5px solid #019AFF;border-radius:10px;background:#fff;color:#0A84F0;font-family:inherit;font-size:15px;font-weight:600;line-height:1;text-decoration:none!important;white-space:nowrap;transition:background-color .15s ease}
+.nt-lib__arr{margin-left:8px}
+.nt-lib__btn:focus-visible{outline:2px solid #019AFF;outline-offset:2px}
+@media (hover: hover){.nt-lib__in:hover .nt-lib__btn{background:#EAF4FE} }
+.nt-lib__wall{position:relative;order:2;overflow:hidden;background:#fff;pointer-events:none}
+.nt-lib__rows{display:flex;flex-direction:column;justify-content:center;gap:10px;height:150px}
+.nt-lib__cols{display:none}
+.nt-lib__row{display:flex;gap:10px;width:max-content;animation:ntLibLeft linear infinite}
+.nt-lib__row:nth-child(1){animation-duration:35s}
+.nt-lib__row:nth-child(2){animation-duration:41s;animation-direction:reverse;margin-left:-40px}
+.nt-lib__t{position:relative;flex:none;width:70px;height:70px;overflow:hidden;border:2px solid #fff;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.nt-lib__t img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s ease}
+.nt-lib__t img.is-in{opacity:1}
+.nt-lib__t--art img{object-fit:contain;padding:8% }
+/* one set = 6 tiles x (70 + 10) */
+@keyframes ntLibLeft{from{transform:translateX(0)}to{transform:translateX(-480px)} }
+@keyframes ntLibUp{from{transform:translateY(0)}to{transform:translateY(-448px)} }
+@keyframes ntLibDown{from{transform:translateY(-448px)}to{transform:translateY(0)} }
+/* desktop "1d", scaled to the PDP column (the banner is ~760px wide there) */
+@container nt-lib (min-width: 640px){
+  /* same border as the perks strip above it; the lift (--bsv4-shadow-lift) is on at every width */
+  .nt-lib__in{flex-direction:row;min-height:150px;border-radius:22px;border-color:#E3E8EF}
+  .nt-lib__wall{flex:none;order:-1;width:250px}
+  .nt-lib__rows{display:none}
+  .nt-lib__cols{position:absolute;left:20px;top:-80px;display:flex;gap:12px;height:340px;overflow:hidden;transform:rotate(-10deg)}
+  .nt-lib__col{display:flex;flex-direction:column;gap:12px;animation:ntLibUp linear infinite}
+  .nt-lib__col:nth-child(1){animation-duration:30s}
+  .nt-lib__col:nth-child(2){animation-name:ntLibDown;animation-duration:35s}
+  .nt-lib__col:nth-child(3){animation-duration:40s}
+  .nt-lib__cols .nt-lib__t{width:100px;height:100px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .nt-lib__body{flex:1;flex-direction:row;align-items:center;gap:20px;min-width:0;padding:16px 26px}
+  .nt-lib__txt{flex:1}
+  .nt-lib .nt-lib__h{gap:8px;font-size:17px}
+  .nt-lib__tag{padding:2px 7px;border-radius:5px;font-size:11.5px}
+  .nt-lib .nt-lib__sub{margin-top:6px;font-size:13.5px}
+  .nt-lib__btn{height:44px;padding:0 20px;border-radius:11px;font-size:15px}
+}
+/* desktop "1d" at the handoff's sizes */
+@container nt-lib (min-width: 900px){
+  .nt-lib__in{height:150px;border-radius:28px}
+  .nt-lib__wall{width:360px}
+  .nt-lib__cols{left:24px}
+  .nt-lib__body{gap:28px;padding:0 36px}
+  .nt-lib .nt-lib__h{gap:10px;font-size:24px}
+  .nt-lib__tag{padding:2px 9px;font-size:15px}
+  .nt-lib .nt-lib__sub{font-size:18px}
+  .nt-lib__btn{height:60px;padding:0 28px;border-radius:14px;font-size:20px}
+}
+.nt-lib.is-off .nt-lib__row,.nt-lib.is-off .nt-lib__col{animation-play-state:paused}
+/* Justin 12-14: desktop — NEW badge on its own line above the title, title on one line */
+@container nt-lib (min-width: 640px){
+  .nt-lib .nt-lib__h{flex-direction:column;align-items:flex-start;gap:6px;white-space:nowrap}
+  .nt-lib__tag{align-self:flex-start}
+}
+@container nt-lib (min-width: 900px){.nt-lib .nt-lib__h{gap:8px} }
+/* widths where one line would reach the Explore button: let the title wrap there */
+@container nt-lib (min-width: 640px) and (max-width: 745px){.nt-lib .nt-lib__h{white-space:normal} }
+/* 900-1129: the full-size text ran taller than the 150px banner and was cut off; one step smaller fits (Justin 12-16) */
+@container nt-lib (min-width: 900px) and (max-width: 1129.98px){
+  .nt-lib__wall{width:300px}
+  .nt-lib__body{gap:24px;padding:0 28px}
+  .nt-lib .nt-lib__h{font-size:20px}
+  .nt-lib__tag{font-size:13px}
+  .nt-lib .nt-lib__sub{font-size:15px}
+  .nt-lib__btn{height:50px;padding:0 22px;font-size:17px}
+}
+@media (prefers-reduced-motion: reduce){.nt-lib__row,.nt-lib__col{animation:none!important} }
+/* phones: the perks sit inside the upload card, whose pieces are ordered (perks 5): same slot as the strip */
+.bsv4 [data-bsv4-block=upload_box] .nt-lib{order:5!important;margin-top:10px}
+html.ntbsh-on .bsv4 .bsv4__info > .nt-lib{order:0;margin-top:8px}
+/* the library modal: a fixed overlay, not a top-layer <dialog>, so the library's own design popup (.ndl-ov, z 9999)
+   and Other Ordering Options still open above it */
+.nt-libdlg{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center}
+.nt-libdlg[hidden]{display:none}
+.nt-libdlg__scrim{position:absolute;inset:0;background:rgba(17,24,39,.55)}
+.nt-libdlg__box{position:relative;display:flex;flex-direction:column;width:min(1280px,calc(100vw - 48px));height:calc(100dvh - 48px);border-radius:16px;background:#fff;box-shadow:0 24px 60px rgba(17,24,39,.3);overflow:hidden}
+.nt-libdlg__bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid #e5e7eb}
+.nt-libdlg__t{font:700 16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111827}
+.nt-libdlg__x{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f3f4f6;color:#111827;cursor:pointer}
+.nt-libdlg__x:hover{background:#e5e7eb}
+.nt-libdlg__body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.nt-libdlg__load{padding:64px 16px;text-align:center;color:#6b7280}
+html.nt-libdlg-open, html.nt-libdlg-open body{overflow:hidden}
+/* the Apploy "Get our free app" bar (Android, z 999999) would cover the modal's title bar and close button */
+html.nt-libdlg-open #apploy-app-install-banner{display:none!important}
+@media (max-width: 767px){.nt-libdlg__box{width:100vw;height:100dvh;border-radius:0} }
+</style>
+<script>(function(){try{
+  if(window.__ntLib)return;window.__ntLib=1;
+  var bar=document.currentScript.previousElementSibling.previousElementSibling,KEY='ntubLib11',TTL=36e5,N=12,PAGE='/pages/dtf-transfers-ready-to-press';
+  if(!bar||!bar.hasAttribute('data-nt-lib'))return;
+  /* ---- the image wall: the top 12 of the library (All designs, best-selling) ---- */
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;} }
+  function tile(x){
+    var t=document.createElement('span');t.className='nt-lib__t'+(x.c?'':' nt-lib__t--art');
+    if(x.b)t.style.background=x.b;
+    var img=document.createElement('img');img.alt='';img.decoding='async';img.setAttribute('fetchpriority','low');
+    img.onload=function(){img.classList.add('is-in');};
+    img.onerror=function(){img.onerror=null;if(x.f){t.className='nt-lib__t';t.style.background='#fff';img.src=x.f;} };
+    img.src=x.u;t.appendChild(img);return t;
+  }
+  /* each set twice, back to back, so the loop is seamless */
+  function lane(cls,list){var l=document.createElement('div');l.className=cls;for(var k=0;k<2;k++)list.forEach(function(x){l.appendChild(tile(x));});return l;}
+  var shown='';
+  function paint(t){
+    if(!t||!t.length)return;
+    var sig=t.map(function(x){return x.u;}).join('|');if(sig===shown)return;shown=sig;
+    var cols=bar.querySelector('.nt-lib__cols'),rows=bar.querySelector('.nt-lib__rows');
+    cols.textContent='';rows.textContent='';
+    for(var c=0;c<3;c++)cols.appendChild(lane('nt-lib__col',t.filter(function(x,i){return i%3===c;})));
+    for(var r=0;r<2;r++)rows.appendChild(lane('nt-lib__row',t.filter(function(x,i){return i%2===r;})));
+  }
+  function withEmbed(f){if(window.NTRtplEmbed)return f();var sc=document.createElement('script');sc.src="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/rtpl-embed.js?auto=format,compress&v=71184566198408388391797373027";sc.onload=f;document.head.appendChild(sc);}
+  function fetchNow(){
+    withEmbed(function(){window.NTRtplEmbed.top(N).then(function(t){
+      if(!t||!t.length)return;try{localStorage.setItem(KEY,JSON.stringify({t:t,at:Date.now()}));}catch(e){}paint(t);
+    },function(){});});
+  }
+  function start(){
+  var c=read();
+  if(c&&c.t)paint(c.t);
+  if(!c||!c.t||Date.now()-(c.at||0)>TTL){var idle=function(){(window.requestIdleCallback||function(f){setTimeout(f,1200);})(fetchNow,{timeout:4000});};
+    if(document.readyState==='complete')idle();else window.addEventListener('load',idle,{once:true});}
+  }
+  /* home page: far down the page, so wait until it is close to the screen */
+  if(bar.getAttribute('data-nt-lib-inline')==='home'&&window.IntersectionObserver){var near=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){near.disconnect();start();} },{rootMargin:'600px 0px'});near.observe(bar);}
+  else start();
+  /* the drift only runs while the banner is on screen */
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){bar.classList.toggle('is-off',!es[0].isIntersecting);}).observe(bar);
+  /* ---- placement: right under the perks strip (after the fulfillment strip if that is still there) ---- */
+  function perksOf(root){return root&&root.querySelector('.bsv4-perks:not(.bsv4-perks--static)');}
+  function place(){
+    if(bar.hasAttribute('data-nt-lib-inline'))return; /* Design Tools Home: drawn where it is rendered */
+    var root=document.querySelector('[data-bsv4-root]'),perks=perksOf(root);
+    var card=root&&root.querySelector('[data-bsv4-block="upload_box"]'),after=perks||card;
+    if(perks&&card){
+      var mode=root.getAttribute('data-bsv4-perks')||'auto';
+      var out=(!window.matchMedia||window.matchMedia('(min-width: 768px)').matches)&&(mode==='out'||(mode!=='in'&&root.getAttribute('data-bsv4-ab')==='b'));
+      if(out&&!perks.classList.contains('bsv4-perks--out'))after=card;
+    }
+    if(!after)return;
+    var bs=after.nextElementSibling;
+    if(bs&&bs!==bar&&bs.hasAttribute('data-nt-bship'))after=bs;
+    if(after.nextElementSibling!==bar)after.after(bar);
+    bar.classList.remove('nt-lib--unplaced');
+  }
+  var watched=null,mo=window.MutationObserver?new MutationObserver(function(){place();watch();}):null;
+  function watch(){
+    var par=perksOf(document.querySelector('[data-bsv4-root]'));par=par&&par.parentNode;
+    if(!mo||!par||par===watched)return;mo.disconnect();watched=par;mo.observe(par,{childList:true});
+  }
+  function boot(){place();watch();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  window.addEventListener('load',boot);
+  var mq=window.matchMedia&&window.matchMedia('(min-width: 768px)'),later=function(){setTimeout(boot,0);};
+  if(mq){try{mq.addEventListener('change',later);}catch(e){try{mq.addListener(later);}catch(x){} }}
+  /* ---- the modal ---- */
+  var dlg=null,opener=null;
+  function close(){if(!dlg)return;dlg.hidden=true;document.documentElement.classList.remove('nt-libdlg-open');try{if(opener)opener.focus({preventScroll:true});}catch(e){} }
+  function open(from){
+    opener=from;
+    if(!dlg){
+      dlg=document.createElement('div');dlg.className='nt-libdlg';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Ready to Press Design Library');
+      dlg.innerHTML='<div class="nt-libdlg__scrim" data-x></div><div class="nt-libdlg__box"><div class="nt-libdlg__bar"><span class="nt-libdlg__t">Ready to Press Design Library</span><button type="button" class="nt-libdlg__x" data-x aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="nt-libdlg__body"><p class="nt-libdlg__load">Loading designs…</p></div></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close();});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlg&&!dlg.hidden&&!document.querySelector('.ndl-ov'))close();});
+    }
+    dlg.hidden=false;document.documentElement.classList.add('nt-libdlg-open');
+    var body=dlg.querySelector('.nt-libdlg__body');
+    var go=function(){window.NTRtplEmbed.mount(body).catch(function(){location.href=PAGE;});};
+    withEmbed(go);
+    setTimeout(function(){var x=dlg.querySelector('.nt-libdlg__x');if(x)x.focus();},0);
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('[data-nt-lib-open]');
+    if(b&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0))return;
+    var sel=window.getSelection&&window.getSelection();if(!b&&sel&&!sel.isCollapsed)return;
+    var home=bar.getAttribute('data-nt-lib-inline')==='home';
+    if(!home)e.preventDefault();
+    if(typeof gtag==='function')gtag('event','design_library_banner_click',{cta_label:b?'Explore designs':'Card',device_type:window.innerWidth<=767?'mobile':'desktop',placement:bar.getAttribute('data-nt-lib-inline')||'by_size'});
+    if(home){if(!b)location.href=PAGE;return;} /* the button is already a link to the page */
+    open(b||bar.querySelector('.nt-lib__btn'));
+  });
+}catch(e){} })();</script><button type="button" class="bsv4-uploader__source" data-bsv4-source="ai" data-bsv4-addlink="ai" data-bsv4-title-text="Describe and Design">
+          <svg class="ntub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></svg>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Create with AI</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button><button type="button" class="bsv4-uploader__source" data-bsv4-source="studio" data-bsv4-title-text="Design From Scratch">
+          <svg class="ntub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Design Studio</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button></div><p class="bsv4-ptop-or" aria-hidden="true">or</p><script>(function(){if(window.__bsv4PtopPrevLogin)return;window.__bsv4PtopPrevLogin=1;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bsv4-source=previous]');if(!b)return;var r=b.closest('[data-bsv4-root]');if(!r||!r.hasAttribute('data-bsv4-stacked')||!matchMedia('(max-width: 1023px)').matches)return;e.preventDefault();e.stopImmediatePropagation();location.href='/customer_authentication/login?return_to=%2Fproducts%2Fvinyl-stickers';},true);})();</script></div>
+  <div class="bsv4-uploader__divider" aria-hidden="true"></div><div class="bsv4-uploader__studio dtfut__panel" data-bsv4-studio-host data-bsv4-v0css="https://ninjatransfers.com/cdn/shop/t/1064/assets/v0-styles.css?auto=format,compress&v=29081170411438501071788376000" hidden></div><div class="bsv4-uploader__panel" data-bsv4-panel="upload"><div class="bsv4-uploader__zone bsv4-only-empty" data-bsv4-dropzone role="button" tabindex="0" aria-label="Upload your file"><button type="button" class="bsv4-uploader__errclose" data-bsv4-errclose aria-label="Dismiss">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 18 18M18 6 6 18"/></svg>
+      </button>
+      <span class="bsv4-uploader__cloud" aria-hidden="true"><svg class="bsv4-uploader__ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible">
+          <g class="bsv4-uploader__tray"><path d="M4 13v6h16v-6"/></g>
+          <g class="bsv4-uploader__arrow"><path d="M12 14V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/></g>
+        </svg><svg class="bsv4-uploader__ico-err" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7"/><path d="M12 17.5h.01"/></svg>
+      </span><p class="bsv4-uploader__headline"><span class="bsv4-uploader__copy-d">Upload your file</span><span class="bsv4-uploader__copy-m">Upload your file</span></p>
+      <p class="bsv4-uploader__hint"><span class="bsv4-uploader__copy-d">Drag and drop files here, click to browse, or paste with Ctrl/⌘ + V</span><span class="bsv4-uploader__copy-m">Choose a photo or file</span></p><p class="bsv4-uploader__headline bsv4-uploader__ehead" data-bsv4-ehead hidden></p>
+      <p class="bsv4-uploader__hint bsv4-uploader__esub" data-bsv4-esub aria-live="polite" hidden></p>
+      <span class="bsv4-btn bsv4-btn--primary bsv4-uploader__browse"><span class="bsv4-uploader__copy-d">Browse</span><span class="bsv4-uploader__copy-m">Browse files</span><span class="bsv4-ptop-btn">Upload Any File</span></span><div class="bsv4-uploader__types">
+        <span class="bsv4-uploader__types-label">Accepting all file types</span>
+        <div class="bsv4-uploader__pills"><span class="bsv4-uploader__pill">PNG</span><span class="bsv4-uploader__pill">JPG</span><span class="bsv4-uploader__pill">JPEG</span><span class="bsv4-uploader__pill">SVG</span><span class="bsv4-uploader__pill">PDF</span><span class="bsv4-uploader__pill">AI</span><span class="bsv4-uploader__pill">EPS</span><span class="bsv4-uploader__pill">TIF</span><span class="bsv4-uploader__pill">TIFF</span><span class="bsv4-uploader__pill">WEBP</span><span class="bsv4-uploader__pill">HEIC</span><span class="bsv4-uploader__pill">HEIF</span><span class="bsv4-uploader__pill">AVIF</span><span class="bsv4-uploader__pill">PSD</span><span class="bsv4-uploader__pill">GIF</span><span class="bsv4-uploader__pill">BMP</span><span class="bsv4-uploader__pill">TGA</span><span class="bsv4-uploader__pill bsv4-uploader__pill--more">and more</span>
+        </div>
+      </div><span class="ntub-pop" aria-hidden="true"><span class="ntub-pop__card" data-k="previous"><span class="ntub-pop__t">Reorder artwork you already have</span><span class="ntub-pop__d">Pick from your <span data-ntub-pfiles>saved files</span>: Print Ready art from your past orders (the exact files we printed) and images you&rsquo;ve uploaded. <span class="ntub-nw">No re-uploading needed.</span></span></span><span class="ntub-pop__card" data-k="ai"><span class="ntub-pop__t">Describe it, get print-ready art</span><span class="ntub-pop__d">Type a short idea like &quot;retro sunset with palm trees&quot; and AI generates artwork sized for transfers.</span></span><span class="ntub-pop__card" data-k="studio"><span class="ntub-pop__t">Build a design from scratch</span><span class="ntub-pop__d">Open the online editor to add text, clipart and shapes, then save it straight to this order.</span></span></span>
+    </div><div class="bsv4-perks bsv4-perks--inup bsv4-hide-uploaded" ><span class="bsv4-perks__item bsv4-perks__item--link">Buy More & Save Up To 65%</span><span class="bsv4-perks__vline" aria-hidden="true"></span><span class="bsv4-perks__item" data-bsv4-countdown>
+                  <svg class="bsv4-perks__cube" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--bsv4-blue)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+                  <span data-bsv4-countdown-text>Fastest Delivery [DATE] order in [TIME]</span>
+                </span><span class="bsv4-perks__vline" aria-hidden="true"></span><span class="bsv4-perks__item">100 Minimum Quantity Per Design</span><div class="bsv4-perks__cards"><div class="bsv4-perks__cardrow" data-bsv4-cdcard data-tpl-title="Order in [TIME]" data-tpl-sub="For Fastest Delivery [DATE]">
+                    <span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05"/><path d="M12 22V12"/></svg></span>
+                    <span class="bsv4-perks__ctext">
+                      <b class="bsv4-perks__ctitle" data-bsv4-cd-title>Order in</b>
+                      <i class="bsv4-perks__csub" data-bsv4-cd-sub>For Fastest Delivery</i>
+                    </span>
+                  </div><div class="bsv4-perks__cardrow"><span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12"/><path d="M15.5 9.5a2.6 2.6 0 0 0-2.5-2h-2A2.5 2.5 0 0 0 8.5 10c0 1.4 1.1 2.5 2.5 2.5h2a2.5 2.5 0 1 1 0 5h-2A2.6 2.6 0 0 1 8.5 15.5"/></svg></span><span class="bsv4-perks__ctext"><b class="bsv4-perks__ctitle"><span class="bsv4-perks__t-m">100 Minimum Per Design</span><span class="bsv4-perks__t-d">100 Minimum Per Design</span></b><i class="bsv4-perks__csub">Free Shipping in 3 Business Days</i></span></div><div class="bsv4-perks__cardrow">
+                    <span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L3 13V4h9l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+                    <span class="bsv4-perks__ctext">
+                      <b class="bsv4-perks__ctitle">Save Up to 65% off</b><i class="bsv4-perks__csub">Buy More And Save</i></span>
+                  </div></div>
+            </div>
+<script>(function(){try{if(!window.matchMedia('(min-width: 768px)').matches)return;var s=document.currentScript,p=s&&s.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('bsv4-perks')))p=p.previousElementSibling;if(!p||p.classList.contains('bsv4-perks--static'))return;var c=p.closest('[data-bsv4-block="upload_box"]');if(!c)return;c.after(p);p.classList.add('bsv4-perks--out');p.setAttribute('data-bsv4-perks-prehomed','');}catch(e){} })();</script><button type="button" class="bsv4-uploader__qr-link bsv4-only-empty" data-bsv4-qr-open>
+      <svg class="bsv4-uploader__qr-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="14" y="14" width="3" height="3" fill="currentColor"/>
+        <rect x="18" y="14" width="3" height="3" fill="currentColor"/>
+        <rect x="14" y="18" width="3" height="3" fill="currentColor"/>
+        <rect x="18" y="18" width="3" height="3" fill="currentColor"/>
+      </svg>
+      <span>Upload from your phone</span>
+    </button><script>(function(){if(window.__ntUpfGa)return;window.__ntUpfGa=1;document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-ga-cta="fulfillment-app-link"]');if(!a||typeof gtag!=='function')return;gtag('event','fulfillment_app_click',{cta_location:'upload_box',cta_label:'Powered by Ninja Transfers Fulfillment App',cta_destination:a.getAttribute('href')||'',device_type:window.innerWidth<=767?'mobile':'desktop',environment:window.Shopify&&Shopify.theme&&Shopify.theme.role==='main'?'production':'staging'});},true);})();</script>
+<style>
+.bsv4 .bsv4-upfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:18px}
+.bsv4 .bsv4-upfoot .bsv4-uploader__qr-link{margin:0;padding:0}
+.bsv4 .bsv4-upfoot__pb{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:5px;min-width:0;margin-right:auto;font-size:calc(var(--bsv4-fs-14, 14px) * .75);line-height:16px;font-weight:500;color:var(--bsv4-ink-soft, #5b6470);text-decoration:none}
+.bsv4 .bsv4-upfoot__ico{flex:none;display:block;width:16px;height:16px;margin-right:2px;border-radius:50% }
+.bsv4 .bsv4-upfoot__name{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--bsv4-blue, #019aff)}
+.bsv4 .bsv4-upfoot__out{flex:none;display:block}
+.bsv4 .bsv4-upfoot__pb:hover .bsv4-upfoot__name, .bsv4 .bsv4-upfoot__pb:focus-visible .bsv4-upfoot__name{text-decoration:underline}
+.bsv4 .bsv4-upfoot__sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width: 720px){
+.bsv4 .bsv4-upfoot{justify-content:center;text-align:center}
+.bsv4 .bsv4-upfoot__pb{margin-right:0}
+}
+@media (max-width: 1023px){
+.bsv4[data-bsv4-stacked] .bsv4-uploader__panel[data-bsv4-panel=upload]:not([hidden]) > .bsv4-upfoot{order:4;justify-content:center;margin-top:14px;text-align:center}
+.bsv4[data-bsv4-stacked] .bsv4-upfoot__pb{margin-right:0}
+}
+</style>
+</div>
+
+  <input
+    class="bsv4-uploader__input"
+    aria-label="Upload your files"
+    type="file"
+    
+    data-bsv4-file-input
+    aria-hidden="true"
+    tabindex="-1"
+  ><script>(function(){try{
+  var s=document.currentScript, box=s&&s.closest('[data-bsv4-block="upload_box"]');
+  if(!box||box.dataset.bsv4InstantBrowse)return; box.dataset.bsv4InstantBrowse='1';
+  var zone=box.querySelector('[data-bsv4-dropzone]'), input=box.querySelector('[data-bsv4-file-input]');
+  if(!zone||!input)return;
+  var bound=function(){return box.dataset.bsv4UploaderBound==='1';};
+  var waiting=false, saved=[];
+  var copy=function(sel,txt){ Array.prototype.forEach.call(zone.querySelectorAll(sel),function(el){ saved.push([el,el.textContent]); el.textContent=txt; }); };
+  var restore=function(){ saved.forEach(function(x){x[0].textContent=x[1];}); saved=[]; };
+  var handOff=function(){
+    if(!waiting||!bound())return; waiting=false; restore(); zone.style.cursor=''; zone.removeAttribute('aria-busy');
+    if(input.files&&input.files.length)input.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  var queue=function(){
+    var f=input.files; if(!f||!f.length)return;
+    restore(); waiting=true; zone.style.cursor='progress'; zone.setAttribute('aria-busy','true');
+    copy('.bsv4-uploader__headline:not([data-bsv4-ehead]) span','Getting your file ready\u2026');
+    copy('.bsv4-uploader__hint:not([data-bsv4-esub]) span', f.length>1 ? f.length+' files' : f[0].name);
+  };
+  zone.addEventListener('click',function(e){ if(bound()||e.target.closest('[data-bsv4-errclose]'))return; input.click(); });
+  zone.addEventListener('keydown',function(e){ if(bound())return; if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();} });
+  zone.addEventListener('dragover',function(e){ if(!bound())e.preventDefault(); });
+  zone.addEventListener('drop',function(e){
+    if(bound())return; e.preventDefault();
+    var f=e.dataTransfer&&e.dataTransfer.files; if(!f||!f.length)return;
+    try{ if(!input.multiple&&f.length>1){var dt=new DataTransfer();dt.items.add(f[0]);input.files=dt.files;} else input.files=f; }catch(_){return;}
+    queue();
+  });
+  input.addEventListener('change',function(e){ if(!bound()&&e.isTrusted)queue(); });
+  new MutationObserver(function(_,o){ if(bound()){o.disconnect();handOff();} }).observe(box,{attributes:true,attributeFilter:['data-bsv4-uploader-bound']});
+}catch(_){} })();</script>
+<div class="bsv4-uploader__panel bsv4-uploader__panel--designs" data-bsv4-panel="previous" hidden><div class="bsv4-designs-login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="48" height="48" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <h3 class="bsv4-designs-login__title">Log in to see your designs</h3>
+          <p class="bsv4-designs-login__sub">Sign in to browse and re-use artwork from your previous orders and uploads.</p>
+          <a href="/customer_authentication/login?return_to=%2Fproducts%2Fvinyl-stickers" class="bsv4-btn bsv4-btn--primary bsv4-designs-login__btn">Login</a>
+        </div></div><div class="bsv4-ai bsv4-uploader__panel" data-bsv4-panel="ai" data-bsv4-ai data-bsv4-ai-chatcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-chat-chat.css?auto=format,compress&v=66127420736682848261797364858" data-bsv4-ai-css="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-create.css?auto=format,compress&v=7726102845096035501789072528" data-bsv4-ai-js="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-chat-sandbox.js?auto=format,compress&v=121307059067549276381797364866" aria-label="Create a design with AI" hidden style="opacity:0"><template data-bsv4-ai-tpl><div class="bsv4-ai__host dtfut__ai-host">  <!-- aiImageGenerator START -->
+    <link href="{{ 'generative-ai-image.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+    <div style="display: none;"><button id="generativeAiStart" type="button">CLICK ME</button></div>
+    <div class="generative-ai-area">
+      <div class="ai__wrapper">
+        <div class="ai__title">
+          Create a design with Ninja AI
+        </div>
+        <div class="ai__subtitle">
+          Unleash your creativity and design your vision effortlessly with Ninja AI
+        </div>
+        <div class="ai__btn">
+          Create an Image
+          <svg width="108px" height="108px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 108 108" enable-background="new 0 0 108 108" xml:space="preserve"><g><path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d="M16.84,57.274c2.74,1.481,4.071,2.358,5.518,2.954 c4.911,2.021,9.829,4.039,14.809,5.882c8.329,3.083,13.899,8.814,17.017,17.074c1.991,5.274,4.021,10.537,6.202,15.734 c0.451,1.074,1.644,1.837,2.495,2.744c0.833-0.928,1.987-1.72,2.446-2.807c2.387-5.65,4.586-11.379,6.87-17.073 c2.872-7.161,7.855-12.219,15.053-15.068c5.401-2.139,10.828-4.218,16.17-6.497c1.396-0.596,2.519-1.837,3.766-2.781 c-1.192-0.971-2.244-2.268-3.603-2.856c-5.329-2.31-10.737-4.44-16.147-6.555c-7.397-2.891-12.461-8.058-15.348-15.419 c-2.06-5.25-4.074-10.518-6.241-15.722c-0.635-1.524-1.726-2.858-3.179-5.2c-1.385,2.619-2.336,4.115-2.999,5.729 c-2.141,5.215-4.151,10.482-6.256,15.712C50.525,40.3,45.424,45.234,38.23,48.059c-5.098,2.002-10.183,4.039-15.244,6.131 C21.371,54.857,19.85,55.752,16.84,57.274z M18.3,5.473C14.839,14.063,8.464,18.958,0.815,23.2 c8.38,3.494,13.688,9.276,17.596,17.31c3.737-8.237,9.608-13.614,17.649-17.795C27.471,19.45,22.415,13.425,18.3,5.473z M2.283,90.626c3.949,3.917,8.151,8.085,11.999,11.901c3.999-3.926,8.307-8.156,12.086-11.865 c-4.045-4.024-8.243-8.202-12.072-12.01C10.455,82.48,6.263,86.66,2.283,90.626z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.84,57.274c3.01-1.521,4.531-2.417,6.146-3.084 c5.062-2.092,10.146-4.129,15.244-6.131c7.193-2.825,12.295-7.758,15.182-14.934c2.104-5.23,4.115-10.498,6.256-15.712 c0.663-1.614,1.614-3.109,2.999-5.729c1.453,2.342,2.544,3.676,3.179,5.2c2.167,5.204,4.182,10.472,6.241,15.722 c2.887,7.361,7.95,12.528,15.348,15.419c5.41,2.115,10.818,4.245,16.147,6.555c1.358,0.589,2.41,1.885,3.603,2.856 c-1.247,0.944-2.369,2.186-3.766,2.781c-5.342,2.279-10.769,4.358-16.17,6.497c-7.197,2.85-12.181,7.908-15.053,15.068 c-2.284,5.694-4.483,11.423-6.87,17.073c-0.459,1.086-1.613,1.879-2.446,2.807c-0.852-0.906-2.044-1.669-2.495-2.744 c-2.181-5.197-4.211-10.46-6.202-15.734c-3.117-8.26-8.688-13.991-17.017-17.074c-4.979-1.844-9.897-3.861-14.809-5.882 C20.911,59.632,19.58,58.755,16.84,57.274z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18.3,5.473c4.115,7.952,9.171,13.977,17.761,17.241 c-8.041,4.182-13.912,9.558-17.649,17.795C14.503,32.476,9.195,26.694,0.815,23.2C8.464,18.958,14.839,14.063,18.3,5.473z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M2.283,90.626c3.979-3.966,8.172-8.146,12.013-11.975 c3.829,3.809,8.027,7.986,12.072,12.01c-3.779,3.709-8.087,7.939-12.086,11.865C10.435,98.711,6.232,94.542,2.283,90.626z"/></g></svg>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="generative-ai-dialog">
+      <header>
+        <div>
+          <img src="{{ 'ai-generation-icon.png' | asset_url }}" width="48" height="48" alt="an icon of the ninja mascot on a colorful background">
+          <span>Ninja AI Image Creator</span>
+        </div>
+        <button><img src="{{ 'AI__ic_close.svg' | asset_url }}" alt="" width="12" height="12"></button>
+      </header>
+
+      <form>
+        <input type="search" name="prompt" id="AISearchInput" placeholder="Describe your design..." value="" required autocomplete="off">
+        <img src="{{ 'AI__ic_close.svg' | asset_url }}" class="searchCross" width="12" height="12">
+        <button type="submit">Generate <img src="{{ 'ai-magic.png' | asset_url }}" alt="" width="20"></button>
+        <div class="AISearchMenu" id="AISearchMenu"></div>
+      </form>
+
+      <p id="generative-ai-remaining-searches"></p>
+      <p id="generative-ai-generating"></p>
+
+      <div id="generative-ai-dialog-loader" chaa2><img src="{{ 'loader-2.gif' | asset_url }}" alt="loading animation"></div>
+
+      <section id="generative-ai-tips" class="generativeAItips">
+        <header>
+          Example Prompt
+        </header>
+        <div class="examplePrompt">
+          <img src="https://ninja-transfers-cdn.imgix.net/example.jpg?auto=format,compress&v=1747861546" class="examplePrompt__desktop">
+          <img src="https://ninja-transfers-cdn.imgix.net/Group_10.png?auto=format,compress&v=1747925994" class="examplePrompt__mobile">
+        </div>
+
+        <hr>
+
+        <header>
+          Example Output
+        </header>
+        <div class="exampleOutput">
+          <div class="exampleOutput__item" item="1">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0003_Layer_1.jpg?auto=format,compress&v=1747861649">
+          </div>
+          <div class="exampleOutput__item" item="2">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0001_a-logo-illustration-of-a-cha.jpg?auto=format,compress&v=1747861649">
+          </div>
+          <div class="exampleOutput__item" item="3">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0004_Background.jpg?auto=format,compress&v=1747861649">
+          </div></div>
+      </section><section id="generative-ai-images"></section>
+    </dialog>
+    <script src="{{ 'generative-ai-image-modal.js' | asset_url }}" type="text/javascript"></script>
+    <!-- aiImageGenerator END -->
+
+    <div class="ai-chat ai-chat--chat" data-ai-batch="4" data-ai-panel data-ai-showcase="https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-1-sunset.webp?auto=format,compress&v=177667226116064541311796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-2-ninja-badge.webp?auto=format,compress&v=158118657588465750741796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-3-ninja-crew.webp?auto=format,compress&v=36576322596527063101796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-4-wolves.webp?auto=format,compress&v=145282211839577538561796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-5-tiger-flames.webp?auto=format,compress&v=138332907012161388951796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-6-tiger-peony.webp?auto=format,compress&v=19008099625467173811796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-7-night-drive.webp?auto=format,compress&v=14128410558824636211796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-8-night-drive-2.webp?auto=format,compress&v=58707692016772930541796753732" data-ai-instance="dtfut" style="opacity:0"><div class="ai-chat-pophead"><span class="ai-chat-pophead__title">Create with AI</span><button type="button" class="ai-chat-startover" data-ai-startover><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3 3 3 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start Over</button></div>
+  <div class="ai-chat-composer">
+    <div class="ai-pop-error" data-ai-error></div>
+    <div class="ai-chat-input-wrap">
+      <textarea data-ai-prompt rows="1" maxlength="1000" aria-label="Describe your design"
+                placeholder="Describe your design"></textarea>
+      <div class="ai-chat-actions">
+        <button type="button" class="ai-chat-clear" data-ai-clear aria-label="Clear prompt" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <button type="button" class="ai-chat-send is-empty"
+              data-ai-generate data-ai-generate-label="Generate"
+              aria-label="Generate 4 concepts" disabled>
+        <svg class="ai-chat-send-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2l1.6 6.1L17.5 10l-5.9 1.9L10 18l-1.6-6.1L2.5 10l5.9-1.9z"/>
+        </svg>
+        <span class="ai-chat-send-label" data-loading="Generating&hellip;">Generate</span>
+        <span class="ai-pop-spin" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ai-chat-thread" data-ai-thread role="log" aria-label="Conversation"><div class="ai-chat-header" data-ai-starters>
+      <div class="ai-chat-starters__in"><p class="ai-chat-eyebrow">Welcome to Ninja AI</p>
+        <h2 class="ai-chat-title">What do you want to <span class="ai-chat-title__grad">create</span>?</h2>
+        <p class="ai-chat-subtitle">Describe your design and Ninja AI draws 4 options. Use one as is, or edit it until it&rsquo;s just right.</p><div class="ai-chat-pills" data-ai-pills>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A vintage 70s sunset badge with palm trees and rolling ocean waves in warm orange, magenta and teal with text that says &quot;Salt &amp; Sun Surf Club&quot; in bold retro letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A vintage surf club badge</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A fierce wolf head team mascot in a bold sports logo style in electric blue, silver and black with text that says &quot;Wolfpack&quot; in athletic block letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A fierce team mascot</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="An American traditional tattoo style eagle with spread wings, red roses and a banner in red, gold and teal with bold black outlines and text that says &quot;Born Free&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A tattoo-style eagle</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A playful food truck logo of a smiling taco wearing sunglasses with chili peppers in bright yellow, red and green with text that says &quot;Taco Loco&quot; in chunky hand lettering on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A food truck logo</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A hand drawn vintage coffee shop emblem with a steaming mug, coffee beans and laurel leaves in espresso brown, cream and copper with text that says &quot;Daily Grind Roasters&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A coffee shop emblem</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A retro synthwave design of a classic sports car driving into a neon sunset grid in hot pink, purple and cyan with chrome text that says &quot;Midnight Run&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A retro neon car</span></button>
+        </div>
+        <script>(function(){var s=document.currentScript,r=s&&s.previousElementSibling;if(!r||r.className.indexOf('ai-chat-pills')<0||r.className.indexOf('is-shuffled')>-1)return;var b=Array.prototype.slice.call(r.children);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}b.forEach(function(x,k){if(k<3)r.appendChild(x);else r.removeChild(x);});r.className+=' is-shuffled';})();</script>
+      </div>
+    </div>
+  </div>
+  <div class="ai-chat-history is-collapsed" data-ai-history>
+    <div class="ai-chat-history-head">
+      <h3 class="ai-chat-history-title">Previous Generations</h3>
+      <button type="button" class="ai-chat-history-toggle" data-ai-history-toggle aria-expanded="false" aria-label="Show recently generated">
+        <span class="ai-chat-history-toggle-label" data-ai-history-toggle-label>Show</span>
+        <svg class="ai-chat-history-toggle-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+      </button>
+    </div>
+    <div class="ai-chat-history-grid" data-ai-history-grid></div>
+    <div class="ai-chat-history-foot">
+      <button type="button" class="ai-chat-history-clear" data-ai-history-clear>Clear all</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+  </template>
+</div><script>
+  (function () {
+    if (window.__bsv4AiLazyWired) return;
+    window.__bsv4AiLazyWired = true;
+    // Swap the inert <template> into the panel, once (speed review 11-11). Synchronous, so
+    // every caller below (and the add-another popup via __bsv4AiActivate) finds the markup
+    // right after calling it. ai-chat-sandbox.js attaches the new .ai-chat through its own
+    // MutationObserver for injected panels.
+    function build() {
+      var panel = document.querySelector('[data-bsv4-ai]');
+      if (!panel) return null;
+      var tpl = panel.querySelector('template[data-bsv4-ai-tpl]');
+      if (tpl && tpl.parentNode) {
+        var frag = document.importNode(tpl.content, true);
+        // The native generator's dialog is driven, never shown, in this panel (ai-create.css hides
+        // it): its 10 images load only if it ever becomes visible, so they never compete with the
+        // panel's own stylesheet on a slow phone.
+        var imgs = frag.querySelectorAll('#generative-ai-dialog img, .generative-ai-area img');
+        for (var i = 0; i < imgs.length; i++) imgs[i].setAttribute('loading', 'lazy');
+        tpl.parentNode.replaceChild(frag, tpl);
+      }
+      chatCss(panel);
+      unwarm();
+      return panel;
+    }
+    // The chat look (assets/ai-chat-chat.css, shared with every Create with AI surface, 12-03).
+    // Fetched with the panel build (idle prebuild / warm), so it is in before the popup opens;
+    // placed BEFORE ai-create.css, the order the look had when it lived in bysize-v4.css.
+    function chatCss(panel) {
+      var href = panel.getAttribute('data-bsv4-ai-chatcss');
+      if (!href || document.querySelector('link[href="' + href + '"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      var before = document.querySelector('link[href*="ai-create"]');
+      if (before && before.parentNode) before.parentNode.insertBefore(l, before);
+      else document.head.appendChild(l);
+    }
+    window.__bsv4AiBuild = build;
+    function inject() {
+      var panel = build();
+      if (!panel) return;
+      // base sheet + the v2 look sheet (2026-09-08), in that order. The panel is
+      // revealed (.ai-chat--ready) once both are in — or after 3s regardless.
+      var chat = panel.querySelector('.ai-chat');
+      var pending = 0;
+      var links = [];
+      // Both sheets are fetched with media=print (inert) and flipped to media=all
+      // TOGETHER once both are in — the base sheet used to apply a few hundred ms
+      // before the v2 sheet and paint the host chrome pink (Justin 2026-09-08
+      // "a pink FOUC shows up for a second"). The whole panel (not just .ai-chat)
+      // also sits at opacity 0 until then, so unstyled markup never shows either.
+      var reveal = function () {
+        if (chat) { chat.classList.add('ai-chat--ready'); chat.style.opacity = ''; }
+        panel.style.opacity = '';
+      };
+      var revealed = false;
+      var ready = function () {
+        links.forEach(function (l) { if (l.hasAttribute('data-bsv4-ai-pending')) { l.media = 'all'; l.removeAttribute('data-bsv4-ai-pending'); } });
+        if (revealed) return;
+        // the panel is set in Inter (Google Fonts, display=swap): on a phone the system face
+        // painted first and Inter swapped in smaller a beat later (Justin 2026-09-09 "text is
+        // big then it gets small"). Fetch the faces the panel uses BEFORE revealing — capped at
+        // 1.2s so a slow font can never hold the panel back.
+        var go = function () { if (revealed) return; revealed = true; reveal(); };
+        try {
+          if (document.fonts && document.fonts.load) {
+            Promise.all(['400', '500', '600', '700', '800'].map(function (w) { return document.fonts.load(w + ' 1em Inter'); }))
+              .then(go, go);
+            setTimeout(go, 1200);
+          } else { go(); }
+        } catch (_) { go(); }
+      };
+      var one = function () { if (--pending <= 0) ready(); };
+      ['data-bsv4-ai-chatcss', 'data-bsv4-ai-css'].forEach(function (attr) {
+        var css = panel.getAttribute(attr);
+        if (!css) return;
+        var l = document.querySelector('link[href="' + css + '"]');
+        if (!l) {
+          l = document.createElement('link');
+          l.rel = 'stylesheet';
+          l.media = 'print';
+          l.setAttribute('data-bsv4-ai-pending', '');
+          l.href = css;
+          document.head.appendChild(l);
+        }
+        links.push(l);
+        var loaded = false;
+        try { loaded = !!l.sheet && !l.hasAttribute('data-bsv4-ai-pending'); } catch (_) { loaded = true; }
+        if (loaded) return;
+        pending++;
+        l.addEventListener('load', one, { once: true });
+        l.addEventListener('error', one, { once: true });
+      });
+      if (pending === 0) ready(); else setTimeout(ready, 3000);
+      var js = panel.getAttribute('data-bsv4-ai-js');
+      if (js && !document.querySelector('script[src="' + js + '"]')) {
+        var s = document.createElement('script');
+        s.src = js;
+        s.onload = function () { setTimeout(focusPrompt, 50); };
+        document.head.appendChild(s);
+      }
+      // (The old lazy NB-edit.js injection was removed 2026-07-10:
+      // the BUNDLE now defines window.nbEditRequest at boot from the
+      // rotatable metafield key — uploader.js installAiHandoffShims — so the
+      // hardcoded-key file no longer loads on this surface.)
+    }
+    // Auto-focus the prompt when the Create-with-AI pill is chosen (Justin
+    // 2026-09-08). The textarea is static Liquid, so it can take focus before
+    // ai-chat-sandbox.js has even loaded; a short delay lets uploader.js un-hide
+    // the panel first. Cursor-only (no scroll jump) — the card is already in view.
+    function focusPrompt() {
+      /* Owen 2026-12-08 "do not autofocus on input on mobile": on phones / touch the keyboard opens only when the shopper taps the box */
+      if (window.matchMedia && window.matchMedia('(max-width: 749px), (hover: none) and (pointer: coarse)').matches) {
+        // the popup then hands focus to its close button, and iPhone Safari rings it: let it go
+        [0, 80, 400].forEach(function (ms) { setTimeout(function () { var a = document.activeElement; if (a && a.matches && a.matches('.bsv4-cta__pickdlg-close')) a.blur(); }, ms); });
+        return;
+      }
+      var ta = document.querySelector('[data-bsv4-ai] textarea[data-ai-prompt]');
+      if (!ta) return;
+      var attempt = function (late) {
+        var panel = ta.closest('[data-bsv4-ai]');
+        if (panel && panel.hidden) return; // pill toggled away again
+        if (document.activeElement === ta) return;
+        // late retries never yank focus away from a field the user moved to
+        var a = document.activeElement;
+        if (late && a && a !== document.body && a.tagName !== 'BUTTON' && !(a.closest && a.closest('[data-bsv4-source]'))) return;
+        try { ta.focus(); } catch (_) {}
+      };
+      attempt(false); // synchronous with the click (Safari/iOS need the gesture)
+      [80, 400, 1500].forEach(function (ms) { setTimeout(function () { attempt(true); }, ms); });
+      // Reclaim window: if something drops the focus to <body> within 2s of the
+      // activation (late-booting scripts re-rendering around the box), take it back once.
+      var until = Date.now() + 2000;
+      var onBlur = function () {
+        setTimeout(function () {
+          if (Date.now() > until) { ta.removeEventListener('blur', onBlur); return; }
+          if (document.activeElement === document.body || document.activeElement === null) attempt(true);
+        }, 0);
+      };
+      ta.addEventListener('blur', onBlur);
+      setTimeout(function () { ta.removeEventListener('blur', onBlur); }, 2100);
+    }
+    // Shared activation for the OTHER opener of this panel — the post-upload
+    // "Create with AI" add-another popup (addmore-popups.js adopts the panel into
+    // its <dialog>). It used to load only the base sheet and never reveal the
+    // panel, so the popup opened blank / in the pre-v2 look (Justin 2026-09-10).
+    // One routine, both paths: base + v2 sheets, reveal once both are in, focus.
+    window.__bsv4AiActivate = function () { inject(); focusPrompt(); };
+    // The uploader un-hides the panel by flipping its [hidden] attribute — focus the
+    // moment that happens (a mutation callback runs inside the click's own task, so it
+    // still counts as the user's gesture on iOS/Safari), independent of listener order.
+    var aiPanelEl = document.querySelector('[data-bsv4-ai]');
+    if (aiPanelEl && window.MutationObserver) {
+      new MutationObserver(function () { if (!aiPanelEl.hidden) { build(); focusPrompt(); } })
+        .observe(aiPanelEl, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-bsv4-source="ai"]')) { inject(); focusPrompt(); }
+    });
+    document.addEventListener('bsv4:source-changed', function (e) {
+      if (e.detail && e.detail.source === 'ai') { inject(); focusPrompt(); }
+      // The Design Studio's AI tools drive this panel's native generator form — have it ready.
+      else if (e.detail && e.detail.source === 'studio') build();
+    });
+    // Warm (speed review 11-11): build the panel — and so start its images — the moment the
+    // shopper reaches for an AI opener (hover / keyboard focus / touch), before the click.
+    // Any OTHER Create-with-AI chat on the page (the Design Studio's) drives this panel's
+    // hidden native generator form (#AISearchInput) through ai-chat-sandbox.js, so touching
+    // one builds the panel too, ahead of its Generate.
+    // Touch (INP 11-27): no warm on touchstart / touch pointerover / touch pointerdown. On a
+    // phone the warm ran inside the tap itself (~70 ms, mostly forced style/layout), right
+    // before the click, so it only added input delay. Phones get the idle prebuild below.
+    function warm(e) {
+      if (e.type === 'touchstart' || e.pointerType === 'touch') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-bsv4-source="ai"], [data-bsv4-addlink="ai"]') || (t.closest('.ai-chat') && !t.closest('[data-bsv4-ai]'))) build();
+    }
+    var WARM_EVENTS = ['pointerover', 'focusin', 'touchstart', 'pointerdown', 'keydown'];
+    function unwarm() {
+      WARM_EVENTS.forEach(function (type) { document.removeEventListener(type, warm, { capture: true }); });
+    }
+    WARM_EVENTS.forEach(function (type) {
+      document.addEventListener(type, warm, { capture: true, passive: true });
+    });
+    // Idle prebuild (INP 11-27): once the page has loaded, build the panel in idle time when an
+    // AI opener is on the page, so the first tap on Create with AI finds it built. build() is
+    // idempotent and a no-op once the <template> is swapped. The panel stays hidden; its
+    // generator images are loading=lazy, so nothing extra downloads.
+    function prebuild() {
+      if (!document.querySelector('[data-bsv4-source="ai"], [data-bsv4-addlink="ai"]')) return;
+      if (window.requestIdleCallback) window.requestIdleCallback(function () { build(); }, { timeout: 5000 });
+      else setTimeout(build, 1500);
+    }
+    if (document.readyState === 'complete') prebuild();
+    else window.addEventListener('load', prebuild, { once: true });
+  })();
+</script>
+</div>
+<dialog class="dsp-dialog" id="dsp-dialog" data-dsp-mode="" data-lenis-prevent>
+  <div class="dsp-host" id="dsp-host"></div>
+</dialog>
+
+<style>
+  .dsp-dialog {
+    width: 85vw;
+    height: 85vh;
+    max-width: 85vw;
+    max-height: 85vh;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+  }
+  .dsp-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+  /* The page behind stays put while the studio is open (Justin 11-27: scrolling on the dark sides of Add Text
+     scrolled the product page). showModal() blocks clicks behind a dialog, not scrolling, so the page's own
+     scroll is off while it is open: the same lock as the AI chat picker (bysize-v4.css). The studio's panes
+     keep their own scroll, and the page is back where it was on Exit / Use Design. */
+  html:has(#dsp-dialog[open]) { overflow: hidden !important; scrollbar-gutter: stable; }
+  html:has(#dsp-dialog[open]) body { overflow: hidden !important; }
+  .dsp-host { width: 100%; height: 100%; }
+  .dsp-host .nsv2 { height: 100%; }
+  @media (max-width: 767px) {
+    .dsp-dialog {
+      width: 100vw;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    if (window.__dspInit) return;
+    window.__dspInit = true;
+    var CSS_URL = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/studio-v2.css?auto=format,compress&v=80801511997141284031797355229";
+    var JS_URL = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/studio-v2.js?auto=format,compress&v=97026895118424263351797546418";
+    window.__dspJsUrl = JS_URL; /* By Size v5 #101: lets Add to Cart load the bundle for its headless text render (window.__dspTextLayer) */
+    /* Patterns OFF where a pattern can't print as drawn (Justin 11-23/11-24): 3D Puff and 3D Glitter Puff (product type
+       'puff transfers', templates puff-by-size-v4 / puff-glitter) print ONE solid colour, and Spangle (type 'spangles')
+       maps the art onto its limited sequin palette — either way the pattern would be lost.
+       Off here = the studio never shows Patterns, and no _Pattern cart line can be written (the hook below and
+       __dspPatternFor both stand down). Add another single-colour product type to this rule if one appears. */var PATTERNS_OK = false !== true;
+    /* Patterns from the FULL Design Studio (Owen 11-24): its Use Design reloads a product with
+       ?file=<design-studio-….png>&_design_studio=Yes&pattern=<names> (studio output.js). The by-size intake reads
+       ?file= but not ?pattern=, so it is read HERE: remembered per design file (sessionStorage, keyed by the file's
+       name, so a reload keeps it) and the param is dropped from the address bar. The cart hook below then puts
+       _Pattern on that design's line, merged with any pattern a later Add Text adds. */
+    var STUDIO_PAT_KEY = 'dspStudioPatterns';
+    function fileBase(u) { try { return decodeURIComponent(String(u || '').split('?')[0].split('#')[0].split('/').pop() || ''); } catch (e) { return ''; } }
+    function studioPatMap() { try { return JSON.parse(sessionStorage.getItem(STUDIO_PAT_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    (function readStudioHandoff() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var names = q.get('pattern'), f = fileBase(q.get('file'));
+        if (!q.has('pattern')) return;
+        if (names && f && q.get('_design_studio') === 'Yes') {
+          var m = studioPatMap(); m[f] = String(names).slice(0, 300);
+          try { sessionStorage.setItem(STUDIO_PAT_KEY, JSON.stringify(m)); } catch (e) { /* private mode: no line after a reload */ }
+          window.__dspStudioPatterns = m;
+        }
+        q.delete('pattern');
+        var rest = q.toString();
+        history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+      } catch (e) { /* no hand-off */ }
+    })();
+    /* Pre-Made designs from the full Design Studio (Owen 12-04): same hand-off, &premade=<names> → "_Ready to Press: Yes"
+       on that design's line (every product, not gated like Patterns). Remembered per design file like the patterns. */
+    var STUDIO_PRE_KEY = 'dspStudioPremade';
+    function studioPreMap() { try { return JSON.parse(sessionStorage.getItem(STUDIO_PRE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    (function readStudioPremade() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        if (!q.has('premade')) return;
+        var names = q.get('premade'), f = fileBase(q.get('file'));
+        if (names && f && q.get('_design_studio') === 'Yes') {
+          var m = studioPreMap(); m[f] = String(names).slice(0, 300);
+          try { sessionStorage.setItem(STUDIO_PRE_KEY, JSON.stringify(m)); } catch (e) { /* private mode: no line after a reload */ }
+          window.__dspStudioPremade = m;
+        }
+        q.delete('premade');
+        var rest = q.toString();
+        history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+      } catch (e) { /* no hand-off */ }
+    })();
+    function studioPremadeFor(file) {
+      var m = window.__dspStudioPremade || studioPreMap();
+      var keys = [file.uploadName, file.s3Url, file.imgixUrl, file.originalUploadReference];
+      for (var i = 0; i < keys.length; i++) { var k = fileBase(keys[i]); if (k && m[k]) return m[k]; }
+      return '';
+    }
+    function studioPatternFor(file) {
+      var m = window.__dspStudioPatterns || studioPatMap();
+      var keys = [file.uploadName, file.s3Url, file.imgixUrl, file.originalUploadReference];
+      for (var i = 0; i < keys.length; i++) { var k = fileBase(keys[i]); if (k && m[k]) return m[k]; }
+      return '';
+    }
+    /* Cart line "_Pattern: <names>" (Justin 11-23). The Add Text chunks (nt-bgr-addtext.js on DTF By Size,
+       bysize-v4-addtext.js on every other builder) store the studio's pattern names on the file's Add Text record
+       (addText.pattern) at Use Design, and on file.ntPatternKept for a picture whose text was later baked in
+       (ntTextBaked). No text / no pattern = no line. Installed here (always on the page) rather than in the lazy
+       chunks, so a design restored after a reload still gets it. Read-then-assign is the chain nt-print-ready.js keeps
+       (newest last).
+       RE-INSTALLED on window load and at every Add Text Use Design: some family seams REPLACE the hook instead of
+       chaining it (sticker-v4.js, spangle-v4.js, guv2-card.js, gang-sheet-v4-card), and they load after this inline
+       script, so a hook installed only here never ran on stickers, magnets, keychains, large stickers, spangle or
+       gang sheets. Each install wraps whatever the hook is now; the wrapper is idempotent, so a stack of them is
+       harmless. */
+    function installPatternProps() {
+      var prevItemProps = window.__bsv4ItemProps;
+      window.__bsv4ItemProps = function (file) {
+        var p = (typeof prevItemProps === 'function' && prevItemProps.apply(this, arguments)) || {};
+        if (file && typeof file === 'object') {
+          var a = file.addText, v = '';
+          if (!PATTERNS_OK) v = ''; /* single-colour product: never a _Pattern line */
+          else if (a && a.pattern) v = String(a.pattern);
+          else if (!a && file.ntTextBaked && file.ntPatternKept) v = String(file.ntPatternKept);
+          /* a design made in the full Design Studio carries its patterns in the picture itself (see readStudioHandoff) */
+          if (PATTERNS_OK && file.isDesignStudio === 'Yes') v = mergeNames(studioPatternFor(file), v);
+          if (v) p['_Pattern'] = v;
+          else if (p['_Pattern']) delete p['_Pattern'];
+          /* Pre-Made designs used in the full studio (see readStudioPremade) */
+          var pre = file.isDesignStudio === 'Yes' ? studioPremadeFor(file) : '';
+          /* Owen 12-04: the library's premade tag only (no design name). Same contract as the by-size pages:
+             no cart Super Resolution offer on RTP lines; the "with AI Edit" twin is mutually exclusive. */
+          if (pre) {
+            p['_Ready to Press'] = 'Yes';
+            delete p['_Ready to Press with AI Edit'];
+          }
+        }
+        return p;
+      };
+    }
+    installPatternProps();
+    window.addEventListener('load', installPatternProps);
+    /* The pattern names for the cart line, ONE helper for every Add Text Use Design (nt-bgr-addtext.js v4 + v5 paths,
+       bysize-v4-addtext.js). res = the studio's Use Design result; prior = the file's Add Text record the session
+       opened on (null = a fresh session). Names already baked into the picture by an earlier session
+       (file.ntTextBaked) stay on the line: they are merged with this session's names, unique, first-seen order.
+       Sets file.ntPatternKept and returns the merged names ('' = none) for the Add Text record (addText.pattern). */
+    function patternNames(res) {
+      try {
+        if (!res || !(res.textCount > 0)) return '';
+        if (res.patterns && res.patterns.value) return String(res.patterns.value);
+        if (res.textObjects && window.NinjaStudio && typeof window.NinjaStudio.patternLine === 'function') return String(window.NinjaStudio.patternLine(res.textObjects) || '');
+      } catch (e) { /* no names = no line */ }
+      return '';
+    }
+    function mergeNames() {
+      var out = [], seen = {};
+      Array.prototype.forEach.call(arguments, function (v) {
+        String(v || '').split(',').forEach(function (n) {
+          n = n.trim();
+          var k = n.toLowerCase();
+          if (n && !seen[k]) { seen[k] = 1; out.push(n); }
+        });
+      });
+      return out.join(', ');
+    }
+    window.__dspPatternFor = function (file, res, prior) {
+      installPatternProps(); /* on top of any family seam that replaced the hook since load (see installPatternProps) */
+      if (!file || typeof file !== 'object') return '';
+      if (!PATTERNS_OK) { file.ntPatternKept = null; file.ntPatternBase = null; return ''; } /* single-colour product */
+      /* a fresh session starts from what is baked into the picture; a re-edit keeps the base its session started on */
+      if (!prior) file.ntPatternBase = file.ntTextBaked && file.ntPatternKept || null;
+      var v = mergeNames(file.ntPatternBase, patternNames(res));
+      file.ntPatternKept = v || null;
+      return v;
+    };
+    var mounted = false;
+    var mountedMode = '';
+    var mountedBase = '';
+    var inst = null;
+    var loading = false;
+    var pendingMode = '';
+    var pendingBase = null; /* { url, name, pxW } — the upload the studio opens on (text-mode takeover) */
+    var pendingOnUse = null; /* per-open Use Design handler; null = the default product reload */
+    var pendingExtra = {}; /* By Size v5 Add Text: { textObjects, returnTextLayer, returnTextObjects } (opt-in studio options) */
+    function dlg() { return document.getElementById('dsp-dialog'); }
+    function loadAssets(cb) {
+      if (window.NinjaStudio && window.NinjaStudio.mount) return cb();
+      if (loading) return;
+      loading = true;
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = CSS_URL;
+      document.head.appendChild(l);
+      var s = document.createElement('script');
+      s.src = JS_URL;
+      s.async = true;
+      s.onload = cb;
+      document.head.appendChild(s);
+    }
+    function close() {
+      var d = dlg();
+      if (d && d.open) d.close();
+    }
+    function mountStudio() {
+      var mode = pendingMode;
+      var baseKey = pendingBase ? String(pendingBase.url || '') : '';
+      /* By Size v5: saved text layers / the text-only layer request are part of what the studio boots with */
+      if (pendingExtra.textObjects || pendingExtra.returnTextLayer || pendingExtra.returnTextObjects) baseKey += '|' + JSON.stringify([pendingExtra.textObjects || null, !!pendingExtra.returnTextLayer, !!pendingExtra.returnTextObjects]);
+      /* One My Designs entry per Add Text (Justin 11-23 "it saved to my previous designs twice"): in a takeover the
+         opener applies the result to its own file record and saves THAT (saveFileToUser; on v5 the cart art via
+         nt-design-sync.js). The studio's own saveData of its flat design-studio-<ts>.png export was the second row,
+         so a takeover mounts without the customer id (the text-only studio has no Save / My Designs pane to lose). */
+      var takeover = mode === 'text' && !!pendingOnUse;
+      if (takeover) baseKey += '|takeover';
+      /* Patterns: the Add Text takeover (writes the line itself) AND the full studio (Owen 11-24) — its Use Design
+         reload carries &pattern=, read by readStudioHandoff above. Off on single-colour products and gang sheets. */
+      var patterns = PATTERNS_OK && (mode !== 'text' || !!pendingOnUse);
+      if (patterns) baseKey += '|patterns';
+      if (mounted && mountedMode === mode && mountedBase === baseKey) return; /* same mode + same upload: the canvas is kept as-is (re-entry) */
+      if (mounted && inst && inst.destroy) { /* mode or upload changed between opens: remount */
+        /* Owen 9-21: Add Text and Design Studio are TWO sessions — the next one must always get a bare host, even
+           if the old instance's teardown fails (a destroy() bug once threw here and left the Design Studio door dead
+           after an Add Text session). Tear down best-effort, then sweep whatever the old session left behind. */
+        try { inst.destroy(); } catch (e) { try { console.warn('[dsp] previous studio session did not tear down cleanly', e); } catch (_) { /* no console */ } }
+        var hostEl = document.getElementById('dsp-host');
+        if (hostEl) { Array.prototype.slice.call(hostEl.querySelectorAll('.nsv2')).forEach(function (n) { n.remove(); }); hostEl.classList.remove('nsv2-host'); }
+      }
+      inst = null;
+      mounted = true;
+      mountedMode = mode;
+      mountedBase = baseKey;
+      inst = window.NinjaStudio.mount(document.getElementById('dsp-host'), {
+        surface: 'popup', // Labs usage tracking: which host opened the studio
+        mode: mode || undefined, /* limited-purpose studio (validated by the bundle); undefined = full */
+        baseImage: pendingBase || undefined, /* the upload placed inert on the board at open */
+        /* By Size v5 Add Text (opt-in, absent elsewhere): reopen with the saved text layers; hand back the text alone */
+        textObjects: pendingExtra.textObjects || undefined,
+        returnTextLayer: pendingExtra.returnTextLayer === true || undefined,
+        returnTextObjects: pendingExtra.returnTextObjects === true || undefined, /* studio hands the text layers back only when asked */
+        /* Ninja AI background remover (US only): Wil's shared client, loaded by the studio on demand. UK hosts pass nothing (off). */
+        storage: { ninjaAiClient: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-client.js?auto=format,compress&v=158821756018256436401797019560", ndlCatsUrl: "\/collections\/all?view=ndl-cats", rtpDirect: true, rtplEmbed: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/rtpl-embed.js?auto=format,compress&v=71184566198408388391797373027" }, /* Pre-Made: live library list + direct bucket fallback; Design Library layout from the library's own data (Owen 12-15) */
+        frames: true, /* Frames (frames/masks) — opt-in, US only (UK hosts pass nothing = off) */
+        swapErase: true, /* Swap Colors + Eraser popups — opt-in, US only (UK hosts pass nothing = off) */
+        recolor2Url: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-recolor2.js?auto=format,compress&v=65895776733695739481797443435", /* the v5 color engine those popups run on */
+        patterns: patterns || undefined, /* Patterns (Justin 11-23; full studio Owen 11-24) — see mountStudio; UK hosts pass nothing = off */
+        customerId: takeover ? undefined : null, /* takeover: the opener saves the result (see mountStudio) */
+        customerEmail: null,
+        onHome: close, /* the studio's Exit chip closes the popup */
+        onUseDesign: function (result) {
+          if (pendingOnUse) return pendingOnUse(result); /* takeover: the opener applies it to its own file record */
+          /* same v0 handoff the standalone page uses — reload THIS product
+             with the design attached; intakeFromUrls picks it up at boot */
+          window.location.href = window.location.pathname + result.handoffQuery;
+        },
+        qr: {
+          moduleUrl: "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/ninja-qr-upload.js?auto=format,compress&v=172880546915821525931785182637",
+          libUrl: 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
+          pageUrl: 'https://ninjatransfers.com/pages/phone-upload',
+        },
+      });
+    }
+    function openPopup(mode, base, onUse, extra) {
+      var d = dlg();
+      if (!d) return;
+      /* The dialog is rendered inside the upload-box card, which by-size HIDES
+         after an upload (hide_after_upload) — a <dialog> under a display:none
+         ancestor never paints, even open (found 2026-09-20 on the Add Text
+         takeover). Lift it to <body> once; it keeps its id, styles and host. */
+      if (d.parentElement !== document.body) document.body.appendChild(d);
+      pendingMode = mode || d.getAttribute('data-dsp-mode') || '';
+      pendingBase = base || null;
+      pendingOnUse = typeof onUse === 'function' ? onUse : null;
+      pendingExtra = extra || {};
+      d.showModal();
+      loadAssets(mountStudio);
+    }
+    /* Programmatic door for other page code (by-size v4's Add Text takeover):
+       window.__dspOpenStudio({ mode: 'text', baseImage: { url, name, pxW }, onUseDesign(result) })
+       — result = { url, imgixUrl, fileName, crc, baseUrl, textCount }. __dspClose() shuts the dialog. */
+    window.__dspOpenStudio = function (o) { o = o || {}; openPopup(o.mode || '', o.baseImage || null, o.onUseDesign || null, { textObjects: o.textObjects, returnTextLayer: o.returnTextLayer, returnTextObjects: o.returnTextObjects }); return true; };
+    window.__dspClose = close;
+    /* The v4 uploader's "Design Studio" tab used to open the LEGACY v0
+       editor inline (Owen 9-09 "still pulling the old studio"). Capture-phase
+       intercept: the tab now opens THIS popup, and the legacy handler never
+       fires. bsv4 code untouched — remove this listener to restore v0. */
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-bsv4-source="studio"]');
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openPopup(t.getAttribute('data-studio-mode') || '');
+    }, true);
+    document.addEventListener('DOMContentLoaded', function () {
+      var d = dlg();
+      /* Esc must NOT nuke a design in progress — the studio owns Escape
+         (deselect/close panes); exit is the studio's Exit chip. */
+      if (d) d.addEventListener('cancel', function (e) { e.preventDefault(); });
+    });
+  })();
+</script>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="size_inputs" ><div class="bsv4-sizing__intro"><h3 class="bsv4-step"><span>Step 2:</span> Choose your Sticker Sizes</h3><div class="bsv4-sizing__cols" aria-hidden="true"><span class="bsv4-sizing__col bsv4-sizing__col--w">Width (inches)</span><span class="bsv4-sizing__col bsv4-sizing__col--h">Height (inches)</span><span class="bsv4-sizing__col bsv4-sizing__col--qty">Qty</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--price">Price</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--total">Total</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--disc"></span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--x"></span>
+  </div>
+</div><div class="bsv4-sizing__rows" data-bsv4-rows></div><div class="bsv4-sizing__skelrow bsv4-only-uploading" aria-hidden="true"><span class="bsv4-sizing__col--w bsv4-skel bsv4-skel--field"></span><span class="bsv4-sizing__col--h bsv4-skel bsv4-skel--field"></span><span class="bsv4-sizing__col--qty bsv4-skel bsv4-skel--field"></span>
+  <span class="bsv4-row__price bsv4-skel"></span>
+  <span class="bsv4-row__total bsv4-skel"></span>
+  <span class="bsv4-sizing__col--disc"></span>
+  <span class="bsv4-sizing__col--x"></span>
+</div><template data-bsv4-row-template>
+  <div class="bsv4-row" data-bsv4-row><label class="bsv4-row__field bsv4-row__field--w" data-bsv4-mode-custom>
+        <input type="number" inputmode="decimal" step="0.25" data-bsv4-w aria-label="Width (inches)">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="w:+" tabindex="-1" aria-label="Increase width"></button>
+          <button type="button" data-bsv4-step="w:-" tabindex="-1" aria-label="Decrease width"></button>
+        </span>
+      </label><label class="bsv4-row__field bsv4-row__field--h" data-bsv4-mode-custom>
+        <input type="number" inputmode="decimal" step="0.25" data-bsv4-h aria-label="Height (inches)">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="h:+" tabindex="-1" aria-label="Increase height"></button>
+          <button type="button" data-bsv4-step="h:-" tabindex="-1" aria-label="Decrease height"></button>
+        </span>
+      </label><div class="bsv4-row__rest" data-bsv4-rest>
+      <label class="bsv4-row__field bsv4-row__field--qty">
+        <input type="number" inputmode="numeric" min="100" value="100" data-bsv4-qty aria-label="Quantity">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="q:+" tabindex="-1" aria-label="Increase quantity"></button>
+          <button type="button" data-bsv4-step="q:-" tabindex="-1" aria-label="Decrease quantity"></button>
+        </span>
+      </label>
+      <span class="bsv4-row__price" data-bsv4-row-price>&mdash;</span>
+      <span class="bsv4-row__total" data-bsv4-row-total>&mdash;</span><span class="bsv4-row__disc" data-bsv4-row-disc role="cell"></span>
+      <button type="button" class="bsv4-row__remove" data-bsv4-row-remove aria-label="Remove size">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M16.9,15.5l-1.4,1.4L12,13.4l-3.5,3.5 l-1.4-1.4l3.5-3.5L7.1,8.5l1.4-1.4l3.5,3.5l3.5-3.5l1.4,1.4L13.4,12L16.9,15.5z"/></svg>
+      </button>
+    </div><p class="bsv4-row__dpi" data-bsv4-dpi hidden></p>
+    <p class="bsv4-row__err" data-bsv4-row-err hidden></p>
+  </div>
+</template><div class="bsv4-sizing__footer">
+  <button type="button" class="bsv4-sizing__add" data-bsv4-add-size>
+    <svg viewBox="-3.001 0 18 17" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5.999,1v15 M13.498,8.5 H-1.501"/></svg>
+    Add another size of this design
+  </button>
+</div></div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="sticker_options" ><link href="{{ 'sticker-v4.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'sticker-v4.js' | asset_url }}" defer="defer"></script><div class="nt-stk" data-nt-stk data-hide-finish="1" data-stk-preview-title="Your Vinyl Sticker Preview" data-stk-noun="sticker">
+  <h3 class="bsv4-step"><span>Step 3:</span> Choose your Sticker Options</h3><fieldset class="nt-stk__group" data-stk-group="Shape" data-stk-required>
+        <legend class="nt-stk__legend">Select Shape: <output class="nt-stk__val" data-stk-val></output></legend>
+        <div class="nt-stk__choices"><label class="nt-stk__choice">
+              <input type="radio" name="nt_stk_shape" value="Circle">
+              <img src="https://ninja-transfers-cdn.imgix.net/shape_circle.png?auto=format,compress&v=11150707972375289477" alt="" width="72" height="72" loading="lazy">
+              <span class="nt-stk__label">Circle</span></label><label class="nt-stk__choice">
+              <input type="radio" name="nt_stk_shape" value="Square">
+              <img src="https://ninja-transfers-cdn.imgix.net/shape_square.png?auto=format,compress&v=5048976745903486074" alt="" width="72" height="72" loading="lazy">
+              <span class="nt-stk__label">Square</span></label><label class="nt-stk__choice nt-stk__choice--orient" data-stk-base="Rectangle" data-stk-wide="https://ninjatransfers.com/cdn/shop/t/1064/assets/shape_rectangle_wide.png?auto=format,compress&v=97272677312623777771787943453" data-stk-tall="https://ninja-transfers-cdn.imgix.net/shape_rectangle.png?auto=format,compress&v=4310464497223632501">
+              <input type="radio" name="nt_stk_shape" value="Wide Rectangle">
+              <img src="{{ 'shape_rectangle_wide.png' | asset_url }}" alt="" width="72" height="72" loading="lazy">
+              <span class="nt-stk__label">Rectangle</span><span class="nt-stk__orient">
+                  <button type="button" class="nt-stk__orient-btn is-active" data-stk-orient="wide">Wide</button>
+                  <button type="button" class="nt-stk__orient-btn" data-stk-orient="tall">Tall</button>
+                </span></label><label class="nt-stk__choice nt-stk__choice--orient" data-stk-base="Oval" data-stk-wide="https://ninjatransfers.com/cdn/shop/t/1064/assets/shape_oval_wide.png?auto=format,compress&v=133159858636636786471787943461" data-stk-tall="https://ninja-transfers-cdn.imgix.net/shape_oval.png?auto=format,compress&v=8854861943448424078">
+              <input type="radio" name="nt_stk_shape" value="Wide Oval">
+              <img src="{{ 'shape_oval_wide.png' | asset_url }}" alt="" width="72" height="72" loading="lazy">
+              <span class="nt-stk__label">Oval</span><span class="nt-stk__orient">
+                  <button type="button" class="nt-stk__orient-btn is-active" data-stk-orient="wide">Wide</button>
+                  <button type="button" class="nt-stk__orient-btn" data-stk-orient="tall">Tall</button>
+                </span></label><label class="nt-stk__choice">
+              <input type="radio" name="nt_stk_shape" value="Design's Shape">
+              <img src="https://ninja-transfers-cdn.imgix.net/shape_custom.png?auto=format,compress&v=8224825378301204860" alt="" width="72" height="72" loading="lazy">
+              <span class="nt-stk__label">Design's Shape</span></label></div>
+        <p class="nt-stk__err" data-stk-err hidden>Please select a shape.</p>
+      </fieldset><fieldset class="nt-stk__group" data-stk-group="Corners" data-stk-required data-stk-role="corners" hidden>
+      <legend class="nt-stk__legend">Corners: <output class="nt-stk__val" data-stk-val></output></legend>
+      <div class="nt-stk__choices nt-stk__choices--corners">
+        <label class="nt-stk__choice nt-stk__choice--corner">
+          <input type="radio" name="nt_stk_corners" value="Rounded corners">
+          <span class="nt-stk__corner nt-stk__corner--round" aria-hidden="true"></span>
+          <span class="nt-stk__label">Rounded corners</span>
+        </label>
+        <label class="nt-stk__choice nt-stk__choice--corner">
+          <input type="radio" name="nt_stk_corners" value="Square corners">
+          <span class="nt-stk__corner" aria-hidden="true"></span>
+          <span class="nt-stk__label">Square corners</span>
+        </label>
+      </div>
+      <p class="nt-stk__err" data-stk-err hidden>Please choose rounded or square corners.</p>
+    </fieldset><fieldset class="nt-stk__group" data-stk-group="Backing Type" data-stk-required data-stk-role="background">
+      <legend class="nt-stk__legend">Backing Type: <output class="nt-stk__val" data-stk-val></output></legend>
+      <div class="nt-stk__choices">
+        <label class="nt-stk__choice">
+          <input type="radio" name="nt_stk_bg" value="Solid Color" checked>
+          <img src="https://ninja-transfers-cdn.imgix.net/whiteborder.png?auto=format,compress&v=3995750494680881972" alt="" width="72" height="72" loading="lazy">
+          <span class="nt-stk__label">Solid Color</span>
+        </label><label class="nt-stk__choice">
+          <input type="radio" name="nt_stk_bg" value="Transparent">
+          <img src="https://ninja-transfers-cdn.imgix.net/clearborder.png?auto=format,compress&v=17718654637393168641" alt="" width="72" height="72" loading="lazy">
+          <span class="nt-stk__label">Transparent</span>
+        </label></div>
+      <p class="nt-stk__err" data-stk-err hidden>Please select a backing type.</p>
+    </fieldset><fieldset class="nt-stk__group" data-stk-group="Background Color" data-stk-required data-stk-text data-stk-role="bg-color" hidden>
+      <legend class="nt-stk__legend">Background Color:</legend><button type="button" class="nt-stk__match" data-stk-swatch="Match My Artwork" title="Follow the colours already in the design">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7" cy="8" r="1.5"/><path d="M3.5 14l4-4 3.5 3.5 2.5-2 3 2.5"/></svg>
+  <span>Match My Artwork</span>
+</button>
+<p class="nt-stk__matchnote">Already designed with its own background? We will follow your image so the sticker matches your design.</p>
+<div class="nt-stk__artcolors" data-stk-artcolors hidden>
+  <span class="nt-stk__swatchlab">Colors in your artwork</span>
+  <div class="nt-stk__swatches nt-stk__swatches--art" data-stk-art-swatches></div>
+</div>
+<span class="nt-stk__swatchlab">Standard colors</span>
+<div class="nt-stk__swatches nt-stk__swatches--grid" data-stk-swatches><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="White" style="--stk-sw: #FFFFFF" title="White" aria-label="White"></button>
+        <span class="nt-stk__swname">White</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Black" style="--stk-sw: #111111" title="Black" aria-label="Black"></button>
+        <span class="nt-stk__swname">Black</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Cream" style="--stk-sw: #F0E8D2" title="Cream" aria-label="Cream"></button>
+        <span class="nt-stk__swname">Cream</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Gray" style="--stk-sw: #D2D6DB" title="Gray" aria-label="Gray"></button>
+        <span class="nt-stk__swname">Gray</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Charcoal" style="--stk-sw: #4A5361" title="Charcoal" aria-label="Charcoal"></button>
+        <span class="nt-stk__swname">Charcoal</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Brown" style="--stk-sw: #7B4A16" title="Brown" aria-label="Brown"></button>
+        <span class="nt-stk__swname">Brown</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Red" style="--stk-sw: #E03A21" title="Red" aria-label="Red"></button>
+        <span class="nt-stk__swname">Red</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Maroon" style="--stk-sw: #7A1F1B" title="Maroon" aria-label="Maroon"></button>
+        <span class="nt-stk__swname">Maroon</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Orange" style="--stk-sw: #F0801A" title="Orange" aria-label="Orange"></button>
+        <span class="nt-stk__swname">Orange</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Gold" style="--stk-sw: #E0A92A" title="Gold" aria-label="Gold"></button>
+        <span class="nt-stk__swname">Gold</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Yellow" style="--stk-sw: #F2DE4F" title="Yellow" aria-label="Yellow"></button>
+        <span class="nt-stk__swname">Yellow</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Kelly Green" style="--stk-sw: #3FA14A" title="Kelly Green" aria-label="Kelly Green"></button>
+        <span class="nt-stk__swname">Kelly Green</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Green" style="--stk-sw: #4FB07A" title="Green" aria-label="Green"></button>
+        <span class="nt-stk__swname">Green</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Forest Green" style="--stk-sw: #1F4A2C" title="Forest Green" aria-label="Forest Green"></button>
+        <span class="nt-stk__swname">Forest Green</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Teal" style="--stk-sw: #2E8C8C" title="Teal" aria-label="Teal"></button>
+        <span class="nt-stk__swname">Teal</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Sky Blue" style="--stk-sw: #5CC3F0" title="Sky Blue" aria-label="Sky Blue"></button>
+        <span class="nt-stk__swname">Sky Blue</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Royal Blue" style="--stk-sw: #2340D8" title="Royal Blue" aria-label="Royal Blue"></button>
+        <span class="nt-stk__swname">Royal Blue</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Navy" style="--stk-sw: #16256B" title="Navy" aria-label="Navy"></button>
+        <span class="nt-stk__swname">Navy</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Purple" style="--stk-sw: #8323E8" title="Purple" aria-label="Purple"></button>
+        <span class="nt-stk__swname">Purple</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Pink" style="--stk-sw: #E8459B" title="Pink" aria-label="Pink"></button>
+        <span class="nt-stk__swname">Pink</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Mint" style="--stk-sw: #9DEFC0" title="Mint" aria-label="Mint"></button>
+        <span class="nt-stk__swname">Mint</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Lime" style="--stk-sw: #B6E02A" title="Lime" aria-label="Lime"></button>
+        <span class="nt-stk__swname">Lime</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Coral" style="--stk-sw: #F07A85" title="Coral" aria-label="Coral"></button>
+        <span class="nt-stk__swname">Coral</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Lavender" style="--stk-sw: #CFC2F5" title="Lavender" aria-label="Lavender"></button>
+        <span class="nt-stk__swname">Lavender</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Silver" style="--stk-sw: #CBD2DA" title="Silver" aria-label="Silver"></button>
+        <span class="nt-stk__swname">Silver</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Rust" style="--stk-sw: #B4590E" title="Rust" aria-label="Rust"></button>
+        <span class="nt-stk__swname">Rust</span>
+      </span><span class="nt-stk__sw">
+    <label class="nt-stk__swatch nt-stk__swatch--custom" title="Custom color">
+      <input type="color" data-stk-color value="#ffffff" aria-label="Pick a custom background color">
+    </label>
+    <span class="nt-stk__swname">Custom</span>
+  </span>
+</div>
+<input type="hidden" data-stk-input value="White">
+      <p class="nt-stk__err" data-stk-err hidden>Please choose a background color.</p>
+    </fieldset><fieldset class="nt-stk__group" data-stk-group="Finish" data-stk-required data-stk-role="finish">
+      <legend class="nt-stk__legend">Select Finish: <output class="nt-stk__val" data-stk-val></output></legend>
+      <div class="nt-stk__choices">
+        <label class="nt-stk__choice">
+          <input type="radio" name="nt_stk_finish" value="Gloss">
+          <img src="https://ninja-transfers-cdn.imgix.net/coating_gloss.png?auto=format,compress&v=14977632158317914239" alt="" width="72" height="72" loading="lazy">
+          <span class="nt-stk__label">Gloss</span>
+        </label>
+        <label class="nt-stk__choice">
+          <input type="radio" name="nt_stk_finish" value="Matte">
+          <img src="https://ninja-transfers-cdn.imgix.net/coating_matte.png?auto=format,compress&v=7469535422586854396" alt="" width="72" height="72" loading="lazy">
+          <span class="nt-stk__label">Matte</span>
+        </label>
+      </div>
+      <p class="nt-stk__err" data-stk-err hidden>Please select a finish.</p>
+    </fieldset><fieldset class="nt-stk__group nt-stk__group--border" data-stk-group="Border Thickness" data-stk-required data-stk-role="border">
+      <legend class="nt-stk__legend">Border Thickness: <output class="nt-stk__val" data-stk-val></output></legend>
+      <div class="nt-stk__choices">
+        <label class="nt-stk__choice" data-border="true">
+          <input type="radio" name="nt_stk_border" value="Large (1/4 inch)">
+          <img src="https://ninja-transfers-cdn.imgix.net/border_large_9281b5eb-e326-4124-93a4-6f2f9444b588.png?auto=format,compress&v=15762397326990131207" alt="" width="72" height="72" loading="lazy">
+          <span class="nt-stk__label">Large (1/4 inch)</span>
+        </label>
+        <label class="nt-stk__choice" data-border="true">
+          <input type="radio" name="nt_stk_border" value="Medium (1/8 inch)">
+          <img src="https://ninja-transfers-cdn.imgix.net/border_med.png?auto=format,compress&v=3949140603974915726" alt="" width="72" height="72" loading="lazy">
+          <span class="nt-stk__label">Medium (1/8 inch)</span>
+        </label><label class="nt-stk__choice" data-border="false" data-msg="If your image has a solid border it will bleed past the cut line. Any image without a border will be left with a 1/16 inch white border so that we do not cut off your design">
+          <input type="radio" name="nt_stk_border" value="No Border (Kiss Cut)"><img src="https://ninja-transfers-cdn.imgix.net/border_kiss_cut_new.png?auto=format,compress&v=6411572083811314902" alt="" width="72" height="72" loading="lazy"><span class="nt-stk__label">No Border (Kiss Cut)</span>
+        </label></div>
+      <p class="nt-stk__err" data-stk-err hidden>Please select a border thickness.</p>
+      <p class="nt-stk__msg" data-stk-msg hidden></p>
+    </fieldset><fieldset class="nt-stk__group" data-stk-group="Border Color" data-stk-required data-stk-text data-stk-role="border-color" hidden>
+        <legend class="nt-stk__legend">Border Color:</legend><button type="button" class="nt-stk__match" data-stk-swatch="Match My Artwork" title="Follow the colours already in the design">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7" cy="8" r="1.5"/><path d="M3.5 14l4-4 3.5 3.5 2.5-2 3 2.5"/></svg>
+  <span>Match My Artwork</span>
+</button>
+<p class="nt-stk__matchnote">Already designed with its own border? We will follow your image so the sticker matches your design.</p>
+<div class="nt-stk__artcolors" data-stk-artcolors hidden>
+  <span class="nt-stk__swatchlab">Colors in your artwork</span>
+  <div class="nt-stk__swatches nt-stk__swatches--art" data-stk-art-swatches></div>
+</div>
+<span class="nt-stk__swatchlab">Standard colors</span>
+<div class="nt-stk__swatches nt-stk__swatches--grid" data-stk-swatches><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="White" style="--stk-sw: #FFFFFF" title="White" aria-label="White"></button>
+        <span class="nt-stk__swname">White</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Black" style="--stk-sw: #111111" title="Black" aria-label="Black"></button>
+        <span class="nt-stk__swname">Black</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Cream" style="--stk-sw: #F0E8D2" title="Cream" aria-label="Cream"></button>
+        <span class="nt-stk__swname">Cream</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Gray" style="--stk-sw: #D2D6DB" title="Gray" aria-label="Gray"></button>
+        <span class="nt-stk__swname">Gray</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Charcoal" style="--stk-sw: #4A5361" title="Charcoal" aria-label="Charcoal"></button>
+        <span class="nt-stk__swname">Charcoal</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Brown" style="--stk-sw: #7B4A16" title="Brown" aria-label="Brown"></button>
+        <span class="nt-stk__swname">Brown</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Red" style="--stk-sw: #E03A21" title="Red" aria-label="Red"></button>
+        <span class="nt-stk__swname">Red</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Maroon" style="--stk-sw: #7A1F1B" title="Maroon" aria-label="Maroon"></button>
+        <span class="nt-stk__swname">Maroon</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Orange" style="--stk-sw: #F0801A" title="Orange" aria-label="Orange"></button>
+        <span class="nt-stk__swname">Orange</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Gold" style="--stk-sw: #E0A92A" title="Gold" aria-label="Gold"></button>
+        <span class="nt-stk__swname">Gold</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Yellow" style="--stk-sw: #F2DE4F" title="Yellow" aria-label="Yellow"></button>
+        <span class="nt-stk__swname">Yellow</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Kelly Green" style="--stk-sw: #3FA14A" title="Kelly Green" aria-label="Kelly Green"></button>
+        <span class="nt-stk__swname">Kelly Green</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Green" style="--stk-sw: #4FB07A" title="Green" aria-label="Green"></button>
+        <span class="nt-stk__swname">Green</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Forest Green" style="--stk-sw: #1F4A2C" title="Forest Green" aria-label="Forest Green"></button>
+        <span class="nt-stk__swname">Forest Green</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Teal" style="--stk-sw: #2E8C8C" title="Teal" aria-label="Teal"></button>
+        <span class="nt-stk__swname">Teal</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Sky Blue" style="--stk-sw: #5CC3F0" title="Sky Blue" aria-label="Sky Blue"></button>
+        <span class="nt-stk__swname">Sky Blue</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Royal Blue" style="--stk-sw: #2340D8" title="Royal Blue" aria-label="Royal Blue"></button>
+        <span class="nt-stk__swname">Royal Blue</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Navy" style="--stk-sw: #16256B" title="Navy" aria-label="Navy"></button>
+        <span class="nt-stk__swname">Navy</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Purple" style="--stk-sw: #8323E8" title="Purple" aria-label="Purple"></button>
+        <span class="nt-stk__swname">Purple</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Pink" style="--stk-sw: #E8459B" title="Pink" aria-label="Pink"></button>
+        <span class="nt-stk__swname">Pink</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Mint" style="--stk-sw: #9DEFC0" title="Mint" aria-label="Mint"></button>
+        <span class="nt-stk__swname">Mint</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Lime" style="--stk-sw: #B6E02A" title="Lime" aria-label="Lime"></button>
+        <span class="nt-stk__swname">Lime</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Coral" style="--stk-sw: #F07A85" title="Coral" aria-label="Coral"></button>
+        <span class="nt-stk__swname">Coral</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Lavender" style="--stk-sw: #CFC2F5" title="Lavender" aria-label="Lavender"></button>
+        <span class="nt-stk__swname">Lavender</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Silver" style="--stk-sw: #CBD2DA" title="Silver" aria-label="Silver"></button>
+        <span class="nt-stk__swname">Silver</span>
+      </span><span class="nt-stk__sw">
+        <button type="button" class="nt-stk__swatch" data-stk-swatch="Rust" style="--stk-sw: #B4590E" title="Rust" aria-label="Rust"></button>
+        <span class="nt-stk__swname">Rust</span>
+      </span><span class="nt-stk__sw">
+    <label class="nt-stk__swatch nt-stk__swatch--custom" title="Custom color">
+      <input type="color" data-stk-color value="#019aff" aria-label="Pick a custom border color">
+    </label>
+    <span class="nt-stk__swname">Custom</span>
+  </span>
+</div>
+<input type="hidden" data-stk-input value="">
+        <p class="nt-stk__err" data-stk-err hidden>Please choose a border color.</p>
+      </fieldset></div>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="price_table" ><div class="bsv4-pricing" data-bsv4-tier-source="settings">
+  <div class="bsv4-pricing__head">
+    <h3 class="bsv4-pricing__title">Buy More & Save
+</h3><p class="bsv4-pricing__subtext">With Vinyl Stickers each individual design and size works towards its own bulk discount.</p></div>
+
+  <div class="bsv4-pricing__card" data-bsv4-tiers role="table">
+    <div class="bsv4-pricing__cols" role="row">
+      <span role="columnheader">Total Qty</span>
+      <span role="columnheader">Price</span>
+      <span role="columnheader">Discount</span>
+    </div>
+    <div class="bsv4-pricing__rows" data-bsv4-tier-rows role="rowgroup"><div class="bsv4-pricing__row" data-bsv4-tier="1" role="row">
+            <span class="bsv4-pricing__qty" role="cell">100-249</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">&nbsp;</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="2" role="row">
+            <span class="bsv4-pricing__qty" role="cell">250-499</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">37% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="3" role="row">
+            <span class="bsv4-pricing__qty" role="cell">500-999</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">49% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="4" role="row">
+            <span class="bsv4-pricing__qty" role="cell">1000-1499</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">57% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="5" role="row">
+            <span class="bsv4-pricing__qty" role="cell">1500-1999</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">59% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="6" role="row">
+            <span class="bsv4-pricing__qty" role="cell">2000+</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">65% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div></div>
+  </div><div class="bsv4-pricing__guarantee">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.5l6.3-.7z"/></svg>
+    <p><strong>Ninja Guarantee:</strong> <em>Perfect Prints &middot; Free Art Review &middot; No Extra Fees!</em></p>
+  </div>
+</div>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="cta" ><div class="bsv4-cta bsv4-only-uploaded"><h3 class="bsv4-step bsv4-step--plain">Add Another Design or Checkout</h3><div class="bsv4-cta__add-another bsv4-cta__add-another--inline" data-bsv4-add-another role="button" tabindex="0" aria-label="Upload your file"><span class="bsv4-cta__addmore-cloud" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none">
+            <path fill="#fff" d="M17.5 18.5a4.75 4.75 0 0 0 .95-9.4 6.2 6.2 0 0 0-12.1 1.15A4.1 4.1 0 0 0 7 18.5h10.5z"/>
+            <path d="M12 16v-4.8m0 0-2.1 2.1m2.1-2.1 2.1 2.1" stroke="#2f7de1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="bsv4-cta__addmore-txt"><p class="bsv4-cta__addmore-title">Upload your file</p>
+          <p class="bsv4-cta__addmore-sub">Drag and drop here or click to browse</p>
+          <p class="bsv4-cta__addmore-links">
+            <button type="button" data-bsv4-addlink="previous">Choose a previous design</button>
+              <span>or</span>
+              <button type="button" data-bsv4-addlink="ai">Create with AI</button>
+            
+          </p>
+        </span>
+        <span class="bsv4-btn bsv4-btn--primary bsv4-cta__addmore-browse">Browse</span><input class="bsv4-cta__add-input" type="file" hidden data-bsv4-add-input aria-hidden="true" tabindex="-1">
+    </div><dialog class="bsv4-cta__pickdlg" data-bsv4-pickdlg>
+      <button type="button" class="bsv4-cta__precut-modal__close bsv4-cta__pickdlg-close" data-bsv4-pickdlg-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg>
+      </button><div class="dtfut" data-bsv4-pickdlg-host></div>
+    </dialog><button type="button" class="bsv4-btn bsv4-btn--primary bsv4-cta__checkout" data-bsv4-checkout>
+    ADD TO CART
+  </button>
+  <p class="bsv4-cta__err" data-bsv4-cart-err hidden></p><style>
+  /* hairline under the row, separating it from the BNPL block (Justin 2026-09-18) */
+  .bsv4-cta .bsv4-cash { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 0; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; font-size: 13px; line-height: 1.3; color: #1f2937; }
+  .bsv4-cash__earn { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; min-width: 0; }
+  .bsv4-cash__earn b { color: #22a559; font-weight: 700; }
+  .bsv4-cash__ic { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: #22a559; color: #fff; font-size: 10px; font-weight: 700; font-style: normal; line-height: 18px; text-align: center; }
+  .bsv4-cash__tier { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; white-space: nowrap; }
+  /* the divider already separates the two blocks — drop the BNPL's own top margin
+     so the finance title sits close under the line (Justin 2026-09-18) */
+  .bsv4-cta .bsv4-bnpl { margin-top: 0; }
+  .bsv4-cash__more { color: #019aff; font-weight: 600; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+  .bsv4-cash__more:hover { text-decoration: underline; }
+  @media (max-width: 767px) {
+    .bsv4-cta .bsv4-cash { font-size: 12.5px; gap: 6px 12px; padding-bottom: 14px; }
+    .bsv4-cash__tier { font-size: 11.5px; white-space: normal; }
+  }
+</style>
+<div class="bsv4-cash" data-bsv4-rewards data-bsv4-tier-pct="10">
+  <span class="bsv4-cash__earn"><i class="bsv4-cash__ic" aria-hidden="true">$</i><span>Earn up to <b data-bsv4-reward-amt>$0.00</b> Ninja Cash on this item</span></span>
+  <span class="bsv4-cash__tier">Ninja Rewards &middot; up to 10% cashback <a href="/pages/ninja-rewards" target="_blank" rel="noopener" class="bsv4-cash__more">Learn <span aria-hidden="true">&rarr;</span></a></span>
+</div><div class="bsv4-bnpl">
+  <p class="bsv4-bnpl__title">Finance with Buy Now Pay Later options</p>
+  <img class="bsv4-bnpl__icons" src="https://ninja-transfers-cdn.imgix.net/transfer-installments-121724.png?auto=format,compress&v=1734458882" loading="lazy" alt="Shop Pay, Afterpay, Klarna, Sezzle and Affirm payment options" width="400" height="26"><div class="bsv4-bnpl__disclaimer" style="text-align:center;font-size:8px;line-height:1.35;color:#8a8a8a;max-width:520px;margin:6px auto 0;padding:0 12px;">Monthly financing through Klarna issued by WebBank. Other CA resident loans made or arranged pursuant to a California Financing Law license. NMLS # 1353190.</div>
+</div>
+</div>
+</div></div>
+  </div></section><script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('bsv4Aievt_ai_landed')) return;
+        sessionStorage.setItem('bsv4Aievt_ai_landed', '1');
+        var ver = 'v3'; // the only modal since 2026-08-31 (v1 deleted with the UI test)
+        var body = JSON.stringify({ f: 'ai-edits', e: 'ai_landed', ver: ver, env: (window.Shopify && Shopify.theme && Shopify.theme.role === 'main') ? 'production' : 'staging' });
+        var u = 'https://uszaouez69.execute-api.us-east-1.amazonaws.com/evt';
+        if (navigator.sendBeacon) navigator.sendBeacon(u, body);
+        else fetch(u, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+      } catch (e) { /* counting must never break the page */ }
+    })();
+  </script><script>
+    (function () {
+      var r = document.querySelector('[data-bsv4-root]');
+      if (r) r.classList.add('bsv4-aiedver-v3');
+    })();
+  </script><script type="application/json" id="bsv4-config">
+  {
+    "version": "v5-contracts",
+    "productId": 7563553898579,
+    "templateSuffix": "custom-stickers-2",
+    "customerId": null,"autoBgRemoveOff": false,
+    "family": "sticker","gangSheet": false,"dtfSuggestTypes": ["png","jpg","jpeg","svg","pdf","ai","eps","tif","tiff","webp","heic","heif","avif","psd","gif"],"glitter": false,
+    "tgaJs": "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-tga.js?auto=format,compress&v=162403288035556727251793376893",
+    "uploadBox": {
+      "headline": "Upload your file",
+      "hint": "Drag and drop files here or click to browse",
+      "entries": {
+        "previousDesigns": true,
+        "aiCreate": true,
+        "designStudio": true,
+        "multiupload": false
+      },
+      "fileTypes": ["png","jpg","jpeg","jfif","svg","pdf","ai","eps","tif","tiff","webp","heic","heif","avif","psd","gif","bmp","tga"],
+      "precutEnabled": false
+    },
+    "preview": {
+      "bgRemove": true,
+      "upscale": true,
+      "aiEdit": true,
+      "addText": true,
+      "recolor": true,
+      "eraser": false,
+      "eraserJs": "",
+      "stockEraserJs": "",
+      "shapes": false,
+      "outline": true,
+      "shapesJs": "",
+      "crop": true,
+      "filters": true,
+      "bgPreview": true,
+      "notes": true,
+      "history": true,
+      "zoom": true,
+      "softEdges": true,"imgixMatrix": "jpg: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]trim=colorUnlessAlpha\u0026\u0026[S3]; bgRemover=true; superRes=true; bgRemoverDefault=false; superResDefault=false\npng: preview=trim=colorUnlessAlpha\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]trim=colorUnlessAlpha\u0026\u0026[S3]; bgRemover=true; superRes=true; bgRemoverDefault=false; superResDefault=false\nai: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\neps: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\npdf: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false\ntif: preview=trim=colorUnlessAlpha\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]fm=png\u0026\u0026[S3]; bgRemover=true; superRes=false; bgRemoverDefault=false; superResDefault=false\nsvg: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=false; superRes=false; bgRemoverDefault=false; superResDefault=false"
+    },
+    "sizing": [{
+          "showWidth": true,
+          "showHeight": true,
+          "showVariantOptions": false,
+          "minW": 0.5,
+          "maxW": 10,
+          "minH": 0.5,
+          "maxH": 10,
+          "minQty": 100,
+          "popularEnabled": false,
+          "popularOnly": false,
+          "sendSizeProps": true,
+          "rowOption": "",
+          "singleSize": false,
+          "popularCaps": "",
+          "popularDescs": ""
+        }],
+    "pricingTable": {
+      "headline": "Buy More \u0026 Save",
+      "subtext": "With Vinyl Stickers each individual design and size works towards its own bulk discount.",
+      "tierSource": "settings",
+      "tierScope": "per_line",
+      "note": "No setup or art fees"
+    },
+    "sizeGuide": null,
+    "treat": null,"edges": null,"cta": {
+      "buttonText": "ADD TO CART",
+      "addAnother": true
+    },
+    "modal": null,"limits": {
+      "minIn": 0.5,
+      "maxIn": 10,
+      "minQty": 100,"noLimits": false
+    },
+    "toolsGate": {"maxArea": 509,"maxLong": 0,
+      "msg": "Not available for designs over [dim] inches tall or wide",
+      "fileMsg": "Not available for files this large"
+    },"smartSizing": false,"falKey": "on","cartQty": 0,"precutEnabled": false,
+    "precutFee": "0.19",
+    "multiupload": false,
+    "tiers": [{ "qty": "100-249", "pct": 0 },{ "qty": "250-499", "pct": 37 },{ "qty": "500-999", "pct": 49 },{ "qty": "1000-1499", "pct": 57 },{ "qty": "1500-1999", "pct": 59 },{ "qty": "2000+", "pct": 65 }],
+    "variants": [{"id": 42557459923027,"option1": "Style #1-5","price": 0.63,"isCustom": true,"minIn": 1.0,"maxIn": 5.0
+},{"id": 42557459955795,"option1": "Style #6-10","price": 0.81,"isCustom": true,"minIn": 6.0,"maxIn": 10.0
+},{"id": 42557459988563,"option1": "Style #11-15","price": 0.99,"isCustom": true,"minIn": 11.0,"maxIn": 15.0
+},{"id": 42557460021331,"option1": "Style #16-20","price": 1.19,"isCustom": true,"minIn": 16.0,"maxIn": 20.0
+},{"id": 42557460054099,"option1": "Style #21-25","price": 1.36,"isCustom": true,"minIn": 21.0,"maxIn": 25.0
+},{"id": 42557460086867,"option1": "Style #26-30","price": 1.51,"isCustom": true,"minIn": 26.0,"maxIn": 30.0
+},{"id": 42557460119635,"option1": "Style #31-35","price": 1.68,"isCustom": true,"minIn": 31.0,"maxIn": 35.0
+},{"id": 42557460152403,"option1": "Style #36-40","price": 1.79,"isCustom": true,"minIn": 36.0,"maxIn": 40.0
+},{"id": 42557460185171,"option1": "Style #41-45","price": 1.93,"isCustom": true,"minIn": 41.0,"maxIn": 45.0
+},{"id": 42557460217939,"option1": "Style #46-50","price": 2.06,"isCustom": true,"minIn": 46.0,"maxIn": 50.0
+},{"id": 42557460250707,"option1": "Style #51-55","price": 2.21,"isCustom": true,"minIn": 51.0,"maxIn": 55.0
+},{"id": 42557460283475,"option1": "Style #56-60","price": 2.32,"isCustom": true,"minIn": 56.0,"maxIn": 60.0
+},{"id": 42557460316243,"option1": "Style #61-65","price": 2.47,"isCustom": true,"minIn": 61.0,"maxIn": 65.0
+},{"id": 42557460349011,"option1": "Style #66-70","price": 2.56,"isCustom": true,"minIn": 66.0,"maxIn": 70.0
+},{"id": 42557460381779,"option1": "Style #71-75","price": 2.72,"isCustom": true,"minIn": 71.0,"maxIn": 75.0
+},{"id": 42557460414547,"option1": "Style #76-80","price": 2.81,"isCustom": true,"minIn": 76.0,"maxIn": 80.0
+},{"id": 42557460447315,"option1": "Style #81-85","price": 3.01,"isCustom": true,"minIn": 81.0,"maxIn": 85.0
+},{"id": 42557460480083,"option1": "Style #86-90","price": 3.11,"isCustom": true,"minIn": 86.0,"maxIn": 90.0
+},{"id": 42557460512851,"option1": "Style #91-95","price": 3.2,"isCustom": true,"minIn": 91.0,"maxIn": 95.0
+},{"id": 42557460545619,"option1": "Style #96-100","price": 3.29,"isCustom": true,"minIn": 96.0,"maxIn": 100.0
+}]
+}
+</script><script>
+(function () {
+  // Labs:gang
+  var EVT = 'https://uszaouez69.execute-api.us-east-1.amazonaws.com/evt';
+  var FEATURE = 'gang-uploads';
+  var cfg = null;
+  try { cfg = JSON.parse(document.getElementById('bsv4-config').textContent); } catch (e) {}
+  if (!cfg || !cfg.gangSheet) return; // gang upload templates only
+
+  // UV vs DTF + generation from the template SUFFIX (family is 'dtf' for both). The old
+  // check hardcoded the one template name 'uv-upload-gang-sheet-v4' and so mislabeled the
+  // new gang-upload-v2 templates as 'dtf' (Owen 2026-10-05). uv-* suffix => uv; a *-v2
+  // suffix => the new flow (GEN 'v2'), so Labs can compare BEFORE (v1) vs AFTER (v2) the
+  // template swap. Suffixes: uv-upload-gang-sheet-v4 / upload-gang-sheet-v4 (v1) and
+  // uv-gang-upload-v2 / gang-upload-v2 (v2).
+  var _sfx = (document.body.className.match(/template-product-([a-z0-9-]+)/) || [])[1] || '';
+  var PRODUCT = /^uv/.test(_sfx) ? 'uv' : 'dtf';
+  var GEN = /-v2$/.test(_sfx) ? 'v2' : 'v1';
+  function env() {
+    try { return (window.Shopify && window.Shopify.theme && window.Shopify.theme.role === 'main') ? 'production' : 'staging'; }
+    catch (e) { return 'staging'; }
+  }
+  function ext(name) { var m = String(name || '').toLowerCase().match(/\.([a-z0-9]+)$/); return m ? m[1] : 'na'; }
+
+  function send(evName, variant, value) {
+    try {
+      var body = { f: FEATURE, e: evName, env: env() };
+      if (variant) body.ver = String(variant).slice(0, 16);      // CloudWatch Variant dimension, <=16 chars
+      if (typeof value === 'number' && isFinite(value)) body.v = value;
+      var blob = new Blob([JSON.stringify(body)], { type: 'text/plain' }); // text/plain = no CORS preflight
+      if (navigator.sendBeacon) navigator.sendBeacon(EVT, blob);
+      else fetch(EVT, { method: 'POST', body: blob, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // Rich reject RECORD (separate from the CloudWatch count above) -> the rejects
+  // store, so staff can see the actual files that fail. Only when the rejected file
+  // has a URL (it uploaded to S3 before the gate rejected it). text/plain = no
+  // preflight; fire-and-forget. The engine adds d.s3/d.imgix on reject announces.
+  var REJ = 'https://uszaouez69.execute-api.us-east-1.amazonaws.com/reject';
+  // Our own file hosts. The engine's reuse (Previous Designs) path can hand us a
+  // URL on a LEGACY host; the ingest allowlist + dashboard only trust these two, so
+  // a legacy-host URL is stripped and the row shows no file. Rebuild BOTH urls from
+  // the upload key (last path segment) onto our hosts: a no-op for fresh uploads
+  // (same url back), a rescue for reuse. Key is sanitized to url-path-safe chars.
+  var REJ_S3 = 'https://ninja-services-production-ninjauploadss3bucket-zks2mguobhe4.s3.amazonaws.com/';
+  var REJ_IMGIX = 'https://ninjauploads-production.imgix.net/';
+  function rejKey(u) {
+    try {
+      var s = String(u || '').split('?')[0].split('#')[0];
+      return s.split('/').pop().replace(/[^A-Za-z0-9._~%-]/g, '');
+    } catch (e) { return ''; }
+  }
+  function rejectRecord(reason, d, w, h, errMsg) {
+    try {
+      var key = rejKey(d.s3 || d.imgix);
+      // Normally only store rejects with an inspectable file. EXCEPTION: a processing
+      // 'error' carries NO file (the engine's catch-all announce has no s3/imgix) — store
+      // it anyway so the failure CAUSE (errMsg = the thrown message) is captured. Without
+      // this, a "Processing error" is a black box: you can't tell what needs fixing.
+      // (Owen 2026-10-05)
+      if (!key && reason !== 'error') return;
+      var body = { product: PRODUCT, gen: GEN, template: _sfx, reason: reason, ext: ext(d.name), tier: '',
+        fkey: key, s3_url: key ? (REJ_S3 + key) : '', imgix_url: key ? (REJ_IMGIX + key) : '', ts: new Date().toISOString() };
+      if (errMsg) body.err = String(errMsg).slice(0, 300);
+      if (isFinite(w)) body.w = w;
+      if (isFinite(h)) body.h = h;
+      var blob = new Blob([JSON.stringify(body)], { type: 'text/plain' });
+      if (navigator.sendBeacon) navigator.sendBeacon(REJ, blob);
+      else fetch(REJ, { method: 'POST', body: blob, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // HANDOFF record: a rejected file the shopper then sends on via the chooser. Writes a
+  // row keyed to the FILE (fkey = its basename) + destination, so the dashboard can join
+  // it to the reject row (same file) and show "Passed to: By Size / Builder". Separate
+  // from the CloudWatch count (which has no file). kind:'handoff' tells the Lambda to
+  // store it as a handoff row (sk ho#...), not a reject. (Owen 2026-10-06)
+  function handoffRecord(dest, url) {
+    try {
+      var key = rejKey(url);
+      if (!key) return; // can't correlate without the file key
+      var body = { kind: 'handoff', product: PRODUCT, gen: GEN, template: _sfx,
+        dest: dest, fkey: key, ts: new Date().toISOString() };
+      var blob = new Blob([JSON.stringify(body)], { type: 'text/plain' });
+      if (navigator.sendBeacon) navigator.sendBeacon(REJ, blob);
+      else fetch(REJ, { method: 'POST', body: blob, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // once-per-file guards (events can re-fire on re-render)
+  var seen = {};
+  function once(k) { if (seen[k]) return false; seen[k] = 1; return true; }
+
+  // SUCCESS: a finished gang sheet landed. ver = product:ext (e.g. uv:pdf).
+  // ROTATED (Owen 2026-10-07): a sheet whose 22" axis was the HEIGHT that the
+  // gang-upload-v2 flow auto-rotated to 22" wide instead of rejecting (d.rotated).
+  // Counted as BOTH upload (it IS a successful landing, so totals stay complete)
+  // AND a separate 'rotated' recovery metric — same pattern as handoff vs reject.
+  document.addEventListener('bsv4:file-uploaded', function (ev) {
+    var d = (ev && ev.detail) || {};
+    if (!once('u' + (d.id || d.name || Math.random()))) return;
+    send('upload', PRODUCT + ':' + ext(d.name));
+    if (d.rotated) send('rotated', PRODUCT + ':' + ext(d.name));
+  });
+
+  // REJECT (wrong size/dims). ver = product:reason; too_long also carries the measured height as v.
+  document.addEventListener('bsv4:file-failed', function (ev) {
+    var d = (ev && ev.detail) || {};
+    if (!once('f' + (d.id || d.name || Math.random()))) return;
+    var reason, h, errMsg;
+    if (d.error === 'gang-size') {
+      var w = +d.w; h = +d.h; var maxH = +(window.__bsv4GangMaxTierIn || 0);
+      reason = (w >= 21.5 && w <= 22.5 && maxH > 0 && h > maxH) ? 'too_long' : 'off_width';
+    } else if (d.error === 'gang-builder') {
+      // Mis-sized WIDTH (the new gang-upload-v2 flow hands these to the chooser).
+      // Label it off_width — the SAME reason the old flow logged for a wrong-width
+      // sheet — so the before/after funnel compares like-for-like (the handoff
+      // events then show the recovery the old flow never had). (Owen 2026-10-05)
+      reason = 'off_width';
+      h = +d.h;
+    } else {
+      // Catch-all: the engine's try/catch fired (upload/measure pipeline threw before
+      // it could classify the file). d.error IS the thrown message string here
+      // (uploader.js catch: error: String(err && err.message)) — capture it so we can
+      // see WHAT failed, not just that something did. (Owen 2026-10-05)
+      reason = 'error';
+      errMsg = (d.error != null && typeof d.error === 'string') ? d.error : '';
+    }
+    send('reject', PRODUCT + ':' + reason, (reason === 'too_long' && isFinite(h)) ? h : undefined);
+    rejectRecord(reason, d, +d.w, h, errMsg);
+  });
+
+  // REJECT (unsupported file type). ver = product:bad_type.
+  document.addEventListener('bsv4:file-rejected', function (ev) {
+    var d = (ev && ev.detail) || {};
+    if (!once('r' + (d.id || d.name || Math.random()))) return;
+    send('reject', PRODUCT + ':bad_type');
+    rejectRecord('bad_type', d);
+  });
+
+  // HANDOFF: a rejected design the shopper sends on via the chooser card. SPLIT by
+  // destination so Labs can compare PASSED TO BY SIZE vs PASSED TO BUILDER (Owen
+  // 2026-10-05): "Order ... by Size" = <a data-gserr-dtf>, "Build a ... Gang Sheet" =
+  // <a data-gserr-builder>. ver = product:dest (e.g. uv:bysize / uv:builder). sendBeacon
+  // survives the navigation; once per destination per page.
+  document.addEventListener('click', function (ev) {
+    try {
+      var t = ev.target && ev.target.closest && ev.target.closest('[data-gserr-dtf], [data-gserr-builder]');
+      if (!t) return;
+      var dest = t.hasAttribute('data-gserr-builder') ? 'builder' : 'bysize';
+      // The file being handed off (set by the engine when the chooser is shown).
+      var url = '';
+      try { var st = (window.__bsv4 && window.__bsv4.getState) ? window.__bsv4.getState() : null; url = (st && st.gangHandoffUrl) || ''; } catch (e2) {}
+      var fk = rejKey(url);
+      // Per-FILE record (correlates to the reject row). Per-destination COUNT keeps its
+      // own once-per-page dedup, unchanged.
+      if (fk && once('ho-' + dest + '-' + fk)) handoffRecord(dest, url);
+      if (!once('handoff-' + dest)) return;
+      send('handoff', PRODUCT + ':' + dest);
+    } catch (e) {}
+  }, true);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "SP main 16c66a",
+  "tag": "div",
+  "class": "shopify-section--bsv4",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP main 16c66a"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,909 @@
+{%- comment -%}
+  Ninja Blank product grid: curated collection slices by default, flat filtered/paginated grid when facets or a non-default sort are active.
+{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- capture ba_col_handle -%}{%- render 'ba-route-detect', mode: 'handle', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_col_handle = ba_col_handle | strip -%}
+{%- liquid
+  assign should_render_grid = true
+  if template.name == 'collection' or template.name == '404'
+    assign should_render_grid = false
+    if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-supplies'
+      assign should_render_grid = true
+    endif
+  endif
+-%}
+{%- if should_render_grid -%}
+{%- liquid
+
+  assign active_filter_count = 0
+  assign has_active_filters = false
+  if collection != blank
+    for filter in collection.filters
+      if filter.type == 'price_range'
+        if filter.min_value.value != blank or filter.max_value.value != blank
+          assign has_active_filters = true
+          assign active_filter_count = active_filter_count | plus: 1
+        endif
+      else
+        assign active_filter_count = active_filter_count | plus: filter.active_values.size
+        if filter.active_values.size > 0
+          assign has_active_filters = true
+        endif
+      endif
+    endfor
+  endif
+
+  assign sort_by = 'manual'
+  assign default_sort_by = 'manual'
+  if collection != blank
+    assign default_sort_by = collection.default_sort_by | default: 'manual'
+    assign sort_by = collection.sort_by | default: default_sort_by
+  endif
+  assign is_default_view = false
+  if ba_route == 'ba-home' and has_active_filters == false and sort_by == default_sort_by
+    assign is_default_view = true
+  endif
+
+  assign has_any_slice_products = false
+  assign sc1 = collections[section.settings.slice_1_collection]
+  assign sc2 = collections[section.settings.slice_2_collection]
+  assign sc3 = collections[section.settings.slice_3_collection]
+  assign sc4 = collections[section.settings.slice_4_collection]
+  assign sc5 = collections[section.settings.slice_5_collection]
+  assign sc6 = collections[section.settings.slice_6_collection]
+  if sc1 != blank and sc1.products.size > 0
+    assign has_any_slice_products = true
+  endif
+  if sc2 != blank and sc2.products.size > 0
+    assign has_any_slice_products = true
+  endif
+  if sc3 != blank and sc3.products.size > 0
+    assign has_any_slice_products = true
+  endif
+  if sc4 != blank and sc4.products.size > 0
+    assign has_any_slice_products = true
+  endif
+  if sc5 != blank and sc5.products.size > 0
+    assign has_any_slice_products = true
+  endif
+  if sc6 != blank and sc6.products.size > 0
+    assign has_any_slice_products = true
+  endif
+-%}
+{%- if is_default_view == false -%}
+  <style>
+    .bh-flat-pagination{display:flex;align-items:center;justify-content:center;gap:14px;padding:28px 0 4px}
+    .bh-page-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;font-size:13px;font-weight:600;text-decoration:none}
+    .bh-page-btn:hover{background:#f6f6f6}
+    .bh-page-info{font-size:13px;color:#666}
+    .bh-no-results{grid-column:1/-1;padding:40px 0;text-align:center;font-size:15px;color:#555}
+    .bh-no-results a{color:#019aff;text-decoration:underline}
+  </style>
+{%- endif -%}
+
+
+
+
+
+
+
+
+
+  
+
+
+<style>
+  /*#blank-collection-page .grid{grid-gap:16px; }*/
+  .bh-upsell-overlay{display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.5);}
+  .bh-upsell-overlay.bh-uo--active{display:flex;align-items:flex-end;}
+  .bh-upsell-panel{background:#fff;width:100%;padding:20px 24px 28px;border-radius:16px 16px 0 0;max-height:72vh;overflow-y:auto;position:relative;}
+  .bh-upsell-close{position:absolute;top:10px;right:14px;font-size:26px;line-height:1;background:none;border:none;cursor:pointer;color:#555;padding:0;}
+</style><style>
+/* ── Card trigger button ─────────────────────────── */
+.product-item .product-item__image,
+.product-item [data-js-product-item-image] { position: relative !important; }
+.bh-qb-wrap { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; z-index: 200; pointer-events: none; }
+.bh-qb-trigger {
+  pointer-events: all; width: 100%;
+  position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+  background: rgba(18,18,18,.9); color: #fff; border: none;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .18s ease, transform .18s ease; z-index: 200;
+}
+.product-item:hover .bh-qb-trigger,
+.product-item:focus-within .bh-qb-trigger { opacity: 1; transform: translateY(0); }
+.bh-qb-trigger:hover { background: #000; }
+@media(max-width:600px){ .bh-qb-wrap{ display:none !important; } }
+
+/* ── GRT Modal ───────────────────────────────────── */
+html.grt-modal-open, body.grt-modal-open { overflow:hidden; overscroll-behavior:none; }
+.grt-product-modal { position:fixed !important; inset:0 !important; width:100% !important; height:100% !important; max-width:100% !important; max-height:100% !important; padding:12px; box-sizing:border-box; background:rgba(0,0,0,.7); border:0; border-radius:0; box-shadow:none; align-items:center; justify-content:center; overflow:visible; }
+.grt-product-modal[open] { display:flex !important; }
+.grt-product-modal::backdrop { display:none; }
+.grt-product-modal.is-opening .grt-product-modal__content { opacity:0; pointer-events:none; }
+.grt-product-modal.is-opening .grt-product-modal__loading { opacity:1; }
+.grt-product-modal__container { position:relative; overflow-x:hidden; }
+.grt-product-modal__loading {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:12px;
+  background:rgba(255,255,255,.96); opacity:0; pointer-events:none;
+  transition:opacity .15s ease; z-index:2;
+}
+.grt-product-modal__container,
+.grt-product-modal__content { min-height:unset; }
+.grt-product-modal__loading-spinner {
+  width:32px; height:32px;
+  border:3px solid rgba(3,64,108,.18); border-top-color:#03406C;
+  border-radius:50%; animation:grtModalSpin .7s linear infinite;
+}
+.grt-product-modal__loading-text { font-size:14px; font-weight:700; color:#03406C; }
+.grt-product-modal__media,.grt-product-modal__details { padding:1.4rem; }
+.grt-product-modal__close-container { display:grid; justify-items:end; margin-left:1.4rem; padding-bottom:0.7rem; }
+.grt-product-modal__close,.grt-product-modal__close:hover,.grt-product-modal__close:focus { width:64px; height:64px; border:0; cursor:pointer; outline:none; display:flex; align-items:center; justify-content:center; background:transparent; }
+.grt-product-modal__content { position:relative; width:100%; background:#fff; border-radius:.75rem; box-shadow:0 25px 50px -12px rgba(0,0,0,.25); max-width:1014px; min-width:320px; max-height:calc(100vh - 48px); overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
+.grt-product-modal__layout { display:flex; flex-direction:column; gap:1rem; }
+.grt-product-modal__media { display:flex; flex-direction:column; align-items:center; width:100%; justify-content:center; background:#F5F5F5; }
+.grt-product-modal__media img { border-radius:.25rem; width:100%; height:auto; display:block; mix-blend-mode:multiply; }
+.grt-product-modal__details { display:flex; flex-direction:column; gap:17px; width:100%; }
+.grt-product-modal__price,.grt-product-modal__details a { color:#3eaeff; }
+.grt-product-modal__title { font-size:22px; font-weight:800; margin:0; line-height:32px; }
+.grt-product-modal__full-details { margin-top:10px; }
+.grt-product-modal__full-details a { font-size:14px; font-weight:600; text-decoration:none; }
+.grt-product-modal__price-container { display:flex; gap:2px; font-weight:650; font-size:20px; align-items:flex-start; margin-top:4px; flex-direction:column; }
+.grt-product-modal__compare-price { text-decoration:line-through; color:#999; opacity:1; }
+.grt-product-modal__label { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; font-weight:700; font-size:14px; color:#111; margin-bottom:4px; }
+.grt-product-modal__starting-at { font-size:12px; font-weight:700; }
+.grt-product-modal__buttons { position:sticky; bottom:0; z-index:10; display:flex; flex-direction:column; gap:4px; background:#fff; padding:1.4rem; box-shadow:0 -4px 12px rgba(0,0,0,.06); margin-left:-1.4rem; margin-right:-1.4rem; margin-bottom:-1.4rem; }
+.grt-product-modal__buttons button { font-size:16px; font-weight:700; transition:background-color .3s ease, color .3s ease; cursor:pointer; text-transform:capitalize; padding:17px 10px; border-radius:.75rem; }
+.grt-product-modal__add-button { background:rgba(63,177,250,1); color:#fff; transition:background 0.2s ease; }
+.grt-product-modal__add-button:hover { background:#0180c2; color:#fff; }
+.grt-product-modal__add-button:disabled { opacity:.65; cursor:not-allowed; }
+.grt-product-modal__add-button.grt-btn--success { background:#22A614 !important; color:#fff; }
+@keyframes grt-spin { to { transform:rotate(360deg); } }
+.grt-btn-spinner { display:inline-block; width:22px; height:22px; border:2.5px solid rgba(255,255,255,0.35); border-top-color:#fff; border-radius:50%; animation:grt-spin 0.65s linear infinite; vertical-align:middle; }
+@keyframes grtModalSpin { to { transform:rotate(360deg); } }
+.grt-modal__close { position:absolute; right:0; top:0; border-radius:0 0.75rem 0 12px; z-index:100; }
+
+/* ── Variant pills ───────────────────────────────── */
+.grt-variant-options { display:grid; gap:13px; }
+.grt-opt { display:grid; gap:6px; }
+.grt__pdp-selected-color-label { text-transform:capitalize; display:inline-flex; align-items:center; gap:8px; }
+.grt__pdp-selected-color-chip { width:32px; height:32px; border-radius:4px; border:1px solid rgba(0,0,0,.25); background:var(--grt-pdp-selected-color-chip,transparent); display:none; flex:0 0 32px; }
+.grt__pdp-selected-color-chip.is-visible { display:inline-block; }
+.grt-opt__pills { display:flex; flex-wrap:wrap; gap:8px; }
+.grt-variant-pill { padding:10px 14px; border-radius:8px; background:#EDEDED; border-color:transparent; cursor:pointer; font-size:.85rem; font-weight:700; transition:all .2s ease; height:44px; }
+.grt-variant-pill.is-active { background:#000; color:#fff; }
+.grt-variant-pill.is-disabled { opacity:.35; cursor:not-allowed; }
+.grt-variant-pill.is-swatch { padding:0; width:33px; height:33px; min-width:33px; min-height:33px; display:inline-flex; align-items:center; justify-content:center; position:relative; border-width:0; }
+.grt-variant-pill.is-swatch .grt-swatch { width:100%; height:100%; border-radius:6px; background:var(--swatch,transparent); border:1px solid rgba(0,0,0,.35); display:inline-block; }
+.grt-variant-pill.is-swatch.is-active .grt-swatch { outline:2px solid #000; outline-offset:2px; }
+.grt-selected-color-name { font-weight:400; font-size:14px; color:#555; text-transform:capitalize; }
+.grt-opt__pills--pdp-colors { gap:6px 0px; }
+.grt-pdp-color-pill,
+.grt-pdp-color-pill:hover,
+.grt-pdp-color-pill:focus,
+.grt-pdp-color-pill:active { width:24px; height:24px; padding:0; min-width:30px; border:0 !important; border-radius:6px; background:transparent !important; box-shadow:none !important; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; outline-color:transparent; }
+.grt-pdp-color-pill__chip { width:24px; height:24px; border-radius:3px; border:1px solid rgba(0,0,0,.35); background:var(--grt-pdp-color-chip,transparent); display:block; outline-color:transparent; }
+.grt-pdp-color-pill.is-active .grt-pdp-color-pill__chip { outline:2px solid #3eaeff; outline-offset:2px; }
+.grt-pdp-color-pill:hover .grt-pdp-color-pill__chip { outline:2px solid rgba(0,0,0,.35); outline-offset:2px; }
+.grt-pdp-color-pill-hidden { display:none !important; }
+.grt-color-pill-hidden { display:none !important; }
+.grt-color-see-all { padding:0; border:0; background:none; color:#3eaeff; text-decoration:underline; font-size:14px; font-weight:700; line-height:1.2; cursor:pointer; justify-self:start; padding-top:10px; }
+
+/* ── Color label row + mobile picker ─────────────────── */
+.grt-color-label-row { flex-wrap:nowrap !important; gap:6px !important; position:relative; }
+.grt-color-count-badge { margin-left:auto; font-size:11px; font-weight:600; color:#fff; white-space:nowrap; flex-shrink:0; background:#111; border:1px solid #111; border-radius:20px; padding:3px 10px; cursor:default; }
+.grt-mobile-cp-trigger { display:none; align-items:center; gap:8px; background:none; border:none; padding:0; cursor:pointer; font-size:14px; font-weight:600; color:#111; }
+.grt-mobile-cp-chip { width:24px; height:24px; border-radius:4px; border:1px solid rgba(0,0,0,.25); background:var(--grt-mobile-cp-chip, #ccc); flex:0 0 24px; display:block; }
+.grt-mobile-cp-name { text-transform:capitalize; }
+.grt-mobile-cp-caret { transition:transform .15s ease; flex-shrink:0; }
+.grt-mobile-cp-trigger.is-open .grt-mobile-cp-caret { transform:rotate(180deg); }
+.grt-mobile-cp-list { display:none; }
+.grt-mobile-cp-list.is-open { display:block; position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:200; background:#fff; border:1px solid #E0E0E0; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.12); max-height:300px; overflow-y:auto; }
+.grt-mobile-cp-list__header { display:none; }
+.grt-mobile-cp-list__scroll { display:contents; }
+.grt-mobile-cp-item { display:flex; align-items:center; gap:12px; padding:10px 14px; width:100%; background:none; border:none; border-bottom:1px solid #F0F0F0; cursor:pointer; font-size:13px; color:#111; text-align:left; }
+.grt-mobile-cp-item:last-child { border-bottom:none; }
+.grt-mobile-cp-item.is-active { background:#F0F7FF; font-weight:700; }
+.grt-mobile-cp-item__chip { width:24px; height:24px; border-radius:4px; border:1px solid rgba(0,0,0,.2); background:var(--grt-mobile-cp-item-chip, #ccc); flex:0 0 24px; display:block; }
+.grt-mobile-cp-trigger { display:inline-flex; }
+.grt-pdp-color-desktop-label { display:none !important; }
+@media (max-width:767px) {
+  .grt-mobile-cp-list.is-open { display:flex; flex-direction:column; position:fixed; inset:0; z-index:99999; background:#fff; border:none; border-radius:0; box-shadow:none; max-height:none; overflow:hidden; }
+}
+
+/* ── Qty input ───────────────────────────────────── */
+.grt-product-modal__qty { display:grid; gap:8px; margin-top:16px; }
+.grt-qty { display:inline-flex; align-items:center; gap:10px; }
+.grt-qty__btn,.grt-qty__input { border:none; }
+.grt-qty-box-wrapper { display:inline-flex; border:2px solid rgba(0,0,0,.2); gap:5px; border-radius:12px; overflow:hidden; }
+.grt-qty__btn { width:44px; height:44px; background:#fff; cursor:pointer; font-size:22px; font-weight:850; line-height:1; display:inline-flex; align-items:center; justify-content:center; user-select:none; }
+.grt-qty__input { width:48px; height:44px; text-align:center; font-size:16px; font-weight:750; padding:0 8px; box-sizing:border-box; }
+.grt-qty__input::-webkit-outer-spin-button,.grt-qty__input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.grt-qty__input[type=number] { -moz-appearance:textfield; }
+
+/* ── Size qty grid ───────────────────────────────── */
+.grt-size-qty-parent-label { margin-top:12px; }
+.grt-pdp-size-grid { margin-top:12px; display:flex; flex-flow:row wrap; align-items:flex-start; }
+@keyframes grt-shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+.grt-size-skel { display:flex; flex-wrap:wrap; gap:7px; }
+.grt-size-skel__card { flex:0 0 56px; width:56px; box-sizing:border-box; display:grid; gap:4px; border-radius:8px; padding:4px; background:#fff; }
+.grt-size-skel__bar { border-radius:4px; background:linear-gradient(90deg,#efefef 25%,#e2e2e2 50%,#efefef 75%); background-size:200% 100%; animation:grt-shimmer 1.4s ease-in-out infinite; }
+.grt-size-skel__lbl { height:20px; }
+.grt-size-skel__inp { height:37px; }
+.grt-size-skel__pr { height:11px; }
+.grt-size-qty-grid { margin-top:6px; display:flex; flex-wrap:nowrap; gap:7px; overflow:hidden; }
+/* max-width (2026-09-23, Justin): without a cap flex:1 1 0 stretched every size to share the
+   whole row, so a 2-3 size product showed 294px-wide boxes and the sizes that wrap onto a second
+   line ballooned the same way (K500: 8 x 74px, then 5XL/6XL at 294px). Same 100px cap the
+   upsell quick buy already uses (snippets/grt-upsell-block.liquid). Growth is the only thing
+   capped: rows still shrink to min-width, so any row already under 100px is untouched. */
+.grt-size-qty-row { flex:1 1 0; min-width:0; max-width:100px; width:auto; box-sizing:border-box; display:grid; gap:4px; border-radius:8px; padding:4px; background:#fff; text-align:center; }
+.grt-size-qty-row.is-out { background:#f8f8f8; }
+.grt-size-qty-row__size,.grt-size-qty-row__qty,.grt-size-qty-row__price-wrap,.grt-size-qty-row__save-wrap { display:grid; gap:4px; }
+.grt-size-qty-row__k { font-size:10px; font-weight:700; letter-spacing:.02em; color:#666; text-transform:uppercase; line-height:1; }
+.grt-size-qty-row__v { font-weight:700; font-size:12px; color:rgba(0,0,0,0.6); line-height:20px; }
+.grt-size-qty-row__compare { font-size:12px; color:rgba(0,0,0,0.6); line-height:1.2; text-decoration:line-through; }
+.grt-size-qty-row__price { font-weight:700; font-size:13px; color:rgba(0,65,112,1); line-height:1.2; }
+.grt-size-qty-row__save { font-weight:700; font-size:12px; color:#2E7D32; line-height:1.2; }
+.grt-size-qty-row__out { width:100%; height:37px; border:1px solid #e0e0e0; border-radius:6px; background:#e1e1e1; color:#000; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.grt-size-qty-wrap { display:flex; align-items:stretch; height:37px; border:1px solid #E0E0E0; border-radius:6px; overflow:hidden; box-sizing:border-box; }
+.grt-size-qty-input { flex:1; min-width:0; height:100%; border:none; border-radius:0; text-align:center; font-weight:700; font-size:14px; padding:0; box-sizing:border-box; background:transparent; }
+.grt-size-qty-input::-webkit-outer-spin-button,.grt-size-qty-input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.grt-size-qty-input[type=number] { -moz-appearance:textfield; }
+.grt-size-qty-spinners { display:flex; flex-direction:column; width:16px; flex-shrink:0; border-left:1px solid #E0E0E0; }
+.grt-size-qty-spin { flex:1; border:none; background:transparent; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; color:#666; line-height:1; font-size:6px; }
+.grt-size-qty-spin:hover { background:#f0f0f0; }
+.grt-size-qty-spin--up { border-bottom:1px solid #E0E0E0; }
+.grt-variant-pill.is-disabled,.grt-product-modal__form #bcpo { display:none !important; }
+@media (min-width:768px) {
+  .grt-size-qty-row { min-width:66px; }
+  .grt-product-modal__container,.grt-product-modal__content { min-height:unset; display:flex; flex-flow:column; }
+  .grt-product-modal__layout { flex-direction:row; flex:1 1 auto; min-height:100%; gap:0; }
+  .grt-product-modal__media { flex:0 0 37.5%; width:37.5%; }
+  .grt-product-modal__details { flex:1 1 auto; width:auto; }
+  .grt-size-qty-parent-label { margin-top:43px; }
+}
+@media (max-width:767px) {
+  .grt-product-modal .grt-product-modal__media img { width:52.5%; margin:0 auto; }
+  .grt-product-modal .grt-product-modal__price-container { flex-flow:row wrap; align-items:baseline; }
+  .grt-product-modal .grt-product-modal__details { gap:10px; }
+  .grt-product-modal .grt-product-modal__layout { gap:0; }
+  .grt-product-modal .grt-product-modal__details { padding-top:0.7rem; }
+  .grt-product-modal .grt-swatch-pills,
+  .grt-product-modal .grt-opt__pills--pdp-colors { flex-wrap:nowrap; overflow-x:scroll; -webkit-overflow-scrolling:touch; touch-action:pan-x; overscroll-behavior-x:contain; scrollbar-width:none; -ms-overflow-style:none; min-width:0; width:100%; padding:12px 0 12px 4px; gap:6px; }
+  .grt-product-modal .grt-swatch-pills::-webkit-scrollbar,
+  .grt-product-modal .grt-opt__pills--pdp-colors::-webkit-scrollbar { display:none; }
+  .grt-product-modal .grt-swatch-pills .grt-variant-pill,
+  .grt-product-modal .grt-opt__pills--pdp-colors .grt-pdp-color-pill { flex-shrink:0; }
+  .grt-product-modal .grt-swatch-pills .grt-variant-pill.is-swatch { width:36px; height:36px; min-width:36px; min-height:36px; }
+  .grt-product-modal .grt-opt__pills--pdp-colors .grt-pdp-color-pill { width:36px; height:36px; min-width:36px; }
+  .grt-product-modal .grt-opt__pills--pdp-colors .grt-pdp-color-pill__chip { width:36px; height:36px; }
+}
+
+/* ── Toast ───────────────────────────────────────── */
+.grt-upsell-toast { position:fixed; top:24px; right:24px; transform:translateX(20px); opacity:0; pointer-events:none; z-index:2147483647; background:#cffca6; color:#000; border-radius:10px; padding:12px 16px; font-size:14px; font-weight:700; line-height:1.2; box-shadow:0 10px 26px rgba(0,0,0,.24); transition:opacity .2s ease,transform .2s ease; max-width:min(92vw,320px); display:flex; align-items:center; gap:10px; }
+.grt-upsell-toast.is-visible { opacity:1; transform:translateX(0); pointer-events:auto; }
+.grt-upsell-toast__icon { color:#000; font-size:16px; font-weight:900; line-height:1; flex:0 0 auto; }
+.grt-upsell-toast__message { flex:1 1 auto; min-width:0; }
+.grt-upsell-toast__close { flex:0 0 auto; border:0; background:none; color:#000; font-size:18px; font-weight:700; line-height:1; padding:0; cursor:pointer; }
+.grt-upsell-toast.is-error { background:#B42318; color:#fff; border-color:#7A271A; }
+.grt-upsell-toast.is-error .grt-upsell-toast__icon,
+.grt-upsell-toast.is-error .grt-upsell-toast__close { color:#fff; }
+.grt-product-modal__description-text { font-weight:450; color:#717171; letter-spacing:.02em; font-size:.9rem; }
+.grt-product-modal__more a { display:inline-block; margin-top:8px; text-decoration:underline; }
+.showfull .half__description,.full__description { display:none; }
+.showfull .full__description { display:block; }
+.grt-product-modal__description { overflow:hidden; overflow-y:auto; margin-top:24px; }
+.grt-qv-btn { cursor:pointer; }
+/* ── Yotpo star rating ───────────────────────────────── */
+.grt-product-card__yotpo .yotpo-widget-instance { position:relative; min-height:14px; }
+.grt-product-card__yotpo .yotpo-widget-instance::after { position:absolute; content:""; inset:0; background-color:transparent; z-index:1; }
+.grt-product-card__yotpo .yotpo-widget-instance svg { width:10px; height:10px; }
+.grt-product-card__yotpo .yotpo-widget-instance .star-container { margin-right:2px !important; }
+.grt-product-card__yotpo .yotpo-star-rating-reviews-summary-link { display:none !important; }
+.grt-product-card__yotpo .yotpo-sr-bottom-line-summary { flex-direction:row !important; gap:2px !important; align-items:center !important; }
+.grt-product-card__yotpo .yotpo-sr-bottom-line-text { font-size:10px !important; }
+.grt-product-card__yotpo .yotpo-sr-bottom-line-button .yotpo-sr-bottom-line-text { font-size:10px !important; }
+.grt-product-card__yotpo { margin-bottom:2px; }
+</style>
+
+<script>window.__bhShopMoneyFormat = {{ shop.money_format | json }};</script>
+
+<script>
+(function () {
+  if (window.__ntQbLazy) return;
+  window.__ntQbLazy = true;
+  var cache = {}, busy = {};
+  function btnOf(e) { var t = e.target; return t && t.closest ? t.closest('.grt-qv-btn[data-qb-handle]') : null; }
+  function get(h) {
+    if (!cache[h]) {
+      cache[h] = fetch('/products/' + encodeURIComponent(h) + '?view=bh_qb_modal', { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('bh_qb_modal ' + r.status); return r.text(); })
+        .catch(function (err) { delete cache[h]; throw err; });
+    }
+    return cache[h];
+  }
+  function warm(e) {
+    var b = btnOf(e);
+    if (b && !document.getElementById(b.getAttribute('data-open-modal'))) get(b.getAttribute('data-qb-handle')).catch(function () {});
+  }
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (t) { document.addEventListener(t, warm, { capture: true, passive: true }); });
+  document.addEventListener('click', function (e) {
+    var b = btnOf(e);
+    if (!b) return;
+    var id = b.getAttribute('data-open-modal');
+    if (document.getElementById(id)) return; /* dialog present: bh-quick-buy-assets opens it */
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var h = b.getAttribute('data-qb-handle');
+    if (busy[h]) return;
+    busy[h] = true;
+    b.setAttribute('aria-busy', 'true');
+    get(h).then(function (html) {
+      if (!document.getElementById(id)) {
+        var host = document.createElement('div');
+        host.innerHTML = html;
+        var dlg = host.querySelector('dialog.grt-product-modal');
+        if (!dlg || dlg.id !== id) throw new Error('bh_qb_modal: no dialog');
+        /* the alt view renders outside any section, so its Yotpo widget has data-yotpo-section-id="".
+           Yotpo picks its summary layout from that id (live shows "(1635)", an empty id shows "1635 Reviews"),
+           so give it the id of the section this card is in, exactly what the server-rendered dialog had. */
+        var sec = b.closest('[id^="shopify-section-"]');
+        var sid = sec ? sec.id.replace(/^shopify-section-/, '') : "ba-product-grid";
+        if (sid) dlg.querySelectorAll('[data-yotpo-section-id]').forEach(function (w) { if (!w.getAttribute('data-yotpo-section-id')) w.setAttribute('data-yotpo-section-id', sid); });
+        (b.closest('.product-item') || document.body).appendChild(dlg);
+        /* server-rendered dialogs get their Yotpo stars from Yotpo's page-load scan; an injected one needs a re-scan */
+        try { var yc = window.yotpoWidgetsContainer; if (yc && yc.initWidgets) yc.initWidgets(); } catch (err) {}
+      }
+      busy[h] = false;
+      b.removeAttribute('aria-busy');
+      b.click();
+    }).catch(function () {
+      busy[h] = false;
+      b.removeAttribute('aria-busy');
+      window.location.href = '/products/' + encodeURIComponent(h);
+    });
+  }, true);
+})();
+</script>
+<script>
+(function () {
+  function bhSwatchHover(e) {
+    var sw = e.target.closest('.bh-sw[data-img]');
+    if (!sw) return;
+    var card = sw.closest('.product-item');
+    if (!card) return;
+    var imgEl = card.querySelector('.product-item__image-figure img.img');
+    if (imgEl) {
+      if (!imgEl.dataset.bhOrigSrc) imgEl.dataset.bhOrigSrc = imgEl.src;
+      if (!imgEl.dataset.bhOrigSrcset) imgEl.dataset.bhOrigSrcset = imgEl.getAttribute('srcset') || '';
+      imgEl.setAttribute('srcset', '');
+      imgEl.src = sw.dataset.img;
+    }
+    var label = card.querySelector('.bh-color-name');
+    if (label) {
+      if (!label.dataset.bhOrigColor) label.dataset.bhOrigColor = label.textContent;
+      label.textContent = sw.dataset.color || label.dataset.bhOrigColor;
+    }
+  }
+  function bhSwatchOut(e) {
+    var sw = e.target.closest('.bh-sw[data-img]');
+    if (!sw) return;
+    if (e.relatedTarget && e.relatedTarget.closest('.bh-swatches') === sw.closest('.bh-swatches')) return;
+    var card = sw.closest('.product-item');
+    if (!card) return;
+    var imgEl = card.querySelector('.product-item__image-figure img.img');
+    if (imgEl && imgEl.dataset.bhOrigSrc) {
+      imgEl.src = imgEl.dataset.bhOrigSrc;
+      if (imgEl.dataset.bhOrigSrcset) imgEl.setAttribute('srcset', imgEl.dataset.bhOrigSrcset);
+    }
+    var label = card.querySelector('.bh-color-name');
+    if (label && label.dataset.bhOrigColor) label.textContent = label.dataset.bhOrigColor;
+  }
+  document.addEventListener('mouseover', bhSwatchHover);
+  document.addEventListener('mouseout', bhSwatchOut);
+  document.addEventListener('click', function(e) {
+    var sw = e.target.closest('.bh-sw[data-url]');
+    if (!sw) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.location.href = sw.dataset.url;
+  });
+
+  // Close upsell overlay on × or backdrop click
+  document.addEventListener('click', function(e) {
+    var overlay = document.getElementById('bh-upsell-overlay');
+    if (!overlay) return;
+    if (e.target.closest('.bh-upsell-close') || e.target === overlay) {
+      overlay.classList.remove('bh-uo--active');
+    }
+  });
+})();
+</script>
+
+
+<!-- Craft page -->
+
+<!-- ./Craft Page -->
+
+<div class="ninja-collection-grid custom-flilter-{{ section.id }}"><style>
+    .bh-blanks-content .active-facets,
+    .bh-blanks-content .active-facets-desktop { display: none !important; }
+  </style><div class="bh-blanks-layout container--large" style="padding-top:4px;padding-bottom:40px;">
+      <aside class="bh-blanks-sidebar element--is-sticky">
+        {%- if collection != blank and collection.filters.size > 0 -%}
+        <div class="bh-sidebar-panel">
+          {%- assign is_color_filter = false -%}
+          {%- assign has_price_list_filter = false -%}
+          {%- for _pf in collection.filters -%}
+            {%- assign _pf_l = _pf.label | downcase -%}
+            {%- if _pf.type == 'list' and _pf_l contains 'price' -%}
+              {%- assign has_price_list_filter = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for filter in collection.filters -%}
+            {%- assign filter_label_down = filter.label | downcase -%}
+            {%- assign filter_is_color = false -%}
+            {%- if filter_label_down contains 'color' or filter_label_down contains 'colour' -%}
+              {%- assign filter_is_color = true -%}
+            {%- endif -%}
+            {%- for value in filter.values -%}
+              {%- if value.swatch.color != blank or value.swatch.image != blank -%}
+                {%- assign filter_is_color = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- assign filter_handle = filter.param_name | handle -%}
+            <details class="bh-sb-group" open>
+              <summary class="bh-sb-group__hd">
+                <span class="bh-sb-group__label">{{ filter.label | escape }}</span><svg class="bh-sb-group__chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="bh-sb-group__body">
+                <facet-filters-form>
+                  <form id="BhSb-{{ filter_handle }}" class="bh-sb-form">
+                    {%- if filter_is_color -%}
+                      <ul class="bh-sb-swatch-grid" id="bh-sb-sw-{{ filter_handle }}">
+                        {%- for value in filter.values limit: 6 -%}
+                          <li>
+                            {%- render 'ba-facet-swatch', value: value, param_name: filter.param_name -%}
+                          </li>
+                        {%- endfor -%}
+                        {%- if filter.values.size > 6 -%}
+                          <template class="bh-sb-more">
+                            {%- for value in filter.values offset: 6 -%}
+                              <li class="bh-sb-hidden">
+                                {%- render 'ba-facet-swatch', value: value, param_name: filter.param_name -%}
+                              </li>
+                            {%- endfor -%}
+                          </template>
+                        {%- endif -%}
+                      </ul>
+                    {%- else -%}
+                      <ul class="bh-sb-checklist" id="bh-sb-list-{{ filter_handle }}">
+                        {%- for value in filter.values limit: 6 -%}
+                          <li>
+                            <label class="bh-sb-check{% if value.count == 0 and value.active == false %} bh-sb-check--dim{% endif %}">
+                              <input type="checkbox" name="{{ filter.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                              <span>{{ value.label | escape }}</span>
+                              <span class="bh-sb-count">({{ value.count }})</span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                        {%- if filter.values.size > 6 -%}
+                          <template class="bh-sb-more">
+                            {%- for value in filter.values offset: 6 -%}
+                              <li class="bh-sb-hidden">
+                                <label class="bh-sb-check{% if value.count == 0 and value.active == false %} bh-sb-check--dim{% endif %}">
+                                  <input type="checkbox" name="{{ filter.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                                  <span>{{ value.label | escape }}</span>
+                                  <span class="bh-sb-count">({{ value.count }})</span>
+                                </label>
+                              </li>
+                            {%- endfor -%}
+                          </template>
+                        {%- endif -%}
+                      </ul>
+                    {%- endif -%}
+                    {%- if filter.values.size > 6 -%}
+                      <button type="button" class="bh-sb-show-all" data-target="{% if filter_is_color %}bh-sb-sw-{{ filter_handle }}{% else %}bh-sb-list-{{ filter_handle }}{% endif %}">
+                        Show all ({{ filter.values.size }})
+                      </button>
+                    {%- endif -%}
+                  </form>
+                </facet-filters-form>
+              </div>
+            </details>
+          {%- endfor -%}
+          {%- unless has_price_list_filter -%}
+            <details class="bh-sb-group" open>
+              <summary class="bh-sb-group__hd">
+                <span class="bh-sb-group__label">Price</span><svg class="bh-sb-group__chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <div class="bh-sb-group__body">
+                <facet-filters-form>
+                  <form id="BhSb-price-fallback" class="bh-sb-form">
+                    <ul class="bh-sb-checklist" id="bh-sb-list-price">
+                      <li><label class="bh-sb-check"><input type="checkbox" name="filter.p.m.custom.blanks_price" value="Budget"><span>Budget</span><span class="bh-sb-count">(611)</span></label></li>
+                      <li><label class="bh-sb-check"><input type="checkbox" name="filter.p.m.custom.blanks_price" value="Moderate"><span>Moderate</span><span class="bh-sb-count">(683)</span></label></li>
+                      <li><label class="bh-sb-check"><input type="checkbox" name="filter.p.m.custom.blanks_price" value="Premium"><span>Premium</span><span class="bh-sb-count">(625)</span></label></li>
+                    </ul>
+                  </form>
+                </facet-filters-form>
+              </div>
+            </details>
+          {%- endunless -%}
+        </div>
+      {%- elsif section.settings.show_demo_when_empty -%}
+        {%- render 'ba-empty-store-showcase', mode: 'sidebar' -%}
+      {%- endif -%}
+        <script>
+(function () {
+  document.querySelectorAll('.bh-sb-show-all').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var container = document.getElementById(btn.getAttribute('data-target'));
+      if (!container) return;
+      container.querySelectorAll('template.bh-sb-more').forEach(function (t) { t.replaceWith(t.content); });
+      container.querySelectorAll('.bh-sb-hidden').forEach(function (el) {
+        el.classList.remove('bh-sb-hidden');
+      });
+      btn.style.display = 'none';
+    });
+  });
+})();
+</script>
+      </aside><div class="bh-mobile-toolbar">
+        <button type="button" class="bh-mobile-toolbar__btn bh-mobile-toolbar__filter" onclick="window.__bhOpenFilterDrawer&amp;&amp;window.__bhOpenFilterDrawer()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>
+          Filter</button>
+        <div class="bh-mobile-toolbar__sort"><facet-filters-form>
+              <form id="BhMobileSortForm">
+                <select name="sort_by" aria-label="Sort products" class="bh-grid-sort__select">
+                      {%- if collection != blank and collection.sort_options.size > 0 -%}
+                        {%- for option in collection.sort_options -%}
+                          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+                        {%- endfor -%}
+                      {%- else -%}
+                        <option value="manual" selected>Featured</option>
+                        <option value="best-selling">Best selling</option>
+                        <option value="price-ascending">Price, low to high</option>
+                        <option value="price-descending">Price, high to low</option>
+                      {%- endif -%}
+                    </select>
+              </form>
+            </facet-filters-form></div>
+      </div>
+
+      <sidebar-drawer id="blanks-filter-drawer" class="sidebar sidebar--right" tabindex="-1" role="dialog" aria-modal="true" style="display:none">
+        <div class="sidebar__header">
+          <span class="sidebar__title">Filters</span>
+          <button class="sidebar__close" data-js-close="">
+            <span class="visually-hidden">Close filters</span>
+            <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l10 10M14 4L4 14"/></svg></span>
+          </button>
+        </div>
+        <div class="sidebar__body" id="blanks-filter-drawer-body"></div>
+        <div class="sidebar__footer bh-drawer-footer">
+          <button type="button" class="bh-drawer-footer__btn" data-js-close="">Show Results</button>
+        </div>
+      </sidebar-drawer>
+
+      <div class="bh-blanks-content"><div id="CollectionProductGrid">
+            <span id="bh-active-filter-count" data-count="{{ active_filter_count }}" style="display:none"></span><div class="bh-grid-toolbar"><div class="bh-delivery-strip">
+                      <div class="bh-delivery-strip__bar" style="background:#fff6ea;border-left:3px solid #fba500;"><svg class="bh-delivery-strip__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fba500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h12v11H1z"/><path d="M13 8h4l4 4v3h-8z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="bh-delivery-strip__label" style="color:#fba500">1-2 Day Delivery</span>
+                        <span class="bh-delivery-strip__text" style="color:#000000">Order by 5PM.</span></div>
+                    </div><facet-filters-form>
+                    <form id="FacetSortForm">
+                      <select name="sort_by" class="bh-grid-sort__select">
+                      {%- if collection != blank and collection.sort_options.size > 0 -%}
+                        {%- for option in collection.sort_options -%}
+                          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+                        {%- endfor -%}
+                      {%- else -%}
+                        <option value="manual" selected>Featured</option>
+                        <option value="best-selling">Best selling</option>
+                        <option value="price-ascending">Price, low to high</option>
+                        <option value="price-descending">Price, high to low</option>
+                      {%- endif -%}
+                    </select>
+                    </form>
+                  </facet-filters-form></div>
+        {%- if is_default_view -%}
+        {%- if has_any_slice_products -%}
+        <div class="bh-slices" id="main-collection-product-grid" data-id="{{ section.id }}">
+        {%- assign slice_collection = collections[section.settings.slice_1_collection] -%}
+        {%- if slice_collection != blank and slice_collection.products.size > 0 -%}
+          <div class="bh-slice">
+            <div class="bh-slice__head">
+              <h2 class="bh-slice__title" style="--title-desktop:20px;--title-mobile:15px;">{{ section.settings.slice_1_title | default: slice_collection.title | escape }}</h2><a href="{{ slice_collection.url }}" class="bh-slice__see-all" style="font-size:13px;">{{ section.settings.slice_1_link_label | default: 'Shop All T-Shirts' | escape }} &rarr;</a>
+            </div>
+            <div class="bh-slice__grid">
+              {%- for product in slice_collection.products limit: 5 -%}
+                {%- assign card_uid = 's1-' | append: forloop.index -%}
+                {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign slice_collection = collections[section.settings.slice_2_collection] -%}
+        {%- if slice_collection != blank and slice_collection.products.size > 0 -%}
+          <div class="bh-slice">
+            <div class="bh-slice__head">
+              <h2 class="bh-slice__title" style="--title-desktop:20px;--title-mobile:15px;">{{ section.settings.slice_2_title | default: slice_collection.title | escape }}</h2><a href="{{ slice_collection.url }}" class="bh-slice__see-all" style="font-size:13px;">{{ section.settings.slice_2_link_label | default: 'Shop All Sweatshirts' | escape }} &rarr;</a>
+            </div>
+            <div class="bh-slice__grid">
+              {%- for product in slice_collection.products limit: 5 -%}
+                {%- assign card_uid = 's2-' | append: forloop.index -%}
+                {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign slice_collection = collections[section.settings.slice_3_collection] -%}
+        {%- if slice_collection != blank and slice_collection.products.size > 0 -%}
+          <div class="bh-slice">
+            <div class="bh-slice__head">
+              <h2 class="bh-slice__title" style="--title-desktop:20px;--title-mobile:15px;">{{ section.settings.slice_3_title | default: slice_collection.title | escape }}</h2><a href="{{ slice_collection.url }}" class="bh-slice__see-all" style="font-size:13px;">{{ section.settings.slice_3_link_label | default: 'Shop All Polos' | escape }} &rarr;</a>
+            </div>
+            <div class="bh-slice__grid">
+              {%- for product in slice_collection.products limit: 5 -%}
+                {%- assign card_uid = 's3-' | append: forloop.index -%}
+                {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign slice_collection = collections[section.settings.slice_4_collection] -%}
+        {%- if slice_collection != blank and slice_collection.products.size > 0 -%}
+          <div class="bh-slice">
+            <div class="bh-slice__head">
+              <h2 class="bh-slice__title" style="--title-desktop:20px;--title-mobile:15px;">{{ section.settings.slice_4_title | default: slice_collection.title | escape }}</h2><a href="{{ slice_collection.url }}" class="bh-slice__see-all" style="font-size:13px;">{{ section.settings.slice_4_link_label | default: 'Shop All Hats' | escape }} &rarr;</a>
+            </div>
+            <div class="bh-slice__grid">
+              {%- for product in slice_collection.products limit: 5 -%}
+                {%- assign card_uid = 's4-' | append: forloop.index -%}
+                {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign slice_collection = collections[section.settings.slice_5_collection] -%}
+        {%- if slice_collection != blank and slice_collection.products.size > 0 -%}
+          <div class="bh-slice">
+            <div class="bh-slice__head">
+              <h2 class="bh-slice__title" style="--title-desktop:20px;--title-mobile:15px;">{{ section.settings.slice_5_title | default: slice_collection.title | escape }}</h2><a href="{{ slice_collection.url }}" class="bh-slice__see-all" style="font-size:13px;">{{ section.settings.slice_5_link_label | default: 'Shop All Tank Tops' | escape }} &rarr;</a>
+            </div>
+            <div class="bh-slice__grid">
+              {%- for product in slice_collection.products limit: 5 -%}
+                {%- assign card_uid = 's5-' | append: forloop.index -%}
+                {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign slice_collection = collections[section.settings.slice_6_collection] -%}
+        {%- if slice_collection != blank and slice_collection.products.size > 0 -%}
+          <div class="bh-slice">
+            <div class="bh-slice__head">
+              <h2 class="bh-slice__title" style="--title-desktop:20px;--title-mobile:15px;">{{ section.settings.slice_6_title | default: slice_collection.title | escape }}</h2><a href="{{ slice_collection.url }}" class="bh-slice__see-all" style="font-size:13px;">{{ section.settings.slice_6_link_label | default: 'Shop All Youth Shirts' | escape }} &rarr;</a>
+            </div>
+            <div class="bh-slice__grid">
+              {%- for product in slice_collection.products limit: 5 -%}
+                {%- assign card_uid = 's6-' | append: forloop.index -%}
+                {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        </div>
+        {%- elsif collection != blank and collection.products.size > 0 -%}
+        <div class="bh-flat-grid" id="main-collection-product-grid" data-id="{{ section.id }}">
+          {%- for product in collection.products limit: 24 -%}
+            {%- assign card_uid = 'col-' | append: forloop.index -%}
+            {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+          {%- endfor -%}
+        </div>
+        {%- elsif section.settings.show_demo_when_empty -%}
+        <div class="bh-slices" id="main-collection-product-grid" data-id="{{ section.id }}">
+          {%- render 'ba-empty-store-showcase', mode: 'slices', s1_title: section.settings.slice_1_title, s1_label: section.settings.slice_1_link_label, s2_title: section.settings.slice_2_title, s2_label: section.settings.slice_2_link_label, s3_title: section.settings.slice_3_title, s3_label: section.settings.slice_3_link_label, s4_title: section.settings.slice_4_title, s4_label: section.settings.slice_4_link_label, s5_title: section.settings.slice_5_title, s5_label: section.settings.slice_5_link_label, s6_title: section.settings.slice_6_title, s6_label: section.settings.slice_6_link_label -%}
+        </div>
+        {%- endif -%}
+        {%- else -%}
+        {%- if collection != blank and collection.products.size > 0 -%}
+        {%- paginate collection.products by 24 -%}
+        <div class="bh-flat-grid" id="main-collection-product-grid" data-id="{{ section.id }}">
+          {%- for product in collection.products -%}
+            {%- assign card_uid = 'flat-' | append: forloop.index -%}
+            {%- render 'ba-product-card', product: product, section_id: section.id, uid: card_uid -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+        <nav class="bh-flat-pagination" aria-label="Pagination">
+          {%- if paginate.previous -%}<a class="bh-page-btn" href="{{ paginate.previous.url }}">Previous</a>{%- endif -%}
+          <span class="bh-page-info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a class="bh-page-btn" href="{{ paginate.next.url }}">Next</a>{%- endif -%}
+        </nav>
+        {%- endif -%}
+        {%- endpaginate -%}
+        {%- elsif has_active_filters == false and section.settings.show_demo_when_empty -%}
+        <div class="bh-flat-grid" id="main-collection-product-grid" data-id="{{ section.id }}">
+          {%- render 'ba-empty-store-showcase', mode: 'leaf', leaf_handle: ba_col_handle -%}
+        </div>
+        {%- else -%}
+        <div class="bh-flat-grid" id="main-collection-product-grid" data-id="{{ section.id }}">
+          <p class="bh-no-results">No products found. <a href="/collections/blank-apparel">Clear filters</a></p>
+        </div>
+        {%- endif -%}
+        {%- endif -%}
+      </div></div>
+    </div>
+  </div>
+
+<script>
+/* Recalculate swatch "+X" counts based on visible swatches */
+(function(){
+  function refreshSwatchCounts(){
+    var isMobile = window.innerWidth <= 767;
+    document.querySelectorAll('.bh-swatches').forEach(function(row){
+      var total = parseInt(row.getAttribute('data-total'),10) || 0;
+      var swatches = row.querySelectorAll('.bh-sw');
+      var visible = 0;
+      for(var i=0;i<swatches.length;i++){
+        if(getComputedStyle(swatches[i]).display!=='none') visible++;
+      }
+      var more = row.querySelector('.bh-sw-more');
+      if(!more) return;
+      var remaining = total - visible;
+      if(remaining > 0){
+        more.textContent = '+' + remaining;
+        more.style.display = '';
+      } else {
+        more.style.display = 'none';
+      }
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',refreshSwatchCounts);}else{refreshSwatchCounts();}
+  var resizeTimer;
+  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(refreshSwatchCounts,150);});
+})();
+</script>
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Product Grid",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_demo_when_empty",
+      "label": "Show demo products & filters when store is empty",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "slice_1_title",
+      "label": "Slice 1 title",
+      "default": "Top Selling T-Shirts"
+    },
+    {
+      "type": "text",
+      "id": "slice_1_collection",
+      "label": "Slice 1 collection handle",
+      "default": "t-shirts"
+    },
+    {
+      "type": "text",
+      "id": "slice_1_link_label",
+      "label": "Slice 1 link label",
+      "default": "Shop All T-Shirts"
+    },
+    {
+      "type": "text",
+      "id": "slice_2_title",
+      "label": "Slice 2 title",
+      "default": "Sweatshirts & Hoodies"
+    },
+    {
+      "type": "text",
+      "id": "slice_2_collection",
+      "label": "Slice 2 collection handle",
+      "default": "hoodies"
+    },
+    {
+      "type": "text",
+      "id": "slice_2_link_label",
+      "label": "Slice 2 link label",
+      "default": "Shop All Sweatshirts"
+    },
+    {
+      "type": "text",
+      "id": "slice_3_title",
+      "label": "Slice 3 title",
+      "default": "Polo Shirts"
+    },
+    {
+      "type": "text",
+      "id": "slice_3_collection",
+      "label": "Slice 3 collection handle",
+      "default": "polos"
+    },
+    {
+      "type": "text",
+      "id": "slice_3_link_label",
+      "label": "Slice 3 link label",
+      "default": "Shop All Polos"
+    },
+    {
+      "type": "text",
+      "id": "slice_4_title",
+      "label": "Slice 4 title",
+      "default": "Hats & Headwear"
+    },
+    {
+      "type": "text",
+      "id": "slice_4_collection",
+      "label": "Slice 4 collection handle",
+      "default": "hats"
+    },
+    {
+      "type": "text",
+      "id": "slice_4_link_label",
+      "label": "Slice 4 link label",
+      "default": "Shop All Hats"
+    },
+    {
+      "type": "text",
+      "id": "slice_5_title",
+      "label": "Slice 5 title",
+      "default": "Tank Tops"
+    },
+    {
+      "type": "text",
+      "id": "slice_5_collection",
+      "label": "Slice 5 collection handle",
+      "default": "tank-tops"
+    },
+    {
+      "type": "text",
+      "id": "slice_5_link_label",
+      "label": "Slice 5 link label",
+      "default": "Shop All Tank Tops"
+    },
+    {
+      "type": "text",
+      "id": "slice_6_title",
+      "label": "Slice 6 title",
+      "default": "Youth & Kids"
+    },
+    {
+      "type": "text",
+      "id": "slice_6_collection",
+      "label": "Slice 6 collection handle",
+      "default": "youth-t-shirts"
+    },
+    {
+      "type": "text",
+      "id": "slice_6_link_label",
+      "label": "Slice 6 link label",
+      "default": "Shop All Youth Shirts"
+    }
+  ],
+  "tag": "div",
+  "class": "container--vertical-space container--remove-margin-before mount-quick-buy mount-css-slider no-inert",
+  "presets": [
+    {
+      "name": "BA Product Grid"
+    }
+  ]
+}
+{% endschema %}

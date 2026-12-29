@@ -1,0 +1,4 @@
+<div style="max-width:520px;margin:48px auto 72px;padding:32px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;">
+    <h1 style="margin:0 0 20px;font-size:28px;">Account</h1>
+    <p>Welcome, {{ customer.name | default: 'Guest' }}</p><p><a href="{{ routes.account_addresses_url }}">Manage addresses</a></p><p><a href="{{ routes.account_logout_url }}">Log out</a></p>
+  </div>

@@ -1,0 +1,21 @@
+<div class="container container--large container--vertical-space-small" style="max-width:1040px;margin:0 auto;padding:48px 20px 72px;">
+  <div class="gutter-bottom--page" style="margin-bottom:24px;">
+    <h1 class="title heading-size--page-title">{{ page.title | escape }}</h1>
+  </div>
+  <div class="rte body-text">
+    {{ page.content }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SP Page Dynamic",
+  "tag": "section",
+  "class": "nt-dynamic-page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP Page Dynamic"
+    }
+  ]
+}
+{% endschema %}

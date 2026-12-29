@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-article-dynamic": {
+      "type": "sp-article-dynamic",
+      "settings": {}
+    },
+    "sp-main-article-navigation": {
+      "type": "sp-main-article-navigation",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-article-dynamic",
+    "sp-main-article-navigation"
+  ]
+}

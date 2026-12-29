@@ -1,0 +1,390 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957061517395__main)
+{%- endcomment -%}
+<link href="{{ 'ai-chat-chat.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ 'ai-create.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'nb-edit.js' | asset_url }}" type="text/javascript"></script>
+
+<section class="dtf-ai-page">
+  <div class="dtf-ai-page__inner"><h1 class="dtf-ai-page__heading">Create your design with AI</h1><div class="dtf-ai-page__legacy" aria-hidden="true">
+      <link href="{{ 'generative-ai-image.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+      <div style="display: none;"><button id="generativeAiStart" type="button">CLICK ME</button></div>
+      <div class="generative-ai-area">
+        <div class="ai__wrapper">
+          <div class="ai__title">Create a design with Ninja AI</div>
+          <div class="ai__subtitle">Unleash your creativity and design your vision effortlessly with Ninja AI</div>
+          <div class="ai__btn">Create an Image</div>
+        </div>
+      </div>
+
+      <dialog id="generative-ai-dialog">
+        <header>
+          <div>
+            <img src="{{ 'ai-generation-icon.png' | asset_url }}" width="48" height="48" alt="an icon of the ninja mascot on a colorful background">
+            <span>Ninja AI Image Creator</span>
+          </div>
+          <button><img src="{{ 'AI__ic_close.svg' | asset_url }}" alt="" width="12" height="12"></button>
+        </header>
+
+        <form>
+          <input type="search" name="prompt" id="AISearchInput" placeholder="Describe your design..." value="" required autocomplete="off">
+          <img src="{{ 'AI__ic_close.svg' | asset_url }}" class="searchCross" width="12" height="12">
+          <button type="submit">Generate <img src="{{ 'ai-magic.png' | asset_url }}" alt="" width="20"></button>
+          <div class="AISearchMenu" id="AISearchMenu"></div>
+        </form>
+
+        <p id="generative-ai-remaining-searches"></p>
+        <p id="generative-ai-generating"></p>
+
+        <div id="generative-ai-dialog-loader"><img src="{{ 'loader-2.gif' | asset_url }}" alt="loading animation"></div>
+
+        <section id="generative-ai-tips" class="generativeAItips">
+          <header>Example Prompt</header>
+          <div class="examplePrompt">
+            <img src="https://ninja-transfers-cdn.imgix.net/example.jpg?auto=format,compress&v=1747861546" class="examplePrompt__desktop">
+            <img src="https://ninja-transfers-cdn.imgix.net/Group_10.png?auto=format,compress&v=1747925994" class="examplePrompt__mobile">
+          </div>
+          <hr>
+          <header>Example Output</header>
+          <div class="exampleOutput">
+            <div class="exampleOutput__item" item="1"><img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0003_Layer_1.jpg?auto=format,compress&v=1747861649"></div>
+            <div class="exampleOutput__item" item="2"><img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0001_a-logo-illustration-of-a-cha.jpg?auto=format,compress&v=1747861649"></div>
+            <div class="exampleOutput__item" item="3"><img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0004_Background.jpg?auto=format,compress&v=1747861649"></div>
+          </div>
+        </section>
+
+        <section id="generative-ai-images"></section>
+      </dialog>
+      <script src="{{ 'generative-ai-image-modal.js' | asset_url }}" type="text/javascript"></script>
+    </div><div class="ai-chat-pop dtf-ai-page__host" data-dtf-ai-page>
+      <div class="ai-chat ai-chat--chat" data-ai-batch="4" data-ai-panel data-ai-showcase="https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-1-sunset.webp?auto=format,compress&v=177667226116064541311796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-2-ninja-badge.webp?auto=format,compress&v=158118657588465750741796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-3-ninja-crew.webp?auto=format,compress&v=36576322596527063101796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-4-wolves.webp?auto=format,compress&v=145282211839577538561796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-5-tiger-flames.webp?auto=format,compress&v=138332907012161388951796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-6-tiger-peony.webp?auto=format,compress&v=19008099625467173811796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-7-night-drive.webp?auto=format,compress&v=14128410558824636211796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-8-night-drive-2.webp?auto=format,compress&v=58707692016772930541796753732" data-ai-instance="aipage"><div class="ai-chat-pophead"><span class="ai-chat-pophead__title">Create with AI</span><button type="button" class="ai-chat-startover" data-ai-startover><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3 3 3 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start Over</button></div>
+  <div class="ai-chat-composer">
+    <div class="ai-pop-error" data-ai-error></div>
+    <div class="ai-chat-input-wrap">
+      <textarea data-ai-prompt rows="1" maxlength="1000" aria-label="Describe your design"
+                placeholder="Describe your design"></textarea>
+      <div class="ai-chat-actions">
+        <button type="button" class="ai-chat-clear" data-ai-clear aria-label="Clear prompt" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <button type="button" class="ai-chat-send is-empty"
+              data-ai-generate data-ai-generate-label="Generate"
+              aria-label="Generate 4 concepts" disabled>
+        <svg class="ai-chat-send-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2l1.6 6.1L17.5 10l-5.9 1.9L10 18l-1.6-6.1L2.5 10l5.9-1.9z"/>
+        </svg>
+        <span class="ai-chat-send-label" data-loading="Generating&hellip;">Generate</span>
+        <span class="ai-pop-spin" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ai-chat-thread" data-ai-thread role="log" aria-label="Conversation"><div class="ai-chat-header" data-ai-starters>
+      <div class="ai-chat-starters__in"><p class="ai-chat-eyebrow">Welcome to Ninja AI</p>
+        <h2 class="ai-chat-title">What do you want to <span class="ai-chat-title__grad">create</span>?</h2>
+        <p class="ai-chat-subtitle">Describe your design and Ninja AI draws 4 options. Use one as is, or edit it until it&rsquo;s just right.</p><div class="ai-chat-pills" data-ai-pills>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A vintage 70s sunset badge with palm trees and rolling ocean waves in warm orange, magenta and teal with text that says &quot;Salt &amp; Sun Surf Club&quot; in bold retro letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A vintage surf club badge</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A fierce wolf head team mascot in a bold sports logo style in electric blue, silver and black with text that says &quot;Wolfpack&quot; in athletic block letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A fierce team mascot</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="An American traditional tattoo style eagle with spread wings, red roses and a banner in red, gold and teal with bold black outlines and text that says &quot;Born Free&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A tattoo-style eagle</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A playful food truck logo of a smiling taco wearing sunglasses with chili peppers in bright yellow, red and green with text that says &quot;Taco Loco&quot; in chunky hand lettering on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A food truck logo</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A hand drawn vintage coffee shop emblem with a steaming mug, coffee beans and laurel leaves in espresso brown, cream and copper with text that says &quot;Daily Grind Roasters&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A coffee shop emblem</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A retro synthwave design of a classic sports car driving into a neon sunset grid in hot pink, purple and cyan with chrome text that says &quot;Midnight Run&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A retro neon car</span></button>
+        </div>
+        <script>(function(){var s=document.currentScript,r=s&&s.previousElementSibling;if(!r||r.className.indexOf('ai-chat-pills')<0||r.className.indexOf('is-shuffled')>-1)return;var b=Array.prototype.slice.call(r.children);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}b.forEach(function(x,k){if(k<3)r.appendChild(x);else r.removeChild(x);});r.className+=' is-shuffled';})();</script>
+      </div>
+    </div>
+  </div>
+  <div class="ai-chat-history is-collapsed" data-ai-history>
+    <div class="ai-chat-history-head">
+      <h3 class="ai-chat-history-title">Previous Generations</h3>
+      <button type="button" class="ai-chat-history-toggle" data-ai-history-toggle aria-expanded="false" aria-label="Show recently generated">
+        <span class="ai-chat-history-toggle-label" data-ai-history-toggle-label>Show</span>
+        <svg class="ai-chat-history-toggle-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+      </button>
+    </div>
+    <div class="ai-chat-history-grid" data-ai-history-grid></div>
+    <div class="ai-chat-history-foot">
+      <button type="button" class="ai-chat-history-clear" data-ai-history-clear>Clear all</button>
+    </div>
+  </div>
+</div>
+
+    </div><script>
+      (function () {
+        var host = document.querySelector('.dtf-ai-page__host.ai-chat-pop');
+        if (!host || host.__aiFit) return;
+        host.__aiFit = 1;
+        var framed = !!document.getElementById('welcome-embed-trim'), topWin = null;
+        if (framed) { try { if (window.parent !== window && window.parent.innerHeight) topWin = window.parent; } catch (e) { topWin = null; } }
+        function fit() {
+          var vh, room;
+          if (!framed) {
+            vh = window.innerHeight;
+            var above = host.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+            room = Math.min(above, vh * 0.35) + 24;
+            if (window.self !== window.top) room = Math.min(room, 140);
+          } else if (topWin) {
+            vh = topWin.innerHeight; room = 120;
+          } else {
+            vh = (window.screen && window.screen.availHeight) || 900; room = 220;
+          }
+          var h = Math.round(Math.max(520, Math.min(1100, vh - room)));
+          host.style.setProperty('--ai-pop-h', h + 'px');
+        }
+        fit();
+        var t;
+        function later() { clearTimeout(t); t = setTimeout(fit, 120); }
+        window.addEventListener('resize', later);
+        if (topWin) { try { topWin.addEventListener('resize', later); } catch (e) {} }
+        window.addEventListener('load', fit);
+      })();
+    </script>
+  </div>
+</section><link rel="stylesheet" href="{{ 'nt-oo-modal.css' | asset_url }}">
+<script src="{{ 'nt-oo-modal.js' | asset_url }}" defer></script>
+<div class="nt-oo" data-nt-oo hidden role="dialog" aria-modal="true" aria-labelledby="nt-oo-title">
+  <div class="nt-oo__backdrop"></div>
+  <div class="nt-oo__dialog">
+    <div class="nt-oo__head">
+      <div class="nt-oo__thumb is-empty" aria-hidden="true">
+        <img src="" alt="">
+        <span class="nt-oo__thumb-label">design</span>
+      </div>
+      <div class="nt-oo__titles">
+        <h2 class="nt-oo__title" id="nt-oo-title">Order this design</h2>
+      </div>
+      <button type="button" class="nt-oo__close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nt-oo__body">
+      <nav class="nt-oo__side" aria-label="Product categories">
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="transfers" data-nt-oo-catalog="bysize" aria-selected="true">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Transfers</span><span class="nt-oo__cat-sub">Heat-applied to garments</span></span>
+          <span class="nt-oo__count">4</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="build" data-nt-oo-catalog="bysize" aria-selected="false">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Gang sheets</span><span class="nt-oo__cat-sub">Build a sheet from this artwork</span></span>
+          <span class="nt-oo__count">6</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="stickers" data-nt-oo-catalog="bysize" aria-selected="false">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Stickers &amp; more</span><span class="nt-oo__cat-sub">Vinyl, magnets and keychains</span></span>
+          <span class="nt-oo__count">5</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="signage" data-nt-oo-catalog="bysize" aria-selected="false">
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Signage &amp; graphics</span><span class="nt-oo__cat-sub">Floors, windows and walls</span></span>
+          <span class="nt-oo__count">4</span>
+        </button>
+        <button type="button" class="nt-oo__cat" data-nt-oo-cat="gang" data-nt-oo-catalog="gangsheet" aria-selected="false" hidden>
+          <span class="nt-oo__cat-text"><span class="nt-oo__cat-name">Gang sheets</span><span class="nt-oo__cat-sub">Specialty films, full-sheet layout</span></span>
+          <span class="nt-oo__count">5</span>
+        </button>
+      </nav>
+      <div class="nt-oo__main">
+        <div class="nt-oo__panel" data-nt-oo-cat="transfers" hidden>
+  <h3 class="nt-oo__panel-title">Transfers</h3>
+  <p class="nt-oo__panel-sub">Heat-applied to garments</p>
+  <div class="nt-oo__grid"><a href="#" class="nt-oo-card" data-handle="dtf-transfers" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/DTF-by-size.png?auto=format,compress&v=1772055886" alt="" loading="lazy"><span class="nt-oo-card__pill">Most popular</span></span>
+      <span class="nt-oo-card__name">DTF By Size</span>
+      <span class="nt-oo-card__desc">One transfer, sized to your design.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="uv-dtf-stickers-decals-by-size" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">UV By Size</span>
+      <span class="nt-oo-card__desc">For hard goods: bottles, phones.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="3d-puff-transfers">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/3d_Puff_Transfer_2700f976-338f-45e1-8cbb-21e2e08ac09e.png?auto=format,compress&v=1764968108" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Puff Transfer</span>
+      <span class="nt-oo-card__desc">Raised, soft 3D texture.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="3d-glitter-puff-transfers">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/Glitter_puff_Transfers.png?auto=format,compress&v=1764968777" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">3D Glitter Puff</span>
+      <span class="nt-oo-card__desc">Puff with sparkle finish.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="spangle-transfers">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/DTF_Spangle_Transfers_579ce79c-f7e0-4ad4-a21e-96c57347c601.png?auto=format,compress&v=1764969544" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Spangle Transfer</span>
+      <span class="nt-oo-card__desc">Sequin-style shimmer.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div><div class="nt-oo__panel" data-nt-oo-cat="build" hidden>
+  <h3 class="nt-oo__panel-title">Gang sheets</h3>
+  <p class="nt-oo__panel-sub">Lay this artwork out in the Gang Sheet Builder</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-gsb-type="dtf" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/DTF_Gang_Sheet_Builder.png" alt="" loading="lazy"><span class="nt-oo-card__pill">Most popular</span></span>
+      <span class="nt-oo-card__name">DTF Gang Sheet</span>
+      <span class="nt-oo-card__desc">Fill a sheet, save per transfer.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="uv-dtf" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/UV-product-hero-build-gangsheet-V3.jpg" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">UV DTF Gang Sheet</span>
+      <span class="nt-oo-card__desc">Stickers for hard goods, by the sheet.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="glitter" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/GlitterDTF1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glitter Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glitter film finish.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="glow-dark" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Glow_in_Dark_DTF_Transfers_22.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glow Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glow-in-the-dark film.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="gold-foil" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Gold_Foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Gold Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic gold foil.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-gsb-type="silver-foil" data-nt-oo-multi>
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/silver_foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Silver Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic silver foil.</span>
+      <span class="nt-oo-card__btn">Build now</span>
+    </a>
+  </div>
+</div>
+
+<div class="nt-oo__panel" data-nt-oo-cat="stickers" hidden>
+  <h3 class="nt-oo__panel-title">Stickers &amp; more</h3>
+  <p class="nt-oo__panel-sub">Die-cut vinyl, magnets and keychains</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-handle="vinyl-stickers">
+      <span class="nt-oo-card__img"><img src="{{ 'custom-vinyl-stickersninja-patches-908980_f29ff6f7-f571-4590-87eb-ce843f30eb01.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Vinyl Stickers</span>
+      <span class="nt-oo-card__desc">Weatherproof, any shape.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="bumper-stickers">
+      <span class="nt-oo-card__img"><img src="{{ 'bumper_f0bb10a4-3a50-4ff4-a493-b1dc779138d0.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Bumper Stickers</span>
+      <span class="nt-oo-card__desc">Rectangular, outdoor-rated.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="truck-stickers">
+      <span class="nt-oo-card__img"><img src="{{ 'custom-truck-stickersninja-patches-210263_fdeaed45-98d7-461a-bae8-71e097e9afd3.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Truck Stickers</span>
+      <span class="nt-oo-card__desc">Large format for vehicles.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="custom-magnets">
+      <span class="nt-oo-card__img"><img src="{{ 'Magnet_Fridge_9f32cd25-d6a2-46a7-a496-d1a06e0addc5.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Custom Magnets</span>
+      <span class="nt-oo-card__desc">Die-cut, fridge-ready.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="custom-soft-vinyl-keychains">
+      <span class="nt-oo-card__img"><img src="{{ 'custom_keychain_duo-181225.png' | asset_url }}" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Soft Vinyl Keychains</span>
+      <span class="nt-oo-card__desc">Molded rubber on a ring.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div>
+
+<div class="nt-oo__panel" data-nt-oo-cat="signage" hidden>
+  <h3 class="nt-oo__panel-title">Signage &amp; graphics</h3>
+  <p class="nt-oo__panel-sub">Floors, windows and walls</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-handle="indoor-floor-graphics">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/Indoor_floor_graphics.png?auto=format,compress&v=1765488325" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Indoor Floor Graphics</span>
+      <span class="nt-oo-card__desc">Slip-resistant laminate.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="outdoor-floor-graphics">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/Outdoor_floor_graphics.png?auto=format,compress&v=1765488305" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Outdoor Floor Graphics</span>
+      <span class="nt-oo-card__desc">Rated for pavement.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="window-clings">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/ieAHVtChyFCyct5VAWi6n.png?auto=format,compress&v=1767630230" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Window Clings</span>
+      <span class="nt-oo-card__desc">Static, no adhesive residue.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="low-tac-wall-graphics">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/wallgraphic02.png?auto=format,compress&v=1766507125" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Low Tac Wall Graphics</span>
+      <span class="nt-oo-card__desc">Removable, repositionable.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div><div class="nt-oo__panel" data-nt-oo-cat="gang" data-nt-oo-catalog="gangsheet" hidden>
+  <h3 class="nt-oo__panel-title">Gang sheets</h3>
+  <p class="nt-oo__panel-sub">Specialty films for your full-sheet layout</p>
+  <div class="nt-oo__grid">
+    <a href="#" class="nt-oo-card" data-handle="uv-dtf-gang-sheets">
+      <span class="nt-oo-card__img"><img src="https://ninja-transfers-cdn.imgix.net/UV-product-hero-upload-gangsheet-V3.jpg?auto=format,compress&v=1762457677" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">UV Gang Sheet</span>
+      <span class="nt-oo-card__desc">UV DTF for hard goods.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="41169635737683">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/GlitterDTF1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glitter Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glitter film finish.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="42151907655763">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Glow_in_Dark_DTF_Transfers_22.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Glow Gang Sheet</span>
+      <span class="nt-oo-card__desc">Glow-in-the-dark film.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="42439210565715">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Gold_Foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Gold Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic gold foil.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+    <a href="#" class="nt-oo-card" data-handle="premium-dtf-gang-sheets" data-variant="42439210598483">
+      <span class="nt-oo-card__img"><img src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/silver_foil_1_1.png" alt="" loading="lazy"></span>
+      <span class="nt-oo-card__name">Silver Foil Gang Sheet</span>
+      <span class="nt-oo-card__desc">Metallic silver foil.</span>
+      <span class="nt-oo-card__btn">Order now</span>
+    </a>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="{{ 'ai-chat-sandbox.js' | asset_url }}" type="text/javascript"></script>
+<script src="{{ 'dtf-ai-page.js' | asset_url }}" type="text/javascript"></script>
+
+{% schema %}
+{
+  "name": "SP main 54a1d2",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP main 54a1d2"
+    }
+  ]
+}
+{% endschema %}

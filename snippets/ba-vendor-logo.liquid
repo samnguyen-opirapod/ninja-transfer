@@ -1,0 +1,39 @@
+{%- comment -%}
+  Prints the brand logo for the product vendor (source card affordance).
+  Renders nothing when the vendor has no mirrored logo.
+{%- endcomment -%}
+{%- liquid
+  assign vendor_key = product.vendor | downcase | strip
+  assign logo = ''
+  case vendor_key
+    when 'gildan'
+      assign logo = 'gildan.png'
+    when 'next level'
+      assign logo = 'next_level.png'
+    when 'hanes'
+      assign logo = 'hanes.png'
+    when 'team 365'
+      assign logo = 'team_365.png'
+    when 'core 365'
+      assign logo = 'core_365.png'
+    when 'adams'
+      assign logo = 'adams.png'
+    when 'flexfit'
+      assign logo = 'flexfit.png'
+    when 'yupoong'
+      assign logo = 'yupoong.png'
+    when 'tultex'
+      assign logo = 'tultex.png'
+    when 'bella + canvas'
+      assign logo = 'bella_canvas.png'
+    when 'bella+canvas'
+      assign logo = 'bella_canvas.png'
+    when 'bella canvas'
+      assign logo = 'bella_canvas.png'
+    when 'comfort colors'
+      assign logo = 'comfort_colors.png'
+  endcase
+-%}
+{%- if logo != '' -%}
+  <img class="bh-card-brand__logo" src="{{ logo | asset_url }}" alt="{{ product.vendor | escape }}" loading="lazy" onerror="this.parentElement.style.display='none'">
+{%- endif -%}

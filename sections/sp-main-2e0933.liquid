@@ -1,0 +1,1718 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--20575067635795__main)
+{%- endcomment -%}
+<script src="{{ 'nt-print-ready.js' | asset_url }}" defer></script><script>document.documentElement.classList.add('ntst-rail');</script><script>
+  (function () {
+    var KEY = 'bsv4_back_top:' + location.pathname;
+    function take() {
+      try { var v = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); return v === '1'; } catch (e) { return false; }
+    }
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var added = take();
+    if (added && 'scrollRestoration' in history) {
+      if (nav && nav.type === 'back_forward') window.scrollTo(0, 0);
+      window.addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 0); });
+    }
+    document.addEventListener('bsv4:added-to-cart', function () {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      /* kept with this history entry: on Back the browser scrolls before this script is parsed */
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !take()) return;
+      window.scrollTo(0, 0);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
+  })();
+</script>
+
+<script src="{{ 'nt-edit-design.js' | asset_url }}" defer></script>
+<script>(function(){try{
+  var keys=new URLSearchParams(location.search).get('edit_design');if(!keys)return;
+  var h=document.documentElement,c=document.createElement('div'),img='';
+  try{var k=JSON.parse(sessionStorage.getItem('nt_ed_img')||'null');if(k&&k.k===keys&&/^https:\/\//.test(k.u))img=k.u;}catch(e){}
+  c.className='nt-ed-cover';c.setAttribute('role','status');
+  c.innerHTML='<style>html.nt-ed-opening [data-bsv4-root]{visibility:hidden!important}html.nt-ed-opening [data-bsv4-root] *{visibility:hidden!important}'
+    +'.shopify-section:has(> .nt-ed-cover){background:#f2f2f2}'
+    +'.nt-ed-cover{position:absolute;left:0;right:0;z-index:3;box-sizing:border-box;padding:32px 15px;transition:opacity .2s ease}'
+    +'.nt-ed-cover.is-done{opacity:0;pointer-events:none}'
+    +'.nt-ed-cover__card{box-sizing:border-box;width:100%;max-width:634px;margin:0 auto;padding:20px;border-radius:16px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08)}'
+    +'.nt-ed-cover__t{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:18px;line-height:1.3;font-weight:700;color:#111827}'
+    +'.nt-ed-cover__spin{flex:none;width:18px;height:18px;border:3px solid #D6ECFF;border-top-color:#019AFF;border-radius:50%;animation:ntEdSpin .8s linear infinite}'
+    +'.nt-ed-cover__pic{display:flex;align-items:center;justify-content:center;height:clamp(244px,44vw,400px);border-radius:10px;background:repeating-conic-gradient(#e3e3e3 0% 25%,#f3f3f3 0% 50%) 0 0/16px 16px}'
+    +'.nt-ed-cover__pic img{display:block;width:72%;height:72%;object-fit:contain}'
+    +'@keyframes ntEdSpin{to{transform:rotate(360deg)} }@media (prefers-reduced-motion:reduce){.nt-ed-cover__spin{animation-duration:2.4s} }</style>'
+    +'<div class="nt-ed-cover__card"><p class="nt-ed-cover__t"><span class="nt-ed-cover__spin" aria-hidden="true"></span>Opening your design</p><div class="nt-ed-cover__pic"></div></div>';
+  if(img){var i=new Image();i.alt='';i.onerror=function(){i.remove();};i.src=img;c.querySelector('.nt-ed-cover__pic').appendChild(i);}
+  h.classList.add('nt-ed-opening');
+  document.currentScript.after(c);
+  var over=false;
+  function done(){if(over)return;over=true;h.classList.remove('nt-ed-opening');c.classList.add('is-done');setTimeout(function(){c.remove();},250);}
+  window.__ntEdCover={done:done,cart:fetch("\/".replace(/\/?$/,'/')+'cart.js',{headers:{Accept:'application/json'} }).then(function(r){if(!r.ok)throw new Error('cart '+r.status);return r.json();})};
+  window.__ntEdCover.cart.catch(function(){});
+  setTimeout(done,12000);
+}catch(e){document.documentElement.classList.remove('nt-ed-opening');} })();</script>
+
+<link href="{{ 'bysize-v4.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'nt-measure.js' | asset_url }}" defer></script>
+
+
+  
+    <script>window.__ntUpscaleEnabled = true;</script>
+    <script src="{{ 'nt-upscale.js' | asset_url }}" defer></script>
+  
+
+
+<script>
+window.__ntBgrProductionConfig = {
+  mode:'live',activation:'default',enabled:true,themeId:String(window.Shopify?.theme?.id || ''),productId:7000403607635,experimentKey:'nt_bgr_v1',
+  templateActivation:true,templateSuffix:"uv-by-size-v4",builderEngine:"stock",
+  optimizely:{"projectId":"26142430456","campaignId":"4771607703453696","experimentId":"4640327313653760","variationIds":{"control":"6152193181483008","ninja_ai":"4780337073487872"} },
+  assets:{original:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/bysize-v4.js?auto=format,compress&v=153808746638333539231797022906",common:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-common.js?auto=format,compress&v=84660731387404460041797271319",
+    control:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-control.js?auto=format,compress&v=9453285013040216761797440994",treatment:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-treatment.js?auto=format,compress&v=17768007237296289061797538147",
+    client:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-client.js?auto=format,compress&v=158821756018256436401797019560",provider:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-stock-provider.js?auto=format,compress&v=154261482369871856151797456471",legacy:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/bg-removal-multi.js?auto=format,compress&v=83654854035013791401795023134"}
+};
+</script>
+<link rel="preload" as="script" href="{{ 'nt-bgr-stock-provider.js' | asset_url }}">
+<link rel="preload" as="script" href="{{ 'bysize-v4.js' | asset_url }}">
+<script src="{{ 'nt-bgr-production-scope.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-runtime.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-theme-hooks.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-decision.js' | asset_url }}" defer></script>
+
+<script src="{{ 'nt-bgr-production-boot.js' | asset_url }}" defer></script>
+
+<link href="{{ 'bysize-v4-size-gate.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'bysize-v4-size-gate.js' | asset_url }}" defer></script><script src="{{ 'bysize-v4-print-big.js' | asset_url }}" defer></script><link rel="stylesheet" href="{{ 'sp-main-2e0933-s1.css' | asset_url }}" media="all">
+<section class="bsv4" data-bsv4-root data-bsv4-has-sg data-bsv4-stacked data-bsv4-ab="a" data-bsv4-perks="out" data-section-id="{{ section.id }}" data-state="empty" data-mode="single" data-bsv4-editjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-edit.js?auto=format,compress&v=182827080240508641451796944975" data-bsv4-addtextjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-addtext.js?auto=format,compress&v=71515839476822250041795559286" data-bsv4-aiedcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-aied.css?auto=format,compress&v=168704793571087066011789140079" data-bsv4-bgrjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-bgr.js?auto=format,compress&v=90254263215266392701797456478" data-bsv4-calcjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-calc.js?auto=format,compress&v=74957919906511900421794343738" data-bsv4-calccss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-calc.css?auto=format,compress&v=80647865410066985711783957002" data-bsv4-qrjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-qr.js?auto=format,compress&v=147371851327431756521793735754" data-bsv4-njqr="https://ninjatransfers.com/cdn/shop/t/1064/assets/ninja-qr-upload.js?auto=format,compress&v=172880546915821525931785182637" data-bsv4-qrlib="https://ninjatransfers.com/cdn/shopifycloud/storefront/assets/themes_support/vendor/qrcode-1f6c2eb7.js" data-bsv4-qr-page="/pages/phone-upload" style="--bsv4-step-fs: 20px; --bsv4-step-fs-m: 18px"><div class="bsv4__grid">
+    <div class="bsv4__media"><div data-bsv4-block="upload_preview" ><div class="bsv4-preview bsv4-preview--stagetools" style="--bsv4-mgal-h: 220px" data-bsv4-desktop-tools="stage"><div class="bsv4-only-empty">
+    <div class="bsv4-gallery" data-bsv4-gallery>
+      <div class="bsv4-gallery__stage"><img
+            class="bsv4-gallery__slide is-active"
+            src="https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="eager"
+            fetchpriority="high"
+            data-bsv4-slide="0"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=375 375w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=440 440w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=660 660w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=750 750w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Ninja UV DTF 3D PermaStickers™ Builder - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="1"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="2"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="3"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="4"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="5"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="6"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="7"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="8"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="9"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=375 375w, https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=440 440w, https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=660 660w, https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=750 750w, https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="10"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=375 375w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=440 440w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=660 660w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=750 750w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="11"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=375 375w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=440 440w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=660 660w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=750 750w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Ninja UV DTF 3D PermaStickers™ Builder - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="12"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=375 375w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=440 440w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=660 660w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=750 750w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Ninja UV DTF 3D PermaStickers™ Builder - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="13"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=375 375w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=440 440w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=660 660w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=750 750w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="14"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=375 375w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=440 440w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=660 660w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=750 750w, https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Ninja UV DTF 3D PermaStickers™ Builder - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="15"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=375 375w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=440 440w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=660 660w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=750 750w, https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="16"
+          ><img
+            class="bsv4-gallery__slide"
+            src="//ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=1100"
+            srcset="//ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=375 375w, //ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=440 440w, //ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=660 660w, //ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=750 750w, //ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Ninja UV DTF 3D PermaStickers™ Builder - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="17"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=375 375w, https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=440 440w, https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=660 660w, https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=750 750w, https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="UV DTF PermaStickers™ by Size"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="18"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=375 375w, https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=440 440w, https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=660 660w, https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=750 750w, https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="Custom Stickers - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="19"
+          ><button type="button" class="bsv4-gallery__arrow bsv4-gallery__arrow--prev" data-bsv4-gal-prev aria-label="Previous image">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="bsv4-gallery__arrow bsv4-gallery__arrow--next" data-bsv4-gal-next aria-label="Next image">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div><div class="bsv4-gallery__thumbs" data-bsv4-gal-thumbs><button type="button" class="bsv4-gallery__thumb is-active" data-bsv4-thumb="0" aria-label="Image 1">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-by-size-hero-v4-1.jpg?auto=format,compress&v=1754065953&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="1" aria-label="Image 2">
+            <img src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-320381.png?auto=format,compress&v=1752784316&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="2" aria-label="Image 3">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-permasticker-any-design-shape-size-V2.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="3" aria-label="Image 4">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-thick-thin-lines.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="4" aria-label="Image 5">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-handwashable.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="5" aria-label="Image 6">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-3D-epoxy-glossy-finish.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="6" aria-label="Image 7">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-weather-resistant.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="7" aria-label="Image 8">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-professional-in-seconds.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="8" aria-label="Image 9">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-helmet.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="9" aria-label="Image 10">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-promote-business.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="10" aria-label="Image 11">
+            <img src="https://ninja-transfers-cdn.imgix.net/UV-holidays-festivities.png?auto=format,compress&v=1749487717&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="11" aria-label="Image 12">
+            <img src="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-555232_30be518e-3f2c-4eea-bf2a-cd9235cc5647.jpg?auto=format,compress&v=1749487603&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="12" aria-label="Image 13">
+            <img src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-776160.jpg?auto=format,compress&v=1752784316&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="13" aria-label="Image 14">
+            <img src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-503889.jpg?auto=format,compress&v=1752784316&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="14" aria-label="Image 15">
+            <img src="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-625671_ef6d8d8a-27df-4d68-a8f2-2de37f40aff3.jpg?auto=format,compress&v=1749487603&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="15" aria-label="Image 16">
+            <img src="https://ninja-transfers-cdn.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-801691.jpg?auto=format,compress&v=1752784316&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="16" aria-label="Image 17">
+            <img src="https://ninja-transfers-cdn.imgix.net/uv-dtf-permanent-sticker-gang-sheetsninja-transfers-103702_1d8a5866-5a8c-4400-8808-8f7712be68f4.jpg?auto=format,compress&v=1749487603&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="17" aria-label="Image 18">
+            <img src="//ninja-transfers-cdn-2.imgix.net/ninja-uv-dtf-3d-permastickers-builderninja-transfers-967611.jpg?auto=format,compress&v=1752784316&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="18" aria-label="Image 19">
+            <img src="https://ninja-transfers-cdn.imgix.net/uv-3d-size-guide.png?auto=format,compress&v=1749487603&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="19" aria-label="Image 20">
+            <img src="https://ninja-transfers-cdn.imgix.net/custom-stickersninja-transfers-549374.png?auto=format,compress&v=1749487603&w=160" alt="" width="80" height="80" loading="lazy"></button></div>
+    </div><button type="button" class="bsv4-videocard" data-bsv4-video-open aria-label="Play product video" style="background-image: url('https://ninja-transfers-cdn.imgix.net/YT-UV-ninjapeel.png?auto=format,compress&v=1749488815&w=1100')">
+        <span class="bsv4-videocard__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+      </button>
+      <dialog class="bsv4-videodialog" data-bsv4-video-dialog aria-label="Product video">
+        <button type="button" class="bsv4-modal__close" data-bsv4-video-close aria-label="Close">&times;</button><video playsinline="playsinline" controls="controls" preload="none" class="bsv4-videodialog__video" poster="https://ninja-transfers-cdn.imgix.net/preview_images/b822a9c77b8649ab88373c0c95969e75.thumbnail.0000000000_small.jpg?auto=format,compress&v=1761670380" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/b822a9c77b8649ab88373c0c95969e75/b822a9c77b8649ab88373c0c95969e75.HD-1080p-2.5Mbps-61082712.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" src="https://ninja-transfers-cdn.imgix.net/preview_images/b822a9c77b8649ab88373c0c95969e75.thumbnail.0000000000_small.jpg?auto=format,compress&v=1761670380"></video>
+</dialog></div><h3 class="bsv4-only-uploaded bsv4-step"><span>Step 1:</span> Customize Your Image</h3><div class="bsv4-only-uploaded bsv4-preview__mobtabs" data-bsv4-mobtabs role="tablist">
+    <button type="button" class="bsv4-preview__mobtab is-active" data-bsv4-mobtab="customize" role="tab">Your Image</button>
+    <button type="button" class="bsv4-preview__mobtab" data-bsv4-mobtab="guide" role="tab">Size Guide</button>
+  </div>
+  <div class="bsv4-only-uploaded bsv4-preview__body">
+    <div class="bsv4-preview__tools-col"><p class="bsv4-preview__eyebrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="11" height="11"><path fill="#00C5FF" d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>
+        <span>AI TOOLS</span>
+      </p>
+      <div class="bsv4-preview__tools" data-bsv4-bgr-host></div><div class="bsv4-only-uploading bsv4-preview__tools-skel" aria-hidden="true">
+        <span class="bsv4-skel"></span>
+        <span class="bsv4-skel"></span>
+        <span class="bsv4-skel"></span>
+      </div>
+
+    </div><div class="bsv4-preview__stagewrap"><div class="bsv4-preview__stage-col" data-bsv4-canvas></div><span class="bsv4-ct-orig" data-bsv4-treat-preview></span></div><div class="bsv4-cta__notes bsv4-preview__notes"><div class="nt-design-note" data-collapsed="true">
+  <button type="button" class="nt-design-note__header" aria-expanded="false">
+    <span class="nt-design-note__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+    </span><span class="nt-design-note__title">
+      <strong>Need more than AI Edits? Add Design Notes</strong><span class="nt-design-note__sub">We'll handle the rest before printing</span></span>
+    <span class="nt-design-note__chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </span>
+  </button>
+  <div class="nt-design-note__body">
+    <textarea name="properties[Design Notes]" maxlength="300" placeholder="i.e. Keep the white inside of the text. Change the border of the logo to blue."></textarea>
+  </div>
+</div><link rel="stylesheet" href="{{ 'sp-main-2e0933-s2.css' | asset_url }}" media="all">
+  <script>
+    (function () {
+      if (window.__ntDesignNoteBound) return;
+      window.__ntDesignNoteBound = true;
+      document.addEventListener('click', function (e) {
+        var hdr = e.target.closest('.nt-design-note__header');
+        if (!hdr) return;
+        var box = hdr.closest('.nt-design-note');
+        if (!box) return;
+        var collapsed = box.getAttribute('data-collapsed') !== 'false';
+        box.setAttribute('data-collapsed', collapsed ? 'false' : 'true');
+        hdr.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+      }, false);
+    })();
+  </script></div></div>
+</div></div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="size_guide" ><div class="bsv4-size-guide"><header class="bsv4-size-guide__head"><h3 class="bsv4-size-guide__headline">Ninja Size Guide</h3><p class="bsv4-size-guide__subtext">Hover over any image to enlarge</p></header><div class="bsv4-size-guide__rail" data-bsv4-sg-rail><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="1"
+          data-bsv4-sg-cap-w="3"
+          data-bsv4-sg-cap-h="6"
+          style="--sg-area-x: 50%; --sg-area-y: 55.8%; --sg-area-w: 19.6%; --sg-area-h: 26%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>3&quot; x 6&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/UV-Items_0004_Layer-2.png" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="2"
+          data-bsv4-sg-cap-w="2"
+          data-bsv4-sg-cap-h="4"
+          style="--sg-area-x: 50%; --sg-area-y: 49%; --sg-area-w: 24.5%; --sg-area-h: 29%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>2&quot; x 4&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="{{ 'UV-Items_0002_Layer-4.png' | asset_url }}" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="3"
+          data-bsv4-sg-cap-w="11"
+          data-bsv4-sg-cap-h="9"
+          style="--sg-area-x: 50%; --sg-area-y: 55.7%; --sg-area-w: 29.9%; --sg-area-h: 19.9%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>11&quot; x 9&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/UV-Items_0003_DROP-SHADOW-copy.png" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="4"
+          data-bsv4-sg-cap-w="2.5"
+          data-bsv4-sg-cap-h="2.5"
+          style="--sg-area-x: 50%; --sg-area-y: 36.1%; --sg-area-w: 27.5%; --sg-area-h: 22.3%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>2.5&quot; x 2.5&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="{{ 'UV-Items_0005_Layer-6.png' | asset_url }}" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="5"
+          data-bsv4-sg-cap-w="11"
+          data-bsv4-sg-cap-h="9"
+          style="--sg-area-x: 37%; --sg-area-y: 34%; --sg-area-w: 20.3%; --sg-area-h: 13.6%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>11&quot; x 9&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/UV-Items_0001_Layer-5.png" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="6"
+          data-bsv4-sg-cap-w="7.5"
+          data-bsv4-sg-cap-h="6"
+          style="--sg-area-x: 50%; --sg-area-y: 49.8%; --sg-area-w: 30.6%; --sg-area-h: 19.9%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>7.5&quot; x 6&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="{{ 'UV-Items_0006_Layer-1.png' | asset_url }}" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure></div>
+
+  <div class="bsv4-size-guide__colors"><p class="bsv4-size-guide__colors-label">Change your preview items to any color below:</p><div class="bsv4-size-guide__swatches"><label class="bsv4-size-guide__swatch" title="White">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#ffffff"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on White"
+            checked
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #ffffff;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Black">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#000000"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Black"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #000000;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Gray">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#d8d8d8"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Gray"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #d8d8d8;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Orange">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#ff3900"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Orange"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #ff3900;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Gold">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#ffc121"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Gold"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #ffc121;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Yellow">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#f5e851"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Yellow"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #f5e851;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Green">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#82d145"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Green"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #82d145;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Mint">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#caf7e5"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Mint"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #caf7e5;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Blue">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#005bd3"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Blue"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #005bd3;"></span>
+        </label><label class="bsv4-size-guide__swatch bsv4-size-guide__swatch--custom" title="Custom color">
+        <input type="color" value="#88d4f7" data-bsv4-sg-custom aria-label="Preview items on a custom color">
+        <span class="bsv4-size-guide__dot bsv4-size-guide__dot--rainbow"></span>
+      </label>
+    </div>
+  </div><script type="application/json" data-nt-vbs-cfg>{"layout":"single","size":"M","chest":{"tee":"18,20,22,24,26,28","polo":"18,20,22,24,26,28","hoodie":"20,22,24,26,28,30"},"label":"Color","css":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-view-by-size.css?auto=format,compress&v=62088294202479394671796053944","views":{"tee":{"neck":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-neck.webp?auto=format,compress&v=54249742340119217141796053944","sleeve":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-sleeve.webp?auto=format,compress&v=2281735631526923791796053944"},"polo":{"neck":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-polo-neck.webp?auto=format,compress&v=141331646806917894431796053944","sleeve":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-polo-sleeve.webp?auto=format,compress&v=125987851703283293251796053944"} }}</script><script>(function(){if(window.__ntVbsGate)return;window.__ntVbsGate=1;var d=document.documentElement,src="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-view-by-size.js?auto=format,compress&v=114916255802261939301796054523",done=0,mo;function go(){if(done||!d.classList.contains('ntisg-on'))return;done=1;if(mo)mo.disconnect();var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s);}go();if(!done&&window.MutationObserver){mo=new MutationObserver(go);mo.observe(d,{attributes:true,attributeFilter:['class']});} })();</script>
+  <script>(function(){if(window.__ntIsgWatch)return;window.__ntIsgWatch=1;var mo,rz;function seen(){var c=document.querySelectorAll('[data-bsv4-block="size_guide"]');for(var i=0;i<c.length;i++)if(c[i].getClientRects().length)return true;return false;}function check(){if(window.__ntIsgSeen||!seen())return;window.__ntIsgSeen=1;if(mo)mo.disconnect();window.removeEventListener('resize',onrz);try{document.dispatchEvent(new CustomEvent('nt:isg-seen'));}catch(e){}(window.optimizely=window.optimizely||[]).push({type:'event',eventName:'nt_isg_seen'});}function onrz(){if(!rz)rz=setTimeout(function(){rz=0;check();},250);}function start(){check();if(window.__ntIsgSeen||!window.MutationObserver)return;mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-state','data-bsv4-mobview']});window.addEventListener('resize',onrz);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script></div>
+</div></div>
+
+    <div class="bsv4__info"><h1 class="bsv4__title bsv4-hide-uploaded" >
+              UV DTF PermaStickers™ by Size
+</h1><div class="bsv4__meta bsv4-hide-uploaded" style="--bsv4-meta-fs: 14px; --bsv4-meta-fs-m: 11px; --bsv4-meta-zoom: 0.875; --bsv4-meta-zoom-m: 0.6875" ><span class="bsv4__meta-cell"><span class="bsv4__meta-lead"><span class="bsv4__d">As Low As</span><span class="bsv4__m">From</span></span> <strong>$0.03<span class="bsv4-ptop-unit">/sq in</span></strong></span><span class="bsv4__meta-divider" aria-hidden="true">|</span>
+                <span class="bsv4__meta-cell"><span class="bsv4__d">Printed by Ninja. Ships from</span><span class="bsv4__m">Ships from</span> <span class="bsv4__meta-flag"><svg class="nt-flag-us" width="1.15em" height=".805em" viewBox="0 0 20 14" role="img" aria-label="United States" focusable="false" style="display:inline-block;vertical-align:-.08em;border-radius:2px;flex-shrink:0"><rect width="20" height="14" fill="#B22234"/><path fill="#fff" d="M0 1.077h20v1.077H0zM0 3.231h20v1.077H0zM0 5.385h20v1.077H0zM0 7.538h20v1.077H0zM0 9.692h20v1.077H0zM0 11.846h20v1.077H0z"/><rect width="8" height="7.538" fill="#3C3B6E"/></svg>
+</span></span><span class="bsv4__meta-divider" aria-hidden="true">|</span>
+                <span class="bsv4__meta-cell bsv4__meta-rating"><div id="shopify-block-AdURRc2x4WkFoTlJ1c__rating" class="shopify-block shopify-app-block">
+
+
+<div class="yotpo-widget-instance"
+    data-yotpo-instance-id="447610"
+    data-yotpo-product-id="7000403607635"
+    data-yotpo-cart-product-id=""
+    data-yotpo-section-id="product"
+    data-yotpo-preloaded-data="">
+</div>
+
+
+
+</div></span></div><ul class="bsv4__icons bsv4-hide-uploaded" ><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 5.5l7 4v9l-7 4-7-4v-9l7-4z" stroke="#019AFF" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M7 9.5l7 4 7-4M14 13.5v9" stroke="#019AFF" stroke-width="1.4" stroke-linejoin="round" fill="none"/></svg><span>Works on Any Hard Surface</span></li><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 6.5l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6L14 6.5z" stroke="#019AFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 17.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z" fill="#019AFF"/></svg><span>Vibrant Colors & Ultra-fine Details</span></li><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M7 7h14v14H11l-4-4V7z" stroke="#019AFF" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M7 17h4v4" stroke="#019AFF" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M12 12l4 4M16 12l-4 4" stroke="#019AFF" stroke-width="0" fill="none"/></svg><span>Quick & Easy to Apply</span></li><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 5.5c3.5 4.2 6 7.4 6 10.3A6 6 0 0 1 8 15.8c0-2.9 2.5-6.1 6-10.3z" stroke="#019AFF" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M11.2 16.2a3 3 0 0 0 2.2 2.9" stroke="#019AFF" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Waterproof & Long Lasting Durability</span></li></ul><div class="bsv4-card dtfut bsv4-hide-uploaded" data-bsv4-block="upload_box" ><link rel="stylesheet" href="{{ 'sp-main-2e0933-s3.css' | asset_url }}" media="all">
+<div class="bsv4-uploader ntub" data-ntub-arm="a"><script>(function(){var m=/[?&]ntub=([ab])(?:[&#]|$)/.exec(location.search),c=document.documentElement.classList,a=m?m[1]:c.contains('ntub-b')?'b':c.contains('ntub-a')?'a':'';if(a)document.currentScript.parentNode.setAttribute('data-ntub-arm',a);})();</script><div class="bsv4-uploader__head">
+    <h2 class="bsv4-uploader__title" data-bsv4-title>Start your order</h2>
+    <p class="bsv4-ptop-head" aria-hidden="true">Start your order</p><span class="ntub-card bsv4-only-empty" aria-hidden="true"></span><span class="ntub-frame bsv4-only-empty" aria-hidden="true"></span>
+    <div class="bsv4-uploader__sources">
+      <button type="button" class="bsv4-uploader__source is-active" data-bsv4-source="upload" data-bsv4-title-text="Start your order">
+        <span class="bsv4-uploader__source-icon" aria-hidden="true"></span>
+        <span class="ntub-lbl"><span class="ntub-lbl__t">Upload</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+      </button><button type="button" class="bsv4-uploader__source" data-bsv4-source="previous" data-bsv4-title-text="Your Previous Designs">
+          <span class="ntub-thumbs" data-ntub-thumbs aria-hidden="true"><i class="ntub-t"></i><i class="ntub-t"></i><i class="ntub-t"></i><i class="ntub-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></i></span>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Previous Uploads</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button><script>(function(){try{var r=JSON.parse(sessionStorage.getItem('rtpo:edit')||'null');if(!r)return;sessionStorage.removeItem('rtpo:edit');
+var n=function(u){u=String(u||'').split('?')[0].split('/').pop();try{u=decodeURIComponent(u);}catch(e){}return u;};
+if(r.path!==location.pathname||Date.now()-r.t>600000||!r.result||n(new URLSearchParams(location.search).get('file'))!==n(r.file))return;
+var go=function(){window.RTPOrder.applyOnPage(r).catch(function(){});};if(window.RTPOrder)return go();
+var s=document.createElement('script');s.src="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/rtp-order.js?auto=format,compress&v=115221607447508742501797014061";s.onload=go;document.head.appendChild(s);}catch(e){} })();</script><div class="nt-lib nt-lib--unplaced bsv4-hide-uploaded" data-nt-lib>
+  <div class="nt-lib__in">
+    <div class="nt-lib__wall" aria-hidden="true"><div class="nt-lib__cols"></div><div class="nt-lib__rows"></div></div>
+    <div class="nt-lib__body">
+      <div class="nt-lib__txt">
+        <p class="nt-lib__h"><span class="nt-lib__tag">NEW</span>Ready to Press Design Library</p>
+        <p class="nt-lib__sub">Browse holiday, seasonal and everyday designs. Customize any of them and add them to your order.</p>
+      </div>
+      <a class="nt-lib__btn" href="/pages/dtf-transfers-ready-to-press" data-nt-lib-open>Explore designs<span class="nt-lib__arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+<link rel="stylesheet" href="{{ 'sp-main-2e0933-s4.css' | asset_url }}" media="all">
+<script>(function(){try{
+  if(window.__ntLib)return;window.__ntLib=1;
+  var bar=document.currentScript.previousElementSibling.previousElementSibling,KEY='ntubLib11',TTL=36e5,N=12,PAGE='/pages/dtf-transfers-ready-to-press';
+  if(!bar||!bar.hasAttribute('data-nt-lib'))return;
+  /* ---- the image wall: the top 12 of the library (All designs, best-selling) ---- */
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;} }
+  function tile(x){
+    var t=document.createElement('span');t.className='nt-lib__t'+(x.c?'':' nt-lib__t--art');
+    if(x.b)t.style.background=x.b;
+    var img=document.createElement('img');img.alt='';img.decoding='async';img.setAttribute('fetchpriority','low');
+    img.onload=function(){img.classList.add('is-in');};
+    img.onerror=function(){img.onerror=null;if(x.f){t.className='nt-lib__t';t.style.background='#fff';img.src=x.f;} };
+    img.src=x.u;t.appendChild(img);return t;
+  }
+  /* each set twice, back to back, so the loop is seamless */
+  function lane(cls,list){var l=document.createElement('div');l.className=cls;for(var k=0;k<2;k++)list.forEach(function(x){l.appendChild(tile(x));});return l;}
+  var shown='';
+  function paint(t){
+    if(!t||!t.length)return;
+    var sig=t.map(function(x){return x.u;}).join('|');if(sig===shown)return;shown=sig;
+    var cols=bar.querySelector('.nt-lib__cols'),rows=bar.querySelector('.nt-lib__rows');
+    cols.textContent='';rows.textContent='';
+    for(var c=0;c<3;c++)cols.appendChild(lane('nt-lib__col',t.filter(function(x,i){return i%3===c;})));
+    for(var r=0;r<2;r++)rows.appendChild(lane('nt-lib__row',t.filter(function(x,i){return i%2===r;})));
+  }
+  function withEmbed(f){if(window.NTRtplEmbed)return f();var sc=document.createElement('script');sc.src="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/rtpl-embed.js?auto=format,compress&v=71184566198408388391797373027";sc.onload=f;document.head.appendChild(sc);}
+  function fetchNow(){
+    withEmbed(function(){window.NTRtplEmbed.top(N).then(function(t){
+      if(!t||!t.length)return;try{localStorage.setItem(KEY,JSON.stringify({t:t,at:Date.now()}));}catch(e){}paint(t);
+    },function(){});});
+  }
+  function start(){
+  var c=read();
+  if(c&&c.t)paint(c.t);
+  if(!c||!c.t||Date.now()-(c.at||0)>TTL){var idle=function(){(window.requestIdleCallback||function(f){setTimeout(f,1200);})(fetchNow,{timeout:4000});};
+    if(document.readyState==='complete')idle();else window.addEventListener('load',idle,{once:true});}
+  }
+  /* home page: far down the page, so wait until it is close to the screen */
+  if(bar.getAttribute('data-nt-lib-inline')==='home'&&window.IntersectionObserver){var near=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){near.disconnect();start();} },{rootMargin:'600px 0px'});near.observe(bar);}
+  else start();
+  /* the drift only runs while the banner is on screen */
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){bar.classList.toggle('is-off',!es[0].isIntersecting);}).observe(bar);
+  /* ---- placement: right under the perks strip (after the fulfillment strip if that is still there) ---- */
+  function perksOf(root){return root&&root.querySelector('.bsv4-perks:not(.bsv4-perks--static)');}
+  function place(){
+    if(bar.hasAttribute('data-nt-lib-inline'))return; /* Design Tools Home: drawn where it is rendered */
+    var root=document.querySelector('[data-bsv4-root]'),perks=perksOf(root);
+    var card=root&&root.querySelector('[data-bsv4-block="upload_box"]'),after=perks||card;
+    if(perks&&card){
+      var mode=root.getAttribute('data-bsv4-perks')||'auto';
+      var out=(!window.matchMedia||window.matchMedia('(min-width: 768px)').matches)&&(mode==='out'||(mode!=='in'&&root.getAttribute('data-bsv4-ab')==='b'));
+      if(out&&!perks.classList.contains('bsv4-perks--out'))after=card;
+    }
+    if(!after)return;
+    var bs=after.nextElementSibling;
+    if(bs&&bs!==bar&&bs.hasAttribute('data-nt-bship'))after=bs;
+    if(after.nextElementSibling!==bar)after.after(bar);
+    bar.classList.remove('nt-lib--unplaced');
+  }
+  var watched=null,mo=window.MutationObserver?new MutationObserver(function(){place();watch();}):null;
+  function watch(){
+    var par=perksOf(document.querySelector('[data-bsv4-root]'));par=par&&par.parentNode;
+    if(!mo||!par||par===watched)return;mo.disconnect();watched=par;mo.observe(par,{childList:true});
+  }
+  function boot(){place();watch();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  window.addEventListener('load',boot);
+  var mq=window.matchMedia&&window.matchMedia('(min-width: 768px)'),later=function(){setTimeout(boot,0);};
+  if(mq){try{mq.addEventListener('change',later);}catch(e){try{mq.addListener(later);}catch(x){} }}
+  /* ---- the modal ---- */
+  var dlg=null,opener=null;
+  function close(){if(!dlg)return;dlg.hidden=true;document.documentElement.classList.remove('nt-libdlg-open');try{if(opener)opener.focus({preventScroll:true});}catch(e){} }
+  function open(from){
+    opener=from;
+    if(!dlg){
+      dlg=document.createElement('div');dlg.className='nt-libdlg';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Ready to Press Design Library');
+      dlg.innerHTML='<div class="nt-libdlg__scrim" data-x></div><div class="nt-libdlg__box"><div class="nt-libdlg__bar"><span class="nt-libdlg__t">Ready to Press Design Library</span><button type="button" class="nt-libdlg__x" data-x aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="nt-libdlg__body"><p class="nt-libdlg__load">Loading designs…</p></div></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close();});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlg&&!dlg.hidden&&!document.querySelector('.ndl-ov'))close();});
+    }
+    dlg.hidden=false;document.documentElement.classList.add('nt-libdlg-open');
+    var body=dlg.querySelector('.nt-libdlg__body');
+    var go=function(){window.NTRtplEmbed.mount(body).catch(function(){location.href=PAGE;});};
+    withEmbed(go);
+    setTimeout(function(){var x=dlg.querySelector('.nt-libdlg__x');if(x)x.focus();},0);
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('[data-nt-lib-open]');
+    if(b&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0))return;
+    var sel=window.getSelection&&window.getSelection();if(!b&&sel&&!sel.isCollapsed)return;
+    var home=bar.getAttribute('data-nt-lib-inline')==='home';
+    if(!home)e.preventDefault();
+    if(typeof gtag==='function')gtag('event','design_library_banner_click',{cta_label:b?'Explore designs':'Card',device_type:window.innerWidth<=767?'mobile':'desktop',placement:bar.getAttribute('data-nt-lib-inline')||'by_size'});
+    if(home){if(!b)location.href=PAGE;return;} /* the button is already a link to the page */
+    open(b||bar.querySelector('.nt-lib__btn'));
+  });
+}catch(e){} })();</script><button type="button" class="bsv4-uploader__source" data-bsv4-source="ai" data-bsv4-addlink="ai" data-bsv4-title-text="Describe and Design">
+          <svg class="ntub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></svg>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Create with AI</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button><button type="button" class="bsv4-uploader__source" data-bsv4-source="studio" data-bsv4-title-text="Design From Scratch">
+          <svg class="ntub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Design Studio</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button></div><p class="bsv4-ptop-or" aria-hidden="true">or</p><script>(function(){if(window.__bsv4PtopPrevLogin)return;window.__bsv4PtopPrevLogin=1;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bsv4-source=previous]');if(!b)return;var r=b.closest('[data-bsv4-root]');if(!r||!r.hasAttribute('data-bsv4-stacked')||!matchMedia('(max-width: 1023px)').matches)return;e.preventDefault();e.stopImmediatePropagation();location.href='/customer_authentication/login?return_to=%2Fproducts%2Fuv-dtf-stickers-decals-by-size';},true);})();</script></div>
+  <div class="bsv4-uploader__divider" aria-hidden="true"></div><div class="bsv4-uploader__studio dtfut__panel" data-bsv4-studio-host data-bsv4-v0css="https://ninjatransfers.com/cdn/shop/t/1064/assets/v0-styles.css?auto=format,compress&v=29081170411438501071788376000" hidden></div><div class="bsv4-uploader__panel" data-bsv4-panel="upload"><div class="bsv4-uploader__zone bsv4-only-empty" data-bsv4-dropzone role="button" tabindex="0" aria-label="Upload your files (up to 25)"><button type="button" class="bsv4-uploader__errclose" data-bsv4-errclose aria-label="Dismiss">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 18 18M18 6 6 18"/></svg>
+      </button>
+      <span class="bsv4-uploader__cloud" aria-hidden="true"><svg class="bsv4-uploader__ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible">
+          <g class="bsv4-uploader__tray"><path d="M4 13v6h16v-6"/></g>
+          <g class="bsv4-uploader__arrow"><path d="M12 14V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/></g>
+        </svg><svg class="bsv4-uploader__ico-err" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7"/><path d="M12 17.5h.01"/></svg>
+      </span><p class="bsv4-uploader__headline"><span class="bsv4-uploader__copy-d">Upload your files (up to 25)</span><span class="bsv4-uploader__copy-m">Upload your files (up to 25)</span></p>
+      <p class="bsv4-uploader__hint"><span class="bsv4-uploader__copy-d">Drag and drop files here, click to browse, or paste with Ctrl/⌘ + V</span><span class="bsv4-uploader__copy-m">Choose from your photos or files</span></p><p class="bsv4-uploader__headline bsv4-uploader__ehead" data-bsv4-ehead hidden></p>
+      <p class="bsv4-uploader__hint bsv4-uploader__esub" data-bsv4-esub aria-live="polite" hidden></p>
+      <span class="bsv4-btn bsv4-btn--primary bsv4-uploader__browse"><span class="bsv4-uploader__copy-d">Browse</span><span class="bsv4-uploader__copy-m">Browse files</span><span class="bsv4-ptop-btn">Upload Any File(s)</span></span><div class="bsv4-uploader__types">
+        <span class="bsv4-uploader__types-label">Accepting all file types</span>
+        <div class="bsv4-uploader__pills"><span class="bsv4-uploader__pill">PNG</span><span class="bsv4-uploader__pill">JPG</span><span class="bsv4-uploader__pill">JPEG</span><span class="bsv4-uploader__pill">SVG</span><span class="bsv4-uploader__pill">PDF</span><span class="bsv4-uploader__pill">AI</span><span class="bsv4-uploader__pill">EPS</span><span class="bsv4-uploader__pill">TIF</span><span class="bsv4-uploader__pill">TIFF</span><span class="bsv4-uploader__pill">WEBP</span><span class="bsv4-uploader__pill">HEIC</span><span class="bsv4-uploader__pill">HEIF</span><span class="bsv4-uploader__pill">AVIF</span><span class="bsv4-uploader__pill">PSD</span><span class="bsv4-uploader__pill">GIF</span><span class="bsv4-uploader__pill">BMP</span><span class="bsv4-uploader__pill">TGA</span><span class="bsv4-uploader__pill bsv4-uploader__pill--more">and more</span>
+        </div>
+      </div><span class="ntub-pop" aria-hidden="true"><span class="ntub-pop__card" data-k="previous"><span class="ntub-pop__t">Reorder artwork you already have</span><span class="ntub-pop__d">Pick from your <span data-ntub-pfiles>saved files</span>: Print Ready art from your past orders (the exact files we printed) and images you&rsquo;ve uploaded. <span class="ntub-nw">No re-uploading needed.</span></span></span><span class="ntub-pop__card" data-k="ai"><span class="ntub-pop__t">Describe it, get print-ready art</span><span class="ntub-pop__d">Type a short idea like &quot;retro sunset with palm trees&quot; and AI generates artwork sized for transfers.</span></span><span class="ntub-pop__card" data-k="studio"><span class="ntub-pop__t">Build a design from scratch</span><span class="ntub-pop__d">Open the online editor to add text, clipart and shapes, then save it straight to this order.</span></span></span>
+    </div><div class="bsv4-perks bsv4-perks--inup bsv4-hide-uploaded" ><span class="bsv4-perks__item bsv4-perks__item--link">Buy More & Save Up To 50%</span><span class="bsv4-perks__vline" aria-hidden="true"></span><span class="bsv4-perks__item" data-bsv4-countdown>
+                  <svg class="bsv4-perks__cube" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--bsv4-blue)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+                  <span data-bsv4-countdown-text>Fastest Delivery [DATE] order in [TIME]</span>
+                </span><span class="bsv4-perks__vline" aria-hidden="true"></span><span class="bsv4-perks__item">No Minimum, Setup or Art Fees</span><div class="bsv4-perks__cards"><div class="bsv4-perks__cardrow" data-bsv4-cdcard data-tpl-title="Order in [TIME]" data-tpl-sub="For Fastest Delivery [DATE]">
+                    <span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05"/><path d="M12 22V12"/></svg></span>
+                    <span class="bsv4-perks__ctext">
+                      <b class="bsv4-perks__ctitle" data-bsv4-cd-title>Order in</b>
+                      <i class="bsv4-perks__csub" data-bsv4-cd-sub>For Fastest Delivery</i>
+                    </span>
+                  </div><div class="bsv4-perks__cardrow"><span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v12"/><path d="M15.5 9.5a2.6 2.6 0 0 0-2.5-2h-2A2.5 2.5 0 0 0 8.5 10c0 1.4 1.1 2.5 2.5 2.5h2a2.5 2.5 0 1 1 0 5h-2A2.6 2.6 0 0 1 8.5 15.5"/></svg></span><span class="bsv4-perks__ctext"><b class="bsv4-perks__ctitle"><span class="bsv4-perks__t-m">No Minimums, Setup or Art Fees</span><span class="bsv4-perks__t-d">No Mins, Setup or Art Fees</span></b><i class="bsv4-perks__csub">The Ninja Guarantee</i></span></div><div class="bsv4-perks__cardrow">
+                    <span class="bsv4-perks__chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L3 13V4h9l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+                    <span class="bsv4-perks__ctext">
+                      <b class="bsv4-perks__ctitle">Save Up to 50% off</b><i class="bsv4-perks__csub">Buy More And Save</i></span>
+                  </div></div>
+            </div>
+<script>(function(){try{if(!window.matchMedia('(min-width: 768px)').matches)return;var s=document.currentScript,p=s&&s.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('bsv4-perks')))p=p.previousElementSibling;if(!p||p.classList.contains('bsv4-perks--static'))return;var c=p.closest('[data-bsv4-block="upload_box"]');if(!c)return;c.after(p);p.classList.add('bsv4-perks--out');p.setAttribute('data-bsv4-perks-prehomed','');}catch(e){} })();</script><button type="button" class="bsv4-uploader__qr-link bsv4-only-empty" data-bsv4-qr-open>
+      <svg class="bsv4-uploader__qr-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="14" y="14" width="3" height="3" fill="currentColor"/>
+        <rect x="18" y="14" width="3" height="3" fill="currentColor"/>
+        <rect x="14" y="18" width="3" height="3" fill="currentColor"/>
+        <rect x="18" y="18" width="3" height="3" fill="currentColor"/>
+      </svg>
+      <span>Upload from your phone</span>
+    </button><script>(function(){if(window.__ntUpfGa)return;window.__ntUpfGa=1;document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-ga-cta="fulfillment-app-link"]');if(!a||typeof gtag!=='function')return;gtag('event','fulfillment_app_click',{cta_location:'upload_box',cta_label:'Powered by Ninja Transfers Fulfillment App',cta_destination:a.getAttribute('href')||'',device_type:window.innerWidth<=767?'mobile':'desktop',environment:window.Shopify&&Shopify.theme&&Shopify.theme.role==='main'?'production':'staging'});},true);})();</script>
+<style>
+.bsv4 .bsv4-upfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:18px}
+.bsv4 .bsv4-upfoot .bsv4-uploader__qr-link{margin:0;padding:0}
+.bsv4 .bsv4-upfoot__pb{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:5px;min-width:0;margin-right:auto;font-size:calc(var(--bsv4-fs-14, 14px) * .75);line-height:16px;font-weight:500;color:var(--bsv4-ink-soft, #5b6470);text-decoration:none}
+.bsv4 .bsv4-upfoot__ico{flex:none;display:block;width:16px;height:16px;margin-right:2px;border-radius:50% }
+.bsv4 .bsv4-upfoot__name{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--bsv4-blue, #019aff)}
+.bsv4 .bsv4-upfoot__out{flex:none;display:block}
+.bsv4 .bsv4-upfoot__pb:hover .bsv4-upfoot__name, .bsv4 .bsv4-upfoot__pb:focus-visible .bsv4-upfoot__name{text-decoration:underline}
+.bsv4 .bsv4-upfoot__sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width: 720px){
+.bsv4 .bsv4-upfoot{justify-content:center;text-align:center}
+.bsv4 .bsv4-upfoot__pb{margin-right:0}
+}
+@media (max-width: 1023px){
+.bsv4[data-bsv4-stacked] .bsv4-uploader__panel[data-bsv4-panel=upload]:not([hidden]) > .bsv4-upfoot{order:4;justify-content:center;margin-top:14px;text-align:center}
+.bsv4[data-bsv4-stacked] .bsv4-upfoot__pb{margin-right:0}
+}
+</style>
+</div>
+
+  <input
+    class="bsv4-uploader__input"
+    aria-label="Upload your files"
+    type="file"
+    multiple
+    data-bsv4-file-input
+    aria-hidden="true"
+    tabindex="-1"
+  ><script>(function(){try{
+  var s=document.currentScript, box=s&&s.closest('[data-bsv4-block="upload_box"]');
+  if(!box||box.dataset.bsv4InstantBrowse)return; box.dataset.bsv4InstantBrowse='1';
+  var zone=box.querySelector('[data-bsv4-dropzone]'), input=box.querySelector('[data-bsv4-file-input]');
+  if(!zone||!input)return;
+  var bound=function(){return box.dataset.bsv4UploaderBound==='1';};
+  var waiting=false, saved=[];
+  var copy=function(sel,txt){ Array.prototype.forEach.call(zone.querySelectorAll(sel),function(el){ saved.push([el,el.textContent]); el.textContent=txt; }); };
+  var restore=function(){ saved.forEach(function(x){x[0].textContent=x[1];}); saved=[]; };
+  var handOff=function(){
+    if(!waiting||!bound())return; waiting=false; restore(); zone.style.cursor=''; zone.removeAttribute('aria-busy');
+    if(input.files&&input.files.length)input.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  var queue=function(){
+    var f=input.files; if(!f||!f.length)return;
+    restore(); waiting=true; zone.style.cursor='progress'; zone.setAttribute('aria-busy','true');
+    copy('.bsv4-uploader__headline:not([data-bsv4-ehead]) span','Getting your file ready\u2026');
+    copy('.bsv4-uploader__hint:not([data-bsv4-esub]) span', f.length>1 ? f.length+' files' : f[0].name);
+  };
+  zone.addEventListener('click',function(e){ if(bound()||e.target.closest('[data-bsv4-errclose]'))return; input.click(); });
+  zone.addEventListener('keydown',function(e){ if(bound())return; if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();} });
+  zone.addEventListener('dragover',function(e){ if(!bound())e.preventDefault(); });
+  zone.addEventListener('drop',function(e){
+    if(bound())return; e.preventDefault();
+    var f=e.dataTransfer&&e.dataTransfer.files; if(!f||!f.length)return;
+    try{ if(!input.multiple&&f.length>1){var dt=new DataTransfer();dt.items.add(f[0]);input.files=dt.files;} else input.files=f; }catch(_){return;}
+    queue();
+  });
+  input.addEventListener('change',function(e){ if(!bound()&&e.isTrusted)queue(); });
+  new MutationObserver(function(_,o){ if(bound()){o.disconnect();handOff();} }).observe(box,{attributes:true,attributeFilter:['data-bsv4-uploader-bound']});
+}catch(_){} })();</script>
+<div class="bsv4-uploader__panel bsv4-uploader__panel--designs" data-bsv4-panel="previous" hidden><div class="bsv4-designs-login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="48" height="48" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <h3 class="bsv4-designs-login__title">Log in to see your designs</h3>
+          <p class="bsv4-designs-login__sub">Sign in to browse and re-use artwork from your previous orders and uploads.</p>
+          <a href="/customer_authentication/login?return_to=%2Fproducts%2Fuv-dtf-stickers-decals-by-size" class="bsv4-btn bsv4-btn--primary bsv4-designs-login__btn">Login</a>
+        </div></div><div class="bsv4-ai bsv4-uploader__panel" data-bsv4-panel="ai" data-bsv4-ai data-bsv4-ai-chatcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-chat-chat.css?auto=format,compress&v=66127420736682848261797364858" data-bsv4-ai-css="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-create.css?auto=format,compress&v=7726102845096035501789072528" data-bsv4-ai-js="https://ninjatransfers.com/cdn/shop/t/1064/assets/ai-chat-sandbox.js?auto=format,compress&v=121307059067549276381797364866" aria-label="Create a design with AI" hidden style="opacity:0"><template data-bsv4-ai-tpl><div class="bsv4-ai__host dtfut__ai-host"> 
+<!-- aiImageGenerator START -->
+    <link href="{{ 'generative-ai-image.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+    <div style="display: none;"><button id="generativeAiStart" type="button">CLICK ME</button></div>
+    <div class="generative-ai-area"  >
+      <div class="ai__wrapper">
+        <div class="ai__title">
+          Create a design with Ninja AI
+        </div>
+        <div class="ai__subtitle">
+          Unleash your creativity and design your vision effortlessly with Ninja AI
+        </div>
+        <div class="ai__btn">
+          Create an Image
+          <svg width="108px" height="108px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 108 108" enable-background="new 0 0 108 108" xml:space="preserve"><g><path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d="M16.84,57.274c2.74,1.481,4.071,2.358,5.518,2.954 c4.911,2.021,9.829,4.039,14.809,5.882c8.329,3.083,13.899,8.814,17.017,17.074c1.991,5.274,4.021,10.537,6.202,15.734 c0.451,1.074,1.644,1.837,2.495,2.744c0.833-0.928,1.987-1.72,2.446-2.807c2.387-5.65,4.586-11.379,6.87-17.073 c2.872-7.161,7.855-12.219,15.053-15.068c5.401-2.139,10.828-4.218,16.17-6.497c1.396-0.596,2.519-1.837,3.766-2.781 c-1.192-0.971-2.244-2.268-3.603-2.856c-5.329-2.31-10.737-4.44-16.147-6.555c-7.397-2.891-12.461-8.058-15.348-15.419 c-2.06-5.25-4.074-10.518-6.241-15.722c-0.635-1.524-1.726-2.858-3.179-5.2c-1.385,2.619-2.336,4.115-2.999,5.729 c-2.141,5.215-4.151,10.482-6.256,15.712C50.525,40.3,45.424,45.234,38.23,48.059c-5.098,2.002-10.183,4.039-15.244,6.131 C21.371,54.857,19.85,55.752,16.84,57.274z M18.3,5.473C14.839,14.063,8.464,18.958,0.815,23.2 c8.38,3.494,13.688,9.276,17.596,17.31c3.737-8.237,9.608-13.614,17.649-17.795C27.471,19.45,22.415,13.425,18.3,5.473z M2.283,90.626c3.949,3.917,8.151,8.085,11.999,11.901c3.999-3.926,8.307-8.156,12.086-11.865 c-4.045-4.024-8.243-8.202-12.072-12.01C10.455,82.48,6.263,86.66,2.283,90.626z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16.84,57.274c3.01-1.521,4.531-2.417,6.146-3.084 c5.062-2.092,10.146-4.129,15.244-6.131c7.193-2.825,12.295-7.758,15.182-14.934c2.104-5.23,4.115-10.498,6.256-15.712 c0.663-1.614,1.614-3.109,2.999-5.729c1.453,2.342,2.544,3.676,3.179,5.2c2.167,5.204,4.182,10.472,6.241,15.722 c2.887,7.361,7.95,12.528,15.348,15.419c5.41,2.115,10.818,4.245,16.147,6.555c1.358,0.589,2.41,1.885,3.603,2.856 c-1.247,0.944-2.369,2.186-3.766,2.781c-5.342,2.279-10.769,4.358-16.17,6.497c-7.197,2.85-12.181,7.908-15.053,15.068 c-2.284,5.694-4.483,11.423-6.87,17.073c-0.459,1.086-1.613,1.879-2.446,2.807c-0.852-0.906-2.044-1.669-2.495-2.744 c-2.181-5.197-4.211-10.46-6.202-15.734c-3.117-8.26-8.688-13.991-17.017-17.074c-4.979-1.844-9.897-3.861-14.809-5.882 C20.911,59.632,19.58,58.755,16.84,57.274z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18.3,5.473c4.115,7.952,9.171,13.977,17.761,17.241 c-8.041,4.182-13.912,9.558-17.649,17.795C14.503,32.476,9.195,26.694,0.815,23.2C8.464,18.958,14.839,14.063,18.3,5.473z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M2.283,90.626c3.979-3.966,8.172-8.146,12.013-11.975 c3.829,3.809,8.027,7.986,12.072,12.01c-3.779,3.709-8.087,7.939-12.086,11.865C10.435,98.711,6.232,94.542,2.283,90.626z"/></g></svg>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="generative-ai-dialog">
+      <header>
+        <div>
+          <img src="{{ 'ai-generation-icon.png' | asset_url }}" width="48" height="48" alt="an icon of the ninja mascot on a colorful background">
+          <span>Ninja AI Image Creator</span>
+        </div>
+        <button><img src="{{ 'AI__ic_close.svg' | asset_url }}" alt="" width="12" height="12"></button>
+      </header>
+
+      <form>
+        <input type="search" name="prompt" id="AISearchInput" placeholder="Describe your design..." value="" required autocomplete="off">
+        <img src="{{ 'AI__ic_close.svg' | asset_url }}" class="searchCross" width="12" height="12">
+        <button type="submit">Generate <img src="{{ 'ai-magic.png' | asset_url }}" alt="" width="20"></button>
+        <div class="AISearchMenu" id="AISearchMenu"></div>
+      </form>
+
+      <p id="generative-ai-remaining-searches"></p>
+      <p id="generative-ai-generating"></p>
+
+      <div id="generative-ai-dialog-loader" chaa1><img src="{{ 'loader-2.gif' | asset_url }}" alt="loading animation"></div>
+
+      <section id="generative-ai-tips" class="generativeAItips">
+        <header>
+          Example Prompt
+        </header>
+        <div class="examplePrompt">
+          <img src="https://ninja-transfers-cdn.imgix.net/example.jpg?auto=format,compress&v=1747861546" class="examplePrompt__desktop">
+          <img src="https://ninja-transfers-cdn.imgix.net/Group_10.png?auto=format,compress&v=1747925994" class="examplePrompt__mobile">
+        </div>
+
+        <hr>
+
+        <header>
+          Example Output
+        </header>
+        <div class="exampleOutput">
+          <div class="exampleOutput__item" item="1">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0003_Layer_1.jpg?auto=format,compress&v=1747861649">
+          </div>
+          <div class="exampleOutput__item" item="2">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0001_a-logo-illustration-of-a-cha.jpg?auto=format,compress&v=1747861649">
+          </div>
+          <div class="exampleOutput__item" item="3">
+            <img src="https://ninja-transfers-cdn.imgix.net/a-clean-and-modern-logo-illustration-fea_aFuultKgQh-HNvXcKTMAZw_hGGDDkT3QsqQ5SxEV74Nug_0004_Background.jpg?auto=format,compress&v=1747861649">
+          </div></div>
+      </section><section id="generative-ai-images"></section>
+    </dialog>
+    <script src="{{ 'generative-ai-image-modal.js' | asset_url }}" type="text/javascript"></script>
+    <!-- aiImageGenerator END -->
+
+    <div class="ai-chat ai-chat--chat" data-ai-batch="4" data-ai-panel data-ai-showcase="https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-1-sunset.webp?auto=format,compress&v=177667226116064541311796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-2-ninja-badge.webp?auto=format,compress&v=158118657588465750741796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-3-ninja-crew.webp?auto=format,compress&v=36576322596527063101796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-4-wolves.webp?auto=format,compress&v=145282211839577538561796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-5-tiger-flames.webp?auto=format,compress&v=138332907012161388951796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-6-tiger-peony.webp?auto=format,compress&v=19008099625467173811796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-7-night-drive.webp?auto=format,compress&v=14128410558824636211796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-8-night-drive-2.webp?auto=format,compress&v=58707692016772930541796753732" data-ai-instance="dtfut" style="opacity:0"><div class="ai-chat-pophead"><span class="ai-chat-pophead__title">Create with AI</span><button type="button" class="ai-chat-startover" data-ai-startover><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3 3 3 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start Over</button></div>
+  <div class="ai-chat-composer">
+    <div class="ai-pop-error" data-ai-error></div>
+    <div class="ai-chat-input-wrap">
+      <textarea data-ai-prompt rows="1" maxlength="1000" aria-label="Describe your design"
+                placeholder="Describe your design"></textarea>
+      <div class="ai-chat-actions">
+        <button type="button" class="ai-chat-clear" data-ai-clear aria-label="Clear prompt" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+        </button>
+      </div>
+      <button type="button" class="ai-chat-send is-empty"
+              data-ai-generate data-ai-generate-label="Generate"
+              aria-label="Generate 4 concepts" disabled>
+        <svg class="ai-chat-send-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M10 2l1.6 6.1L17.5 10l-5.9 1.9L10 18l-1.6-6.1L2.5 10l5.9-1.9z"/>
+        </svg>
+        <span class="ai-chat-send-label" data-loading="Generating&hellip;">Generate</span>
+        <span class="ai-pop-spin" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ai-chat-thread" data-ai-thread role="log" aria-label="Conversation"><div class="ai-chat-header" data-ai-starters>
+      <div class="ai-chat-starters__in"><p class="ai-chat-eyebrow">Welcome to Ninja AI</p>
+        <h2 class="ai-chat-title">What do you want to <span class="ai-chat-title__grad">create</span>?</h2>
+        <p class="ai-chat-subtitle">Describe your design and Ninja AI draws 4 options. Use one as is, or edit it until it&rsquo;s just right.</p><div class="ai-chat-pills" data-ai-pills>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A vintage 70s sunset badge with palm trees and rolling ocean waves in warm orange, magenta and teal with text that says &quot;Salt &amp; Sun Surf Club&quot; in bold retro letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A vintage surf club badge</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A fierce wolf head team mascot in a bold sports logo style in electric blue, silver and black with text that says &quot;Wolfpack&quot; in athletic block letters on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A fierce team mascot</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="An American traditional tattoo style eagle with spread wings, red roses and a banner in red, gold and teal with bold black outlines and text that says &quot;Born Free&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A tattoo-style eagle</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A playful food truck logo of a smiling taco wearing sunglasses with chili peppers in bright yellow, red and green with text that says &quot;Taco Loco&quot; in chunky hand lettering on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A food truck logo</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A hand drawn vintage coffee shop emblem with a steaming mug, coffee beans and laurel leaves in espresso brown, cream and copper with text that says &quot;Daily Grind Roasters&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A coffee shop emblem</span></button>
+          <button type="button" class="ai-chat-pill"
+                  data-ai-pill-prompt="A retro synthwave design of a classic sports car driving into a neon sunset grid in hot pink, purple and cyan with chrome text that says &quot;Midnight Run&quot; on a pure white background"><span class="ai-chat-pill__eyebrow">Sample prompt</span><span class="ai-chat-pill__text">A retro neon car</span></button>
+        </div>
+        <script>(function(){var s=document.currentScript,r=s&&s.previousElementSibling;if(!r||r.className.indexOf('ai-chat-pills')<0||r.className.indexOf('is-shuffled')>-1)return;var b=Array.prototype.slice.call(r.children);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}b.forEach(function(x,k){if(k<3)r.appendChild(x);else r.removeChild(x);});r.className+=' is-shuffled';})();</script>
+      </div>
+    </div>
+  </div>
+  <div class="ai-chat-history is-collapsed" data-ai-history>
+    <div class="ai-chat-history-head">
+      <h3 class="ai-chat-history-title">Previous Generations</h3>
+      <button type="button" class="ai-chat-history-toggle" data-ai-history-toggle aria-expanded="false" aria-label="Show recently generated">
+        <span class="ai-chat-history-toggle-label" data-ai-history-toggle-label>Show</span>
+        <svg class="ai-chat-history-toggle-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+      </button>
+    </div>
+    <div class="ai-chat-history-grid" data-ai-history-grid></div>
+    <div class="ai-chat-history-foot">
+      <button type="button" class="ai-chat-history-clear" data-ai-history-clear>Clear all</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+  </template>
+</div><script src="{{ 'sp-main-2e0933-j1.js' | asset_url }}"></script>
+</div>
+<dialog class="dsp-dialog" id="dsp-dialog" data-dsp-mode="" data-lenis-prevent>
+  <div class="dsp-host" id="dsp-host"></div>
+</dialog>
+
+<style>
+  .dsp-dialog {
+    width: 85vw;
+    height: 85vh;
+    max-width: 85vw;
+    max-height: 85vh;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+  }
+  .dsp-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+  /* The page behind stays put while the studio is open (Justin 11-27: scrolling on the dark sides of Add Text
+     scrolled the product page). showModal() blocks clicks behind a dialog, not scrolling, so the page's own
+     scroll is off while it is open: the same lock as the AI chat picker (bysize-v4.css). The studio's panes
+     keep their own scroll, and the page is back where it was on Exit / Use Design. */
+  html:has(#dsp-dialog[open]) { overflow: hidden !important; scrollbar-gutter: stable; }
+  html:has(#dsp-dialog[open]) body { overflow: hidden !important; }
+  .dsp-host { width: 100%; height: 100%; }
+  .dsp-host .nsv2 { height: 100%; }
+  @media (max-width: 767px) {
+    .dsp-dialog {
+      width: 100vw;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+  }
+</style>
+
+<script src="{{ 'sp-main-2e0933-j2.js' | asset_url }}"></script>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="size_inputs" ><div class="bsv4-sizing__intro"><h3 class="bsv4-step"><span>Step 2:</span> Choose your Sticker Sizes</h3><div class="bsv4-sizing__tabs" role="tablist">
+      <button type="button" class="bsv4-sizing__tab is-active" data-bsv4-size-tab="custom" role="tab">
+        <svg viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M2.11111 19C1.53056 19 1.03356 18.7933 0.620139 18.3799C0.206713 17.9664 0 17.4694 0 16.8889V4.22222H14.7778V19H2.11111ZM2.11111 15.8333H12.6667L9.07778 11.0833L6.33333 14.7778L4.64444 12.5083L2.11111 15.8333ZM2.11111 2.11111H0C0 1.53056 0.206713 1.03356 0.620139 0.620139C1.03356 0.206713 1.53056 0 2.11111 0V2.11111ZM4.22222 2.11111V0H6.33333V2.11111H4.22222ZM8.44444 2.11111V0H10.5556V2.11111H8.44444ZM12.6667 2.11111V0H14.7778V2.11111H12.6667ZM16.8889 2.11111V0C17.4694 0 17.9664 0.206713 18.3799 0.620139C18.7933 1.03356 19 1.53056 19 2.11111H16.8889ZM16.8889 16.8889H19C19 17.4694 18.7933 17.9664 18.3799 18.3799C17.9664 18.7933 17.4694 19 16.8889 19V16.8889ZM16.8889 14.7778V12.6667H19V14.7778H16.8889ZM16.8889 10.5556V8.44444H19V10.5556H16.8889ZM16.8889 6.33333V4.22222H19V6.33333H16.8889Z"/></svg>
+        Custom Size
+      </button>
+      <button type="button" class="bsv4-sizing__tab" data-bsv4-size-tab="popular" role="tab">
+        <svg viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M9.5 12.3025L12.1363 14.2975C12.3263 14.4242 12.5162 14.4281 12.7062 14.3094C12.8962 14.1906 12.9517 14.0204 12.8725 13.7987L11.875 10.4975L14.4637 8.645C14.6537 8.5025 14.7092 8.32438 14.63 8.11063C14.5508 7.89687 14.4004 7.79 14.1788 7.79H11.02L9.95125 4.3225C9.87208 4.10083 9.72167 3.99 9.5 3.99C9.27833 3.99 9.12792 4.10083 9.04875 4.3225L7.98 7.79H4.82125C4.59958 7.79 4.44917 7.89687 4.37 8.11063C4.29083 8.32438 4.34625 8.5025 4.53625 8.645L7.125 10.4975L6.1275 13.7987C6.04833 14.0204 6.10375 14.1906 6.29375 14.3094C6.48375 14.4281 6.67375 14.4242 6.86375 14.2975L9.5 12.3025ZM9.5 19C8.18583 19 6.95083 18.7506 5.795 18.2519C4.63917 17.7531 3.63375 17.0763 2.77875 16.2213C1.92375 15.3663 1.24687 14.3608 0.748125 13.205C0.249375 12.0492 0 10.8142 0 9.5C0 8.18583 0.249375 6.95083 0.748125 5.795C1.24687 4.63917 1.92375 3.63375 2.77875 2.77875C3.63375 1.92375 4.63917 1.24687 5.795 0.748125C6.95083 0.249375 8.18583 0 9.5 0C10.8142 0 12.0492 0.249375 13.205 0.748125C14.3608 1.24687 15.3663 1.92375 16.2213 2.77875C17.0763 3.63375 17.7531 4.63917 18.2519 5.795C18.7506 6.95083 19 8.18583 19 9.5C19 10.8142 18.7506 12.0492 18.2519 13.205C17.7531 14.3608 17.0763 15.3663 16.2213 16.2213C15.3663 17.0763 14.3608 17.7531 13.205 18.2519C12.0492 18.7506 10.8142 19 9.5 19ZM9.5 17.1C11.6058 17.1 13.399 16.3598 14.8794 14.8794C16.3598 13.399 17.1 11.6058 17.1 9.5C17.1 7.39417 16.3598 5.60104 14.8794 4.12063C13.399 2.64021 11.6058 1.9 9.5 1.9C7.39417 1.9 5.60104 2.64021 4.12063 4.12063C2.64021 5.60104 1.9 7.39417 1.9 9.5C1.9 11.6058 2.64021 13.399 4.12063 14.8794C5.60104 16.3598 7.39417 17.1 9.5 17.1Z"/></svg>
+        Popular Size
+      </button>
+    </div><p class="bsv4-sizing__help" data-bsv4-mode-custom>Need help with sizing? Choose a <button type="button" class="bsv4-sizing__help-link" data-bsv4-goto-popular>Popular Size</button></p>
+    <p class="bsv4-sizing__help" data-bsv4-mode-popular hidden>
+      Select a print area and we&rsquo;ll size it for you.
+      <span class="bsv4-sizing__tip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.5 15h-3v-6h3v6zm0-8.5h-3v-3h3v3z"/></svg>
+<span class="bsv4-sizing__tip-body" role="tooltip">We scale your design to the maximum width or height suggested for your selected print area. Your artwork is always resized proportionally to maintain its original shape.</span>
+      </span>
+    </p><div class="bsv4-sizing__cols" aria-hidden="true"><span class="bsv4-sizing__col bsv4-sizing__col--w">Width (inches)</span><span class="bsv4-sizing__col bsv4-sizing__col--lock"></span><span class="bsv4-sizing__col bsv4-sizing__col--h">Height (inches)</span><span class="bsv4-sizing__col bsv4-sizing__col--qty">Qty</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--price">Price</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--total">Total</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--disc"></span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--x"></span>
+  </div>
+</div><div class="bsv4-sizing__rows" data-bsv4-rows></div><div class="bsv4-sizing__skelrow bsv4-only-uploading" aria-hidden="true"><span class="bsv4-sizing__col--w bsv4-skel bsv4-skel--field"></span><span class="bsv4-sizing__col--h bsv4-skel bsv4-skel--field"></span><span class="bsv4-sizing__col--qty bsv4-skel bsv4-skel--field"></span>
+  <span class="bsv4-row__price bsv4-skel"></span>
+  <span class="bsv4-row__total bsv4-skel"></span>
+  <span class="bsv4-sizing__col--disc"></span>
+  <span class="bsv4-sizing__col--x"></span>
+</div><style>
+  .nt-lock-btn{font-family:inherit}
+  /* The tips live in the markup (.nt-lock-tip--on / --off) but are never shown in place: a card's
+     overflow:hidden or a neighbour's stacking cut them off (cart cards, the Power Builder rows). The
+     script below copies the right one into ONE fixed bubble on <body>, above the lock (below when
+     there's no room), so nothing can clip or cover it. */
+  .nt-lock-btn .nt-lock-tip{display:none !important}
+  .nt-lock-float{position:fixed;left:0;top:0;box-sizing:border-box;width:max-content;max-width:min(260px,calc(100vw - 32px));margin:0;padding:12px 14px;border-radius:10px;background:#121827;color:#fff;font-family:inherit;font-size:13px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:0;text-align:left;text-transform:none;white-space:normal;box-shadow:0 8px 24px rgba(18,24,39,.22);pointer-events:none;z-index:2147483000;}
+  .nt-lock-float[hidden]{display:none}
+  .nt-lock-float b{display:block;margin:0 0 4px;font-size:14px;font-weight:700;line-height:1.3}
+  .nt-lock-float::after{content:"";position:absolute;left:var(--nt-ax,50%);top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#121827}
+  .nt-lock-float.is-below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#121827}
+  /* The inner wrapper carries the padding, so a click on the dialog element itself is the backdrop. */
+  .nt-unlock-dlg{box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-width:none;margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#121827;box-shadow:0 24px 60px rgba(18,24,39,.28);font-family:inherit}
+  .nt-unlock-dlg::backdrop{background:rgba(18,24,39,.45)}
+  .nt-unlock-dlg__in{padding:24px}
+  .nt-unlock-dlg__head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .nt-unlock-dlg__head svg{flex:none;display:block;color:#4298fe}
+  .nt-unlock-dlg__title{margin:0;font-family:inherit;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:0;text-transform:none;color:#121827}
+  .nt-unlock-dlg__body{margin:0 0 20px;font-size:14px;line-height:1.45;color:#394151}
+  .nt-unlock-dlg__acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+  .nt-unlock-dlg__btn{box-sizing:border-box;min-width:0;min-height:40px;margin:0;padding:0 18px;border-radius:10px;box-shadow:none;font-family:inherit;font-size:15px;font-weight:700;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+  .nt-unlock-dlg__btn--no{border:1.5px solid #d2d5db;background:#fff;color:#121827}
+  .nt-unlock-dlg__btn--no:hover{background:#f3f4f6}
+  .nt-unlock-dlg__btn--yes{border:1.5px solid #4298fe;background:#4298fe;color:#fff}
+  .nt-unlock-dlg__btn--yes:hover{background:#2f86ec;border-color:#2f86ec}
+  .nt-unlock-dlg__btn:focus-visible{outline:2px solid #121827;outline-offset:2px}
+</style>
+<script>
+(function () {
+  if (window.__ntUnlockConfirm) return;
+  var TEXT = "Unlocking lets you set any width and height which could distort how your image looks. We'll print your design at exactly the size you enter.";
+  var dlg = null, onYes = null;
+  function build() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'nt-unlock-dlg';
+    dlg.setAttribute('aria-labelledby', 'nt-unlock-dlg-t');
+    dlg.innerHTML = '<div class="nt-unlock-dlg__in"><div class="nt-unlock-dlg__head">' +
+      '<svg viewBox="0 -960 960 960" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M536.5-303.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>' +
+      '<h2 class="nt-unlock-dlg__title" id="nt-unlock-dlg-t">Unlock proportions?</h2></div>' +
+      '<p class="nt-unlock-dlg__body">' + TEXT + '</p>' +
+      '<div class="nt-unlock-dlg__acts"><button type="button" class="nt-unlock-dlg__btn nt-unlock-dlg__btn--no" data-nt-unlock-no>Cancel</button>' +
+      '<button type="button" class="nt-unlock-dlg__btn nt-unlock-dlg__btn--yes" data-nt-unlock-yes>Yes, continue</button></div></div>';
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('[data-nt-unlock-no]')) { dlg.close(); return; } // backdrop / Cancel
+      if (e.target.closest('[data-nt-unlock-yes]')) {
+        var cb = onYes;
+        onYes = null;
+        dlg.close();
+        if (cb) cb();
+      }
+    });
+    dlg.addEventListener('close', function () { onYes = null; });
+    document.body.appendChild(dlg);
+  }
+  window.__ntUnlockConfirm = function (cb) {
+    if (!dlg) build();
+    if (typeof dlg.showModal !== 'function') {
+      if (window.confirm('Unlock proportions?\n\n' + TEXT) && cb) cb();
+      return;
+    }
+    onYes = cb || null;
+    if (!dlg.open) dlg.showModal();
+  };
+  window.__ntUnlockConfirmOpen = function () { return !!(dlg && dlg.open); };
+})();
+</script>
+<script>
+(function () {
+  if (window.__ntLockTipInit) return;
+  window.__ntLockTipInit = true;
+  var tip = null, cur = null;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  function src(btn) {
+    var on = btn.getAttribute('aria-pressed') === 'true';
+    return btn.querySelector(on ? '.nt-lock-tip--off' : '.nt-lock-tip--on');
+  }
+  function hide() { cur = null; if (tip) tip.hidden = true; }
+  function show(btn) {
+    var s = src(btn);
+    if (!s || btn.hidden) { hide(); return; }
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'nt-lock-float';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+    }
+    cur = btn;
+    tip.innerHTML = s.innerHTML;
+    tip.hidden = false;
+    tip.classList.remove('is-below');
+    var r = btn.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
+    var cx = r.left + r.width / 2, left = Math.max(16, Math.min(cx - tw / 2, window.innerWidth - tw - 16));
+    var top = r.top - th - gap;
+    if (top < 8) { top = r.bottom + gap; tip.classList.add('is-below'); }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.setProperty('--nt-ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px');
+  }
+  if (canHover) {
+    document.addEventListener('mouseover', function (e) {
+      var b = e.target.closest && e.target.closest('.nt-lock-btn');
+      if (b && b !== cur) show(b);
+      else if (!b && cur) hide();
+    });
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) hide(); });
+  }
+  document.addEventListener('focusin', function (e) {
+    var b = e.target.closest && e.target.closest('.nt-lock-btn');
+    if (b && b.matches(':focus-visible')) show(b);
+  });
+  document.addEventListener('focusout', function (e) { if (cur && cur.contains(e.target)) hide(); });
+  // a click flips the lock; the tip follows its new state
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.nt-lock-btn');
+    if (b && b === cur) setTimeout(function () { if (cur === b) show(b); }, 0);
+  });
+  window.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+})();
+</script>
+<style>
+  .bsv4 .bsv4-sizing__col--lock{flex:0 0 4px}
+  .bsv4 .bsv4-row__lockslot{position:relative;flex:0 0 4px;width:4px;align-self:stretch;z-index:1}
+  .bsv4 .bsv4-row__lockslot[hidden]{display:none}
+  /* Popular-mode rows (Owen 2026-10-06): the W/H fields hide but the 4px
+     lockslot + the row's 12px gap left the select 16px right of the custom
+     rows' width column. Collapse the slot too (same :has() pattern as the
+     lock button below) so popular rows left-align with custom rows. */
+  .bsv4 .bsv4-row:has(> [data-bsv4-mode-popular]:not([hidden])) .bsv4-row__lockslot{display:none}
+  .bsv4 .bsv4-row__lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:#c5c7cc;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .bsv4 .bsv4-row__lock:hover{color:#9ca0a8}
+  .bsv4 .bsv4-row__lock:focus-visible{outline:2px solid var(--bsv4-blue,#019aff);outline-offset:1px}
+  .bsv4 .bsv4-row__lock[hidden],.bsv4 .bsv4-row:has(> [data-bsv4-mode-popular]:not([hidden])) .bsv4-row__lock{display:none}
+  .bsv4 .bsv4-row__lock svg{display:block;flex:none}
+  .bsv4 .bsv4-row__lock .bsv4-row__lock-off,.bsv4 .bsv4-row__lock[aria-pressed="true"] .bsv4-row__lock-on{display:none}
+  .bsv4 .bsv4-row__lock[aria-pressed="true"] .bsv4-row__lock-off{display:block}
+  .bsv4 .bsv4-row__lock[aria-pressed="true"],.bsv4 .bsv4-row__lock[aria-pressed="true"]:hover{color:var(--bsv4-blue,#019aff)}
+  .bsv4 figure.bsv4-preview__art .bsv4-preview__frame.bsv4-str img{width:min(98cqw, calc(98cqh * var(--bsv4-str-ar)));height:auto;aspect-ratio:var(--bsv4-str-ar);object-fit:fill}
+  @container (max-width: 560px) {
+    .bsv4 .bsv4-row:has(> .bsv4-row__lockslot){position:relative;column-gap:28px}
+    .bsv4 .bsv4-row__lockslot{position:absolute;grid-column:2;grid-row:1;left:0;top:20px;width:0;height:45px;margin:0}
+    .bsv4 .bsv4-row__lock{left:-14px}
+  }
+</style><script src="{{ 'sp-main-2e0933-j3.js' | asset_url }}"></script><template data-bsv4-row-template>
+  <div class="bsv4-row" data-bsv4-row><label class="bsv4-row__field bsv4-row__field--w" data-bsv4-mode-custom>
+        <input type="number" inputmode="decimal" step="0.25" data-bsv4-w aria-label="Width (inches)">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="w:+" tabindex="-1" aria-label="Increase width"></button>
+          <button type="button" data-bsv4-step="w:-" tabindex="-1" aria-label="Decrease width"></button>
+        </span>
+      </label><span class="bsv4-row__lockslot">
+        <button type="button" class="bsv4-row__lock nt-lock-btn" data-bsv4-lock aria-pressed="false" aria-label="Unlock proportions" hidden>
+          <svg class="bsv4-row__lock-on" viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm296.5-223.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+          <svg class="bsv4-row__lock-off" viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M536.5-303.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>
+          <span class="nt-lock-tip nt-lock-tip--on" aria-hidden="true"><b>Proportions locked</b>Unlocking lets you set any width and height which could distort how your image looks. We'll print your design at exactly the size you enter.</span>
+          <span class="nt-lock-tip nt-lock-tip--off" aria-hidden="true"><b>Proportions unlocked</b>Click to lock and return to your artwork's original proportions. Height will adjust to match the width.</span>
+        </button>
+      </span><label class="bsv4-row__field bsv4-row__field--h" data-bsv4-mode-custom>
+        <input type="number" inputmode="decimal" step="0.25" data-bsv4-h aria-label="Height (inches)">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="h:+" tabindex="-1" aria-label="Increase height"></button>
+          <button type="button" data-bsv4-step="h:-" tabindex="-1" aria-label="Decrease height"></button>
+        </span>
+      </label><label class="bsv4-row__field bsv4-row__field--select" data-bsv4-mode-popular hidden>
+        <select data-bsv4-popular aria-label="Popular size">
+          <option value="custom">Custom Size</option>
+        </select>
+      </label><div class="bsv4-row__rest" data-bsv4-rest>
+      <label class="bsv4-row__field bsv4-row__field--qty">
+        <input type="number" inputmode="numeric" min="1" value="1" data-bsv4-qty aria-label="Quantity">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="q:+" tabindex="-1" aria-label="Increase quantity"></button>
+          <button type="button" data-bsv4-step="q:-" tabindex="-1" aria-label="Decrease quantity"></button>
+        </span>
+      </label>
+      <span class="bsv4-row__price" data-bsv4-row-price>&mdash;</span>
+      <span class="bsv4-row__total" data-bsv4-row-total>&mdash;</span><span class="bsv4-row__disc" data-bsv4-row-disc role="cell"></span>
+      <button type="button" class="bsv4-row__remove" data-bsv4-row-remove aria-label="Remove size">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M16.9,15.5l-1.4,1.4L12,13.4l-3.5,3.5 l-1.4-1.4l3.5-3.5L7.1,8.5l1.4-1.4l3.5,3.5l3.5-3.5l1.4,1.4L13.4,12L16.9,15.5z"/></svg>
+      </button>
+    </div><p class="bsv4-row__smart" data-bsv4-smart hidden>
+        Smart Sizing Applied
+        <span class="bsv4-sizing__tip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.5 15h-3v-6h3v6zm0-8.5h-3v-3h3v3z"/></svg>
+<span class="bsv4-sizing__tip-body" role="tooltip">We automatically scale your design to the largest dimension of the popular size you choose, ensuring you only pay for the space you need. For example, a 4”×8” upload becomes 1”×2” when you select a 2”×2” size.</span>
+        </span>
+      </p><p class="bsv4-row__dpi" data-bsv4-dpi hidden></p>
+    <p class="bsv4-row__err" data-bsv4-row-err hidden></p>
+  </div>
+</template><div class="bsv4-sizing__footer">
+  <button type="button" class="bsv4-sizing__add" data-bsv4-add-size>
+    <svg viewBox="-3.001 0 18 17" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5.999,1v15 M13.498,8.5 H-1.501"/></svg>
+    Add another size of this design
+  </button>
+</div></div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="price_table" ><div class="bsv4-pricing" data-bsv4-tier-source="settings">
+  <div class="bsv4-pricing__head">
+    <h3 class="bsv4-pricing__title">Buy More & Save w/ <span class="bsv4-pricing__hl">Cumulative Discounts</span>
+</h3><p class="bsv4-pricing__subtext">We count every DTF Transfer & UV DTF Sticker in your order to ensure you receive the maximum discount per piece.</p></div>
+
+  <div class="bsv4-pricing__card" data-bsv4-tiers role="table">
+    <div class="bsv4-pricing__cols" role="row">
+      <span role="columnheader">Total Qty</span>
+      <span role="columnheader">Price</span>
+      <span role="columnheader">Discount</span>
+    </div>
+    <div class="bsv4-pricing__rows" data-bsv4-tier-rows role="rowgroup"><div class="bsv4-pricing__row" data-bsv4-tier="1" role="row">
+            <span class="bsv4-pricing__qty" role="cell">1-14</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">&nbsp;</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="2" role="row">
+            <span class="bsv4-pricing__qty" role="cell">15-49</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">20% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="3" role="row">
+            <span class="bsv4-pricing__qty" role="cell">50-99</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">30% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="4" role="row">
+            <span class="bsv4-pricing__qty" role="cell">100-249</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">40% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="5" role="row">
+            <span class="bsv4-pricing__qty" role="cell">250+</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">50% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div></div>
+  </div><div class="bsv4-pricing__guarantee">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.5l6.3-.7z"/></svg>
+    <p><strong>Ninja Guarantee:</strong> <em>Perfect Prints &middot; Free Art Review &middot; No Extra Fees!</em></p>
+  </div>
+</div>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="cta" ><div class="bsv4-cta bsv4-only-uploaded"><h3 class="bsv4-step bsv4-step--plain">Add Another Design or Checkout</h3><div class="bsv4-cta__add-another bsv4-cta__add-another--inline" data-bsv4-add-another role="button" tabindex="0" aria-label="Add another design"><span class="bsv4-cta__addmore-cloud" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none">
+            <path fill="#fff" d="M17.5 18.5a4.75 4.75 0 0 0 .95-9.4 6.2 6.2 0 0 0-12.1 1.15A4.1 4.1 0 0 0 7 18.5h10.5z"/>
+            <path d="M12 16v-4.8m0 0-2.1 2.1m2.1-2.1 2.1 2.1" stroke="#2f7de1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="bsv4-cta__addmore-txt"><p class="bsv4-cta__addmore-title">Drop up to 25 files</p>
+          <p class="bsv4-cta__addmore-sub">Drag and drop here or click to browse</p>
+          <p class="bsv4-cta__addmore-links">
+            <button type="button" data-bsv4-addlink="previous">Choose a previous design</button>
+              <span>or</span>
+              <button type="button" data-bsv4-addlink="ai">Create with AI</button>
+            
+          </p>
+        </span>
+        <span class="bsv4-btn bsv4-btn--primary bsv4-cta__addmore-browse">Browse</span><input class="bsv4-cta__add-input" type="file" multiple hidden data-bsv4-add-input aria-hidden="true" tabindex="-1">
+    </div><dialog class="bsv4-cta__pickdlg" data-bsv4-pickdlg>
+      <button type="button" class="bsv4-cta__precut-modal__close bsv4-cta__pickdlg-close" data-bsv4-pickdlg-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"></path></svg>
+      </button><div class="dtfut" data-bsv4-pickdlg-host></div>
+    </dialog><button type="button" class="bsv4-btn bsv4-btn--primary bsv4-cta__checkout" data-bsv4-checkout>
+    ADD TO CART
+  </button>
+  <p class="bsv4-cta__err" data-bsv4-cart-err hidden></p><style>
+  /* hairline under the row, separating it from the BNPL block (Justin 2026-09-18) */
+  .bsv4-cta .bsv4-cash { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 0; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; font-size: 13px; line-height: 1.3; color: #1f2937; }
+  .bsv4-cash__earn { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; min-width: 0; }
+  .bsv4-cash__earn b { color: #22a559; font-weight: 700; }
+  .bsv4-cash__ic { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: #22a559; color: #fff; font-size: 10px; font-weight: 700; font-style: normal; line-height: 18px; text-align: center; }
+  .bsv4-cash__tier { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; white-space: nowrap; }
+  /* the divider already separates the two blocks — drop the BNPL's own top margin
+     so the finance title sits close under the line (Justin 2026-09-18) */
+  .bsv4-cta .bsv4-bnpl { margin-top: 0; }
+  .bsv4-cash__more { color: #019aff; font-weight: 600; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+  .bsv4-cash__more:hover { text-decoration: underline; }
+  @media (max-width: 767px) {
+    .bsv4-cta .bsv4-cash { font-size: 12.5px; gap: 6px 12px; padding-bottom: 14px; }
+    .bsv4-cash__tier { font-size: 11.5px; white-space: normal; }
+  }
+</style>
+<div class="bsv4-cash" data-bsv4-rewards data-bsv4-tier-pct="10">
+  <span class="bsv4-cash__earn"><i class="bsv4-cash__ic" aria-hidden="true">$</i><span>Earn up to <b data-bsv4-reward-amt>$0.00</b> Ninja Cash on this item</span></span>
+  <span class="bsv4-cash__tier">Ninja Rewards &middot; up to 10% cashback <a href="/pages/ninja-rewards" target="_blank" rel="noopener" class="bsv4-cash__more">Learn <span aria-hidden="true">&rarr;</span></a></span>
+</div><div class="bsv4-bnpl">
+  <p class="bsv4-bnpl__title">Finance with Buy Now Pay Later options</p>
+  <img class="bsv4-bnpl__icons" src="https://ninja-transfers-cdn.imgix.net/transfer-installments-121724.png?auto=format,compress&v=1734458882" loading="lazy" alt="Shop Pay, Afterpay, Klarna, Sezzle and Affirm payment options" width="400" height="26"><div class="bsv4-bnpl__disclaimer" style="text-align:center;font-size:8px;line-height:1.35;color:#8a8a8a;max-width:520px;margin:6px auto 0;padding:0 12px;">Monthly financing through Klarna issued by WebBank. Other CA resident loans made or arranged pursuant to a California Financing Law license. NMLS # 1353190.</div>
+</div>
+</div>
+</div></div>
+  </div><div data-bsv4-block="multi_upload" ><dialog class="bsv4-modal" data-bsv4-modal aria-label="Multi-Upload Builder Pro">
+  <header class="bsv4-modal__head"><span class="bsv4-modal__logo" aria-hidden="true"><img src="{{ 'pb-ninja-run.png' | asset_url }}" alt="" width="132" height="160" loading="lazy"></span>
+    <h2 class="bsv4-modal__brand">Multi-Upload <em>Builder Pro</em></h2><div class="bsv4-modal__views" role="group" aria-label="Card size">
+      <button type="button" class="bsv4-modal__view is-active" data-bsv4-view="compact">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1" y="2" width="14" height="2.6" rx="1" fill="currentColor"/><rect x="1" y="6.7" width="14" height="2.6" rx="1" fill="currentColor"/><rect x="1" y="11.4" width="14" height="2.6" rx="1" fill="currentColor"/></svg>
+        Compact View
+      </button>
+      <button type="button" class="bsv4-modal__view" data-bsv4-view="large">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1" y="3" width="14" height="4" rx="1" fill="currentColor"/><rect x="1" y="9" width="14" height="4" rx="1" fill="currentColor"/></svg>
+        Larger View
+      </button>
+    </div>
+  </header>
+
+  <div class="bsv4-modal__panes">
+    <div class="bsv4-modal__left">
+      <div class="bsv4-modal__tiles" data-bsv4-tiles></div><div class="bsv4-cta__add-another bsv4-modal__addzone" data-bsv4-modal-addfile role="button" tabindex="0" aria-label="Add another design">
+        <p class="bsv4-cta__addmore-title">Add another design</p>
+        <span class="bsv4-btn bsv4-btn--primary bsv4-cta__addmore-browse">Browse</span>
+        <p class="bsv4-cta__addmore-sub">Drag and drop files (Up to 25)</p><p class="bsv4-cta__addmore-links">
+          <button type="button" data-bsv4-addlink="previous">Choose a previously uploaded design</button>
+            <span>or</span>
+            <button type="button" data-bsv4-addlink="ai">Create with AI</button>
+          
+        </p>
+        <p class="bsv4-modal__cap" data-bsv4-modal-cap hidden>Maximum 25 designs per order</p>
+      </div>
+    </div>
+
+    <aside class="bsv4-modal__rail" aria-label="Order summary"><div class="bsv4-modal__railcard bsv4-modal__railcard--precut" data-bsv4-modal-precut>
+        <label class="bsv4-modal__precut">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 20M8.5 15.5L20 4"/></svg>
+          <span class="bsv4-modal__precut-copy">
+            <strong>Pre-cut transfers</strong>
+            <b class="bsv4-modal__precut-each" data-bsv4-precut-each hidden></b>
+            <em>Ready to press &mdash; no trimming</em>
+          </span>
+          <b class="bsv4-modal__precut-sum" data-bsv4-precut-sum hidden></b>
+          <input type="checkbox" autocomplete="off" data-bsv4-precut>
+          <span class="bsv4-modal__precut-switch" aria-hidden="true"><i></i></span>
+        </label>
+      </div><div class="bsv4-modal__railcard bsv4-modal__railcard--tiers" data-bsv4-pricing-rail hidden></div>
+      <div class="bsv4-modal__railcard bsv4-modal__summary"><p class="bsv4-modal__sumrow"><span>Subtotal</span><span data-bsv4-modal-subtotal>&mdash;</span></p>
+        <p class="bsv4-modal__sumrow bsv4-modal__sumrow--savings" data-bsv4-modal-savings hidden><span>Discounts &amp; savings</span><span data-bsv4-modal-savings-amt></span></p>
+        <p class="bsv4-modal__sumrow bsv4-modal__sumrow--total"><span>Total</span><span data-bsv4-modal-total>&mdash;</span></p><p class="bsv4-modal__upwait bsv4-only-uploading">
+          <span>Uploading designs&hellip;</span>
+          <i data-bsv4-upeta></i>
+          <b data-bsv4-upprog>0%</b>
+          <button type="button" class="bsv4-modal__upwait-cancel" data-bsv4-modal-upcancel>Cancel</button>
+        </p>
+        <button type="button" class="bsv4-btn bsv4-btn--primary bsv4-modal__cta" data-bsv4-modal-checkout>Add to Cart</button>
+        <p class="bsv4-cta__err bsv4-modal__err" data-bsv4-modal-err hidden></p>
+      </div>
+    </aside>
+  </div>
+
+  <template data-bsv4-tile-template>
+    <section class="bsv4-tile"><aside class="bsv4-tile__side">
+        <figure class="bsv4-tile__hero">
+          <img class="bsv4-tile__thumb" alt="" data-bsv4-tile-thumb><span class="bsv4-preview__actions">
+            <button type="button" data-bsv4-tile-zoom aria-label="Zoom design" title="Zoom">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+            </button>
+          </span>
+        </figure>
+        <div class="bsv4-tile__toolcol">
+          <p class="bsv4-tile__eyebrow">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+            AI Tools
+          </p>
+          <div class="bsv4-tile__tools" data-bsv4-bgr-host></div>
+        </div>
+      </aside>
+
+      <div class="bsv4-tile__main"><div class="bsv4-tile__tabs" role="tablist" aria-label="Size mode">
+          <label class="bsv4-tile__tab">
+            <input type="radio" value="custom" data-bsv4-tiletab checked>
+            <span>Custom Size</span>
+          </label>
+          <label class="bsv4-tile__tab">
+            <input type="radio" value="popular" data-bsv4-tiletab>
+            <span>Popular Size</span>
+          </label>
+          <button type="button" class="bsv4-tile__remove" data-bsv4-tile-remove>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>
+            Delete
+            <span class="bsv4-sr" data-bsv4-tile-name></span>
+          </button>
+        </div><p class="bsv4-tile__help bsv4-tile__help--custom">Need help with sizing? Choose a <button type="button" class="bsv4-sizing__help-link" data-bsv4-tile-goto-popular>Popular Size</button></p>
+        <p class="bsv4-tile__help bsv4-tile__help--popular">Select a print area and we&rsquo;ll size it for you.</p>
+        <div class="bsv4-tile__rows" data-bsv4-tile-rows>
+          <div class="bsv4-sizing__cols bsv4-tile__cols" aria-hidden="true">
+            <span class="bsv4-sizing__col bsv4-sizing__col--w">Width (inches)</span>
+            <span class="bsv4-sizing__col bsv4-sizing__col--h">Height (inches)</span>
+            <span class="bsv4-sizing__col bsv4-sizing__col--qty">Qty</span>
+            <span class="bsv4-sizing__col bsv4-sizing__col--price">Price</span>
+            <span class="bsv4-sizing__col bsv4-sizing__col--total">Total</span>
+            <span class="bsv4-sizing__col bsv4-sizing__col--disc"></span>
+            <span class="bsv4-sizing__col bsv4-sizing__col--x"></span>
+          </div>
+        </div>
+
+        <div class="bsv4-tile__foot">
+          <button type="button" class="bsv4-tile__add" data-bsv4-tile-add>+ Add Another Size</button><div class="bsv4-tile__note">
+              <label class="bsv4-tile__note-head">
+                <input type="checkbox" autocomplete="off" data-bsv4-tile-note-open>
+                <span class="bsv4-tile__note-copy">
+                  <strong>Need more than AI Edits? Add Design Notes</strong>
+                  <span>We'll handle the rest before printing</span>
+                </span>
+              </label>
+              <textarea maxlength="300" data-bsv4-tile-note placeholder="i.e. Keep the white inside of the text. Change the border of the logo to blue."></textarea></div></div>
+      </div>
+    </section>
+  </template><dialog class="bsv4-zoom" data-bsv4-lightbox aria-label="Zoomed design preview">
+    <button class="bsv4-zoom__close">Close</button>
+    <img alt="" data-bsv4-lightbox-img>
+  </dialog>
+</dialog>
+</div><div class="bsv4-card bsv4__upsell bsv4__upsell--full bsv4-only-uploaded" ><script>window.V4U_MONEY_FORMAT = "\u003cspan class=money\u003e${ {amount} }\u003c\/span\u003e";</script>
+
+<div class="v4u" data-v4u-root ><div class="v4u__head"><h2 class="v4u__title">Complete your order with Hard Goods</h2></div><div class="v4u__panel" data-tab="1" id="v4u-panel-1"
+      role="tabpanel" aria-labelledby="v4u-tab-1"
+      data-fetch-url="/collections/drinkware?section_id=v4u-upsell-tab" data-loaded="false"><div class="v4u-skel" aria-hidden="true"><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div><div class="v4u-skel-card">
+      <div class="v4u-skel-img"></div>
+      <div class="v4u-skel-swatches"><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div><div class="v4u-skel-swatch"></div></div>
+      <div class="v4u-skel-stars"></div>
+      <div class="v4u-skel-title"></div>
+      <div class="v4u-skel-price"></div>
+    </div></div>
+</div></div><script>
+(function () {
+  var css = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/v4u-upsell.css?auto=format,compress&v=146094729336607318231797543174", js = "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/v4u-upsell.js?auto=format,compress&v=155559906093672777961797525911";
+  var me = document.currentScript, root = me && me.previousElementSibling;
+  while (root && !(root.hasAttribute && root.hasAttribute('data-v4u-root'))) root = root.previousElementSibling;
+  function load() {
+    if (window.__v4uLoaded) return;
+    window.__v4uLoaded = true;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css; document.head.appendChild(l);
+    var j = document.createElement('script'); j.src = js; j.async = true; document.head.appendChild(j);
+  }
+  var bs = root && root.closest ? root.closest('.bsv4') : null;
+  if (!bs) { load(); return; }
+  window.__v4uLazy = true;
+  var st = function () { var v = bs.getAttribute('data-state'); return v === 'uploading' || v === 'uploaded'; };
+  if (/[?&](file|my_designs_selection)=/.test(location.search) || st()) { load(); return; }
+  var zone = '[data-bsv4-block="upload_box"] .bsv4-uploader__zone, [data-bsv4-block="upload_box"] [data-bsv4-source="previous"], [data-bsv4-block="upload_box"] [data-bsv4-source="upload"]';
+  var done = function () {
+    load();
+    bs.removeEventListener('click', onClick, true);
+    document.removeEventListener('dragenter', done, true);
+    document.removeEventListener('bsv4:files-received', done);
+    document.removeEventListener('bsv4:file-uploaded', done);
+    mo.disconnect();
+  };
+  var onClick = function (e) { if (e.target && e.target.closest && e.target.closest(zone)) done(); };
+  var mo = new MutationObserver(function () { if (st()) done(); });
+  mo.observe(bs, { attributes: true, attributeFilter: ['data-state'] });
+  bs.addEventListener('click', onClick, true);
+  document.addEventListener('dragenter', done, true);
+  document.addEventListener('bsv4:files-received', done);
+  document.addEventListener('bsv4:file-uploaded', done);
+})();
+</script></div></section><script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('bsv4Aievt_ai_landed')) return;
+        sessionStorage.setItem('bsv4Aievt_ai_landed', '1');
+        var ver = 'v3'; // the only modal since 2026-08-31 (v1 deleted with the UI test)
+        var body = JSON.stringify({ f: 'ai-edits', e: 'ai_landed', ver: ver, env: (window.Shopify && Shopify.theme && Shopify.theme.role === 'main') ? 'production' : 'staging' });
+        var u = 'https://uszaouez69.execute-api.us-east-1.amazonaws.com/evt';
+        if (navigator.sendBeacon) navigator.sendBeacon(u, body);
+        else fetch(u, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+      } catch (e) { /* counting must never break the page */ }
+    })();
+  </script><script>
+    (function () {
+      var r = document.querySelector('[data-bsv4-root]');
+      if (r) r.classList.add('bsv4-aiedver-v3');
+    })();
+  </script><script type="application/json" id="bsv4-config">
+  {
+    "version": "v5-contracts",
+    "productId": 7000403607635,
+    "templateSuffix": "uv-by-size-v4",
+    "customerId": null,"autoBgRemoveOff": false,
+    "family": "uv","gangSheet": false,"dtfSuggestTypes": ["png","jpg","jpeg","svg","pdf","ai","eps","tif","tiff","webp","heic","heif","avif","psd","gif"],"glitter": false,
+    "tgaJs": "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-tga.js?auto=format,compress&v=162403288035556727251793376893",
+    "uploadBox": {
+      "headline": "Upload your files (up to 25)",
+      "hint": "Drag and drop files here or click to browse",
+      "entries": {
+        "previousDesigns": true,
+        "aiCreate": true,
+        "designStudio": true,
+        "multiupload": true
+      },
+      "fileTypes": ["png","jpg","jpeg","jfif","svg","pdf","ai","eps","tif","tiff","webp","heic","heif","avif","psd","gif","bmp","tga"],
+      "precutEnabled": false
+    },
+    "preview": {
+      "bgRemove": true,
+      "upscale": true,
+      "aiEdit": true,
+      "addText": true,
+      "recolor": true,
+      "eraser": true,
+      "eraserJs": "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-eraser.js?auto=format,compress&v=176576537827078286571797277780",
+      "stockEraserJs": "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-stock-eraser.js?auto=format,compress&v=25774697276853456751795206301",
+      "shapes": true,
+      "outline": true,
+      "shapesJs": "\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-shapes.js?auto=format,compress&v=30517451043530530201797223929",
+      "crop": true,
+      "filters": true,
+      "bgPreview": true,
+      "notes": true,
+      "history": true,
+      "zoom": true,
+      "softEdges": true,"imgixMatrix": "jpg: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]trim=colorUnlessAlpha\u0026\u0026[S3]; bgRemover=true; superRes=true; bgRemoverDefault=true; superResDefault=false\npng: preview=trim=colorUnlessAlpha\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]trim=colorUnlessAlpha\u0026\u0026[S3]; bgRemover=true; superRes=true; bgRemoverDefault=true; superResDefault=false\nai: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\neps: preview=fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\npdf: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\ntif: preview=trim=colorUnlessAlpha\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[imgIx]fm=png\u0026\u0026[S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false\nsvg: preview=trim=colorUnlessAlpha\u0026fm=png\u0026w=2000; cart=trim=colorUnlessAlpha\u0026fm=png\u0026auto=compress\u0026q=50\u0026h=150; order=[BOTH_S3]; bgRemover=true; superRes=false; bgRemoverDefault=true; superResDefault=false"
+    },
+    "sizing": [{
+          "showWidth": true,
+          "showHeight": true,
+          "showVariantOptions": false,
+          "minW": 0.3,
+          "maxW": 22,
+          "minH": 0.3,
+          "maxH": 22,
+          "minQty": 1,
+          "popularEnabled": true,
+          "popularOnly": false,
+          "sendSizeProps": true,
+          "rowOption": "",
+          "singleSize": false,
+          "popularCaps": "",
+          "popularDescs": "1x1: Small Logo \/ Lid Dot\n2x2: Cup \/ Bottle Logo\n3x3: Tumbler Logo\n4x4: Tumbler \/ Bottle Front\n5x5: Laptop \/ Cooler Decal\n6x6: Box \/ Case Branding\n7x7: Equipment Label\n8x8: Window \/ Wall Decal\n9x9: Large Equipment Decal\n10x10: Signage \/ Cornhole\n11x11: Large Signage Decal\n22x24: Max Sheet \/ Multi-Decal"
+        }],
+    "pricingTable": {
+      "headline": "Buy More \u0026 Save w\/ Cumulative Discounts",
+      "subtext": "We count every DTF Transfer \u0026 UV DTF Sticker in your order to ensure you receive the maximum discount per piece.",
+      "tierSource": "settings",
+      "tierScope": "cumulative",
+      "note": ""
+    },
+    "sizeGuide": {
+      "headline": "Ninja Size Guide",
+      "subtext": "Hover over any image to enlarge",
+      "garments": [{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/UV-Items_0004_Layer-2.png", "capW": 3.0, "capH": 6.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/UV-Items_0002_Layer-4.png", "capW": 2.0, "capH": 4.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/UV-Items_0003_DROP-SHADOW-copy.png", "capW": 11.0, "capH": 9.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/UV-Items_0005_Layer-6.png", "capW": 2.5, "capH": 2.5 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/UV-Items_0001_Layer-5.png", "capW": 11.0, "capH": 9.0 },{ "img": "https:\/\/cdn.shopify.com\/s\/files\/1\/0558\/0265\/8899\/files\/UV-Items_0006_Layer-1.png", "capW": 7.5, "capH": 6.0 }]
+    },
+    "treat": null,"edges": null,"cta": {
+      "buttonText": "ADD TO CART",
+      "addAnother": true
+    },
+    "modal": {
+      "maxFiles": 25,
+      "perFileNotes": true,
+      "footerCtaText": "Add to Cart"
+    },"limits": {
+      "minIn": 0.25,
+      "maxIn": 22.0,
+      "minQty": 1,"noLimits": true
+    },
+    "toolsGate": {"maxArea": 880,"maxLong": 40,
+      "msg": "Not available for designs over [dim] × [long] inches",
+      "fileMsg": "Not available for files this large"
+    },"smartSizing": true,"falKey": "on","cartQty": 0,"precutEnabled": false,
+    "precutFee": "0.19",
+    "multiupload": true,
+    "tiers": [{ "qty": "1-14", "pct": 0 },{ "qty": "15-49", "pct": 20 },{ "qty": "50-99", "pct": 30 },{ "qty": "100-249", "pct": 40 },{ "qty": "250+", "pct": 50 }],
+    "variants": [{"id": 40831659737171,"option1": "1\" x 1\"","price": 0.29,"isPopular": true},{"id": 40831659802707,"option1": "2\" x 2\"","price": 0.74,"isPopular": true},{"id": 40831659868243,"option1": "3\" x 3\"","price": 1.19,"isPopular": true},{"id": 40831659933779,"option1": "4\" x 4\"","price": 1.99,"isPopular": true},{"id": 40831660195923,"option1": "5\" x 5\"","price": 2.99,"isPopular": true},{"id": 40831660261459,"option1": "6\" x 6\"","price": 3.99,"isPopular": true},{"id": 40831660326995,"option1": "7\" x 7\"","price": 4.99,"isPopular": true},{"id": 43006250221651,"option1": "8\" x 8\"","price": 6.49,"isPopular": true},{"id": 40831660392531,"option1": "9\" x 9\"","price": 7.99,"isPopular": true},{"id": 43006250254419,"option1": "10\" x 10\"","price": 9.99,"isPopular": true},{"id": 40831660720211,"option1": "11\" x 11\"","price": 10.99,"isPopular": true},{"id": 40831660851283,"option1": "22\" x 24\"","price": 29.99,"isPopular": true},{"id": 41234990661715,"option1": "Style #1-3","price": 0.29,"isCustom": true,"minIn": 1.0,"maxIn": 3.0
+},{"id": 42575517253715,"option1": "Style #4-6","price": 0.74,"isCustom": true,"minIn": 4.0,"maxIn": 6.0
+},{"id": 42575517286483,"option1": "Style #7-9","price": 1.19,"isCustom": true,"minIn": 7.0,"maxIn": 9.0
+},{"id": 41234990694483,"option1": "Style #10-19","price": 1.99,"isCustom": true,"minIn": 10.0,"maxIn": 19.0
+},{"id": 41234990727251,"option1": "Style #20-29","price": 2.99,"isCustom": true,"minIn": 20.0,"maxIn": 29.0
+},{"id": 41234990760019,"option1": "Style #30-39","price": 3.99,"isCustom": true,"minIn": 30.0,"maxIn": 39.0
+},{"id": 41234990792787,"option1": "Style #40-49","price": 4.99,"isCustom": true,"minIn": 40.0,"maxIn": 49.0
+},{"id": 41234990825555,"option1": "Style #50-59","price": 5.99,"isCustom": true,"minIn": 50.0,"maxIn": 59.0
+},{"id": 41234990858323,"option1": "Style #60-69","price": 6.99,"isCustom": true,"minIn": 60.0,"maxIn": 69.0
+},{"id": 41234990891091,"option1": "Style #70-79","price": 7.49,"isCustom": true,"minIn": 70.0,"maxIn": 79.0
+},{"id": 41234990923859,"option1": "Style #80-89","price": 7.99,"isCustom": true,"minIn": 80.0,"maxIn": 89.0
+},{"id": 41234990956627,"option1": "Style #90-99","price": 8.99,"isCustom": true,"minIn": 90.0,"maxIn": 99.0
+},{"id": 41234990989395,"option1": "Style #100-109","price": 9.99,"isCustom": true,"minIn": 100.0,"maxIn": 109.0
+},{"id": 41234991022163,"option1": "Style #110-119","price": 10.49,"isCustom": true,"minIn": 110.0,"maxIn": 119.0
+},{"id": 43006250287187,"option1": "Style #120-129","price": 10.99,"isCustom": true,"minIn": 120.0,"maxIn": 129.0
+},{"id": 43006250319955,"option1": "Style #130-139","price": 11.99,"isCustom": true,"minIn": 130.0,"maxIn": 139.0
+},{"id": 43006250352723,"option1": "Style #140-149","price": 12.49,"isCustom": true,"minIn": 140.0,"maxIn": 149.0
+},{"id": 43006250385491,"option1": "Style #150-159","price": 12.99,"isCustom": true,"minIn": 150.0,"maxIn": 159.0
+},{"id": 43006250418259,"option1": "Style #160-169","price": 13.49,"isCustom": true,"minIn": 160.0,"maxIn": 169.0
+},{"id": 43006250451027,"option1": "Style #170-179","price": 13.99,"isCustom": true,"minIn": 170.0,"maxIn": 179.0
+},{"id": 43006250483795,"option1": "Style #180-189","price": 14.49,"isCustom": true,"minIn": 180.0,"maxIn": 189.0
+},{"id": 43006250516563,"option1": "Style #190-199","price": 14.99,"isCustom": true,"minIn": 190.0,"maxIn": 199.0
+},{"id": 43006250549331,"option1": "Style #200-209","price": 15.99,"isCustom": true,"minIn": 200.0,"maxIn": 209.0
+},{"id": 43006250582099,"option1": "Style #210-219","price": 16.99,"isCustom": true,"minIn": 210.0,"maxIn": 219.0
+},{"id": 43006250614867,"option1": "Style #220-229","price": 17.99,"isCustom": true,"minIn": 220.0,"maxIn": 229.0
+},{"id": 43006250647635,"option1": "Style #230-239","price": 18.99,"isCustom": true,"minIn": 230.0,"maxIn": 239.0
+},{"id": 43006250680403,"option1": "Style #240-249","price": 19.99,"isCustom": true,"minIn": 240.0,"maxIn": 249.0
+},{"id": 43006250713171,"option1": "Style #250-259","price": 20.99,"isCustom": true,"minIn": 250.0,"maxIn": 259.0
+},{"id": 43006250745939,"option1": "Style #260-269","price": 21.99,"isCustom": true,"minIn": 260.0,"maxIn": 269.0
+},{"id": 43006250778707,"option1": "Style #270-279","price": 22.99,"isCustom": true,"minIn": 270.0,"maxIn": 279.0
+},{"id": 43006250811475,"option1": "Style #280-309","price": 23.99,"isCustom": true,"minIn": 280.0,"maxIn": 309.0
+},{"id": 43006250844243,"option1": "Style #310-349","price": 24.99,"isCustom": true,"minIn": 310.0,"maxIn": 349.0
+},{"id": 43006250877011,"option1": "Style #350-389","price": 25.99,"isCustom": true,"minIn": 350.0,"maxIn": 389.0
+},{"id": 43006250909779,"option1": "Style #390-429","price": 26.99,"isCustom": true,"minIn": 390.0,"maxIn": 429.0
+},{"id": 43006250942547,"option1": "Style #430-469","price": 27.99,"isCustom": true,"minIn": 430.0,"maxIn": 469.0
+},{"id": 43006250975315,"option1": "Style #470-509","price": 28.99,"isCustom": true,"minIn": 470.0,"maxIn": 509.0
+},{"id": 67709567434835,"option1": "Style #510-528","price": 29.99,"isCustom": true,"minIn": 510.0,"maxIn": 528.0
+},{"id": 67709567467603,"option1": "Style #529-550","price": 31.1,"isCustom": true,"minIn": 529.0,"maxIn": 550.0
+},{"id": 67709567500371,"option1": "Style #551-600","price": 33.63,"isCustom": true,"minIn": 551.0,"maxIn": 600.0
+},{"id": 67709567533139,"option1": "Style #601-650","price": 36.15,"isCustom": true,"minIn": 601.0,"maxIn": 650.0
+},{"id": 67709567565907,"option1": "Style #651-700","price": 38.68,"isCustom": true,"minIn": 651.0,"maxIn": 700.0
+},{"id": 67709567598675,"option1": "Style #701-750","price": 41.2,"isCustom": true,"minIn": 701.0,"maxIn": 750.0
+},{"id": 67709567631443,"option1": "Style #751-800","price": 43.73,"isCustom": true,"minIn": 751.0,"maxIn": 800.0
+},{"id": 67709567664211,"option1": "Style #801-850","price": 46.25,"isCustom": true,"minIn": 801.0,"maxIn": 850.0
+},{"id": 67709567696979,"option1": "Style #851-900","price": 48.78,"isCustom": true,"minIn": 851.0,"maxIn": 900.0
+},{"id": 67709567729747,"option1": "Style #901-950","price": 51.3,"isCustom": true,"minIn": 901.0,"maxIn": 950.0
+},{"id": 67709567762515,"option1": "Style #951-1000","price": 53.83,"isCustom": true,"minIn": 951.0,"maxIn": 1000.0
+},{"id": 67709567795283,"option1": "Style #1001-1050","price": 56.35,"isCustom": true,"minIn": 1001.0,"maxIn": 1050.0
+},{"id": 67709567828051,"option1": "Style #1051-1100","price": 58.88,"isCustom": true,"minIn": 1051.0,"maxIn": 1100.0
+},{"id": 67709567860819,"option1": "Style #1101-1150","price": 61.4,"isCustom": true,"minIn": 1101.0,"maxIn": 1150.0
+},{"id": 67709567893587,"option1": "Style #1151-1200","price": 63.93,"isCustom": true,"minIn": 1151.0,"maxIn": 1200.0
+},{"id": 67709567926355,"option1": "Style #1201-1250","price": 66.45,"isCustom": true,"minIn": 1201.0,"maxIn": 1250.0
+},{"id": 67709567959123,"option1": "Style #1251-1300","price": 68.98,"isCustom": true,"minIn": 1251.0,"maxIn": 1300.0
+},{"id": 67709567991891,"option1": "Style #1301-1320","price": 69.99,"isCustom": true,"minIn": 1301.0,"maxIn": 1320.0
+},{"id": 67709568024659,"option1": "Style #1321-1350","price": 71.49,"isCustom": true,"minIn": 1321.0,"maxIn": 1350.0
+},{"id": 67709568057427,"option1": "Style #1351-1400","price": 73.99,"isCustom": true,"minIn": 1351.0,"maxIn": 1400.0
+},{"id": 67709568090195,"option1": "Style #1401-1450","price": 76.49,"isCustom": true,"minIn": 1401.0,"maxIn": 1450.0
+},{"id": 67709568122963,"option1": "Style #1451-1500","price": 78.99,"isCustom": true,"minIn": 1451.0,"maxIn": 1500.0
+},{"id": 67709568155731,"option1": "Style #1501-1550","price": 81.49,"isCustom": true,"minIn": 1501.0,"maxIn": 1550.0
+},{"id": 67709568188499,"option1": "Style #1551-1600","price": 83.99,"isCustom": true,"minIn": 1551.0,"maxIn": 1600.0
+},{"id": 67709568221267,"option1": "Style #1601-1650","price": 86.49,"isCustom": true,"minIn": 1601.0,"maxIn": 1650.0
+},{"id": 67709568254035,"option1": "Style #1651-1700","price": 88.99,"isCustom": true,"minIn": 1651.0,"maxIn": 1700.0
+},{"id": 67709568286803,"option1": "Style #1701-1750","price": 91.49,"isCustom": true,"minIn": 1701.0,"maxIn": 1750.0
+},{"id": 67709568319571,"option1": "Style #1751-1800","price": 93.99,"isCustom": true,"minIn": 1751.0,"maxIn": 1800.0
+},{"id": 67709568352339,"option1": "Style #1801-1848","price": 96.39,"isCustom": true,"minIn": 1801.0,"maxIn": 1848.0
+},{"id": 67709568385107,"option1": "Style #1849-1900","price": 98.99,"isCustom": true,"minIn": 1849.0,"maxIn": 1900.0
+},{"id": 67709568417875,"option1": "Style #1901-2000","price": 103.99,"isCustom": true,"minIn": 1901.0,"maxIn": 2000.0
+},{"id": 67709568450643,"option1": "Style #2001-2100","price": 108.99,"isCustom": true,"minIn": 2001.0,"maxIn": 2100.0
+},{"id": 67709568483411,"option1": "Style #2101-2200","price": 113.99,"isCustom": true,"minIn": 2101.0,"maxIn": 2200.0
+},{"id": 67709568516179,"option1": "Style #2201-2300","price": 118.99,"isCustom": true,"minIn": 2201.0,"maxIn": 2300.0
+},{"id": 67709568548947,"option1": "Style #2301-2400","price": 123.99,"isCustom": true,"minIn": 2301.0,"maxIn": 2400.0
+},{"id": 67709568581715,"option1": "Style #2401-2500","price": 128.99,"isCustom": true,"minIn": 2401.0,"maxIn": 2500.0
+},{"id": 67709568614483,"option1": "Style #2501-2600","price": 133.99,"isCustom": true,"minIn": 2501.0,"maxIn": 2600.0
+},{"id": 67709568647251,"option1": "Style #2601-2640","price": 135.99,"isCustom": true,"minIn": 2601.0,"maxIn": 2640.0
+},{"id": 67709568680019,"option1": "Style #2641-2700","price": 136.63,"isCustom": true,"minIn": 2641.0,"maxIn": 2700.0
+},{"id": 67709568712787,"option1": "Style #2701-2800","price": 137.69,"isCustom": true,"minIn": 2701.0,"maxIn": 2800.0
+},{"id": 67709568745555,"option1": "Style #2801-2900","price": 138.75,"isCustom": true,"minIn": 2801.0,"maxIn": 2900.0
+},{"id": 67709568778323,"option1": "Style #2901-3000","price": 139.81,"isCustom": true,"minIn": 2901.0,"maxIn": 3000.0
+},{"id": 67709568811091,"option1": "Style #3001-3100","price": 140.87,"isCustom": true,"minIn": 3001.0,"maxIn": 3100.0
+},{"id": 67709568843859,"option1": "Style #3101-3200","price": 141.93,"isCustom": true,"minIn": 3101.0,"maxIn": 3200.0
+},{"id": 67709568876627,"option1": "Style #3201-3300","price": 142.99,"isCustom": true,"minIn": 3201.0,"maxIn": 3300.0
+},{"id": 67709568909395,"option1": "Style #3301-3400","price": 144.05,"isCustom": true,"minIn": 3301.0,"maxIn": 3400.0
+},{"id": 67709568942163,"option1": "Style #3401-3500","price": 145.11,"isCustom": true,"minIn": 3401.0,"maxIn": 3500.0
+},{"id": 67709568974931,"option1": "Style #3501-3600","price": 146.17,"isCustom": true,"minIn": 3501.0,"maxIn": 3600.0
+},{"id": 67709569007699,"option1": "Style #3601-3700","price": 147.23,"isCustom": true,"minIn": 3601.0,"maxIn": 3700.0
+},{"id": 67709569040467,"option1": "Style #3701-3800","price": 148.29,"isCustom": true,"minIn": 3701.0,"maxIn": 3800.0
+},{"id": 67709569073235,"option1": "Style #3801-3900","price": 149.35,"isCustom": true,"minIn": 3801.0,"maxIn": 3900.0
+},{"id": 67709569106003,"option1": "Style #3901-3960","price": 149.99,"isCustom": true,"minIn": 3901.0,"maxIn": 3960.0
+},{"id": 67709569138771,"option1": "Style #3961-4000","price": 151.02,"isCustom": true,"minIn": 3961.0,"maxIn": 4000.0
+},{"id": 67709569171539,"option1": "Style #4001-4200","price": 156.17,"isCustom": true,"minIn": 4001.0,"maxIn": 4200.0
+},{"id": 67709569204307,"option1": "Style #4201-4400","price": 161.32,"isCustom": true,"minIn": 4201.0,"maxIn": 4400.0
+},{"id": 67709569237075,"option1": "Style #4401-4600","price": 166.47,"isCustom": true,"minIn": 4401.0,"maxIn": 4600.0
+},{"id": 67709569269843,"option1": "Style #4601-4800","price": 171.63,"isCustom": true,"minIn": 4601.0,"maxIn": 4800.0
+},{"id": 67709569302611,"option1": "Style #4801-5000","price": 176.78,"isCustom": true,"minIn": 4801.0,"maxIn": 5000.0
+},{"id": 67709569335379,"option1": "Style #5001-5200","price": 181.93,"isCustom": true,"minIn": 5001.0,"maxIn": 5200.0
+},{"id": 67709569368147,"option1": "Style #5201-5280","price": 183.99,"isCustom": true,"minIn": 5201.0,"maxIn": 5280.0
+},{"id": 67709569400915,"option1": "Style #5281-5500","price": 189.07,"isCustom": true,"minIn": 5281.0,"maxIn": 5500.0
+},{"id": 67709569433683,"option1": "Style #5501-5750","price": 194.85,"isCustom": true,"minIn": 5501.0,"maxIn": 5750.0
+},{"id": 67709569466451,"option1": "Style #5751-6000","price": 200.63,"isCustom": true,"minIn": 5751.0,"maxIn": 6000.0
+},{"id": 67709569499219,"option1": "Style #6001-6250","price": 206.4,"isCustom": true,"minIn": 6001.0,"maxIn": 6250.0
+},{"id": 67709569531987,"option1": "Style #6251-6500","price": 212.18,"isCustom": true,"minIn": 6251.0,"maxIn": 6500.0
+},{"id": 67709569564755,"option1": "Style #6501-6750","price": 217.96,"isCustom": true,"minIn": 6501.0,"maxIn": 6750.0
+},{"id": 67709569597523,"option1": "Style #6751-7000","price": 223.73,"isCustom": true,"minIn": 6751.0,"maxIn": 7000.0
+},{"id": 67709569630291,"option1": "Style #7001-7250","price": 229.51,"isCustom": true,"minIn": 7001.0,"maxIn": 7250.0
+},{"id": 67709569663059,"option1": "Style #7251-7500","price": 235.29,"isCustom": true,"minIn": 7251.0,"maxIn": 7500.0
+},{"id": 67709569695827,"option1": "Style #7501-7750","price": 241.06,"isCustom": true,"minIn": 7501.0,"maxIn": 7750.0
+},{"id": 67709569728595,"option1": "Style #7751-7920","price": 244.99,"isCustom": true,"minIn": 7751.0,"maxIn": 7920.0
+}]
+}
+</script><script src="{{ 'sp-main-2e0933-j4.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "SP main 2e0933",
+  "tag": "div",
+  "class": "shopify-section--bsv4",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP main 2e0933"
+    }
+  ]
+}
+{% endschema %}

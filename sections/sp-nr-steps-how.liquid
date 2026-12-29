@@ -1,0 +1,88 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_steps_how)
+{%- endcomment -%}
+<link href="{{ 'nr-shell.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .nrs-{{ section.id }} .nrs__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .nrs-{{ section.id }} .nrs__card {
+    background: #ffffff;
+    border: 1px solid #e4e4e6;
+    border-radius: 18px;
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .nrs-{{ section.id }} .nrs__num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #019aff;
+    color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+    box-shadow: 0 0 0 8px #e6f3ff;
+    margin-bottom: 18px;
+  }
+  .nrs-{{ section.id }} .nrs__title {
+    font-size: 19px; font-weight: 700;
+    margin: 0 0 10px; color: #0f1928;
+  }
+  .nrs-{{ section.id }} .nrs__body {
+    font-size: 15px; line-height: 1.55;
+    color: #5a5b60; margin: 0; text-wrap: pretty;
+  }
+  .nrs-{{ section.id }} .nrs__body p { margin: 0 0 8px; }
+  .nrs-{{ section.id }} .nrs__body p:last-child { margin-bottom: 0; }
+  .nrs-{{ section.id }} .nrs__head { margin: 0 0 52px; }
+
+  @media (max-width: 989px) {
+    .nrs-{{ section.id }} .nrs__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .nrs-{{ section.id }} .nrs__card { padding: 24px 22px; }
+    .nrs-{{ section.id }} .nrs__head { margin-bottom: 28px; }
+    .nrs-{{ section.id }} .nrs__num { margin-bottom: 14px; }
+  }
+</style>
+
+<div id="how-it-works"
+     class="nrs-{{ section.id }} nrx nrx--grey nrx--ovblack nrx--center"
+     style="
+       --nrx-g1:#233abd;
+       --nrx-g2:#0d1b4f;
+       --nrx-pt:80px;
+       --nrx-pb:80px;
+       --nrx-ptm:52px;
+       --nrx-pbm:52px;
+       --nrx-fx:50%;
+       --nrx-fy:50%;
+       --nrx-fxm:50%;
+       --nrx-fym:50%;
+       --nrx-zoom:1.0;
+       --nrx-zoomm:1.0;
+       --nrx-ova:0.5;
+       --nrx-max:1160px;
+       --nrx-hsize:34px;
+       --nrx-hsizem:26px;
+       --nrx-ssize:16px;
+       --nrx-ssizem:15px;
+       scroll-margin-top: 100px;
+     ">
+
+  
+
+  <div class="nrx-wrap"><div class="nrs__head"><h2 class="nrx-h" style="margin-bottom:0;">How It Works</h2></div><div class="nrs__grid"><div class="nrs__card" ><div class="nrs__num">1</div><h3 class="nrs__title">Place an Order</h3><div class="nrs__body"><p>Every customer is automatically enrolled. You're a White Belt from your very first order and start earning 2% cash back immediately — no sign-up needed.</p></div></div><div class="nrs__card" ><div class="nrs__num">2</div><h3 class="nrs__title">Spend and Level Up</h3><div class="nrs__body"><p>As your orders add up over 12 months, your belt upgrades automatically — unlocking up to 10% back on every order.</p></div></div><div class="nrs__card" ><div class="nrs__num">3</div><h3 class="nrs__title">Cash Out at Checkout</h3><div class="nrs__body"><p>Just log in at checkout and apply your store credit to your order. Real dollars — no codes, no extra steps.</p></div></div></div></div>
+</div>
+
+{% schema %}
+{
+  "name": "SP nr steps how",
+  "tag": "section",
+  "class": "nr-steps-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr steps how"
+    }
+  ]
+}
+{% endschema %}

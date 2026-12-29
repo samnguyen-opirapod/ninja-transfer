@@ -1,0 +1,157 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-home'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (template--19957060403283__blanks_brands_grid.html).
+{%- endcomment -%}
+<style>
+  #bbg-ba-brands *,
+  #bbg-ba-brands *::before,
+  #bbg-ba-brands *::after { box-sizing: border-box; }
+
+  #bbg-ba-brands {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 56px 0;
+    background: #ffffff;
+  }
+
+  #bbg-ba-brands .bbg-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Header */
+  #bbg-ba-brands .bbg-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+  #bbg-ba-brands .bbg-view-all::before {
+    content: "|";
+    margin: 0 10px;
+    color: #ccc;
+    font-weight: 400;
+  }
+  #bbg-ba-brands .bbg-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f0f1a;
+    margin: 0;
+  }
+  #bbg-ba-brands .bbg-view-all {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fba500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+  #bbg-ba-brands .bbg-view-all:hover { gap: 8px; opacity: 0.8; }
+  #bbg-ba-brands .bbg-subtitle {
+    font-size: 14px;
+    color: #888;
+    margin: 0 0 24px;
+  }
+
+  /* Grid */
+  #bbg-ba-brands .bbg-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  /* Card */
+  #bbg-ba-brands .bbg-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #efefef;
+    border-radius: 14px;
+    aspect-ratio: 3 / 2;
+    text-decoration: none;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+  }
+  #bbg-ba-brands .bbg-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+    border-color: #e0e0e0;
+  }
+  #bbg-ba-brands .bbg-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #bbg-ba-brands .bbg-card-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    #bbg-ba-brands .bbg-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 768px) {
+    #bbg-ba-brands { padding: 40px 0; }
+    #bbg-ba-brands .bbg-inner { padding: 0 20px; }
+    #bbg-ba-brands .bbg-title { font-size: 22px; }
+    #bbg-ba-brands .bbg-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  }
+</style>
+
+<div id="bbg-ba-brands">
+  <div class="bbg-inner">
+
+    <div class="bbg-header"><h2 class="bbg-title">Shop by Brand</h2><a href="/collections/blank-apparel-brands" class="bbg-view-all">Shop All Brands <span>→</span></a></div><div class="bbg-grid"><a href="/collections/gildan" class="bbg-card" aria-label="Gildan"><img src="{{ 'ba-gildan-logo.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:50.0% 51.66%;">
+</a><a href="/collections/bella-canvas" class="bbg-card" aria-label="Bella+Canvas"><img src="{{ 'ba-bella-canvas-1ea747b1-37f3-4d4d-80a3-39a61f716bbe.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:50.0% 50.098%;">
+</a><a href="/collections/next-level" class="bbg-card" aria-label="Next Level"><img src="{{ 'ba-next-level-logo-4b5b526a-840d-470f-b79f-99997b843caa.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:18.848% 48.34%;">
+</a><a href="/collections/comfort-colors" class="bbg-card" aria-label="Comfort Colors"><img src="{{ 'ba-comfort-colors-60178ebb-2ea5-498c-8185-1c627ab4e3fa.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:50.0% 49.121%;">
+</a><a href="/collections/hanes" class="bbg-card" aria-label="Hanes"><img src="{{ 'ba-hanes-4e920530-feaa-4287-87ed-b92876c5dc88.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:49.121% 49.121%;">
+</a><a href="/collections/team-365" class="bbg-card" aria-label="Team 365"><img src="{{ 'ba-team365-logo.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:50.098% 50.586%;">
+</a><a href="/collections/jerzees" class="bbg-card" aria-label="Jerzees"><img src="{{ 'ba-jerzees-logo.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:49.902% 52.441%;">
+</a><a href="/collections/independent-trading-co" class="bbg-card" aria-label="Independent Trading Co."><img src="{{ 'ba-independent-tradin-co-logo.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:50.0% 50.0%;">
+</a><a href="/collections/ultraclub" class="bbg-card" aria-label="UltraClub"><img src="{{ 'ba-ultraclub-logo.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:49.023% 45.703%;">
+</a><a href="/collections/tultex" class="bbg-card" aria-label="Tultex"><img src="{{ 'ba-tultex-logo.png' | asset_url }}" alt="" width="600" height="450" loading="lazy" style="object-position:50.0% 49.121%;">
+</a></div></div>
+</div>
+
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Brands",
+  "settings": [],
+  "tag": "div",
+  "presets": [
+    {
+      "name": "BA Brands"
+    }
+  ]
+}
+{% endschema %}

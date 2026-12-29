@@ -1,0 +1,236 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-leaf'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957060304979__ss_faq_2_jtgwqK)
+{%- endcomment -%}
+<style data-shopify>.section-{{ section.id }}-padding {
+    padding-top: 27px;
+    padding-bottom: 27px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: 36px;
+      padding-bottom: 36px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+  }
+
+  .section-{{ section.id }} {
+    --faq-header-font-size: 32px;
+    --faq-question-font-size: 16px;
+    --faq-answer-font-size: 16px;
+    --faq-more-questions-font-size: 16px;
+    --faq-background-color: #fafafa;
+    --faq-header-color: #121212;
+    --faq-content-color: #121212;
+    --faq-link-color: #000000;
+    --faq-line-color: #121212;
+  }
+
+  /* General style to remove arrows */
+    details > summary {
+      list-style: none;
+    }
+    
+    /* Remove default arrow icon from Chrome, Safari and Opera */
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    
+    /* Remove default arrow icon from Firefox */
+    details > summary {
+      /* Your custom styles for the summary element */
+    }
+    
+    details > summary::-moz-list-bullet {
+      display: none;
+    }
+
+  .ss-faq-details {
+    transition: all 0.2s;
+    padding: 10px 2px;
+  }
+  
+  .ss-faq-question {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    font-weight: 700;
+    color: var(--faq-content-color);
+    font-size: var(--faq-question-font-size);
+    cursor: pointer;
+  }
+  
+  .ss-faq-question::after {
+    content: '\FE62';
+    font-size:calc(16px + 4px);
+    transition: all 0.2s ease;
+  }
+
+    details[open] .ss-faq-question::after {
+          transform: rotate(90deg);
+    }
+
+  .ss-accordion {
+    border-bottom: 0.1px var(--faq-line-color) solid;
+  }
+
+  .ss-accordion-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .ss-faq-content p {
+    font-size: var(--faq-answer-font-size);
+    padding-left:2px;
+    margin: 5px 0;
+    color: var(--faq-content-color);
+  }
+
+  .ss-faq-header {
+    text-align:center;
+    font-size: var(--faq-header-font-size);
+    font-weight: 700;
+    color: var(--faq-header-color);
+    margin: 16px 0;
+    line-height: calc(1 + .3/max(1,var(--font-heading-scale)));
+  }
+
+  .ss-extra-text {
+    font-size: var(--faq-more-questions-font-size);
+  }
+  
+  .ss-extra-text a {
+    font-weight: 700;
+    color: var(--faq-link-color);
+    font-size: var(--faq-more-questions-font-size);
+  }
+
+  @media screen and (max-width: 750px) {
+    .ss-faq-header {
+       font-size:calc(32px * 0.8);
+    }
+  }</style>
+  <div style="background-color:#fafafa;" class="section-{{ section.id }}">
+    <div class="page-width section-{{ section.id }}-padding">
+      <div class="ss_faq_wrapper">
+        <p class="ss-faq-header">Frequently Asked Questions</p>
+        <div class="ss-accordion-wrapper">
+          
+            
+            <div class="ss-accordion">
+              <details
+                class="ss-faq-details"
+                
+              >
+                <summary class="ss-faq-question">
+                  What brands of blank t-shirts do you carry?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>We offer high-quality t-shirts from trusted brands like Bella + Canvas, Gildan, Next Level, and more.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details
+                class="ss-faq-details"
+                
+              >
+                <summary class="ss-faq-question">
+                  Do your blank t-shirts work with DTF transfers?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>Absolutely! Our blank t-shirts are perfect for DTF transfers, providing vibrant, durable prints on materials like cotton, polyester, and blends.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details
+                class="ss-faq-details"
+                
+              >
+                <summary class="ss-faq-question">
+                  How long does it take to receive an order for wholesale t-shirts?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>Blank t-shirt orders placed by 4:30pm ET ship the same business day and arrive in 1 to 2 business days. Orders with $59 or more of blanks ship free.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details
+                class="ss-faq-details"
+                
+              >
+                <summary class="ss-faq-question">
+                   Are your blank t-shirts unisex?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>Many of our t-shirts are unisex, but we also offer styles designed specifically for men, women, youth, and infants.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details
+                class="ss-faq-details"
+                
+              >
+                <summary class="ss-faq-question">
+                  What is your return policy for blank t-shirts?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>We accept returns of unwashed and unworn blank t-shirts within 30 days of the order date.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP ss faq 2",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP ss faq 2"
+    }
+  ]
+}
+{% endschema %}

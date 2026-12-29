@@ -1,0 +1,137 @@
+{%- comment -%}__chrome_guard{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign ba_is_blanks_chrome = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories' or ba_route == 'ba-product' or ba_route == 'ba-supplies'
+    assign ba_is_blanks_chrome = true
+  endif
+-%}
+{%- if ba_is_blanks_chrome == false and section.settings.show_section -%}
+{%- comment -%}
+  Interactive 3D Coast-to-Coast Shipping Map — mirrored from live https://ninjatransfers.com/ (shipping_map_LnTetj)
+{%- endcomment -%}
+<style>
+  .ntsm { position: relative; background: #000; color: #fff; overflow: hidden; }
+  .ntsm-head { position: relative; z-index: 2; padding: 48px 24px clamp(248px, 28vw + 8px, 438px); text-align: center; pointer-events: none; }
+  .ntsm .ntsm-title { margin: 0; color: #fff; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ntsm .ntsm-title span { padding: 0 .06em .12em; background: linear-gradient(180deg, #fff 38%, #7cc8ff 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  }
+  .ntsm .ntsm-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; color: #c9d6e6; }
+  .ntsm .ntsm-checks li { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ntsm-checks svg { flex: none; width: 16px; height: 16px; color: #4db8ff; }
+  .ntsm-stage { position: absolute; top: 0; bottom: 0; left: max(0px, 50% - 700px); right: max(0px, 50% - 700px); }
+  @media (min-width: 1401px) {
+    .ntsm-stage canvas { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  }
+  .ntsm-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .ntsm-fx { pointer-events: none; }
+  .ntsm-stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 96px; pointer-events: none; background: linear-gradient(#000, transparent); }
+  .ntsm-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 40px; pointer-events: none; background: linear-gradient(transparent, #000); }
+  .ntsm-gl { z-index: 0; }
+  .ntsm-fx { z-index: 2; }
+  .ntsm .ntsm-hub { position: absolute; z-index: 3; top: 0; left: 0; width: 44px; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ntsm .ntsm-toggle { position: absolute; z-index: 4; right: 24px; bottom: 24px; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; transition: background-color .15s; }
+  .ntsm .ntsm-toggle[hidden] { display: none; }
+  .ntsm .ntsm-toggle:hover { background: rgba(255,255,255,.2); }
+  .ntsm .ntsm-toggle:active { background: rgba(255,255,255,.28); }
+  .ntsm .ntsm-hub:focus-visible, .ntsm .ntsm-toggle:focus-visible { outline: 3px solid #4db8ff; outline-offset: 2px; }
+  .ntsm-toggle svg { width: 16px; height: 16px; }
+  .ntsm-toggle .ntsm-play, .ntsm-toggle.is-paused .ntsm-pause { display: none; }
+  .ntsm-toggle.is-paused .ntsm-play { display: block; }
+  .ntsm-award { position: absolute; z-index: 3; left: var(--gutter-container, 24px); bottom: 24px; font-size: 14px; line-height: 20px; font-weight: 600; pointer-events: none; }
+  .ntsm-award img { display: block; width: 124px; height: auto; margin-top: 6px; }
+  @media (max-width: 1100px) {
+    .ntsm-award { font-size: 12px; line-height: 16px; }
+    .ntsm-award img { width: 96px; }
+    .ntsm .ntsm-checks { gap: 8px 20px; font-size: 14px; line-height: 20px; }
+  }
+  @media (max-width: 749px) {
+    .ntsm-head { padding: 32px 16px 46vw; }
+    .ntsm .ntsm-title { font-size: 22px; letter-spacing: -.025em; }
+    .ntsm .ntsm-checks { gap: 4px 16px; margin-top: 12px; font-size: 13px; line-height: 20px; }
+    .ntsm .ntsm-checks li { gap: 6px; }
+    .ntsm-checks svg { width: 14px; height: 14px; }
+    .ntsm-stage::before { height: 48px; }
+    .ntsm-stage::after { height: 16px; }
+    .ntsm-award { display: none; }
+    .ntsm .ntsm-toggle { right: 8px; bottom: 8px; }
+  }
+</style>
+<div class="ntsm">
+  <div class="ntsm-head">
+    <h2 class="ntsm-title"><span class="w3_bg">{{ section.settings.heading | escape }}</span></h2>
+    <ul class="ntsm-checks" role="list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>United States including Alaska &amp; Hawaii</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>Canada</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>Puerto Rico</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>Anywhere else, just call</li>
+    </ul>
+  </div>
+  <div class="ntsm-stage">
+    <canvas class="ntsm-gl" role="img" aria-label="Map of North America with deliveries leaving from Philadelphia, PA; San Diego, CA; Reno, NV; Fort Worth, TX; Lockport, IL; Orlando, FL."></canvas>
+    <canvas class="ntsm-fx" aria-hidden="true"></canvas>
+    <button type="button" class="ntsm-hub" aria-label="Show deliveries from Philadelphia, PA"></button>
+    <button type="button" class="ntsm-hub" aria-label="Show deliveries from San Diego, CA"></button>
+    <button type="button" class="ntsm-hub" aria-label="Show deliveries from Reno, NV"></button>
+    <button type="button" class="ntsm-hub" aria-label="Show deliveries from Fort Worth, TX"></button>
+    <button type="button" class="ntsm-hub" aria-label="Show deliveries from Lockport, IL"></button>
+    <button type="button" class="ntsm-hub" aria-label="Show deliveries from Orlando, FL"></button>
+    <div class="ntsm-award">Winner of
+      <img src="{{ 'shipping-map-award.webp' | asset_url }}" alt="Impressions Industry Impact Awards" width="372" height="132" loading="lazy">
+    </div>
+    <button type="button" class="ntsm-toggle" aria-label="Pause map animation">
+      <svg class="ntsm-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="4" height="12" rx="1"/><rect x="9" y="2" width="4" height="12" rx="1"/></svg>
+      <svg class="ntsm-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+  </div>
+  <script type="application/json" class="ntsm-config">{"pin":{{ 'shipping-map-pin.webp' | asset_url | json }},"locations":[{"name":"Philadelphia, PA","lat":39.95,"lng":-75.16},{"name":"San Diego, CA","lat":32.72,"lng":-117.16},{"name":"Reno, NV","lat":39.53,"lng":-119.81},{"name":"Fort Worth, TX","lat":32.76,"lng":-97.33},{"name":"Lockport, IL","lat":41.59,"lng":-88.06},{"name":"Orlando, FL","lat":28.54,"lng":-81.38}]}</script>
+</div>
+<script>
+  (function () {
+    var el = document.currentScript.previousElementSibling, src = {{ 'shipping-map.js' | asset_url | json }};
+    function go() {
+      if (window.NTShippingMap) return window.NTShippingMap.mount(el);
+      if (document.getElementById('ntsm-js')) return;
+      var s = document.createElement('script'); s.id = 'ntsm-js'; s.async = true; s.src = src; document.head.appendChild(s);
+    }
+    function calm() {
+      if (document.readyState !== 'complete') return window.addEventListener('load', calm, { once: true });
+      window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200);
+    }
+    if (!('IntersectionObserver' in window)) return calm();
+    var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { io.disconnect(); calm(); } }, { rootMargin: '500px 0px' });
+    io.observe(el);
+  })();
+</script>
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NT 3D Shipping Map",
+  "tag": "div",
+  "class": "shopify-section-group-footer-group",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show 3D shipping map",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ninja Fast Delivery, Coast to Coast"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NT 3D Shipping Map"
+    }
+  ]
+}
+{% endschema %}

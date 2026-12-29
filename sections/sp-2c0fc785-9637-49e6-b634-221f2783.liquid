@@ -1,0 +1,78 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957073707091__2c0fc785-9637-49e6-b634-221f2783eb6f)
+{%- endcomment -%}
+<div class="container  container--vertical-space   container--fullwidth ">
+  <link href="{{ 'companion-products.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+
+
+
+
+
+
+<script>
+     document.addEventListener("DOMContentLoaded", function() {
+      function cleanUpDeliveryDates() {
+          let deliveryDateElements = document.querySelectorAll('.companion-product-item__text .estimatedDeliveryDate');
+
+          const monthAbbreviations = {
+              'January': 'Jan.',
+              'February': 'Feb.',
+              'March': 'Mar.',
+              'April': 'Apr.',
+              'May': 'May.',
+              'June': 'Jun.',
+              'July': 'Jul.',
+              'August': 'Aug.',
+              'September': 'Sep.',
+              'October': 'Oct.',
+              'November': 'Nov.',
+              'December': 'Dec.'
+          };
+
+          deliveryDateElements.forEach(function(element) {
+              let text = element.textContent.trim();
+              let prefix = 'Get it by';
+              if (text.startsWith(prefix)) {
+                  let dateText = text.slice(prefix.length).trim();
+
+                  for (let [fullMonth, abbreviation] of Object.entries(monthAbbreviations)) {
+                      let regex = new RegExp(fullMonth, 'g');
+                      dateText = dateText.replace(regex, abbreviation);
+                  }
+
+                  element.textContent = dateText;
+              }
+          });
+      }
+
+      let observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+              if (mutation.type === 'childList' || mutation.type === 'characterData') {
+                  cleanUpDeliveryDates();
+              }
+          });
+      });
+
+      let config = { childList: true, subtree: true, characterData: true };
+      observer.observe(document.body, config);
+      cleanUpDeliveryDates();
+
+      // Optional: Disconnect observer after a certain period if needed
+      // setTimeout(() => observer.disconnect(), 10000);
+  });
+</script>
+
+</div>
+
+{% schema %}
+{
+  "name": "SP 2c0fc785 9637 49e6",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP 2c0fc785 9637 49e6"
+    }
+  ]
+}
+{% endschema %}

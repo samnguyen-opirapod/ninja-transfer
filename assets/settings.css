@@ -1,0 +1,93 @@
+
+
+  :root {
+
+    /* Font variables */
+
+    --font-stack-headings-primary: Inter, 'Inter Fallback', sans-serif;
+    --font-weight-headings-primary: 700;
+    --font-style-headings-primary: normal;
+
+    --font-stack-body-primary: Inter, 'Inter Fallback', sans-serif;
+    --font-weight-body-primary: 400;--font-weight-body-primary-bold: 600;--font-weight-body-primary-medium: 500;--font-style-body-primary: normal;
+
+    --font-stack-body-secondary: Inter, 'Inter Fallback', sans-serif;
+    --font-weight-body-secondary: 600;--font-weight-body-secondary-bold: 700;--font-style-body-secondary: normal;
+
+    --font-weight-menu: var(--font-weight-body-primary-medium);
+    --font-weight-buttons: var(--font-weight-body-primary-medium);
+
+    --base-headings-primary-size: 60;
+    --base-headings-secondary-size: ;
+    --base-headings-line: 1;
+    --base-headings-spacing: 0.0em;
+
+    --base-body-primary-size: 15;
+    --base-body-secondary-size: 16;
+    --base-body-line: 1.4;
+
+    /* Color variables */
+
+    --color-background-header: #ffffff;
+    --color-text-header: #000000;
+    --color-foreground-header: #fff;
+    --color-borders-header: rgba(0, 0, 0, 0.15);
+
+    --color-background-main: #ffffff;
+    --color-secondary-background-main: rgba(0, 0, 0, 0.08);
+    --color-third-background-main: rgba(0, 0, 0, 0.04);
+    --color-fourth-background-main: rgba(0, 0, 0, 0.02);
+    --color-opacity-background-main: rgba(255, 255, 255, 0);
+    --color-text-main: #000000;
+    --color-foreground-main: #fff;
+    --color-secondary-text-main: rgba(0, 0, 0, 0.6);
+    --color-borders-main: rgba(0, 0, 0, 0.1);
+    --color-background-main-alternate: #f2f2f2;
+
+    --color-background-product-card: #ffffff;
+    --color-background-cart-card: rgba(0,0,0,0);
+
+    --color-background-footer: #000000;
+    --color-text-footer: #b9b9b9;
+    --color-borders-footer: rgba(185, 185, 185, 0.15);
+
+    --color-borders-forms-primary: rgba(0, 0, 0, 0.3);
+    --color-borders-forms-secondary: rgba(0, 0, 0, 0.6);
+
+    /* Borders */
+
+    --border-width-cards: px;
+    --border-radius-cards: 0px;
+    --border-width-buttons: 1px;
+    --border-radius-buttons: 7px;
+    --border-width-forms: 1px;
+    --border-radius-forms: 7px;
+    --border-radius-widgets: 14px;
+    --border-radius-product-card: 14px;
+
+    /* Layout */
+    
+    --theme-max-width: 1400px;
+    --grid-gap-original-base: 32px;
+    --container-vertical-space-base: 140px;
+    --image-fit-padding: 0%;
+
+  }
+
+  .facets--horiz .facets__summary, #main select, .sidebar select {
+    background-image: url('data:image/svg+xml;utf8,<svg fill="none" height="7" viewBox="0 0 12 7" width="12" xmlns="http://www.w3.org/2000/svg"><g fill="%23000000"><path d="m1.2334.554688 5.65685 5.656852-.7071.70711-5.656858-5.65686z"/><path d="m11.8252 1.26221-5.65686 5.65685-.70711-.70711 5.65687-5.65685z"/></g></svg>');
+  }
+
+  .star-rating__stars {
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="14" viewBox="0 0 14 13" fill="rgba%280%2C+0%2C+0%2C+0.1%29" xmlns="http://www.w3.org/2000/svg"><path d="m7 0 1.572 4.837h5.085l-4.114 2.99 1.572 4.836L7 9.673l-4.114 2.99 1.571-4.837-4.114-2.99h5.085L7 0Z" stroke="rgba%280%2C+0%2C+0%2C+0.1%29" stroke-width="0"/></svg>');
+  }
+  .star-rating__stars-active {
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m7 0 1.572 4.837h5.085l-4.114 2.99 1.572 4.836L7 9.673l-4.114 2.99 1.571-4.837-4.114-2.99h5.085L7 0Z" fill="%23000000" stroke-width="0"/></svg>');
+  }
+
+  
+    .product-item__image-figure {
+      border: 1px solid #ffffff;
+    }
+  
+

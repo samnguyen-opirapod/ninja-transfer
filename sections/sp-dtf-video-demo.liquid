@@ -1,0 +1,221 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957078523987__dtf_video_demo)
+{%- endcomment -%}
+<style>
+  .vdemo-{{ section.id }} {
+    background: #ffffff;
+    padding: 64px 24px 64px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .vdemo-{{ section.id }} .vdemo__panel {
+    background: #0a0a0a;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 40px 64px;
+    border-radius: 24px;
+  }
+  .vdemo-{{ section.id }} .vdemo__inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .vdemo-{{ section.id }} .vdemo__head {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .vdemo-{{ section.id }} .vdemo__kicker {
+    color: #fde047;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  .vdemo-{{ section.id }} .vdemo__heading {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+  }
+  .vdemo-{{ section.id }} .vdemo__subheading {
+    color: #a3a3a3;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .vdemo-{{ section.id }} .vdemo__player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1a1f2e;
+  }
+  .vdemo-{{ section.id }} .vdemo__poster,
+  .vdemo-{{ section.id }} .vdemo__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  .vdemo-{{ section.id }} .vdemo__placeholder {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      #161b27,
+      #161b27 20px,
+      #1c2230 20px,
+      #1c2230 40px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.22);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .vdemo-{{ section.id }} .vdemo__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #fff;
+    border: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    z-index: 3;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+  .vdemo-{{ section.id }} .vdemo__play:hover,
+  .vdemo-{{ section.id }} .vdemo__play:focus-visible {
+    transform: translate(-50%, -50%) scale(1.06);
+    outline: none;
+  }
+  .vdemo-{{ section.id }} .vdemo__play svg {
+    width: 28px;
+    height: 28px;
+    color: #0a0a0a;
+    margin-left: 4px;
+  }
+  .vdemo-{{ section.id }} .vdemo__caption {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+  .vdemo-{{ section.id }} .vdemo__duration {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    z-index: 2;
+  }
+  .vdemo-{{ section.id }} .vdemo__player.is-playing .vdemo__poster,
+  .vdemo-{{ section.id }} .vdemo__player.is-playing .vdemo__placeholder,
+  .vdemo-{{ section.id }} .vdemo__player.is-playing .vdemo__play,
+  .vdemo-{{ section.id }} .vdemo__player.is-playing .vdemo__caption,
+  .vdemo-{{ section.id }} .vdemo__player.is-playing .vdemo__duration {
+    display: none;
+  }
+
+  @media (max-width: 749px) {
+    .vdemo-{{ section.id }} { padding-left: 12px; padding-right: 12px; }
+    .vdemo-{{ section.id }} .vdemo__panel { padding-left: 20px; padding-right: 20px; border-radius: 14px; }
+    .vdemo-{{ section.id }} .vdemo__head { margin-bottom: 24px; }
+    .vdemo-{{ section.id }} .vdemo__heading { font-size: 26px; }
+    .vdemo-{{ section.id }} .vdemo__subheading { font-size: 14px; }
+    .vdemo-{{ section.id }} .vdemo__play { width: 64px; height: 64px; }
+    .vdemo-{{ section.id }} .vdemo__play svg { width: 22px; height: 22px; }
+    .vdemo-{{ section.id }} .vdemo__caption { font-size: 12px; bottom: 12px; left: 14px; }
+    .vdemo-{{ section.id }} .vdemo__duration { font-size: 11px; bottom: 12px; right: 14px; }
+  }
+</style>
+
+<div class="vdemo-{{ section.id }}">
+  <div class="vdemo__panel">
+   <div class="vdemo__inner">
+    <div class="vdemo__head"><h2 class="vdemo__heading">15 seconds. That's all it takes.</h2><p class="vdemo__subheading">Preheat, press, peel. The process is fast enough that you'll rethink your entire production flow.</p></div>
+
+    <div class="vdemo__player" data-vdemo-player><img
+          class="vdemo__poster"
+          src="https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb_8cb1d7e8-fbc8-47d9-9c11-fa2b4139db3b.jpg?auto=format,compress&v=1747162914&w=1600"
+          srcset="https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb_8cb1d7e8-fbc8-47d9-9c11-fa2b4139db3b.jpg?auto=format,compress&v=1747162914&w=800 800w, https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb_8cb1d7e8-fbc8-47d9-9c11-fa2b4139db3b.jpg?auto=format,compress&v=1747162914&w=1200 1200w, https://ninja-transfers-cdn.imgix.net/Duck-Peel-Thumb_8cb1d7e8-fbc8-47d9-9c11-fa2b4139db3b.jpg?auto=format,compress&v=1747162914&w=1600 1600w"
+          sizes="(min-width: 1200px) 1200px, 100vw"
+          alt="Putting DTF Transfers to Work"
+          loading="lazy"
+          width="1600"
+          height="900"><iframe
+            class="vdemo__media"
+            data-vdemo-iframe
+            data-src="https://www.youtube.com/embed/-gUNag-HWYU?autoplay=1&rel=0"
+            src="about:blank"
+            title="Putting DTF Transfers to Work"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen></iframe><button class="vdemo__play" type="button" aria-label="Play video">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button><div class="vdemo__caption">Putting DTF Transfers to Work</div><div class="vdemo__duration">0:15</div></div>
+   </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.vdemo-{{ section.id }}');
+    if (!root) return;
+    var player = root.querySelector('[data-vdemo-player]');
+    var btn = root.querySelector('.vdemo__play');
+    if (!player || !btn) return;
+    var media = player.querySelector('[data-vdemo-media]');
+    var iframe = player.querySelector('[data-vdemo-iframe]');
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      player.classList.add('is-playing');
+      if (media && media.tagName === 'VIDEO') {
+        media.play();
+      } else if (iframe) {
+        var lazySrc = iframe.getAttribute('data-src');
+        if (lazySrc) iframe.setAttribute('src', lazySrc);
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SP dtf video demo",
+  "tag": "section",
+  "class": "section--dtf-video-demo",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP dtf video demo"
+    }
+  ]
+}
+{% endschema %}

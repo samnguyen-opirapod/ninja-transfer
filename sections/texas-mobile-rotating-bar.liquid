@@ -1,0 +1,104 @@
+{%- comment -%}
+  Ninja Transfers / NT Mobile Bar — captured from https://ninjatransfers.com/pages/texas
+  Markup is kept verbatim (asset URLs resolved through asset_url).
+{%- endcomment -%}
+<div
+  class="mrb-wrapper"
+  id="mrb-{{ section.id }}"
+  data-interval="4000"data-geo-sub="1"
+  style="
+    --mrb-bg: #def3ff;
+    --mrb-text: #005f91;
+    --mrb-pad-y-mobile: 10px;
+    --mrb-pad-y-tablet: 12px;
+    --mrb-font-mobile: 12px;
+    --mrb-font-tablet: 16px;
+  "><div class="mrb-track"><div
+            class="mrb-slide mrb-slide--active"
+            data-index="0"
+            data-has-live="1"
+            >
+            <p>Order in [TIMER] for Fastest Delivery Option [DATE]</p>
+          </div><div
+            class="mrb-slide"
+            data-index="1"
+            data-has-live="0"
+            >
+            <p>Free Shipping on Orders $75+</p>
+          </div><div
+            class="mrb-slide"
+            data-index="2"
+            data-has-live="0"
+            >
+            <p><strong>Free Shipping</strong> on orders over <strong>$75</strong></p>
+          </div></div></div>
+
+<style>
+  .mrb-wrapper {
+    display: none;
+    width: 100%;
+    background: var(--mrb-bg, #d5f0ff);
+    color: var(--mrb-text, #000);
+    overflow: hidden;
+    position: relative;
+  }
+  @media (max-width: 1198px) {
+    .mrb-wrapper { display: block; }
+    /* Kill the 1px white border between the announcement bar and this rotating bar */
+    announcement-bar.announcemen-wrapper { border-bottom: 0 !important; }
+  }
+  .mrb-track {
+    position: relative;
+    min-height: calc(var(--mrb-font-mobile, 13px) * 1.6 + (var(--mrb-pad-y-mobile, 8px) * 2));
+  }
+  .mrb-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Horizontal padding uses --gutter-container so the bar's inner edge
+       aligns with other container--large elements (header, nav, hero). */
+    padding: var(--mrb-pad-y-mobile, 8px) var(--gutter-container, 20px);
+    font-size: var(--mrb-font-mobile, 13px);
+    line-height: 1.35;
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease-in-out, visibility 0.35s ease-in-out;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) and (max-width: 1198px) {
+    .mrb-track { min-height: calc(var(--mrb-font-tablet, 16px) * 1.6 + (var(--mrb-pad-y-tablet, 12px) * 2)); }
+    .mrb-slide {
+      font-size: var(--mrb-font-tablet, 16px);
+      padding: var(--mrb-pad-y-tablet, 12px) var(--gutter-container, 30px);
+    }
+  }
+  .mrb-slide.mrb-slide--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .mrb-slide p { margin: 0; display: inline; }
+  .mrb-slide strong, .mrb-slide b { font-weight: 700; }
+  .mrb-slide .mrb-timer,
+  .mrb-slide .mrb-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+
+
+{% schema %}
+{
+  "name": "NT Mobile Bar",
+  "settings": [],
+  "tag": "section",
+  "class": "shopify-section-group-header-group mobile-rotating-bar-section",
+  "presets": [
+    {
+      "name": "NT Mobile Bar"
+    }
+  ]
+}
+{% endschema %}

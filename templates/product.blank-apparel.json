@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "sp-blanks-pdp-trust-banner": {
+      "type": "sp-blanks-pdp-trust-banner",
+      "settings": {}
+    },
+    "sp-main-2b7787": {
+      "type": "sp-main-2b7787",
+      "settings": {}
+    },
+    "sp-collapsible-content-mrkdd7": {
+      "type": "sp-collapsible-content-mrkdd7",
+      "settings": {}
+    },
+    "sp-blanks-pdp-printhouse-cta": {
+      "type": "sp-blanks-pdp-printhouse-cta",
+      "settings": {}
+    },
+    "sp-2c0fc785-9637-49e6-b634-221f2783": {
+      "type": "sp-2c0fc785-9637-49e6-b634-221f2783",
+      "settings": {}
+    },
+    "sp-172911031588b503d6": {
+      "type": "sp-172911031588b503d6",
+      "settings": {}
+    },
+    "sp-product-recommendations": {
+      "type": "sp-product-recommendations",
+      "settings": {}
+    },
+    "sp-172443846345ce8cf1": {
+      "type": "sp-172443846345ce8cf1",
+      "settings": {}
+    },
+    "sp-custom-liquid-jqit3b-9d70b7": {
+      "type": "sp-custom-liquid-jqit3b-9d70b7",
+      "settings": {}
+    },
+    "sp-17089768476ca6d730-c093cb": {
+      "type": "sp-17089768476ca6d730-c093cb",
+      "settings": {}
+    },
+    "sp-custom-liquid-xihtxz": {
+      "type": "sp-custom-liquid-xihtxz",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-blanks-pdp-trust-banner",
+    "sp-main-2b7787",
+    "sp-collapsible-content-mrkdd7",
+    "sp-blanks-pdp-printhouse-cta",
+    "sp-2c0fc785-9637-49e6-b634-221f2783",
+    "sp-172911031588b503d6",
+    "sp-product-recommendations",
+    "sp-172443846345ce8cf1",
+    "sp-custom-liquid-jqit3b-9d70b7",
+    "sp-17089768476ca6d730-c093cb",
+    "sp-custom-liquid-xihtxz"
+  ]
+}

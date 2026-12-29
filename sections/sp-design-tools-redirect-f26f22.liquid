@@ -1,0 +1,40 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957067186259__design_tools_redirect)
+{%- endcomment -%}
+<script>
+  (function () {
+    // Already inside the design-tools portal (AJAX-loaded into .dts-content)?
+    // Bail — running window.location.replace from injected scripts causes an
+    // infinite redirect loop.
+    if (document.querySelector('.dts-portal')) return;
+    // AJAX-loaded into the members portal at /pages/welcome? Bail so the tool
+    // renders inline there instead of bouncing to the design-tools portal.
+    if (document.querySelector('.mp-ajax-content')) return;
+    try {
+      // Loaded inside an iframe? Don't redirect — render the page.
+      if (window.top !== window.self) return;
+    } catch (e) {
+      // Cross-origin access threw — assume embedded, do nothing.
+      return;
+    }
+    /* Design Studio goes straight to the full-screen studio, not the portal pane (Justin 2026-10-13) */
+    if ("upscaler" === 'ninja-design-studio') { window.location.replace('/pages/design-studio' + window.location.search); return; }
+    try { window.sessionStorage.setItem('dts-pending-tool', "upscaler"); } catch (e) {}
+    // replace() so the tool URL doesn't pollute browser history.
+    window.location.replace("\/pages\/free-design-tools");
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SP design tools redirect",
+  "tag": "div",
+  "class": "design-tools-redirect-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP design tools redirect"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,285 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-brands'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957060206675__nb_brands_hero)
+{%- endcomment -%}
+<link href="{{ 'nb-brands.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<div class="nbb nbb-brands-hero" style="padding-top: 44px; padding-bottom: 0px;">
+  <div class="nbb-wrap"><div class="nbb-head">
+        <h2 class="nbb-h2">Top Selling Brands</h2>
+      </div><div class="nbb-hero__grid"><a
+          class="nbb-card"
+          href="/collections/gildan"
+          aria-label="Gildan Apparel — 78 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-gildan.png?auto=format,compress&v=1786119300&w=520&fit=max"
+  alt="Gildan Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/gildan?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/bella-canvas"
+          aria-label="Bella + Canvas Apparel — 123 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-bella-canvas.png?auto=format,compress&v=1786119300&w=520&fit=max"
+  alt="Bella + Canvas Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/bella-canvas?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/next-level"
+          aria-label="Next Level Apparel — 74 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-next-level.png?auto=format,compress&v=1786119300&w=520&fit=max"
+  alt="Next Level Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/next-level?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/comfort-colors"
+          aria-label="Comfort Colors Apparel — 21 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-comfort-colors.png?auto=format,compress&v=1786119300&w=520&fit=max"
+  alt="Comfort Colors Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/comfort-colors?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/hanes"
+          aria-label="Hanes Apparel — 44 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-hanes.png?auto=format,compress&v=1786119300&w=520&fit=max"
+  alt="Hanes Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/hanes?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/team-365"
+          aria-label="Team 365 Apparel — 62 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-team-365.png?auto=format,compress&v=1786126171&w=520&fit=max"
+  alt="Team 365 Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/team-365?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/independent-trading-co"
+          aria-label="Independent Trading Co. — 65 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-independent-trading-co.png?auto=format,compress&v=1786126171&w=520&fit=max"
+  alt="Independent Trading Co."
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/independent-trading-co?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/tultex"
+          aria-label="Tultex — 36 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-tultex.png?auto=format,compress&v=1786126172&w=520&fit=max"
+  alt="Tultex"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/tultex?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/core-365"
+          aria-label="Core 365 Apparel — 58 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-core-365.png?auto=format,compress&v=1786126822&w=520&fit=max"
+  alt="Core 365 Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/core-365?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a><a
+          class="nbb-card"
+          href="/collections/jerzees"
+          aria-label="Jerzees Apparel — 48 styles"
+          
+        ><span class="nbb-hero__stage">
+          <span class="nbb-logo"><img
+  src="https://ninja-transfers-cdn.imgix.net/nbb-hero-jerzees.png?auto=format,compress&v=1786119300&w=520&fit=max"
+  alt="Jerzees Apparel"
+  width="404"
+  height="88"
+  loading="eager">
+</span>
+          </span>
+
+          <span class="nbb-hero__foot"><span
+            class="nbb-hero__price"
+            data-nbb-price
+            data-nbb-price-url="/collections/jerzees?sort_by=price-ascending&view=priceonly"
+          ><span class="nbb-hero__price-label">As low as</span><span class="nbb-hero__price-amt" data-nbb-price-amt></span></span></span>
+        </a></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    if (window.__nbbHeroPrice) return;
+    window.__nbbHeroPrice = true;
+
+    function fill(el) {
+      var url = el.getAttribute('data-nbb-price-url');
+      if (!url) return;
+      fetch(url, { credentials: 'same-origin' })
+        .then(function (r) {
+          return r.ok ? r.text() : '';
+        })
+        .then(function (t) {
+          t = (t || '').trim();
+          // An empty body means the collection has no products. Leave the
+          // line empty rather than printing a zero, and leave the label hidden.
+          if (!t) return;
+          var amt = el.querySelector('[data-nbb-price-amt]');
+          if (!amt) return;
+          // textContent, never innerHTML — the endpoint emits bare text and
+          // this keeps it that way. Only the AMOUNT is written; the qualifier
+          // is server-rendered so the two can be styled differently.
+          amt.textContent = t;
+          // Reveals the label (CSS keeps it visibility:hidden until this).
+          el.setAttribute('data-nbb-filled', '');
+        })
+        .catch(function () {
+          /* leave the reserved line empty */
+        });
+    }
+
+    function run() {
+      var nodes = document.querySelectorAll('[data-nbb-price]');
+      for (var i = 0; i < nodes.length; i++) fill(nodes[i]);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+  })();
+</script>
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP nb brands hero",
+  "tag": "section",
+  "class": "nbb-section-brands-hero",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nb brands hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Passer au contenu",
+      "close": "Fermer",
+      "menu": "Menu",
+      "open_cart": "Ouvrir le panier"
+    },
+    "search": {
+      "search": "Rechercher",
+      "placeholder": "Rechercher...",
+      "submit": "Rechercher",
+      "no_results": "Aucun résultat trouvé"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ number }}",
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "localization": {
+      "language_label": "Langue",
+      "country_label": "Pays/région"
+    },
+    "copyright": "Droits d'auteur © 2026 Ninja Transfers.",
+    "powered_by_shopify": "Commerce électronique propulsé par Shopify"
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est actuellement vide.",
+    "continue_shopping": "Continuer les achats",
+    "checkout": "Procéder au paiement",
+    "subtotal": "Sous-total",
+    "remove": "Supprimer"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Épuisé",
+      "unavailable": "Indisponible",
+      "quantity": "Quantité",
+      "from_price": "À partir de {{ price }}"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "Aucun produit trouvé dans cette collection.",
+      "filter_by": "Filtrer",
+      "sort_by": "Trier par",
+      "clear_all": "Tout effacer",
+      "show_all": "Tout afficher"
+    }
+  }
+}

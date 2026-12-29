@@ -1,0 +1,1196 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957074690131__ss_video_grid_5_6zyF48)
+{%- endcomment -%}
+<style data-shopify>@font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+
+  .section-{{ section.id }} {
+    border-top: solid #121212 0px;
+    border-bottom: solid #121212 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0rem;
+    margin-right: 0rem;
+    border-radius: 0px;
+    overflow: hidden;
+  }
+  
+  .section-{{ section.id }}-settings {
+    margin: 0 auto;
+    padding-top: 27px;
+    padding-bottom: 27px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .video-grid-cards-{{ section.id }} {
+    display: none;
+    margin-top: 20px;
+    gap: 16px;
+  }
+
+  .video-grid-slider-{{ section.id }} {
+    display: flex !important;
+    margin-top: 20px !important;
+    margin-right: -1.5rem !important;
+    padding-right: 1.5rem !important;
+    margin-left: -1.5rem !important;
+    padding-left: 1.5rem !important;
+  } 
+
+  .video-grid-card-{{ section.id }} {
+    border: 0px solid #121212;
+    border-radius: 8px;
+    transition: all 0.45s ease 0s;
+    height: 400px !important;
+    box-sizing: border-box !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-grid-card-{{ section.id }}:after {
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background-color: rgba(18,18,18,0.2);
+  }
+
+  .video-grid-card-{{ section.id }}.swiper-slide-active .video-grid-card-text-{{ section.id }} {
+    opacity: 1;
+    transform: translateY(0px);
+    transition: all 0.25s ease 0s;
+  }
+
+  .video-grid-media-{{ section.id }} {
+    height: 100%;
+    width: 100%;
+  }
+
+  .video-grid-card-image-{{ section.id }},
+  .video-grid-card-video-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-grid-card-image-{{ section.id }} img,
+  .video-grid-card-image-{{ section.id }} svg,
+  .video-grid-card-video-{{ section.id }} video,
+  .video-grid-card-video-{{ section.id }} iframe {
+    border: 0px;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-grid-card-image-{{ section.id }} svg {
+    background-color: #AFAFAF;
+  }
+
+  .video-grid-card-image-{{ section.id }} {
+    display: none;
+  }
+
+  .video-grid-card-image-{{ section.id }}.active {
+    display: block;
+  }
+
+  .video-grid-card-video-{{ section.id }} {
+    display: none;
+  }
+
+  .video-grid-card-video-{{ section.id }}.active {
+    display: block;
+  }
+  
+  .video-grid-card-content-{{ section.id }} {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 2;
+  }
+
+  .video-grid-card-text-{{ section.id }} {
+    text-align: left;
+  }
+
+  .video-grid-card-text-{{ section.id }} * {
+    margin: 0;
+    font-size: 15px;
+    color: #ffffff;
+    line-height: 150%;
+    text-transform: unset;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .video-grid-card-title-{{ section.id }} {
+    margin: 0;
+    font-size: 22px;
+    color: #ffffff;
+    line-height: 130%;
+    text-transform: unset;
+    text-decoration: none;
+    word-break: break-word;
+    transition: all 0.25s ease 0s;
+    text-align: left;
+    font-weight: 700;
+  }
+  
+  .video-grid-card-text-{{ section.id }} {
+    opacity: 0;
+    max-width: calc(100% - 48px);
+    transform: translateY(-20px);
+    transition: all 0.1s ease 0s;
+  }
+
+  .video-grid-card-zoom-{{ section.id }} {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    box-sizing: content-box;
+    background-color: rgba(112,112,112,0.4);
+    padding: 10px;
+    border-radius: 100px;
+    opacity: 1;
+    transition: all 0.1s ease 0s;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .video-grid-card-zoom-{{ section.id }}:hover {
+    background-color: rgba(112,112,112,0.6);
+    transition: all 0.25s ease 0s;
+  }
+
+  .video-grid-card-zoom-{{ section.id }} svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-grid-card-zoom-{{ section.id }} svg path {
+    fill: #ffffff;
+  }
+
+  .video-grid-modal-{{ section.id }} {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    bottom: 0; 
+    right: 0; 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+    background: rgba(18,18,18,0.5);
+    z-index: -1;
+  }
+
+  .video-grid-modal-{{ section.id }}.active {
+    opacity: 1;
+    z-index: 100;
+    pointer-events: all;
+    transition: all 250ms ease-in 0s;
+  }
+
+  .video-grid-modal-inner-{{ section.id }} {
+    position: relative;
+    max-height: 70vh;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-grid-modal-video-{{ section.id }} {
+    display: none;
+    height: 100%;    
+    position: relative;
+    overflow: hidden;   
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-grid-modal-video-element-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-grid-modal-video-element-{{ section.id }} {
+    border: 0px solid #121212;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .video-grid-modal-video-{{ section.id }}.active {
+    display: flex;
+  }
+
+  .video-grid-modal-video-{{ section.id }} video,
+  .video-grid-modal-video-{{ section.id }} iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0px;
+    box-shadow: none;
+  }
+
+  .video-grid-modal-close-{{ section.id }} {
+    position: absolute;
+    bottom: -10%;
+    left: 50%;
+    transform: translateX(-50%); 
+    display: flex;
+    align-items: center;
+    transition: all 0.25s ease 0s;
+  }  
+
+  .video-grid-modal-close-{{ section.id }} svg rect {
+    transition: all 0.25s ease 0s;
+  }
+
+  .portrait-video-{{ section.id }} {
+    max-width: 100%;
+    margin: 0px auto;
+  }
+
+  .landspace-video-{{ section.id }} {
+    max-width: 100%;
+    margin: 0px auto;
+  }
+
+  .video-grid-modal-close-{{ section.id }} {
+    padding: 10.0px;
+    border-radius: 10px;
+    background-color: #ffffff;    
+  }  
+
+  .video-grid-modal-close-{{ section.id }} svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .video-grid-modal-close-{{ section.id }} svg rect {
+    fill: #121212;
+  }
+
+  @media(min-width: 1024px) {
+
+    .section-{{ section.id }} {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      margin-left: 0rem;
+      margin-right: 0rem;
+      border-radius: 0px;
+    }
+    
+    .section-{{ section.id }}-settings {
+      padding: 0 5rem;
+      padding-top: 36px;
+      padding-bottom: 36px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+
+    .video-grid-cards-{{ section.id }} {
+      display: flex;
+      margin-top: 48px;
+      gap: 16px;
+    }
+
+    .video-grid-slider-{{ section.id }} {
+      display: none !important;
+    }
+
+    .video-grid-card-content-{{ section.id }} {
+      padding: 16px 24px;
+    }
+    
+    .video-grid-card-{{ section.id }} {
+      height: 500px !important;
+      flex: 1 1 0 !important;
+    }
+
+    .video-grid-card-{{ section.id }}:hover {
+      flex: 2 !important;
+      transition: all 0.45s ease 0s;
+    }
+    
+    .video-grid-card-{{ section.id }}:hover .video-grid-card-text-{{ section.id }} {
+      opacity: 1;      
+      overflow: visible;
+      transform: translateY(0px);
+      transition: all 0.1s ease 0.4s;
+    }
+
+    .video-grid-card-text-{{ section.id }} {
+      max-width: calc(100% - 41px);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .video-grid-card-text-{{ section.id }} * {
+      font-size: 15px;
+    }
+    
+    .video-grid-card-title-{{ section.id }} {
+      text-align: left;
+      font-size: 22px;
+    }
+
+    .video-grid-card-{{ section.id }}.hide .video-grid-card-title-{{ section.id }} {
+      opacity: 0;
+    }
+
+    .video-grid-card-{{ section.id }}.active .video-grid-card-title-{{ section.id }} {
+      opacity: 1;
+    }
+
+    .video-grid-card-zoom-{{ section.id }} {
+      opacity: 0;
+      width: 11px;
+      height: 11px;
+    }
+
+    .video-grid-card-{{ section.id }}:hover .video-grid-card-zoom-{{ section.id }} {
+      opacity: 1;
+      transition: all 0.25s ease 0.5s;
+    }
+
+    .video-grid-modal-inner-{{ section.id }} {
+      max-height: 95vh;
+      height: 100%;
+      padding: 20px;
+    } 
+      
+    .video-grid-modal-close-{{ section.id }} {
+      position: absolute;
+      top: 0px;
+      bottom: unset;
+      left: 98%;
+      cursor: pointer;
+      transform: translateX(-50%);
+    }
+
+    .video-grid-modal-close-{{ section.id }}:hover { 
+      transition: all 0.25s ease 0s;
+    }
+    
+    .video-grid-modal-close-{{ section.id }}:hover svg rect {
+      transition: all 0.25s ease 0s;
+    }    
+
+    .portrait-video-{{ section.id }} {
+      max-width: 40%;
+    }
+
+    .landspace-video-{{ section.id }} {
+      max-width: 80%;
+    }
+
+    .video-grid-modal-close-{{ section.id }} {
+      padding: 10.0px;
+    }
+
+    .video-grid-modal-close-{{ section.id }}:hover {
+      background-color: #121212;    
+    }
+    
+    .video-grid-modal-close-{{ section.id }}:hover svg rect {
+      fill: #ffffff;
+    }
+    
+    .video-grid-modal-close-{{ section.id }} svg {
+      width: 20px;
+      height: 20px;
+    }
+  }@media screen and (max-width: 749px) {
+    .section-{{ section.id }} { margin-top: 0 !important; margin-bottom: 0 !important; }
+    .section-{{ section.id }}-settings { padding-top: 16px !important; padding-bottom: 16px !important; }
+    .video-grid-slider-{{ section.id }} { margin-top: 16px !important; }
+    .section-{{ section.id }}-settings { padding-left: 20px !important; padding-right: 20px !important; }
+    .video-grid-slider-{{ section.id }} { margin-left: -20px !important; margin-right: -20px !important; padding-left: 20px !important; padding-right: 20px !important; }
+    .section-{{ section.id }} [class^="video-grid-text-"] { width: 100% !important; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+    .section-{{ section.id }} [class^="video-grid-text-"],
+    .section-{{ section.id }} [class^="video-grid-text-"] p { font-size: 14px !important; line-height: 21px !important; font-weight: 400 !important; color: #000 !important; text-align: center !important; }
+    .video-grid-slider-{{ section.id }} .video-grid-card-{{ section.id }} { width: 210px !important; height: 280px !important; border-radius: 16px; }
+    .video-grid-slider-{{ section.id }} .video-grid-card-text-{{ section.id }},
+    .video-grid-slider-{{ section.id }} .video-grid-card-text-{{ section.id }} * { font-size: 13px !important; line-height: 1.35 !important; }
+    .video-grid-slider-{{ section.id }} .video-grid-card-text-{{ section.id }} { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .video-grid-slider-{{ section.id }} .video-grid-card-title-{{ section.id }} { font-size: 18px !important; line-height: 1.2 !important; font-weight: 800 !important; }
+    .video-grid-slider-{{ section.id }} .video-grid-card-zoom-{{ section.id }} { display: none !important; }
+    .video-grid-slider-{{ section.id }} .video-grid-card-{{ section.id }} { cursor: pointer; }
+  }</style>
+  <style>
+    .section-{{ section.id }}-settings {
+      max-width: 1400px;
+    }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+      <style>
+        @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+ 
+        .video-grid-heading-heading_9wb9Uj {
+          padding: 0 0%;
+          margin-top: 0px;
+          text-align: center;
+        }
+
+        .video-grid-heading-heading_9wb9Uj * {
+          margin: 0;
+          font-size: 32px;
+          color: #121212;
+          line-height: 130%;
+          text-transform: unset;
+          text-decoration: none;
+          word-break: break-word;
+          font-weight: 700;
+        }
+        @media(min-width: 1024px) {
+          .video-grid-heading-heading_9wb9Uj {
+            padding: 0 20%;
+            margin-top: 0px;
+            text-align: center;
+          }
+        
+          .video-grid-heading-heading_9wb9Uj * {
+            font-size: 32px;
+          }
+        }
+      </style>
+
+
+
+      <style>
+        @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  
+        .video-grid-text-text_QgkXXK {
+          padding: 0 0%;
+          margin-top: 12px;
+          text-align: center;
+        }
+
+        .video-grid-text-text_QgkXXK * {
+          margin: 0;
+          font-size: 16px;
+          color: #121212;
+          line-height: 150%;
+          text-transform: unset;
+          text-decoration: none;
+          word-break: break-word;
+          font-weight: 400;
+        }
+        @media(min-width: 1024px) {
+          .video-grid-text-text_QgkXXK {
+            padding: 0 20%;
+            margin-top: 24px;
+            text-align: center;
+          }
+        
+          .video-grid-text-text_QgkXXK * {
+            font-size: 15px;
+          }
+        }
+      </style>
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+<div class="section-{{ section.id }} vidoe-grid-{{ section.id }}" style="background-color:#ffffff; background-image: ;">
+    <div class="section-{{ section.id }}-settings">
+
+
+              <div class="video-grid-heading-heading_9wb9Uj"><p>Turn Any Surface into a Premium Product with UV DTF 3D PermaStickers™</p></div>
+
+
+
+
+              <div class="video-grid-text-text_QgkXXK"><p>UV DTF 3D PermaStickers™ deliver vivid UV printing, raised texture, and extreme durability that holds strong indoors and outdoors.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <div class="video-grid-cards-{{ section.id }}">
+
+
+
+
+
+            <div class="video-grid-card-{{ section.id }}">
+              <div class="video-grid-media-{{ section.id }}">
+                <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/NinjaCycle_Pic.png?auto=format,compress&v=1761594865&amp;width=750" alt="" srcset="https://ninja-transfers-cdn.imgix.net/NinjaCycle_Pic.png?auto=format,compress&v=1761594865&amp;width=750 750w" width="750" height="938" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                </div>
+                <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                    <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/1e498c5dee09442888f9e2a2513580b5/1e498c5dee09442888f9e2a2513580b5.HD-1080p-2.5Mbps-61011332.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                </div>
+              </div>
+              <div class="video-grid-card-content-{{ section.id }}">
+                  <div class="video-grid-card-text-{{ section.id }}"><p><strong>UV DTF PermaStickers are built to stick where others fail — delivering flawless adhesion to hard surfaces like laptops, tumblers, glass, plastic, metal, and more.</strong></p></div>
+
+                  <p class="video-grid-card-title-{{ section.id }}">Works on Any Hard Surface</p>
+              </div>
+
+              <div class="video-grid-card-zoom-{{ section.id }}" id="video_zhxcGM">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+              </div>
+            </div>
+
+
+            <div class="video-grid-card-{{ section.id }}">
+              <div class="video-grid-media-{{ section.id }}">
+                <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/suds.png?auto=format,compress&v=1761595341&amp;width=750" alt="" srcset="https://ninja-transfers-cdn.imgix.net/suds.png?auto=format,compress&v=1761595341&amp;width=750 750w" width="750" height="938" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                </div>
+                <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                    <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/debe5cea6db148728a0f3b94616e89f7/debe5cea6db148728a0f3b94616e89f7.HD-1080p-2.5Mbps-61012300.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                </div>
+              </div>
+              <div class="video-grid-card-content-{{ section.id }}">
+                  <div class="video-grid-card-text-{{ section.id }}"><p><strong>Designed to handle moisture and mess, UV DTF PermaStickers are fully waterproof. They won’t peel, bubble, or fade when exposed to water — perfect for bottles, coolers, boats, and outdoor gear.</strong></p></div>
+
+                  <p class="video-grid-card-title-{{ section.id }}">100% Waterproof</p>
+              </div>
+
+              <div class="video-grid-card-zoom-{{ section.id }}" id="video_UpUxff">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+              </div>
+            </div>
+
+
+            <div class="video-grid-card-{{ section.id }}">
+              <div class="video-grid-media-{{ section.id }}">
+                <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/3d.png?auto=format,compress&v=1761596223&amp;width=750" alt="" srcset="https://ninja-transfers-cdn.imgix.net/3d.png?auto=format,compress&v=1761596223&amp;width=750 750w" width="750" height="938" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                </div>
+                <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                    <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/e45f02ca919746bb9a281182cc0549e6/e45f02ca919746bb9a281182cc0549e6.HD-1080p-2.5Mbps-61012734.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                </div>
+              </div>
+              <div class="video-grid-card-content-{{ section.id }}">
+                  <div class="video-grid-card-text-{{ section.id }}"><p><strong>Built with a smooth, epoxy-like finish, these PermaStickers deliver a bold, raised texture you can see and feel.</strong></p></div>
+
+                  <p class="video-grid-card-title-{{ section.id }}">Premium 3D Look</p>
+              </div>
+
+              <div class="video-grid-card-zoom-{{ section.id }}" id="video_fDwFwC">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+              </div>
+            </div>
+
+
+            <div class="video-grid-card-{{ section.id }}">
+              <div class="video-grid-media-{{ section.id }}">
+                <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/no_bg.png?auto=format,compress&v=1761597274&amp;width=750" alt="" srcset="https://ninja-transfers-cdn.imgix.net/no_bg.png?auto=format,compress&v=1761597274&amp;width=750 750w" width="750" height="938" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                </div>
+                <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                    <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/eb82d724ab934ef0959eb44153bfa0ae/eb82d724ab934ef0959eb44153bfa0ae.HD-1080p-2.5Mbps-61013655.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                </div>
+              </div>
+              <div class="video-grid-card-content-{{ section.id }}">
+                  <div class="video-grid-card-text-{{ section.id }}"><p><strong>UV DTF PermaStickers deliver stunning, high-definition color with no background or border, so your artwork looks clean and professional on any surface.</strong></p></div>
+
+                  <p class="video-grid-card-title-{{ section.id }}">Full-Color Art Without Borders</p>
+              </div>
+
+              <div class="video-grid-card-zoom-{{ section.id }}" id="video_qe8pnf">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+              </div>
+            </div>
+
+      </div>
+      <div class="video-grid-slider-{{ section.id }} swiper"
+        data-gap-mobile="16">
+        <div class="swiper-wrapper">
+
+
+
+
+
+              <div class="video-grid-card-{{ section.id }} swiper-slide" id="video_zhxcGM">
+                <div class="video-grid-media-{{ section.id }}">
+                  <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/NinjaCycle_Pic.png?auto=format,compress&v=1761594865&amp;width=1000" alt="" srcset="https://ninja-transfers-cdn.imgix.net/NinjaCycle_Pic.png?auto=format,compress&v=1761594865&amp;width=750 750w" width="1000" height="1250" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                  </div>
+                  <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                      <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/1e498c5dee09442888f9e2a2513580b5/1e498c5dee09442888f9e2a2513580b5.HD-1080p-2.5Mbps-61011332.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                  </div>
+                </div>
+                <div class="video-grid-card-content-{{ section.id }}">
+                    <div class="video-grid-card-text-{{ section.id }}"><p><strong>UV DTF PermaStickers are built to stick where others fail — delivering flawless adhesion to hard surfaces like laptops, tumblers, glass, plastic, metal, and more.</strong></p></div>
+
+                    <p class="video-grid-card-title-{{ section.id }}">Works on Any Hard Surface</p>
+                </div>
+                <div class="video-grid-card-zoom-{{ section.id }}" id="video_zhxcGM">
+                  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+                </div>
+              </div>
+
+
+              <div class="video-grid-card-{{ section.id }} swiper-slide" id="video_UpUxff">
+                <div class="video-grid-media-{{ section.id }}">
+                  <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/suds.png?auto=format,compress&v=1761595341&amp;width=1000" alt="" srcset="https://ninja-transfers-cdn.imgix.net/suds.png?auto=format,compress&v=1761595341&amp;width=750 750w" width="1000" height="1250" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                  </div>
+                  <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                      <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/debe5cea6db148728a0f3b94616e89f7/debe5cea6db148728a0f3b94616e89f7.HD-1080p-2.5Mbps-61012300.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                  </div>
+                </div>
+                <div class="video-grid-card-content-{{ section.id }}">
+                    <div class="video-grid-card-text-{{ section.id }}"><p><strong>Designed to handle moisture and mess, UV DTF PermaStickers are fully waterproof. They won’t peel, bubble, or fade when exposed to water — perfect for bottles, coolers, boats, and outdoor gear.</strong></p></div>
+
+                    <p class="video-grid-card-title-{{ section.id }}">100% Waterproof</p>
+                </div>
+                <div class="video-grid-card-zoom-{{ section.id }}" id="video_UpUxff">
+                  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+                </div>
+              </div>
+
+
+              <div class="video-grid-card-{{ section.id }} swiper-slide" id="video_fDwFwC">
+                <div class="video-grid-media-{{ section.id }}">
+                  <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/3d.png?auto=format,compress&v=1761596223&amp;width=1000" alt="" srcset="https://ninja-transfers-cdn.imgix.net/3d.png?auto=format,compress&v=1761596223&amp;width=750 750w" width="1000" height="1250" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                  </div>
+                  <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                      <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/e45f02ca919746bb9a281182cc0549e6/e45f02ca919746bb9a281182cc0549e6.HD-1080p-2.5Mbps-61012734.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                  </div>
+                </div>
+                <div class="video-grid-card-content-{{ section.id }}">
+                    <div class="video-grid-card-text-{{ section.id }}"><p><strong>Built with a smooth, epoxy-like finish, these PermaStickers deliver a bold, raised texture you can see and feel.</strong></p></div>
+
+                    <p class="video-grid-card-title-{{ section.id }}">Premium 3D Look</p>
+                </div>
+                <div class="video-grid-card-zoom-{{ section.id }}" id="video_fDwFwC">
+                  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+                </div>
+              </div>
+
+
+              <div class="video-grid-card-{{ section.id }} swiper-slide" id="video_qe8pnf">
+                <div class="video-grid-media-{{ section.id }}">
+                  <div class="video-grid-card-image-{{ section.id }} active">
+<img src="https://ninja-transfers-cdn.imgix.net/no_bg.png?auto=format,compress&v=1761597274&amp;width=1000" alt="" srcset="https://ninja-transfers-cdn.imgix.net/no_bg.png?auto=format,compress&v=1761597274&amp;width=750 750w" width="1000" height="1250" loading="lazy" sizes="(min-width: 1400px) 650px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)">   
+                  </div>
+                  <div class="video-grid-card-video-{{ section.id }}">
+
+
+
+                      <video data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/eb82d724ab934ef0959eb44153bfa0ae/eb82d724ab934ef0959eb44153bfa0ae.HD-1080p-2.5Mbps-61013655.mp4?auto=format,compress&v=0" muted autoplay playsinline loop preload="none" preload="none" loop class="lazy"></video> 
+                  </div>
+                </div>
+                <div class="video-grid-card-content-{{ section.id }}">
+                    <div class="video-grid-card-text-{{ section.id }}"><p><strong>UV DTF PermaStickers deliver stunning, high-definition color with no background or border, so your artwork looks clean and professional on any surface.</strong></p></div>
+
+                    <p class="video-grid-card-title-{{ section.id }}">Full-Color Art Without Borders</p>
+                </div>
+                <div class="video-grid-card-zoom-{{ section.id }}" id="video_qe8pnf">
+                  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white"><g clip-path="url(#clip0_11035_329)"><path d="M9.92005 4.76133C9.92005 5.24886 10.3189 5.64775 10.8065 5.64775H13.1023L5.00928 13.7408C4.66357 14.0865 4.66357 14.6449 5.00928 14.9906C5.35498 15.3363 5.91343 15.3363 6.25913 14.9906L14.3522 6.8976V9.19343C14.3522 9.68096 14.751 10.0799 15.2386 10.0799C15.7261 10.0799 16.125 9.68096 16.125 9.19343V3.87488L10.8065 3.87491C10.3189 3.87491 9.92005 4.2738 9.92005 4.76133Z" fill="#FEFCF5"></path><path d="M10.0799 15.2384C10.0799 14.7509 9.68106 14.352 9.19353 14.352L6.8977 14.352L14.9907 6.25901C15.3364 5.9133 15.3364 5.35486 14.9907 5.00915C14.645 4.66345 14.0866 4.66345 13.7409 5.00915L5.64784 13.1022L5.64784 10.8063C5.64784 10.3188 5.24895 9.91991 4.76142 9.91991C4.27389 9.91991 3.875 10.3188 3.875 10.8063L3.875 16.1249L9.19353 16.1248C9.68106 16.1248 10.0799 15.726 10.0799 15.2384Z" fill="#FEFCF5"></path></g><defs><clipPath id="clip0_11035_329"><rect width="14" height="14" fill="white" transform="translate(3 3)"></rect></clipPath></defs></svg>
+                </div>
+              </div>
+
+        </div>
+     
+      </div>
+<div class="nt-swipe-hint" data-nt-swipe-for=".video-grid-slider-{{ section.id }}" aria-hidden="true"><i></i></div>
+  <style>
+    .nt-swipe-hint { display: none; }
+    @media screen and (max-width: 749px) {
+      .nt-swipe-hint { display: block; position: relative; height: 3px; margin: 10px 16px 0; background: #e6e8ec; border-radius: 3px; overflow: hidden; }
+      .nt-swipe-hint i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--nt-w, 30%); transform: translateX(var(--nt-x, 0)); background: #1a1d24; border-radius: 3px; }
+      .nt-swipe-wrap { position: relative; }
+      .nt-swipe-wrap::after { content: ""; position: absolute; top: 0; right: var(--nt-fade-right, 0px); bottom: 0; width: 44px; z-index: 2; pointer-events: none;
+        background: linear-gradient(90deg, rgba(var(--nt-fade-rgb, 255,255,255), 0), rgb(var(--nt-fade-rgb, 255,255,255)) 85%); transition: opacity .2s; }
+      .nt-swipe-wrap.nt-swipe-end::after { opacity: 0; }
+    }
+  </style>
+  <script>
+    (function () {
+      if (window.ntSwipeHint) return;
+      function bind(bar) {
+        if (bar.dataset.ntBound) return;
+        var el = document.querySelector(bar.dataset.ntSwipeFor);
+        if (!el) return;
+        bar.dataset.ntBound = '1';
+        var wrap = el.parentElement.classList.contains('nt-swipe-wrap') ? el.parentElement : null;
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'nt-swipe-wrap';
+          el.parentNode.insertBefore(wrap, el);
+          wrap.appendChild(el);
+        }
+        var thumb = bar.firstElementChild;
+        // Draw the fade at the screen's right edge (rows often bleed past their container) in the row's own background colour.
+        // Measured in a requestAnimationFrame, and again only when the viewport width changes: a phone's URL bar fires
+        // resize on scroll without changing the width, and each re-measure forced a style + layout pass.
+        var fadeW = -1, fadeRaf = 0;
+        function queueFade() { if (!fadeRaf) fadeRaf = requestAnimationFrame(placeFade); }
+        function placeFade() {
+          fadeRaf = 0;
+          if (window.innerWidth === fadeW) return;
+          fadeW = window.innerWidth;
+          var r = wrap.getBoundingClientRect();
+          wrap.style.setProperty('--nt-fade-right', Math.min(0, r.right - document.documentElement.clientWidth) + 'px');
+          var n = wrap, bg = '';
+          while (n && n.nodeType === 1) {
+            var c = getComputedStyle(n).backgroundColor;
+            if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bg = c; break; }
+            n = n.parentElement;
+          }
+          var m = bg.match(/\d+/g);
+          if (m) wrap.style.setProperty('--nt-fade-rgb', m.slice(0, 3).join(','));
+        }
+        queueFade();
+        window.addEventListener('resize', queueFade);
+        // late stylesheets can still move the row or change its colour: measure once more after the page loads
+        if (document.readyState !== 'complete') window.addEventListener('load', function () { fadeW = -1; queueFade(); });
+        function paint(ratio, p) {
+          ratio = Math.max(0.08, Math.min(1, ratio));
+          p = Math.max(0, Math.min(1, p || 0));
+          thumb.style.setProperty('--nt-w', (ratio * 100) + '%');
+          thumb.style.setProperty('--nt-x', (p * (1 - ratio) / ratio * 100) + '%');
+          wrap.classList.toggle('nt-swipe-end', p > 0.98 || ratio >= 1);
+        }
+        function fromScroll() {
+          var max = el.scrollWidth - el.clientWidth;
+          paint(el.clientWidth / el.scrollWidth, max > 0 ? el.scrollLeft / max : 1);
+        }
+        function hook() {
+          var sw = el.swiper;
+          if (sw) {
+            var update = function () {
+              var ratio = sw.virtualSize ? sw.width / sw.virtualSize : 1;
+              paint(ratio, sw.progress);
+            };
+            sw.on('progress', update); sw.on('resize', update); update();
+          } else {
+            el.addEventListener('scroll', fromScroll, { passive: true });
+            window.addEventListener('resize', fromScroll);
+            // the row can bind before the page's stylesheets apply (it is page-wide then and reads as "nothing to
+            // scroll"); repaint whenever its size changes, not only on scroll / window resize
+            if (window.ResizeObserver) new ResizeObserver(fromScroll).observe(el);
+            fromScroll();
+          }
+        }
+        // Swiper may initialise after this runs; wait briefly for it.
+        var tries = 0;
+        (function wait() {
+          if (el.swiper || !el.classList.contains('swiper') || tries++ > 40) hook(); else setTimeout(wait, 100);
+        })();
+      }
+      /* PERF (lab B5, BYS-BOOT-1 item 3): a bar is bound (row wrapped, fade measured) when it comes within 600px
+         of the screen, not inside the page's DOMContentLoaded task. The rows sit below the fold, and the bar only
+         shows on phones (display:none at 750px+, so a desktop bar is never bound, as nothing draws it there).
+         A bar whose row is not on the page yet is let go, so the next ntSwipeHint() call watches it again.
+         Without IntersectionObserver every bar binds at once, as before. */
+      var io = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          e.target.ntSwipeWatch = false;
+          bind(e.target);
+        });
+      }, { rootMargin: '600px 0px' }) : null;
+      function watch(bar) {
+        if (!io) { bind(bar); return; }
+        if (bar.dataset.ntBound || bar.ntSwipeWatch) return;
+        bar.ntSwipeWatch = true;
+        io.observe(bar);
+      }
+      window.ntSwipeHint = function () { document.querySelectorAll('.nt-swipe-hint').forEach(watch); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.ntSwipeHint);
+      else window.ntSwipeHint();
+      window.addEventListener('load', window.ntSwipeHint);
+      document.addEventListener('shopify:section:load', window.ntSwipeHint);
+    })();
+  </script>
+</div>
+</div>
+
+<div class="video-grid-modal-{{ section.id }}">
+  <div class="video-grid-modal-inner-{{ section.id }}">
+
+
+
+
+
+        <div class="video-grid-modal-video-{{ section.id }}" data-id="video_zhxcGM">
+
+
+
+
+            <div class="video-grid-modal-video-element-{{ section.id }} portrait-video-{{ section.id }}">
+              <video  data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/1e498c5dee09442888f9e2a2513580b5/1e498c5dee09442888f9e2a2513580b5.HD-1080p-2.5Mbps-61011332.mp4?auto=format,compress&v=0" controls autoplay playsinline loop preload="none" preload="none" loop class="lazy" muted></video>
+            </div>       
+        </div>
+
+
+        <div class="video-grid-modal-video-{{ section.id }}" data-id="video_UpUxff">
+
+
+
+
+            <div class="video-grid-modal-video-element-{{ section.id }} portrait-video-{{ section.id }}">
+              <video  data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/debe5cea6db148728a0f3b94616e89f7/debe5cea6db148728a0f3b94616e89f7.HD-1080p-2.5Mbps-61012300.mp4?auto=format,compress&v=0" controls autoplay playsinline loop preload="none" preload="none" loop class="lazy" muted></video>
+            </div>       
+        </div>
+
+
+        <div class="video-grid-modal-video-{{ section.id }}" data-id="video_fDwFwC">
+
+
+
+
+            <div class="video-grid-modal-video-element-{{ section.id }} portrait-video-{{ section.id }}">
+              <video  data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/e45f02ca919746bb9a281182cc0549e6/e45f02ca919746bb9a281182cc0549e6.HD-1080p-2.5Mbps-61012734.mp4?auto=format,compress&v=0" controls autoplay playsinline loop preload="none" preload="none" loop class="lazy" muted></video>
+            </div>       
+        </div>
+
+
+        <div class="video-grid-modal-video-{{ section.id }}" data-id="video_qe8pnf">
+
+
+
+
+            <div class="video-grid-modal-video-element-{{ section.id }} portrait-video-{{ section.id }}">
+              <video  data-src="https://ninjatransfers.com/cdn/shop/videos/c/vp/eb82d724ab934ef0959eb44153bfa0ae/eb82d724ab934ef0959eb44153bfa0ae.HD-1080p-2.5Mbps-61013655.mp4?auto=format,compress&v=0" controls autoplay playsinline loop preload="none" preload="none" loop class="lazy" muted></video>
+            </div>       
+        </div>
+
+    <div class="video-grid-modal-close-{{ section.id }}">
+      <svg viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 text-white"><rect x="1.25391" y="19.4238" width="25" height="4" transform="rotate(-45 1.25391 19.4238)" fill="currentColor"></rect><rect x="4.08203" y="1.74609" width="25" height="4" transform="rotate(45 4.08203 1.74609)" fill="currentColor"></rect></svg>
+    </div>
+  </div>
+</div><script src="{{ 'lazyload.min.js' | asset_url }}" defer></script>
+
+<script>
+  function initVideoGrid5() {
+      let lazyLoadInstance = new LazyLoad();
+
+      window.addEventListener(
+        "LazyLoad::Initialized",
+        function (event) {
+          window.lazyLoadInstance = event.detail.instance;
+        },
+        false
+      );
+
+    const slider = new Swiper(`.video-grid-slider-{{ section.id }}`, {
+      speed: 300,
+      spaceBetween: parseInt(document.querySelector(`.video-grid-slider-{{ section.id }}`).dataset.gapMobile || 0),
+      slidesPerView: 'auto',
+      breakpoints: { 750: { slidesPerView: 1.2 } },
+    });
+
+    const modal = document.querySelector('.video-grid-modal-{{ section.id }}');
+
+    /* Mobile vs desktop is decided when the event fires, not when the listeners are bound.
+       Listeners are bound once per card (see applyBehavior), so a resize (iPhone Safari's
+       toolbar collapsing on scroll) no longer stacks a second click handler that undoes the first. */
+    function isMobileView() {
+      return window.innerWidth <= 768;
+    }
+
+    function handleDesktopBehavior(item) {
+      const videoWrapper = item.querySelector('.video-grid-card-video-{{ section.id }}');
+      const image = item.querySelector('.video-grid-card-image-{{ section.id }}');
+      const cardVideo = item.querySelector('.video-grid-card-video-{{ section.id }}');
+      const video = item.querySelector('.video-grid-card-video-{{ section.id }} video');
+      const iframe = item.querySelector('.video-grid-card-video-{{ section.id }} iframe');
+
+      item.addEventListener('mouseenter', () => {
+        if (isMobileView()) return;
+        const cards = document.querySelectorAll('.video-grid-card-{{ section.id }}');
+        cards.forEach(el => {
+          //el.classList.add('hide');
+        })
+        cardVideo.classList.add('active');
+        item.classList.add('active');        
+        if (image) image.classList.remove('active');
+        if (video) {
+          video.play();
+          videoWrapper.classList.add('active');
+        }
+        if (iframe) {
+          iframe.src = iframe.getAttribute('data-src1');
+        }
+      });
+
+      item.addEventListener('mouseleave', () => {
+        if (isMobileView()) return;
+        const cards = document.querySelectorAll('.video-grid-card-{{ section.id }}')
+        cards.forEach(el => {
+          el.classList.remove('hide');
+        })
+         cardVideo.classList.remove('active');
+        item.classList.remove('active');
+        if (image) image.classList.add('active');
+        if (video) {
+          video.pause();
+          video.currentTime = 0;
+          videoWrapper.classList.remove('active');
+        }
+        if (iframe) {
+          iframe.src = iframe.getAttribute('data-src2');
+        }
+      });
+    }
+
+    function handleMobileBehavior(item) {
+      const videoWrapper = item.querySelector('.video-grid-card-video-{{ section.id }}');
+      const image = item.querySelector('.video-grid-card-image-{{ section.id }}');  
+      const video = item.querySelector('.video-grid-card-video-{{ section.id }} video');
+      const iframe = item.querySelector('.video-grid-card-video-{{ section.id }} iframe');
+
+      item.addEventListener('click', () => {
+        if (!isMobileView()) return;
+        const isActive = videoWrapper.classList.contains('active');
+
+        if (image) image.classList.toggle('active', isActive);
+        
+        if (video) {
+          if (isActive) {
+            video.pause();
+            video.currentTime = 0;
+          }
+          videoWrapper.classList.toggle('active');
+          /* Compact mobile: a tap plays the card's own video inline, muted and looping; a second tap stops it. */
+          if (!isActive) {
+            if (!video.getAttribute('src') && video.dataset.src) video.src = video.dataset.src;
+            video.muted = true;
+            video.loop = true;
+            const playing = video.play();
+            if (playing) playing.catch(function () {});
+          }
+        }
+        if (iframe) {
+          iframe.src = isActive ? iframe.dataset.src2 : iframe.dataset.src1;
+
+          videoWrapper.classList.toggle('active');
+        }
+      });
+    }
+
+    function openZoomModal(itemzoom) {
+      const itemId = itemzoom.id;
+      const modalVideo = document.querySelector(`.video-grid-modal-video-{{ section.id }}[data-id="${itemId}"]`);
+
+      if (modalVideo) {
+        setTimeout(() => {
+          const videoTag = modalVideo.querySelector('video');
+          const iframeTag = modalVideo.querySelector('iframe');
+          if(videoTag) {
+            videoTag.play();
+          }
+          if(iframeTag) {
+            iframeTag.src = iframeTag.getAttribute("data-src1");
+          }
+
+          document.body.style.overflow = 'hidden';
+          modal.classList.add('active');
+          modalVideo.classList.add('active');
+        }, 400);
+      }
+    }
+
+    function applyBehavior() {
+      document.querySelectorAll('.video-grid-card-{{ section.id }}').forEach(item => {
+        /* Bind once per card. A section re-render (theme editor) brings new cards, which bind fresh. */
+        if (item.__vg5Bound) return;
+        item.__vg5Bound = true;
+
+        const itemzoom = item.querySelector('.video-grid-card-zoom-{{ section.id }}');
+
+        handleMobileBehavior(item);
+        handleDesktopBehavior(item);
+        if (itemzoom) itemzoom.addEventListener('click', () => openZoomModal(itemzoom));
+      });
+    }
+
+    const closeModal = document.querySelector('.video-grid-modal-close-{{ section.id }}');
+      if (closeModal) {
+        closeModal.addEventListener('click', () => {
+          document.body.style.overflow = '';
+          modal.classList.remove('active');
+          document.querySelectorAll('.video-grid-modal-video-{{ section.id }}').forEach(video => {            
+            const videoTag = video.querySelector('video');
+            const iframeTag = video.querySelector('iframe');
+            if(videoTag) {
+              videoTag.pause();
+            }
+            if(iframeTag) {
+              iframeTag.src = iframeTag.dataset.src2;
+            }
+            video.classList.remove('active');
+          });
+        });
+      }
+
+    applyBehavior();
+
+    document.addEventListener('click', (e) => {
+      if (e.target == modal) {
+        document.body.style.overflow = '';
+        modal.classList.remove('active');
+        let frames = modal.querySelectorAll('iframe');
+        let videos = modal.querySelectorAll('video');
+        if(frames){
+          frames.forEach(el => {
+            let src1 = el.getAttribute('data-src1');
+            el.src = src1;
+            
+          });
+        }
+        if(videos){
+          videos.forEach(el => {
+            el.pause();
+            
+          });
+        }
+      }
+    });
+  }
+
+  /* PERF (lab B5, BYS-BOOT-1 item 3 + GANG-TBT-3): this section sits below the fold. Its Swiper and
+     LazyLoad start when the section comes within 600px of the screen, not inside the page's
+     DOMContentLoaded task. Without IntersectionObserver it starts at DOMContentLoaded as before.
+     The function is captured now: a second copy of this section redefines the global name. */
+  (function (init) {
+    function start() {
+      var root = document.querySelector('.vidoe-grid-{{ section.id }}');
+      if (!root || !('IntersectionObserver' in window)) { init(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { io.disconnect(); init(); return; }
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(root);
+    }
+    document.addEventListener('DOMContentLoaded', start);
+  })(initVideoGrid5);
+
+  if (Shopify.designMode) {
+    document.addEventListener('shopify:section:unload', initVideoGrid5);
+    document.addEventListener('shopify:section:load', initVideoGrid5);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "SP ss video grid",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP ss video grid"
+    }
+  ]
+}
+{% endschema %}

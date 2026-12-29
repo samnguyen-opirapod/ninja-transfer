@@ -1,0 +1,125 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--28294917980243__custom_liquid_VRgVJP)
+{%- endcomment -%}
+<style>#shopify-section-{{ section.id }} { background-color: #f2f2f2; display: flow-root; }</style><div class="container  container--vertical-space   container--large ">
+  <div class="nt-yotpo-lazy" data-nt-yotpo-lazy data-yotpo-instance-id="559369" data-yotpo-product-id="6969285312595" data-yotpo-name="DTF Transfers By Size" data-yotpo-url="https://ninjatransfers.com/products/dtf-transfers" data-yotpo-image-url="https://ninja-transfers-cdn.imgix.net/DTF-by-size_large.png%3Fauto=format,compress&v=1772055886" data-yotpo-description="&lt;p&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;span&gt;Printed by Ninja. Ships from USA.&lt;/span&gt;&lt;/p&gt;"></div><style>
+  /* !important + every descendant: Yotpo's .yotpo-widget-clear reset sets visibility: visible */
+  [data-nt-yr]:not([data-nt-yr-shown]) * { visibility: hidden !important; }
+  [data-nt-yr="main"]:not([data-nt-yr-done]) { min-height: max(2300px, calc(2818px - 66.1vw)); }
+  [data-nt-yr="qa"]:not([data-nt-yr-done]) { min-height: max(1350px, calc(2095px - 95.6vw)); }
+  /* Review photo thumbnails: Yotpo sizes each one (inline style) only when it scrolls into view, which
+     grows that review by ~100px under the reader. Hold the same box from the start (82px, 100px at 768+). */
+  [data-nt-yr="main"] .yotpo-reviews-item .yotpo-single-thumbnail:not([style]) { width: 82px; min-width: 82px; height: 82px; min-height: 82px; }
+  @media (min-width: 768px) {
+    [data-nt-yr="main"] .yotpo-reviews-item .yotpo-single-thumbnail:not([style]) { width: 100px; min-width: 100px; height: 100px; min-height: 100px; }
+    [data-nt-yr="main"]:not([data-nt-yr-done]) { min-height: max(2850px, calc(6428px - 395.5vw)); }
+    [data-nt-yr="qa"]:not([data-nt-yr-done]) { min-height: max(1339px, calc(1749px - 32vw)); }
+  }
+  @media (min-width: 900px) {
+    [data-nt-yr="main"]:not([data-nt-yr-done]) { min-height: max(2460px, calc(3553px - 75.7vw)); }
+  }
+</style>
+<script>
+(function () {
+  var W = window, D = document, C = 'yotpo-widget-instance', L = 'nt-yotpo-lazy';
+  var MAIN = '436261', STARS = '447610';
+  function initReady() { var c = W.yotpoWidgetsContainer; return !!(c && typeof c.initWidget === 'function'); }
+  var els = [].slice.call(D.querySelectorAll('[data-nt-yotpo-lazy]'));
+  els.forEach(function (el) { el.setAttribute('data-nt-yr', 'qa'); });
+  var main = D.querySelector('.' + C + '[data-yotpo-instance-id="' + MAIN + '"]');
+  if (main && !initReady() && !main.hasAttribute('data-yotpo-element-loaded')) {
+    main.classList.remove(C); main.classList.add(L); main.setAttribute('data-nt-yr', 'main'); els.unshift(main);
+  }
+  if (!els.length) return;
+  var hasIO = 'IntersectionObserver' in W;
+  function show(el) { if (!el.hasAttribute('data-nt-yr-shown')) el.setAttribute('data-nt-yr-shown', ''); }
+  function done(el) { el.setAttribute('data-nt-yr-done', ''); }
+  // Show the content once the widget has drawn (first child taller than 300px
+  // and unchanged for 0.5 s, or 5 s after waking); drop the reserve once that
+  // height has held for 1 s (or 30 s have passed) and the container is off
+  // screen. If the widget never draws (Yotpo blocked or failed: no Yotpo
+  // container 8 s after waking, or nothing drawn by 30 s), drop it at once,
+  // so the page collapses like live does instead of keeping a blank gap.
+  // Both widgets wake together: each one injects Yotpo's shared reset CSS, and the
+  // Q&A copy landing later re-sizes the main widget's rows (~10px) under the reader.
+  // For the same reason a widget is shown only once the other one has drawn too.
+  function drawnH(el) { var k = el.firstElementChild; return k ? Math.round(k.getBoundingClientRect().height) : 0; }
+  function release(el) {
+    var t0 = Date.now(), last = -1, same = 0;
+    (function poll() {
+      var h = drawnH(el), dt = Date.now() - t0;
+      same = (h > 300 && h === last) ? same + 1 : 0; last = h;
+      var others = els.every(function (o) { return o === el || drawnH(o) > 300; });
+      if ((same >= 2 && others) || dt > 5000) show(el);
+      if (h <= 300 && (dt > 30000 || (dt > 8000 && !W.yotpoWidgetsContainer))) { show(el); done(el); return; }
+      if (same < 4 && dt <= 30000) { setTimeout(poll, 250); return; }
+      if (!hasIO) { done(el); return; }
+      var off = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) { off.disconnect(); done(el); }
+      });
+      off.observe(el);
+    })();
+  }
+  function wake(el) {
+    if (!el.classList.contains(L)) return;
+    el.classList.remove(L); el.classList.add(C);
+    if (initReady()) { try { W.yotpoWidgetsContainer.initWidget(el.getAttribute('data-yotpo-instance-id'), el); } catch (e) {} }
+    release(el);
+  }
+  if (!hasIO) { els.forEach(wake); return; }
+  var io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); els.forEach(wake); }
+  }, { rootMargin: '2000px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+  if (main && main.classList.contains(L)) {
+    D.addEventListener('click', function onStars(ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest('[data-yotpo-instance-id="' + STARS + '"] button');
+      if (!btn || !main.classList.contains(L)) return;
+      D.removeEventListener('click', onStars, true);
+      io.disconnect(); els.forEach(wake); show(main);
+      var t0 = Date.now(), tReviews = 0;
+      function star() {
+        // initWidget re-renders the star widget, which detaches the button that
+        // was clicked; look it up again so the replayed click reaches Yotpo.
+        return btn.isConnected ? btn : D.querySelector('[data-yotpo-instance-id="' + STARS + '"] button');
+      }
+      (function replay() {
+        // A star click scrolls to the reviews and opens the "summary by topics"
+        // modal, which only works once the main widget's summary part is wired.
+        // So wait for its button (1.5 s cap after the reviews list draws), click,
+        // and click once more if the modal has not opened 1.5 s later.
+        var b = star(), now = Date.now();
+        if (b && D.querySelector('#yotpo-reviews-main-widget .yotpo-main-widget-layout-reviews')) {
+          tReviews = tReviews || now;
+          if (main.querySelector('.yotpo-reviews-summary-button') || now - tReviews > 1500) {
+            b.click();
+            var t1 = now;
+            (function check() {
+              if (D.querySelector('.yotpo-reviews-summary-modal-container')) return;
+              if (Date.now() - t1 < 1500) { setTimeout(check, 100); return; }
+              var b2 = star(); if (b2) b2.click();
+            })();
+            return;
+          }
+        }
+        if (now - t0 < 10000) setTimeout(replay, 100);
+      })();
+    }, true);
+  }
+})();
+</script>
+
+</div>
+
+{% schema %}
+{
+  "name": "SP custom liquid vrgvjp",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP custom liquid vrgvjp"
+    }
+  ]
+}
+{% endschema %}

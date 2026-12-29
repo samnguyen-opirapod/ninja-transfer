@@ -1,0 +1,38 @@
+{
+  "type": "custom.texas-footer",
+  "name": "Texas Footer",
+  "sections": {
+    "texas-sixers": {
+      "type": "texas-sixers",
+      "settings": {}
+    },
+    "texas-footer": {
+      "type": "texas-footer",
+      "settings": {}
+    },
+    "texas-delivery-heading": {
+      "type": "texas-delivery-heading",
+      "settings": {}
+    },
+    "texas-map": {
+      "type": "texas-map",
+      "settings": {}
+    },
+    "texas-delivery-mobile": {
+      "type": "texas-delivery-mobile",
+      "settings": {}
+    },
+    "texas-footer-legal": {
+      "type": "texas-footer-legal",
+      "settings": {}
+    }
+  },
+  "order": [
+    "texas-sixers",
+    "texas-footer",
+    "texas-delivery-heading",
+    "texas-map",
+    "texas-delivery-mobile",
+    "texas-footer-legal"
+  ]
+}

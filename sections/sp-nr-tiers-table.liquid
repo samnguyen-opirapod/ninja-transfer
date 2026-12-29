@@ -1,0 +1,307 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_tiers_table)
+{%- endcomment -%}
+<link href="{{ 'nr-shell.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .nrt-{{ section.id }} .nrt__intro {
+    max-width: 720px;
+    margin: 0 auto 56px;
+  }
+  .nrt-{{ section.id }} .nrt__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* a scroll box clips in BOTH directions, so leave room for the hover lift
+       and its shadow, or the raised column gets sliced off at the top */
+    padding: 12px 0 16px;
+    margin: -12px 0 -16px;
+  }
+  .nrt-{{ section.id }} .nrt__grid {
+    display: grid;
+    grid-template-columns: 210px repeat(4, minmax(150px, 1fr));
+    gap: 0 20px;
+    align-items: end;
+    text-align: left;
+  }
+  .nrt-{{ section.id }} .nrt__labels { display: flex; flex-direction: column; }
+  .nrt-{{ section.id }} .nrt__lab {
+    height: 64px;
+    display: flex; align-items: center;
+    font-size: 15px; font-weight: 700; color: var(--nrx-head);
+    border-bottom: 1px solid var(--nrx-rule);
+  }
+  .nrt-{{ section.id }} .nrt__lab:last-child { border-bottom: 0; }
+  .nrt-{{ section.id }} .nrt__lab--head {
+    font-size: 12px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--nrx-body);
+  }
+
+  .nrt-{{ section.id }} .nrt__col {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid #E4E4E6;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    background: #ffffff;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  /* No belt is singled out. Hovering a column raises it, so every belt reads the
+     same until you point at one. */
+  @media (hover: hover) {
+    .nrt-{{ section.id }} .nrt__col:hover {
+      transform: translateY(-6px);
+      border-color: #019AFF;
+      box-shadow: 0 12px 28px rgba(15,25,40,.16);
+    }
+  }
+  .nrt-{{ section.id }} .nrt__head { text-align: center; padding: 22px 12px 18px; }
+  .nrt-{{ section.id }} .nrt__head img { width: 74px; height: 74px; object-fit: contain; }
+  .nrt-{{ section.id }} .nrt__head-name {
+    font-size: 13px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; margin-top: 10px;
+  }
+  .nrt-{{ section.id }} .nrt__head-rate { font-size: 30px; font-weight: 800; line-height: 1.1; }
+  .nrt-{{ section.id }} .nrt__head-sub { font-size: 12px; font-weight: 600; opacity: .7; }
+
+  .nrt-{{ section.id }} .nrt__cell {
+    height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: #0F1928;
+    border-bottom: 1px solid #F1F1F1;
+    text-align: center; padding: 0 8px;
+  }
+  .nrt-{{ section.id }} .nrt__col > .nrt__cell:last-child { border-bottom: 0; }
+  .nrt-{{ section.id }} .nrt__cell--good { color: #21AF70; }
+
+  /* Row-label info icon → product image. Same behaviour as the members table:
+     hover or keyboard focus on desktop, tap for a full-screen modal on touch. */
+  .nrt-{{ section.id }} .nrt__lab { gap: 6px; }
+  .nrt-{{ section.id }} .nrt__info { position: relative; display: inline-flex; vertical-align: middle; }
+  .nrt-{{ section.id }} .nrt__info-i {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; color: #94a3b8; cursor: pointer; transition: color .15s;
+  }
+  .nrt-{{ section.id }} .nrt__info-i:hover,
+  .nrt-{{ section.id }} .nrt__info-i:focus-visible { color: #019AFF; outline: none; }
+  .nrt-{{ section.id }} .nrt__pop { display: none; }
+  .nrt-{{ section.id }} .nrt__pop img { display: block; }
+  @media (hover: hover) {
+    .nrt-{{ section.id }} .nrt__info:hover .nrt__pop,
+    .nrt-{{ section.id }} .nrt__info-i:focus + .nrt__pop {
+      display: block; position: absolute; bottom: calc(100% + 9px); left: 0;
+      width: 230px; max-width: 60vw; padding: 10px; background: #fff;
+      border: 1px solid #e5e7eb; border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15,23,42,.22); z-index: 60;
+    }
+    .nrt-{{ section.id }} .nrt__info:hover .nrt__pop img,
+    .nrt-{{ section.id }} .nrt__info-i:focus + .nrt__pop img { width: 100%; height: auto; border-radius: 9px; }
+  }
+  /* touch: JS moves the popover to <body> so position:fixed escapes the scroll box */
+  .nrt-pop--open { display: flex !important; position: fixed; inset: 0; z-index: 9999;
+    align-items: center; justify-content: center; padding: 24px; background: rgba(15,23,42,.66); }
+  .nrt-pop--open img { width: auto; max-width: 90vw; max-height: 80vh; border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.45); }
+
+  .nrt-{{ section.id }} .nrt__foot {
+    text-align: center; font-size: 13px; color: var(--nrx-body); margin: 36px 0 0;
+  }
+
+  /* --- phone: the table becomes one compact card per belt ---------------
+     Same idea as the members panel: no label column, each belt carries its own
+     lines, cards snap as you swipe so one sits centred at a time. */
+  .nrt-{{ section.id }} .nrt__cards { display: none; }
+  @media (max-width: 899px) {
+    .nrt-{{ section.id }} .nrt__scroll { display: none; }
+    .nrt-{{ section.id }} .nrt__cards {
+      display: flex; gap: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory; padding: 4px 0 14px; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+    }
+    .nrt-{{ section.id }} .nrt__card {
+      flex: 0 0 78%; scroll-snap-align: center; scroll-snap-stop: always;
+      display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(15,23,42,.10), 0 4px 14px rgba(15,23,42,.06);
+    }
+    .nrt-{{ section.id }} .nrt__card .nrt__head { padding: 22px 12px 16px; }
+    .nrt-{{ section.id }} .nrt__card .nrt__head img { width: 62px; height: 62px; }
+    .nrt-{{ section.id }} .nrt__card .nrt__head-rate { font-size: 28px; }
+    .nrt-{{ section.id }} .nrt__cbody { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 11px; }
+    .nrt-{{ section.id }} .nrt__cline {
+      display: flex; align-items: flex-start; gap: 9px; text-align: left;
+      font-size: 14px; font-weight: 600; color: #1d2433; line-height: 1.3;
+    }
+    .nrt-{{ section.id }} .nrt__cline--pair { justify-content: space-between; gap: 12px; }
+    .nrt-{{ section.id }} .nrt__cline-lab { color: #5A5B60; font-weight: 600; }
+    .nrt-{{ section.id }} .nrt__cline-val { font-weight: 800; color: #0F1928; white-space: nowrap; }
+    .nrt-{{ section.id }} .nrt__cline-val--good { color: #21AF70; }
+    .nrt-{{ section.id }} .nrt__cline--off { color: #aeb6c2; }
+    .nrt-{{ section.id }} .nrt__cline .nrt__info { margin-left: auto; }
+    .nrt-{{ section.id }} .nrt__dots { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+    .nrt-{{ section.id }} .nrt__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(15,25,40,.18); }
+  }
+  @media (max-width: 899px) {
+    .nrt-{{ section.id }} .nrt__grid {
+      grid-template-columns: 132px repeat(4, minmax(128px, 1fr));
+      gap: 0 12px;
+    }
+    .nrt-{{ section.id }} .nrt__labels {
+      position: sticky; left: 0; z-index: 2;
+      background: var(--nrx-bg, #fff);
+      padding-right: 6px;
+    }
+    .nrt-{{ section.id }} .nrt__lab { font-size: 13px; }
+    .nrt-{{ section.id }} .nrt__cell { font-size: 14px; }
+    .nrt-{{ section.id }} .nrt__head img { width: 56px; height: 56px; }
+    .nrt-{{ section.id }} .nrt__head-rate { font-size: 24px; }
+    .nrt-{{ section.id }} .nrt__intro { margin-bottom: 32px; }
+  }
+</style>
+
+<div class="nrt-{{ section.id }} nrx nrx--white nrx--ovblack nrx--center"
+     style="
+       --nrx-g1:#233abd;
+       --nrx-g2:#0d1b4f;
+       --nrx-pt:88px;
+       --nrx-pb:56px;
+       --nrx-ptm:56px;
+       --nrx-pbm:40px;
+       --nrx-fx:50%;
+       --nrx-fy:50%;
+       --nrx-fxm:50%;
+       --nrx-fym:50%;
+       --nrx-zoom:1.0;
+       --nrx-zoomm:1.0;
+       --nrx-ova:0.5;
+       --nrx-max:1240px;
+       --nrx-hsize:40px;
+       --nrx-hsizem:28px;
+       --nrx-ssize:17px;
+       --nrx-ssizem:16px;
+     ">
+
+  
+
+  <div class="nrx-wrap"><div class="nrt__intro"><h2 class="nrx-h">The More You Spend, The More You Earn</h2><div class="nrx-sub"><p>Everyone starts at White Belt earning 2% back. Keep ordering and your belt upgrades automatically, unlocking higher cashback rates and exclusive perks.</p></div></div><div class="nrt__scroll">
+        <div class="nrt__grid">
+
+          <div class="nrt__labels">
+            <div class="nrt__lab nrt__lab--head">Belt tier</div><div class="nrt__lab" >Last 12 months</div><div class="nrt__lab" >Tier entry gift</div><div class="nrt__lab" >Earn on every order</div><div class="nrt__lab" >Free Ninja Keychain<span class="nrt__info" data-nrt-info><span class="nrt__info-i" tabindex="0" role="button" aria-label="View Free Ninja Keychain"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nrt__pop"><img src="https://ninja-transfers-cdn.imgix.net/keychain.png?auto=format,compress&v=1773801996&w=520" alt="Free Ninja Keychain" loading="lazy"></span></span></div></div><div class="nrt__col" >
+              <div class="nrt__head"
+                   style="background: linear-gradient(160deg, #fdfdfe 0%, #dde3ea 100%); color: #2b2b2b;"><img src="https://ninja-transfers-cdn.imgix.net/White_Ninja.png?auto=format,compress&v=1773801925&w=200" alt="White belt ninja" width="74" height="74" loading="lazy"><div class="nrt__head-name">White</div>
+                <div class="nrt__head-rate">2%</div><div class="nrt__head-sub">Cash Back*</div></div><div class="nrt__cell nrt__cell--good">Sign up
+</div><div class="nrt__cell"><span class="nrx-dash">—</span></div><div class="nrt__cell"><span class="nrx-check">✓</span></div><div class="nrt__cell"><span class="nrx-dash">—</span></div></div><div class="nrt__col" >
+              <div class="nrt__head"
+                   style="background: linear-gradient(160deg, #fbe668 0%, #efc518 100%); color: #2b2b2b;"><img src="https://ninja-transfers-cdn.imgix.net/Yellow_Ninja.png?auto=format,compress&v=1773801949&w=200" alt="Yellow belt ninja" width="74" height="74" loading="lazy"><div class="nrt__head-name">Yellow</div>
+                <div class="nrt__head-rate">4%</div><div class="nrt__head-sub">Cash Back*</div></div><div class="nrt__cell nrt__cell--good">$250
+</div><div class="nrt__cell">$10
+</div><div class="nrt__cell"><span class="nrx-check">✓</span></div><div class="nrt__cell"><span class="nrx-dash">—</span></div></div><div class="nrt__col" >
+              <div class="nrt__head"
+                   style="background: linear-gradient(160deg, #58a7ee 0%, #2196f3 100%); color: #ffffff;"><img src="https://ninja-transfers-cdn.imgix.net/Blue_Ninja.png?auto=format,compress&v=1773801932&w=200" alt="Blue belt ninja" width="74" height="74" loading="lazy"><div class="nrt__head-name">Blue</div>
+                <div class="nrt__head-rate">6%</div><div class="nrt__head-sub">Cash Back*</div></div><div class="nrt__cell nrt__cell--good">$1,000
+</div><div class="nrt__cell">$20
+</div><div class="nrt__cell"><span class="nrx-check">✓</span></div><div class="nrt__cell"><span class="nrx-dash">—</span></div></div><div class="nrt__col" >
+              <div class="nrt__head"
+                   style="background: linear-gradient(160deg, #3a3f47 0%, #23262c 100%); color: #ffffff;"><img src="https://ninja-transfers-cdn.imgix.net/Black_Ninja.png?auto=format,compress&v=1773801967&w=200" alt="Black belt ninja" width="74" height="74" loading="lazy"><div class="nrt__head-name">Black</div>
+                <div class="nrt__head-rate">10%</div><div class="nrt__head-sub">Cash Back*</div></div><div class="nrt__cell nrt__cell--good">$4,000
+</div><div class="nrt__cell">$30
+</div><div class="nrt__cell"><span class="nrx-check">✓</span></div><div class="nrt__cell"><span class="nrx-check">✓</span></div></div></div>
+      </div><div class="nrt__cards"><div class="nrt__card" >
+            <div class="nrt__head"
+                 style="background: linear-gradient(160deg, #fdfdfe 0%, #dde3ea 100%); color: #2b2b2b;"><img src="https://ninja-transfers-cdn.imgix.net/White_Ninja.png?auto=format,compress&v=1773801925&w=200" alt="White belt ninja" width="62" height="62" loading="lazy"><div class="nrt__head-name">White</div>
+              <div class="nrt__head-rate">2%</div><div class="nrt__head-sub">Cash Back*</div></div>
+
+            <div class="nrt__cbody"><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Last 12 months</span>
+                    <span class="nrt__cline-val nrt__cline-val--good">Sign up</span>
+                  </div><div class="nrt__cline">
+                    <span class="nrx-check nrx-check--sm">✓</span>Earn on every order
+</div></div>
+          </div><div class="nrt__card" >
+            <div class="nrt__head"
+                 style="background: linear-gradient(160deg, #fbe668 0%, #efc518 100%); color: #2b2b2b;"><img src="https://ninja-transfers-cdn.imgix.net/Yellow_Ninja.png?auto=format,compress&v=1773801949&w=200" alt="Yellow belt ninja" width="62" height="62" loading="lazy"><div class="nrt__head-name">Yellow</div>
+              <div class="nrt__head-rate">4%</div><div class="nrt__head-sub">Cash Back*</div></div>
+
+            <div class="nrt__cbody"><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Last 12 months</span>
+                    <span class="nrt__cline-val nrt__cline-val--good">$250</span>
+                  </div><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Tier entry gift</span>
+                    <span class="nrt__cline-val">$10</span>
+                  </div><div class="nrt__cline">
+                    <span class="nrx-check nrx-check--sm">✓</span>Earn on every order
+</div></div>
+          </div><div class="nrt__card" >
+            <div class="nrt__head"
+                 style="background: linear-gradient(160deg, #58a7ee 0%, #2196f3 100%); color: #ffffff;"><img src="https://ninja-transfers-cdn.imgix.net/Blue_Ninja.png?auto=format,compress&v=1773801932&w=200" alt="Blue belt ninja" width="62" height="62" loading="lazy"><div class="nrt__head-name">Blue</div>
+              <div class="nrt__head-rate">6%</div><div class="nrt__head-sub">Cash Back*</div></div>
+
+            <div class="nrt__cbody"><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Last 12 months</span>
+                    <span class="nrt__cline-val nrt__cline-val--good">$1,000</span>
+                  </div><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Tier entry gift</span>
+                    <span class="nrt__cline-val">$20</span>
+                  </div><div class="nrt__cline">
+                    <span class="nrx-check nrx-check--sm">✓</span>Earn on every order
+</div></div>
+          </div><div class="nrt__card" >
+            <div class="nrt__head"
+                 style="background: linear-gradient(160deg, #3a3f47 0%, #23262c 100%); color: #ffffff;"><img src="https://ninja-transfers-cdn.imgix.net/Black_Ninja.png?auto=format,compress&v=1773801967&w=200" alt="Black belt ninja" width="62" height="62" loading="lazy"><div class="nrt__head-name">Black</div>
+              <div class="nrt__head-rate">10%</div><div class="nrt__head-sub">Cash Back*</div></div>
+
+            <div class="nrt__cbody"><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Last 12 months</span>
+                    <span class="nrt__cline-val nrt__cline-val--good">$4,000</span>
+                  </div><div class="nrt__cline nrt__cline--pair">
+                    <span class="nrt__cline-lab">Tier entry gift</span>
+                    <span class="nrt__cline-val">$30</span>
+                  </div><div class="nrt__cline">
+                    <span class="nrx-check nrx-check--sm">✓</span>Earn on every order
+</div><div class="nrt__cline">
+                    <span class="nrx-check nrx-check--sm">✓</span>Free Ninja Keychain
+<span class="nrt__info" data-nrt-info><span class="nrt__info-i" tabindex="0" role="button" aria-label="View Free Ninja Keychain"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nrt__pop"><img src="https://ninja-transfers-cdn.imgix.net/keychain.png?auto=format,compress&v=1773801996&w=520" alt="Free Ninja Keychain" loading="lazy"></span></span></div></div>
+          </div></div><p class="nrt__foot">*You can spend your cash back on Blank Apparel, however you do not earn cash back due to blanks being priced at near cost.</p></div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.nrt-{{ section.id }}');
+    if (!root) return;
+    var infos = root.querySelectorAll('[data-nrt-info]');
+    if (!infos.length) return;
+    var hoverable = window.matchMedia('(hover: hover)').matches;
+    if (hoverable) return;                    // desktop is handled by CSS :hover
+    function closeAll() {
+      for (var i = 0; i < infos.length; i++) {
+        var pop = infos[i].__pop;
+        if (pop) { pop.classList.remove('nrt-pop--open'); if (pop.parentNode !== infos[i]) infos[i].appendChild(pop); }
+      }
+    }
+    for (var n = 0; n < infos.length; n++) {
+      (function (info) {
+        var trig = info.querySelector('.nrt__info-i');
+        var pop = info.querySelector('.nrt__pop');
+        if (!trig || !pop) return;
+        info.__pop = pop;
+        trig.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = pop.classList.contains('nrt-pop--open');
+          closeAll();
+          if (!open) { document.body.appendChild(pop); pop.classList.add('nrt-pop--open'); }
+        });
+        pop.addEventListener('click', closeAll);
+      })(infos[n]);
+    }
+    document.addEventListener('click', closeAll);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SP nr tiers table",
+  "tag": "section",
+  "class": "nr-tiers-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr tiers table"
+    }
+  ]
+}
+{% endschema %}

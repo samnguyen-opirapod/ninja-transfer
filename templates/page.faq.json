@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "sp-page-faq": {
+      "type": "sp-page-faq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-page-faq"
+  ]
+}

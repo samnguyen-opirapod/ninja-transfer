@@ -1,0 +1,71 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_cta_final)
+{%- endcomment -%}
+<link href="{{ 'nr-shell.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .nrb-{{ section.id }} .nrb__ninja {
+    width: 152px; height: auto;
+    object-fit: contain; margin: 0 0 18px;
+  }
+  .nrb-{{ section.id }}.nrx--center .nrb__ninja { margin-left: auto; margin-right: auto; }
+  .nrb-{{ section.id }} .nrb__sub strong { color: #18cf43; }
+  .nrb-{{ section.id }} .nrb__btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+  .nrb-{{ section.id }}.nrx--center .nrb__btns { justify-content: center; }
+  .nrb-{{ section.id }} .nrb__btns .nrx-cta { margin-top: 0; }
+  .nrb-{{ section.id }} .nrb__foot { font-size: 12px; line-height: 1.6; color: var(--nrx-body); margin: 22px 0 0; }
+
+  @media (max-width: 767px) {
+    .nrb-{{ section.id }} .nrb__ninja { width: 64px; }
+    .nrb-{{ section.id }} .nrb__btns { gap: 10px; margin-top: 24px; }
+  }
+</style>
+
+<div class="nrb-{{ section.id }} nrx nrx--gradient nrx--ovblack nrx--center"
+     style="
+       --nrx-g1:#233abd;
+       --nrx-g2:#0d1b4f;
+       --nrx-pt:88px;
+       --nrx-pb:88px;
+       --nrx-ptm:56px;
+       --nrx-pbm:56px;
+       --nrx-fx:50%;
+       --nrx-fy:50%;
+       --nrx-fxm:50%;
+       --nrx-fym:50%;
+       --nrx-zoom:1.0;
+       --nrx-zoomm:1.0;
+       --nrx-ova:0.5;
+       --nrx-max:1160px;
+       --nrx-measure:680px;
+       --nrx-hsize:42px;
+       --nrx-hsizem:28px;
+       --nrx-ssize:17px;
+       --nrx-ssizem:16px;
+     ">
+
+  <div class="nr-bg-layer nrx-bg" aria-hidden="true"><img class="nrx-bg__img" src="https://ninja-transfers-cdn.imgix.net/rewards_background_2.png?auto=format,compress&v=1787144132&w=1800"
+         srcset="https://ninja-transfers-cdn.imgix.net/rewards_background_2.png?auto=format,compress&v=1787144132&w=900 900w, https://ninja-transfers-cdn.imgix.net/rewards_background_2.png?auto=format,compress&v=1787144132&w=1400 1400w, https://ninja-transfers-cdn.imgix.net/rewards_background_2.png?auto=format,compress&v=1787144132&w=1800 1800w"
+         sizes="100vw"
+         alt="" loading="lazy" data-nrx-bg><div class="nrx-bg__ov"></div></div>
+
+  <div class="nrx-wrap">
+    <div class="nrx-measure"><img class="nrb__ninja nrx-ninja nrx-ninja--bounce"
+             src="https://ninja-transfers-cdn.imgix.net/cash_rewards-no-bg.png?auto=format,compress&v=1787143975&w=240"
+             alt="" width="84" height="84" loading="lazy"><h2 class="nrx-h">Don't Leave Money on the Table</h2><div class="nrx-sub nrb__sub"><p>A $500 order earns you <strong>up to $50 back</strong> depending on your belt. Every order counts automatically — no enrollment needed.</p></div><div class="nrb__btns"><a class="nrx-cta nrx-cta--accent"
+               href="/collections/all">Shop Now & Start Earning</a></div></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP nr cta final",
+  "tag": "section",
+  "class": "nr-cta-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr cta final"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,114 @@
+
+  .ntppt { container-type: inline-size; margin: 0; }   /* (the column's own 16px gap spaces it, like the upload card -> perks gap) */
+  .ntppt__card { background: #fff; border: 1px solid #E5E7EB; border-radius: 16px; padding: clamp(14px, 2.4cqi, 20px); color: #111827; box-shadow: var(--bsv4-shadow-lift, 0 2px 6px rgba(15, 23, 42, 0.05), 0 10px 24px rgba(15, 23, 42, 0.08)); }   /* the upload box's shadow (Justin 11-17) */
+  .ntppt__title { margin: 0; font-size: var(--bsv4-fs-16, 16px); line-height: 1.2; font-weight: 700; color: #111827; letter-spacing: -0.1px; text-transform: none; }   /* = the "Upload Artwork" title (bsv4-uploader__title), every width — Justin 11-17 */
+  .ntppt__sub { margin: 4px 0 0; font-size: clamp(13px, 2cqi, 15px); line-height: 1.45; color: #4B5563; }
+  .ntppt__size { margin-top: clamp(12px, 2cqi, 16px); }
+  .ntppt__label { display: block; margin-bottom: 6px; font-size: clamp(12.5px, 1.9cqi, 14px); font-weight: 600; color: #4B5563; }
+  .ntppt__dims { display: flex; align-items: center; gap: 8px; }
+  .ntppt__step { flex: 1 1 0; min-width: 0; max-width: 150px; height: 44px; display: flex; align-items: center; border: 1px solid #D1D5DB; border-radius: 10px; background: #fff; }
+  .ntppt__step:focus-within { border-color: #019AFF; box-shadow: 0 0 0 3px rgba(1, 154, 255, .15); }
+  .ntppt .ntppt__btn { flex: none; width: 40px; height: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 9px; background: none; box-shadow: none; color: #6B7280; cursor: pointer; line-height: 1; }
+  .ntppt .ntppt__btn:disabled { color: #D1D5DB; cursor: default; }
+  .ntppt .ntppt__btn:focus-visible { outline: 2px solid #019AFF; outline-offset: -2px; }
+  @media (hover: hover) and (pointer: fine) { .ntppt .ntppt__btn:not(:disabled):hover { color: #111827; background: #F3F4F6; } }
+  .ntppt__field { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px; margin: 0; font-size: var(--bsv4-fs-16, 16px); color: #111827; cursor: text; }
+  .ntppt .ntppt__in { width: 3ch; min-width: 0; height: auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: 0; font: inherit; font-size: var(--bsv4-fs-16, 16px); color: #111827; text-align: center; -webkit-appearance: none; appearance: none; }
+  .ntppt__x { flex: none; color: #9CA3AF; font-size: 14px; }
+  /* popular sizes (Justin 11-17 desktop mock) */
+  .ntppt__pop { margin-top: clamp(12px, 2cqi, 14px); }
+  .ntppt__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ntppt .ntppt__chip { min-height: 36px; margin: 0; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 999px; background: #fff; box-shadow: none; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1; letter-spacing: 0; text-transform: none; color: #111827; cursor: pointer; white-space: nowrap; }
+  .ntppt .ntppt__chip.is-on { border-color: #3B8FF3; background: #EAF3FE; color: #1D6FD6; }
+  .ntppt .ntppt__chip:focus-visible { outline: 2px solid #019AFF; outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .ntppt .ntppt__chip:not(.is-on):hover { border-color: #9CA3AF; } }
+  /* the tiers, best first (Justin 11-17 desktop mock): CART TOTAL QUANTITY | BASE PRICE | BULK DISCOUNT PRICE | SAVINGS */
+  .ntppt__wrap { margin-top: clamp(12px, 2cqi, 16px); border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; }
+  .ntppt__table { width: 100%; margin: 0; border: 0; border-collapse: collapse; table-layout: auto; background: none; }
+  .ntppt__table th, .ntppt__table td { margin: 0; padding: clamp(9px, 1.4cqi, 11px) clamp(8px, 1.8cqi, 14px); border: 0; border-top: 1px solid #E5E7EB; background: none; text-align: left; vertical-align: middle; font-weight: inherit; }
+  .ntppt__table th:first-child, .ntppt__table td:first-child { padding-left: clamp(12px, 2.4cqi, 18px); }
+  .ntppt__table tbody td { white-space: nowrap; }
+  .ntppt__table thead th { border-top: 0; padding-top: 8px; padding-bottom: 8px; background: #F6F7F9; font-size: clamp(9.5px, 1.45cqi, 11px); line-height: 1.25; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #6B7280; }
+  .ntppt__table .ntppt__hq { width: 32%; }
+  .ntppt__table .ntppt__hb { width: 24%; }
+  .ntppt__table .ntppt__hp { width: 26%; }
+  .ntppt__n { display: none; }
+  .ntppt__qty { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: clamp(14px, 2.15cqi, 17px); line-height: 1.25; font-weight: 700; color: #111827; }
+  .ntppt__q { white-space: nowrap; }
+  .ntppt__badge { padding: 3px 8px; border-radius: 999px; background: #FFD43B; color: #1F2937; font-size: clamp(9px, 1.35cqi, 10.5px); font-weight: 800; letter-spacing: .05em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+  .ntppt__base { font-size: clamp(14px, 2.1cqi, 16px); line-height: 1.2; font-weight: 500; color: #9CA3AF; }
+  .ntppt__base.is-struck { text-decoration: line-through; }
+  .ntppt__was { display: none; }   /* the struck base price inside the price cell: phones only (they have no BASE PRICE column) */
+  .ntppt__now { display: block; font-size: clamp(15px, 2.3cqi, 18px); line-height: 1.2; font-weight: 700; color: #111827; }
+  .ntppt__off { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #E3F5E8; color: #1E7B3A; font-size: clamp(11px, 1.7cqi, 13px); line-height: 1.2; font-weight: 700; white-space: nowrap; }
+  .ntppt__tier.is-best th, .ntppt__tier.is-best td { background: #E8F2FE; }
+  .ntppt__tier.is-best .ntppt__cq { box-shadow: inset 3px 0 0 #3B8FF3; }
+  .ntppt__tier.is-best .ntppt__qty, .ntppt__tier.is-best .ntppt__now { color: #1D6FD6; }
+  .ntppt__tier.is-best .ntppt__base, .ntppt__tier.is-best .ntppt__was { color: #8FB3DD; }
+  .ntppt__tier.is-best .ntppt__off { background: #3B8FF3; color: #fff; }
+  .ntppt__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* desktop (a card 560 px and wider): every text ~10% smaller than the shared sizes (Justin 11-17); boxes, chips and rows
+     sized to the page's own controls (Justin 11-17: "feels too big in certain areas"); phones keep theirs */
+  @container (min-width: 560px) {
+    .ntppt__sub { font-size: clamp(12px, 1.75cqi, 13px); }
+    .ntppt__label { font-size: 12px; }
+    .ntppt__step { height: 36px; max-width: 120px; }   /* smaller custom-size boxes (Justin 11-17) */
+    .ntppt .ntppt__btn { width: 30px; }
+    .ntppt__x { font-size: 12px; }
+    .ntppt .ntppt__chip { min-height: 32px; padding: 0 12px; font-size: 13px; }
+    .ntppt__table thead th { font-size: clamp(8.5px, 1.25cqi, 9.5px); letter-spacing: .03em; white-space: nowrap; }   /* column titles on one line (Justin 11-17) */
+    .ntppt__table thead th:not(:first-child), .ntppt__table tbody td { text-align: center; }   /* price + savings columns centred, quantity left (Justin 11-17) */
+    .ntppt__qty { font-size: clamp(12px, 1.7cqi, 13px); }
+    .ntppt__badge { font-size: clamp(8px, 1.15cqi, 8.5px); padding: 2px 7px; }
+    .ntppt__base { font-size: clamp(11.5px, 1.6cqi, 12.5px); }
+    .ntppt__now { font-size: clamp(12px, 1.7cqi, 13px); }   /* no bigger than the perks title above (Justin 11-17) */
+    .ntppt__off { font-size: clamp(10px, 1.45cqi, 11px); }
+  }
+  /* desktop (a card 700px and wider, Justin 11-17 mock): text + sizes left, the table right; the BEST VALUE badge sits under
+     its quantity; the column headings may wrap in the narrower table */
+  @container (min-width: 700px) {
+    .ntppt__card { display: grid; grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr); column-gap: clamp(18px, 2.6cqi, 24px); align-items: start; }   /* a wider table (Justin 11-17) */
+    .ntppt__chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 264px; }   /* at most 3 popular sizes a row, as wide as the two size boxes (Justin 11-17) */
+    .ntppt .ntppt__chip { padding: 0 6px; }
+    .ntppt__right .ntppt__wrap { margin-top: 0; }
+    .ntppt__qty { flex-direction: column; align-items: flex-start; gap: 3px; }
+    .ntppt__table th, .ntppt__table td { padding-left: clamp(8px, 1.2cqi, 12px); padding-right: clamp(8px, 1.2cqi, 12px); }
+    .ntppt__table th:first-child, .ntppt__table td:first-child { padding-left: clamp(12px, 1.8cqi, 16px); }
+    .ntppt__table .ntppt__hq, .ntppt__table .ntppt__hb, .ntppt__table .ntppt__hp { width: auto; }
+  }
+  /* touch screens (iPad-width cards included): the size boxes stay 16px — iOS zooms the page into a smaller field */
+  @media (pointer: coarse) { .ntppt__field, .ntppt .ntppt__in { font-size: 16px; } .ntppt .ntppt__step { height: 44px; } }
+  /* a narrow card (phones, Justin 11-17 mobile mock v2): CART TOTAL | PRICE | SAVINGS, all left-aligned — the BASE PRICE
+     column folds into the price cell (struck above the price), the badge goes under the quantity. Table type is 90% of the
+     first phone sizes (Justin 11-17). */
+  @container (max-width: 559px) {
+    /* popular sizes (Justin 11-17 mobile mock): three to a row, equal widths */
+    .ntppt__chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.3px; max-width: 276px; }   /* the desktop popular sizes -5%, then +10% (Justin 11-17) */
+    .ntppt .ntppt__chip { min-height: 33.4px; padding: 0 6.3px; font-size: 13.6px; }
+    /* phones: everything from the size boxes down is 5% under the sizes above (Justin 11-17). The typed size stays 16px:
+       it matches the after-upload size inputs, and iOS zooms the page into any field under 16px. */
+    .ntppt__label { margin-bottom: 5.7px; font-size: 11.9px; }
+    .ntppt__step { height: 41.8px; }
+    .ntppt .ntppt__btn { width: 38px; }
+    .ntppt__x { font-size: 13.3px; }
+    .ntppt__pop { margin-top: 11.4px; }
+    .ntppt__wrap { margin-top: 11.4px; }
+    .ntppt__table .ntppt__hb, .ntppt__table .ntppt__cb { display: none; }
+    .ntppt__w { display: none; }
+    .ntppt__n { display: inline; }
+    .ntppt__was { display: block; font-size: clamp(9.4px, 2.9cqi, 10.7px); line-height: 1.2; font-weight: 500; color: #9CA3AF; text-decoration: line-through; }
+    .ntppt__table th, .ntppt__table td { padding: 8.55px 5.7px; }
+    .ntppt__table th:first-child, .ntppt__table td:first-child { padding-left: 11.4px; }
+    .ntppt__table th:last-child, .ntppt__table td:last-child { padding-right: 9.5px; }
+    .ntppt__table { table-layout: fixed; }   /* three equal columns (Justin 11-17: spread them out evenly) */
+    .ntppt__table th, .ntppt__table td { text-align: center; }   /* each column centred in its third = even gaps across the row (Justin 11-17) */
+    .ntppt__table .ntppt__hq, .ntppt__table .ntppt__hp, .ntppt__table .ntppt__hs { width: 33.333%; }
+    .ntppt__table thead th { padding-top: 7.6px; padding-bottom: 7.6px; font-size: clamp(7.7px, 2.34cqi, 8.98px); letter-spacing: .04em; }
+    .ntppt__qty { flex-direction: column; align-items: center; gap: 3.8px; font-size: clamp(10.9px, 3.14cqi, 12.35px); }
+    .ntppt__badge { font-size: 7.7px; padding: 1.9px 5.7px; }
+    .ntppt__now { font-size: clamp(11.4px, 3.33cqi, 12.35px); }   /* under the perks title (Justin 11-17) */
+    .ntppt__off { padding: 2.85px 6.65px; font-size: clamp(9px, 2.82cqi, 10.7px); }
+  }
+  /* phones: the page flattens its columns and orders every block (nt-bgr-bysize-v4.css, max 767px: upload box = 5);
+     unordered, this card took order 0 and jumped to the very top. Same slot as the upload box = right after it. */
+  @media (max-width: 767px) { .bsv4 .ntppt { order: 5; } }

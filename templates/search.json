@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "sp-main-search": {
+      "type": "sp-main-search",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-search"
+  ]
+}

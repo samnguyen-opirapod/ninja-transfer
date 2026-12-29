@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-design-tools-redirect-2decbf": {
+      "type": "sp-design-tools-redirect-2decbf",
+      "settings": {}
+    },
+    "sp-main-54a1d2": {
+      "type": "sp-main-54a1d2",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-design-tools-redirect-2decbf",
+    "sp-main-54a1d2"
+  ]
+}

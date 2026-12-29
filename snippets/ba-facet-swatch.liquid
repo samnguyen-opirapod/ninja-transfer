@@ -1,0 +1,37 @@
+{%- comment -%}
+  Sidebar facet swatch. Mirrors the source markup: utility classes for white /
+  multi, mirrored pattern images for the known pattern names, then Shopify's
+  own swatch colour/image, then the extracted colour map, then a grey fallback.
+  Params: value, param_name, colors, patterns.
+{%- endcomment -%}
+{%- assign swatch_key = value.label | downcase | strip -%}
+<label class="bh-swatch-wrap{% if value.active %} bh-swatch-wrap--on{% endif %}" title="{{ value.label | escape }}" data-tip="{{ value.label | escape }}">
+  <input type="checkbox" class="bh-swatch-chk" name="{{ param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+  {%- if value.swatch.image != blank -%}
+    <span class="bh-swatch-lg" style="background-image:url({{ value.swatch.image | image_url: width: 40 }});background-size:cover"></span>
+  {%- elsif swatch_key contains 'multi' -%}
+    <span class="bh-swatch-lg bh-sw-multi"></span>
+  {%- elsif swatch_key contains 'white' -%}
+    <span class="bh-swatch-lg bh-sw-white"></span>
+  {%- elsif swatch_key contains 'camo' -%}
+    <span class="bh-swatch-lg" style="background-image:url({{ 'camo.png' | asset_url }});background-size:cover"></span>
+  {%- elsif swatch_key contains 'yellow' -%}
+    <span class="bh-swatch-lg" style="background-image:url({{ 'yellow.png' | asset_url }});background-size:cover"></span>
+  {%- elsif swatch_key contains 'tie' -%}
+    <span class="bh-swatch-lg" style="background-image:url({{ 'swatch-tie-dye.png' | asset_url }});background-size:cover"></span>
+  {%- elsif value.swatch.color != blank -%}
+    <span class="bh-swatch-lg" style="background-color:{{ value.swatch.color }}"></span>
+  {%- else -%}
+    {%- capture swatch_hit -%}{%- render 'ba-swatch-lookup', key: swatch_key -%}{%- endcapture -%}
+    {%- assign swatch_hit = swatch_hit | strip -%}
+    {%- assign swatch_hit_first = swatch_hit | slice: 0, 1 -%}
+    {%- if swatch_hit_first == '#' -%}
+      <span class="bh-swatch-lg" style="background-color:{{ swatch_hit }}"></span>
+    {%- elsif swatch_hit != '' -%}
+      {%- assign pat_file = swatch_hit | remove_first: 'asset:' -%}
+      <span class="bh-swatch-lg" style="background-image:url({{ pat_file | asset_url }});background-size:cover"></span>
+    {%- else -%}
+      <span class="bh-swatch-lg" style="background-color:#d9d9d9"></span>
+    {%- endif -%}
+  {%- endif -%}
+</label>

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-main-062053": {
+      "type": "sp-main-062053",
+      "settings": {}
+    },
+    "sp-blanks-upsell-popup-fgjhd3": {
+      "type": "sp-blanks-upsell-popup-fgjhd3",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-062053",
+    "sp-blanks-upsell-popup-fgjhd3"
+  ]
+}

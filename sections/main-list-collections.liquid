@@ -1,0 +1,20 @@
+<main id="main" class="main-content ninja-simple">
+  <h1>Collections</h1>
+  <ul class="ninja-cart" role="list">
+    {%- for collection in collections -%}
+      <li class="ninja-cart__row"><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+</main>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collections list"
+    }
+  ]
+}
+{% endschema %}

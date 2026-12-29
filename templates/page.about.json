@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "sp-ss-video-with-text-iwcwbl": {
+      "type": "sp-ss-video-with-text-iwcwbl",
+      "settings": {}
+    },
+    "sp-text-columns-images-w8yk98": {
+      "type": "sp-text-columns-images-w8yk98",
+      "settings": {}
+    },
+    "sp-testimonials-98fhfd": {
+      "type": "sp-testimonials-98fhfd",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-ss-video-with-text-iwcwbl",
+    "sp-text-columns-images-w8yk98",
+    "sp-testimonials-98fhfd"
+  ]
+}

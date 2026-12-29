@@ -1,0 +1,58 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "nt-menu-drawers": {
+      "type": "nt-menu-drawers",
+      "settings": {}
+    },
+    "nt-sixers": {
+      "type": "nt-sixers",
+      "settings": {}
+    },
+    "nt-footer": {
+      "type": "nt-footer",
+      "settings": {}
+    },
+    "nt-map": {
+      "type": "nt-map",
+      "settings": {}
+    },
+    "nt-footer-legal": {
+      "type": "nt-footer-legal",
+      "settings": {}
+    },
+    "ba-menu": {
+      "type": "ba-menu",
+      "settings": {}
+    },
+    "ba-sixers": {
+      "type": "ba-sixers",
+      "settings": {}
+    },
+    "ba-footer": {
+      "type": "ba-footer",
+      "settings": {}
+    },
+    "ba-map": {
+      "type": "ba-map",
+      "settings": {}
+    },
+    "ba-footer-legal": {
+      "type": "ba-footer-legal",
+      "settings": {}
+    }
+  },
+  "order": [
+    "nt-menu-drawers",
+    "nt-sixers",
+    "nt-footer",
+    "nt-map",
+    "nt-footer-legal",
+    "ba-menu",
+    "ba-sixers",
+    "ba-footer",
+    "ba-map",
+    "ba-footer-legal"
+  ]
+}

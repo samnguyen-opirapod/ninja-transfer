@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "sp-design-tools-redirect": {
+      "type": "sp-design-tools-redirect",
+      "settings": {}
+    },
+    "sp-nt-tool-v2": {
+      "type": "sp-nt-tool-v2",
+      "settings": {}
+    },
+    "sp-global-richtext-xemlcj": {
+      "type": "sp-global-richtext-xemlcj",
+      "settings": {}
+    },
+    "sp-before-after-elfjwf": {
+      "type": "sp-before-after-elfjwf",
+      "settings": {}
+    },
+    "sp-global-richtext-yqddjg": {
+      "type": "sp-global-richtext-yqddjg",
+      "settings": {}
+    },
+    "sp-ss-media-grid-aarfg4": {
+      "type": "sp-ss-media-grid-aarfg4",
+      "settings": {}
+    },
+    "sp-global-richtext-m39ifk": {
+      "type": "sp-global-richtext-m39ifk",
+      "settings": {}
+    },
+    "sp-custom-liquid-dxdkfg": {
+      "type": "sp-custom-liquid-dxdkfg",
+      "settings": {}
+    },
+    "sp-nt-tool-faq": {
+      "type": "sp-nt-tool-faq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-design-tools-redirect",
+    "sp-nt-tool-v2",
+    "sp-global-richtext-xemlcj",
+    "sp-before-after-elfjwf",
+    "sp-global-richtext-yqddjg",
+    "sp-ss-media-grid-aarfg4",
+    "sp-global-richtext-m39ifk",
+    "sp-custom-liquid-dxdkfg",
+    "sp-nt-tool-faq"
+  ]
+}

@@ -1,0 +1,957 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--27973307105363__design_tools_sidebar)
+{%- endcomment -%}
+<script>
+  (function () {
+    try {
+      /* ?tab=<slug> deep link (each tab has its own URL, like /pages/welcome) hides the home cards until the tab loads */
+      var qs = new URLSearchParams(window.location.search);
+      if ((qs.get('tab') && qs.get('tab') !== 'design-tools-home') || qs.get('tool') ||
+          (window.sessionStorage && window.sessionStorage.getItem('dts-pending-tool'))) {
+        document.documentElement.setAttribute('data-dts-pending', '1');
+      }
+      /* Justin 12-14: the home cards render full width below the portal until DOMContentLoaded moves them into
+         the Home pane (the big flash on reload). data-dts-boot hides them until then (moved sections stop matching
+         the rule below); dropped after 6 s so a script error can never leave the page blank. */
+      var root = document.documentElement;
+      root.setAttribute('data-dts-boot', '1');
+      setTimeout(function () { root.removeAttribute('data-dts-boot'); }, 6000);
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  /* Match the .container--large width used by the rest of the page so
+     the sidebar lines up with the Ninja logo + header content. */
+  .dts-portal {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 20px;
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .dts-portal *, .dts-portal *::before, .dts-portal *::after { box-sizing: border-box; }
+
+  .dts-sidebar {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    padding: 12px 10px 18px;
+    align-self: start;
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  .dts-content {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    /* Lock the pane to a viewport-relative height. overflow:hidden so the
+       studio (or any taller-than-pane content) doesn't introduce a pane
+       scrollbar — non-studio tools that need scrolling get it via the
+       inner pane (.dts-pane { overflow: auto } below). Matches the portal
+       (members-portal-layout: .members-portal min-height calc(100vh - 160px))
+       so AI Image Generator height feels the same on /pages/free-design-tools
+       and /pages/welcome. */
+    overflow: hidden;
+    height: calc(100vh - 160px);
+    min-height: 400px;
+    position: relative;
+  }
+  .dts-pane {
+    height: 100%;
+    overflow: auto;
+  }
+  /* Justin 12-11: the page scrolls, not a box inside it. Only the full-height apps (Design Studio,
+     AI Image Generator) keep the fixed-height pane; every other tab grows with its content. */
+  .dts-content:not(.dts-content--fixed) { height: auto; overflow: visible; }
+  .dts-content:not(.dts-content--fixed) > .dts-pane { height: auto; overflow: visible; }
+  /* Design Library hero: same rounded corners as on /pages/welcome (rtp-library.css .rtpl-embed-page rule) */
+  .dts-pane .rtpl-band { border-radius: 20px; }
+  @media (max-width: 749px) { .dts-pane .rtpl-band { border-radius: 16px; } }
+  /* No frame around the tool area on any tab (Justin 2026-10-13) */
+  .dts-content {
+    border-color: transparent !important; box-shadow: none !important; background: transparent;   /* beats the hub's #id-scoped frame */
+  }
+  /* Studio pane: no internal scroll either — canvas pan is handled by the
+     studio's own hand tool. Match by URL via attribute selector. */
+  .dts-pane[data-url*="ninja-design-studio"] {
+    overflow: hidden;
+  }
+  /* Pending-tool: redirect script bounced the user to the portal with a
+     specific tab pre-selected. Hide everything after the portal section
+     (the Home-pane content) and show a loading state in the right pane
+     until init() swaps in the target tab. */
+  html[data-dts-pending] .shopify-section:has(.dts-portal) ~ .shopify-section:not(.shopify-section-group-footer-group) {
+    display: none !important;
+  }
+  html[data-dts-pending] .dts-content-empty {
+    visibility: hidden;
+  }
+  html[data-dts-boot] .shopify-section:has(.dts-portal) ~ .shopify-section:not(.shopify-section-group-footer-group) {
+    display: none !important;
+  }
+  html[data-dts-boot] .dts-content-empty { visibility: hidden; }
+
+  .dts-content--loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(2px);
+    z-index: 5;
+  }
+  .dts-content--loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid rgba(0, 114, 194, 0.2);
+    border-top-color: #0072c2;
+    border-radius: 50%;
+    animation: dts-spin 0.7s linear infinite;
+    z-index: 6;
+  }
+  @keyframes dts-spin { to { transform: rotate(360deg); } }
+  .dts-content-empty,
+  .dts-content-error {
+    display: grid;
+    place-items: center;
+    min-height: 720px;
+    color: #9ca3af;
+    font-size: 14px;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .dts-content-error { color: #ef4444; }
+
+  /* Mobile header (picker) — hidden on desktop, shown on mobile.
+     Mirrors members-portal's "MEMBERS AREA / Dashboard ▼" pattern. */
+  .dts-mobile-header { display: none; }
+
+  @media (max-width: 900px) {
+    .dts-mobile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #111;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .dts-mobile-picker {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 4px 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 44px;
+      justify-content: center;
+      text-align: left;
+    }
+    .dts-mobile-picker__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      line-height: 1;
+    }
+    .dts-mobile-picker__current {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .dts-mobile-picker__caret { flex-shrink: 0; opacity: 0.85; }
+
+    .dts-portal {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0;
+      margin: 0;
+    }
+    /* Sidebar becomes a slide-in drawer */
+    .dts-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      height: 100%;
+      z-index: 999999;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      border: none;
+      border-radius: 0;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
+      max-height: none;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+    .dts-sidebar--open { transform: translateX(0); }
+    .dts-sidebar-overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 999998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .dts-sidebar-overlay--visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    /* Restore vertical nav inside the drawer (override the previous mobile horizontal-scroll) */
+    .dts-nav { flex-direction: column; gap: 0; overflow-x: visible; }
+    .dts-nav__group { display: block; font-size: 11px; padding: 18px 12px 8px; }
+    .dts-nav__link {
+      flex: initial;
+      white-space: normal;
+      padding: 12px 14px !important;
+      margin: 0 !important;
+      min-height: 44px;
+    }
+    .dts-nav__badge { display: inline-flex; font-size: 12px; }
+
+    /* Content fills viewport below the mobile header */
+    .dts-content {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      height: calc(100vh - 60px);
+      min-height: 0;
+    }
+  }
+
+  .dts-nav { display: flex; flex-direction: column; }
+  .dts-nav__group {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    padding: 14px 12px 6px;
+  }
+  .dts-nav__group:first-child { padding-top: 4px; }
+
+  .dts-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.18s ease, color 0.18s ease;
+    margin-bottom: 2px;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+  }
+  .dts-nav__link:hover {
+    background: #f3f4f6;
+    color: #111827;
+    text-decoration: none;
+  }
+  .dts-nav__link--active {
+    background: rgba(0, 114, 194, 0.08);
+    color: #0072c2;
+  }
+  .dts-nav__link--active:hover {
+    background: rgba(0, 114, 194, 0.12);
+    color: #0072c2;
+  }
+  .dts-nav__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: opacity 0.18s;
+  }
+  .dts-nav__link:hover .dts-nav__icon { opacity: 0.85; }
+  .dts-nav__link--active .dts-nav__icon { opacity: 1; color: #0072c2; }
+  .dts-nav__label { flex: 1; }
+  .dts-nav__badge {
+    background: rgba(0, 114, 194, 0.1);
+    color: #0072c2;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+
+  /* ---------- Design Studio AJAX-load scoping (ported from members-portal) ----------
+     The studio's own CSS/JS aggressively takes over the viewport when its
+     page is loaded standalone. When we AJAX-inject it into the portal,
+     those rules can hide the parent page's header/footer and force
+     position:fixed overlays. The rules below re-assert page chrome and
+     scope the studio's editor to our content pane.
+     Mirrors members-portal-layout.liquid lines 1417-1480. */
+
+  /* Re-assert site header + footer visibility on desktop. Mobile lets
+     the studio take over edge-to-edge, matching the standalone studio
+     mobile UX. */
+  @media (min-width: 769px) {
+    body:has(.dts-portal) .shopify-section-group-header-group.site-header-container,
+    body:has(.dts-portal) .shopify-section-group-header-group.mount-announcement-bar,
+    body:has(.dts-portal) .shopify-section-group-footer-group,
+    body:has(.dts-portal) .shopify-section-group-footer-group .site-footer,
+    body:has(.dts-portal) footer.site-footer {
+      display: block !important;
+      opacity: 1 !important;
+      height: auto !important;
+      pointer-events: auto !important;
+    }
+    body:has(.dts-portal) .header-container.header-container--top {
+      opacity: 1 !important;
+      height: auto !important;
+      pointer-events: auto !important;
+    }
+    /* Keep the studio's overlay container in normal flow so it stays
+       inside the portal pane instead of going position:fixed fullscreen.
+       Cap .editor-container so the canvas-area auto-fits the canvas
+       square inside the available height — selector chains
+       .customTabelPopup__overlay-editor to outrank the studio's own
+       `.customTabelPopup__overlay-editor .editor-container { height:
+       100dvh !important }` rule (the studio CSS loads later via AJAX
+       and would otherwise win on equal specificity). */
+    .dts-content .customTabelPopup__overlay-editor {
+      position: static !important;
+    }
+    .dts-content .customTabelPopup__overlay-editor .editor-container {
+      height: calc(100vh - 280px) !important;
+    }
+  }
+  /* Mobile: let the studio's own position:fixed inset:0 z-index:9999
+     overlay fill the viewport (don't clip it inside the content pane). */
+  @media (max-width: 768px) {
+    .dts-content {
+      overflow: visible !important;
+    }
+  }
+
+  /* Hide the legacy "Create a design with Ninja AI" pink box that the
+     studio renders below the canvas — the studio's own AI panel handles
+     that flow now. Same rule as members-portal applies. */
+  .dts-content .generative-ai-area {
+    display: none !important;
+  }
+
+  /* Hide the studio's ninja logo and (on desktop only) the "× Exit"
+     toggle when loaded inside the portal — desktop has the sidebar
+     "exit" affordance, so the X is redundant. On mobile the studio
+     fills the viewport and the user needs the X to bounce back to
+     /pages/free-design-tools (handled by the inline script below).
+     Selector includes .fs-toggle to beat the studio's own
+     `#fullscreen-toggle-btn.fs-toggle { display: inline-flex !important }`
+     rule on equal-specificity load-order ties. */
+  .dts-content .studio-logo {
+    display: none !important;
+  }
+  @media (min-width: 769px) {
+    .dts-content #fullscreen-toggle-btn.fs-toggle {
+      display: none !important;
+    }
+  }
+
+  /* Phones + tablets (Justin 2026-12-14 mock 3a/3b): a light "Design tool / Switch" bar, and the menu opens
+     as a bottom sheet with the tools in a 2-column grid. Desktop (901px+) keeps the side menu. */
+  .dts-sheet-head { display: none; }
+  @media (max-width: 900px) {
+    /* Justin 12-15: locked at the top while the page scrolls (the app's search header offset lives in the template) */
+    .dts-mobile-header { background: #fff; padding: 10px 12px 6px; position: sticky; top: 0; z-index: 100; }
+    .dts-mobile-picker {
+      flex-direction: row; align-items: center; gap: 10px; width: 100%; min-height: 50px;
+      padding: 7px 12px 7px 8px; background: #111; border: 1px solid #111; border-radius: 12px; color: #fff;
+    }
+    .dts-mobile-picker__icon {
+      flex: none; width: 32px; height: 32px; border-radius: 8px; background: #3b82f6; color: #fff;
+      display: grid; place-items: center;
+    }
+    .dts-mobile-picker__icon svg { width: 17px; height: 17px; }
+    .dts-mobile-picker__text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; flex: 1; }
+    .dts-mobile-picker__label { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; color: rgba(255,255,255,.7); }
+    .dts-mobile-picker__page { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .dts-mobile-picker__switch { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #4db2ff; }
+
+    .dts-sidebar {
+      top: auto; right: 0; bottom: 0; left: 0; width: auto; height: auto; max-height: 86vh;
+      transform: translateY(105%); border-radius: 20px 20px 0 0; padding: 0 14px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 30px rgba(15, 23, 42, .18); background: #fff;
+    }
+    .dts-sidebar--open { transform: translateY(0); }
+    .dts-sheet-head { display: flex; align-items: center; position: sticky; top: 0; z-index: 1; background: #fff; padding: 22px 2px 12px; }
+    .dts-sheet-grab { position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: #d6dbe1; }
+    .dts-sheet-title { font-size: 17px; font-weight: 700; color: #0f172a; }
+    .dts-sheet-x { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #f1f5f9; color: #334155; font-size: 22px; line-height: 1; padding: 0; cursor: pointer; }
+    .dts-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .dts-nav__group { display: none; }
+    .dts-nav__link {
+      gap: 8px; padding: 10px 10px !important; min-height: 48px; border-radius: 10px; background: #f5f6f8;
+      border: 1.5px solid transparent; font-size: 13px; line-height: 1.2; color: #1f2937;
+    }
+    .dts-nav__link .dts-nav__icon svg { width: 16px; height: 16px; }
+    .dts-nav__link--active, .dts-nav__link--active:hover { background: #eaf3ff; border-color: #60a5fa; color: #1d4ed8; }
+    .dts-content { height: calc(100vh - 76px); }
+  }
+</style>
+
+<div class="dts-mobile-header">
+  <button class="dts-mobile-picker" type="button" aria-label="Switch design tool" aria-haspopup="dialog" data-dts-picker>
+    <span class="dts-mobile-picker__icon" data-dts-picker-icon aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+    <span class="dts-mobile-picker__text">
+      <span class="dts-mobile-picker__label">Design tool</span>
+      <span class="dts-mobile-picker__page" data-dts-picker-page>Design Tools Home</span>
+    </span>
+    <span class="dts-mobile-picker__switch">Tools Menu<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+  </button>
+</div>
+<div class="dts-sidebar-overlay"></div>
+<div class="dts-portal">
+  <aside class="dts-sidebar" aria-label="Design tools navigation">
+    <div class="dts-sheet-head">
+      <span class="dts-sheet-grab" aria-hidden="true"></span>
+      <span class="dts-sheet-title">Design tools</span>
+      <button type="button" class="dts-sheet-x" data-dts-sheet-close aria-label="Close">&times;</button>
+    </div>
+    <nav class="dts-nav"><div class="dts-nav__group">DESIGN TOOLS</div><a href=""
+             class="dts-nav__link"
+             data-url=""
+             data-slug="design-tools-home"
+             data-link-type="home">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="dts-nav__label">Design Tools Home</span></a><a href="/pages/ai-image-generator"
+             class="dts-nav__link"
+             data-url="/pages/ai-image-generator"
+             data-slug="ai-image-generator"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg></span>
+            <span class="dts-nav__label">AI Image Generator</span></a><a href="/pages/design-studio"
+             class="dts-nav__link"
+             data-url="/pages/design-studio"
+             data-slug="ninja-design-studio"
+             data-link-type="link">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5L4.5 15"/></svg></span>
+            <span class="dts-nav__label">Ninja Design Studio</span></a><a href="/pages/dtf-transfers-ready-to-press"
+             class="dts-nav__link"
+             data-url="https://ninjatransfers.com/pages/dtf-transfers-ready-to-press"
+             data-slug="ready-to-press-design-library"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+            <span class="dts-nav__label">Ready to Press Design Library</span></a><a href="/pages/patch-mockup-generator"
+             class="dts-nav__link"
+             data-url="/pages/patch-mockup-generator"
+             data-slug="ai-patch-generator"
+             data-link-type="link">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><rect x="6.5" y="6.5" width="11" height="11" rx="2" stroke-dasharray="2 2.2" stroke-width="1.6"/><path d="M12 9.5v5M9.5 12h5"/></svg></span>
+            <span class="dts-nav__label">AI Patch Generator</span></a><a href="/pages/background-remover"
+             class="dts-nav__link"
+             data-url="/pages/background-remover"
+             data-slug="background-remover"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2"/><circle cx="12" cy="10" r="3"/><path d="M6 18c1-3 3.5-4 6-4s5 1 6 4"/></svg></span>
+            <span class="dts-nav__label">Background Remover</span></a><a href="/pages/upscale"
+             class="dts-nav__link"
+             data-url="/pages/upscale"
+             data-slug="upscaler"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <span class="dts-nav__label">Upscaler</span></a><a href="/pages/upscale?view=tools-edit-with-ai"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-edit-with-ai"
+             data-slug="edit-with-ai"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h0"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg></span>
+            <span class="dts-nav__label">Edit with AI</span></a><a href="/pages/upscale?view=tools-swap-colors"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-swap-colors"
+             data-slug="swap-colors"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/><path d="M5 2l5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z"/></svg></span>
+            <span class="dts-nav__label">Swap Colors</span></a><a href="/pages/ninja-mockup-creator"
+             class="dts-nav__link"
+             data-url="/pages/ninja-mockup-creator"
+             data-slug="mockup-creator"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 1 .84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.14a1 1 0 0 0 1-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
+            <span class="dts-nav__label">Mockup Creator</span></a><a href="/pages/upscale?view=tools-outline"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-outline"
+             data-slug="outline"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></span>
+            <span class="dts-nav__label">Outline</span></a><a href="/pages/upscale?view=tools-eraser"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-eraser"
+             data-slug="eraser"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21l-4.3-4.3a1 1 0 0 1 0-1.4l10-10a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L11 21"/><path d="M22 21H7"/><path d="M5 11l9 9"/></svg></span>
+            <span class="dts-nav__label">Eraser</span></a><a href="/pages/upscale?view=tools-crop-frames"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-crop-frames"
+             data-slug="crop-frames"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span>
+            <span class="dts-nav__label">Crop & Frames</span></a><a href="/pages/upscale?view=tools-add-text"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-add-text"
+             data-slug="add-text"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 14 4 14 7"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="7" y1="20" x2="11" y2="20"/><polyline points="15 13 15 11 21 11 21 13"/><line x1="18" y1="11" x2="18" y2="20"/><line x1="16.5" y1="20" x2="19.5" y2="20"/></svg></span>
+            <span class="dts-nav__label">Add Text</span></a><a href="/pages/upscale?view=tools-filters-adjustments"
+             class="dts-nav__link"
+             data-url="/pages/upscale?view=tools-filters-adjustments"
+             data-slug="filters-adjustments"
+             data-link-type="ajax">
+            <span class="dts-nav__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+            <span class="dts-nav__label">Filters & Adjustments</span></a></nav>
+  </aside>
+
+  <main class="dts-content" data-dts-content>
+    <div class="dts-content-empty" data-dts-empty>Loading…</div>
+  </main>
+</div><script src="{{ 'design-tools-tracking.js' | asset_url }}" defer></script>
+
+<script>
+  /* Mobile-only override: when the Design Studio is loaded inside the
+     portal AJAX pane and the user taps the "× Exit" toggle, redirect
+     back to the portal page instead of running the studio's default
+     fullscreen-toggle behavior. Capture-phase listener so we beat the
+     studio's own click handler. Mirrors members-portal pattern. */
+  (function () {
+    if (window.__dtsStudioExitInit) return;
+    window.__dtsStudioExitInit = true;
+    document.addEventListener('click', function (e) {
+      if (window.innerWidth > 768) return;
+      var btn = e.target && e.target.closest && e.target.closest('#fullscreen-toggle-btn');
+      if (!btn) return;
+      if (!btn.closest('.dts-content')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href='/pages/free-design-tools';
+    }, true);
+  })();
+</script>
+
+<script>
+  (function () {
+    var portal = document.currentScript.previousElementSibling;
+    while (portal && !portal.classList.contains('dts-portal')) portal = portal.previousElementSibling;
+    if (!portal) portal = document.querySelector('.dts-portal');
+    if (!portal) return;
+
+    var contentEl = portal.querySelector('[data-dts-content]');
+    var links     = portal.querySelectorAll('.dts-nav__link');
+    // Mobile picker + drawer overlay live as siblings of .dts-portal inside
+    // the section wrapper. Scope queries to the section so they stay tied
+    // to this instance (multiple sections on a page would still resolve
+    // independently).
+    var sectionEl = portal.parentElement || document;
+    var picker     = sectionEl.querySelector('[data-dts-picker]');
+    var pickerPage = sectionEl.querySelector('[data-dts-picker-page]');
+    var overlay    = sectionEl.querySelector('.dts-sidebar-overlay');
+    var sidebarEl  = portal.querySelector('.dts-sidebar');
+
+    function setPickerLabel(link) {
+      if (!pickerPage || !link) return;
+      var labelEl = link.querySelector('.dts-nav__label');
+      var label = labelEl ? labelEl.textContent.trim() : (link.textContent || '').trim();
+      if (label) pickerPage.textContent = label;
+      var ic = link.querySelector('.dts-nav__icon'), pi = sectionEl.querySelector('[data-dts-picker-icon]');
+      if (ic && pi) pi.innerHTML = ic.innerHTML;
+    }
+
+    function closeDrawer() {
+      if (sidebarEl) sidebarEl.classList.remove('dts-sidebar--open');
+      if (overlay) overlay.classList.remove('dts-sidebar-overlay--visible');
+      document.body.style.overflow = '';
+    }
+
+    if (picker && sidebarEl && overlay) {
+      picker.addEventListener('click', function () {
+        var opening = !sidebarEl.classList.contains('dts-sidebar--open');
+        sidebarEl.classList.toggle('dts-sidebar--open');
+        overlay.classList.toggle('dts-sidebar-overlay--visible');
+        document.body.style.overflow = opening ? 'hidden' : '';
+      });
+      overlay.addEventListener('click', closeDrawer);
+      var sheetX = sectionEl.querySelector('[data-dts-sheet-close]');
+      if (sheetX) sheetX.addEventListener('click', closeDrawer);
+    }
+    // Each tab's rendered DOM lives inside its own pane. We toggle
+    // visibility instead of re-injecting innerHTML, so each tool's
+    // scripts (Fabric.js, studio editor, etc.) only run ONCE per tab.
+    // Re-running these complex apps on every tab switch was triggering
+    // "Failed to load required libraries" alerts.
+    var panes = {};   // url -> pane element
+    var currentUrl = '';
+
+    function showPane(url) {
+      Object.keys(panes).forEach(function (k) {
+        panes[k].style.display = (k === url) ? '' : 'none';
+      });
+      if (contentEl) contentEl.classList.toggle('dts-content--fixed', /ninja-design-studio|ai-image-generator/.test(url || ''));
+    }
+
+    // <script> tags inserted via innerHTML don't execute. Clone+replace
+    // (scoped to a pane element) so the freshly-injected tool scripts run
+    // when the pane first appears. Force async=false on external scripts
+    // so e.g. v0-script.js waits for fabric.min.js — dynamically-inserted
+    // <script src> defaults to async, which races and trips the studio's
+    // "Failed to load required libraries" guard.
+    function runScriptsIn(paneEl) {
+      var scripts = paneEl.querySelectorAll('script');
+      scripts.forEach(function (s) {
+        var clone = document.createElement('script');
+        for (var i = 0; i < s.attributes.length; i++) {
+          clone.setAttribute(s.attributes[i].name, s.attributes[i].value);
+        }
+        if (clone.src) clone.async = false;
+        clone.textContent = s.textContent;
+        s.parentNode.replaceChild(clone, s);
+      });
+    }
+
+    // Gated load of the Design Studio editor CSS. The sidebar AJAX-injects
+    // only the tool page's #MainContent innerHTML; v0-styles.css lives outside
+    // it (deferred lazily via __ensureV0Css in dtf-upload-tabs, which never runs
+    // in this embedded context), so the studio mounts unstyled. Inject the <link>
+    // on first studio activation — NOT eagerly — to honor the PERF-LOCKED
+    // v0-styles.css deferral (snippets/perf-locked.liquid): the page defaults to
+    // the marketing "Home" pane, so visitors who never open the studio don't pay
+    // for 670 editor rules on the critical path. Idempotent via window flag; all
+    // rules are namespaced under .editor-container so nothing else is affected.
+    function ensureStudioCss(url) {
+      if (url.indexOf('ninja-design-studio') === -1) return;
+      if (window.__dtsV0CssLoaded) return;
+      window.__dtsV0CssLoaded = true;
+      var href="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/v0-styles.css?auto=format,compress&v=29081170411438501071788376000";
+      if (!href) return;
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    // Override the studio's default 90% zoom to 65% inside the portal.
+    // The studio's own DEFAULT_ZOOM script (design-tool-widget.liquid:646)
+    // polls for setStudioZoom and applies 90 once available. We poll the
+    // same way but with a small initial delay so we land *after* the
+    // studio's call and end up on top.
+    function applyPortalZoomDefault(url) {
+      if (url.indexOf('ninja-design-studio') === -1) return;
+      var attempts = 0;
+      function tick() {
+        attempts++;
+        if (typeof window.setStudioZoom === 'function') {
+          try { window.setStudioZoom(65); } catch (_) {}
+          return;
+        }
+        if (attempts < 60) setTimeout(tick, 100);
+      }
+      setTimeout(tick, 700);
+    }
+
+    // Bootstrap the Design Studio editor JS inside the portal. The studio's
+    // fabric / webfont / v0-script chain is lazy-gated behind window.__ensureV0Js
+    // (commit 8500d86 "gate ... behind first Design Studio open"). The studio only
+    // self-boots on the PDP (#studio hash / builder links), so in this AJAX portal
+    // nothing ever calls __ensureV0Js — the editor mounts but its tools are dead.
+    // Trigger it here, mirroring members-portal-layout.liquid's ensurePortalStudioJs.
+    // GATED to the ninja-design-studio URL so it touches no other tool pane; and this
+    // section renders ONLY on /pages/free-design-tools (page.design-tools-landing.json),
+    // never on a product page — the PDP's own #studio bootstrap is untouched.
+    function ensurePortalStudioJs(url) {
+      if (url.indexOf('ninja-design-studio') === -1) return;
+      var n = 0;
+      (function tick() {
+        n++;
+        if (typeof window.__ensureV0Js === 'function') {
+          try { window.__ensureV0Js(function () {}); } catch (_) {}
+          return;
+        }
+        if (n < 60) setTimeout(tick, 100);
+      })();
+    }
+
+    function loadAjax(url) {
+      if (!url || !contentEl) return;
+      if (currentUrl === url && panes[url]) return;
+      currentUrl = url;
+
+      if (panes[url]) {
+        // Already loaded once — just show its pane. No re-injection,
+        // no re-running of scripts, so the studio (or any complex JS
+        // app) keeps the state it had last time.
+        showPane(url);
+        return;
+      }
+
+      contentEl.classList.add('dts-content--loading');
+
+      /* Theme-preview fidelity: pane fetches without preview_theme_id can be
+         served the CACHED published-theme render by the edge cache, so staging
+         previews silently mix live pane HTML into a staging shell (same fix as
+         members-portal-layout's ajax loader, Justin 7-8). The param also pins
+         the preview theme and busts the edge cache. */
+      var fetchUrl = url;
+      try {
+        var ptid = new URLSearchParams(window.location.search).get('preview_theme_id');
+        if (ptid) fetchUrl = url + (url.indexOf('?') > -1 ? '&' : '?') + 'preview_theme_id=' + encodeURIComponent(ptid);
+      } catch (e) {}
+
+      fetch(fetchUrl, { credentials: 'same-origin' })
+        .then(function (r) { return r.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var content = doc.querySelector('#MainContent')
+                     || doc.querySelector('main')
+                     || doc.querySelector('[role="main"]')
+                     || doc.querySelector('.main-content')
+                     || doc.body;
+          var pane = document.createElement('div');
+          pane.className = 'dts-pane';
+          pane.dataset.url = url;
+          if (content) pane.innerHTML = content.innerHTML;
+          contentEl.appendChild(pane);
+          panes[url] = pane;
+          showPane(url);
+          // Hide the empty placeholder once we have at least one pane.
+          var emptyEl = contentEl.querySelector('[data-dts-empty]');
+          if (emptyEl) emptyEl.style.display = 'none';
+          contentEl.classList.remove('dts-content--loading');
+          runScriptsIn(pane);
+          ensurePortalStudioJs(url);
+          applyPortalZoomDefault(url);
+        })
+        .catch(function () {
+          var pane = document.createElement('div');
+          pane.className = 'dts-pane dts-content-error';
+          pane.textContent = "Couldn't load this tool. Please try again.";
+          pane.dataset.url = url;
+          contentEl.appendChild(pane);
+          panes[url] = pane;
+          showPane(url);
+          contentEl.classList.remove('dts-content--loading');
+        });
+    }
+
+    // Build the "home" pane by moving any sections rendered after the
+    // portal's own .shopify-section into a pane inside the content area.
+    // The Design Tools Home tab toggles this pane's visibility, hiding
+    // the cards/header sections when the user is on a tool tab.
+    // Must run AFTER the rest of MainContent has parsed — this script
+    // sits inside the design-tools-sidebar section, which is BEFORE the
+    // post-portal sections in document order, so at script-execution
+    // time those sections don't exist yet. Defer to DOMContentLoaded.
+    function buildHomePane() {
+      var portalSection = portal.closest('.shopify-section');
+      if (!portalSection) return null;
+      var pane = document.createElement('div');
+      pane.className = 'dts-pane dts-pane--home';
+      pane.dataset.url = '__home__';
+      var sib = portalSection.nextElementSibling;
+      while (sib) {
+        var next = sib.nextElementSibling;
+        if (sib.classList && sib.classList.contains('shopify-section') &&
+            !sib.classList.contains('shopify-section-group-footer-group')) {
+          pane.appendChild(sib);
+        }
+        sib = next;
+      }
+      if (pane.children.length === 0) return null;
+      contentEl.appendChild(pane);
+      panes['__home__'] = pane;
+      // Re-route any link inside the home pane that points to a tool the
+      // sidebar already hosts (e.g. the "Create Design" button → studio
+      // tab). Stops the user from being kicked out of the portal to the
+      // standalone tool page.
+      pane.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href) return;
+        var hrefPath, hrefFull;
+        try { var hu = new URL(href, window.location.origin); hrefPath = hu.pathname; hrefFull = hu.pathname + hu.search; } catch (_) { return; }
+        var match = null, exact = null;
+        links.forEach(function (l) {
+          var lUrl = l.dataset.url || '';
+          if (!lUrl) return;
+          try {
+            var lu = new URL(lUrl, window.location.origin);
+            /* Justin 12-14: the toolkit tabs all live on /pages/upscale?view=tools-<x>, so path + query wins over path alone */
+            if (!exact && lu.search && lu.pathname + lu.search === hrefFull) exact = l;
+            if (!match && lu.pathname === hrefPath) match = l;
+          } catch (_) {}
+        });
+        match = exact || match;
+        if (match) {
+          e.preventDefault();
+          activate(match, 'push');
+          /* Justin 12-14: a card picked lower on the home page opens its tool at the top, not mid-page */
+          try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); }
+        }
+      });
+      return pane;
+    }
+
+    /* Each tab has its own URL (Justin 12-11, same as /pages/welcome): ?tab=<slug>; the home tab = the bare page.
+       push on a click, replace on load, none on Back/Forward. */
+    function tabHref(link) {
+      var qp = new URLSearchParams(window.location.search);
+      qp.delete('tool');
+      if (!link || link.dataset.linkType === 'home') qp.delete('tab'); else qp.set('tab', link.dataset.slug);
+      var q = qp.toString();
+      return window.location.pathname + (q ? '?' + q : '') + window.location.hash;
+    }
+    function recordTab(link, mode) {
+      if (!mode || mode === 'none' || !window.history || !history.pushState) return;
+      var href = tabHref(link), st = { dtsTab: link.dataset.slug };
+      var here = window.location.pathname + window.location.search + window.location.hash;
+      if (mode === 'push' && href !== here) history.pushState(st, '', href);
+      else history.replaceState(st, '', href);
+    }
+    function linkForSlug(slug) {
+      var hit = null;
+      links.forEach(function (l) { if (!hit && slug && l.dataset.slug === slug) hit = l; });
+      if (!hit) links.forEach(function (l) { if (!hit && l.dataset.linkType === 'home') hit = l; });
+      return hit || links[0];
+    }
+    window.addEventListener('popstate', function () {
+      var slug = '';
+      try { slug = new URLSearchParams(window.location.search).get('tab') || ''; } catch (e) {}
+      var l = linkForSlug(slug);
+      if (l && (l.dataset.linkType === 'ajax' || l.dataset.linkType === 'home')) activate(l, 'none');
+    });
+
+    function activate(link, historyMode) {
+      var lt = link.dataset.linkType || 'ajax';
+      if (lt === 'ajax' || lt === 'home') recordTab(link, historyMode);
+      links.forEach(function (l) { l.classList.remove('dts-nav__link--active'); });
+      link.classList.add('dts-nav__link--active');
+      setPickerLabel(link);
+      closeDrawer();
+      var url = link.dataset.url;
+      var type = link.dataset.linkType || 'ajax';
+      // Kick off the studio CSS load before the fetch so it's ready (or nearly)
+      // by the time the studio pane paints — minimizes any unstyled flash.
+      if (type === 'ajax') ensureStudioCss(url);
+      if (type === 'home') {
+        if (panes['__home__']) {
+          showPane('__home__');
+          var emptyEl = contentEl.querySelector('[data-dts-empty]');
+          if (emptyEl) emptyEl.style.display = 'none';
+          contentEl.classList.remove('dts-content--loading');
+          currentUrl = '__home__';
+        }
+        return;
+      }
+      if (type === 'ajax') loadAjax(url);
+    }
+
+    // Click handler — for ajax/home, swap pane in place and keep URL.
+    // For "link"/"new_tab" let the browser navigate normally. Attach
+    // immediately so clicks work even before DOMContentLoaded.
+    links.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var type = link.dataset.linkType || 'ajax';
+        if (type === 'ajax' || type === 'home') {
+          e.preventDefault();
+          activate(link, 'push');
+        }
+      });
+    });
+
+    // Defer init until the rest of MainContent has parsed — buildHomePane
+    // walks document siblings of this section, which only exist once the
+    // browser has parsed past this script.
+    function init() {
+      var pending = '';
+      try { pending = window.sessionStorage.getItem('dts-pending-tool') || ''; } catch (e) {}
+      /* ?tool=<tab slug> opens that tab (menu links, e.g. Design Library) — then drop the param */
+      try {
+        var qp = new URLSearchParams(window.location.search), qt = qp.get('tab') || qp.get('tool');
+        if (qt && qt !== 'design-tools-home') pending = qt;
+      } catch (e) {}
+
+      buildHomePane();
+      document.documentElement.removeAttribute('data-dts-boot');
+
+      // Pending tool: hide the home pane immediately so it never flashes
+      // before activate() swaps in the target tab pane. Show the spinner
+      // in the right pane while we fetch.
+      if (pending && panes['__home__']) {
+        panes['__home__'].style.display = 'none';
+        contentEl.classList.add('dts-content--loading');
+      }
+
+      var initial = null;
+      if (pending) {
+        try { window.sessionStorage.removeItem('dts-pending-tool'); } catch (e) {}
+        links.forEach(function (l) {
+          if (!initial && l.dataset.slug === pending) initial = l;
+        });
+        /* a navigate-away item (Design Studio) never loads into the pane */
+        if (initial && initial.dataset.linkType === 'link') {
+          window.location.href = initial.getAttribute('href');
+          return;
+        }
+      }
+      if (!initial && links.length) initial = links[0];
+      if (initial) activate(initial, 'replace');
+
+      // Clear the pre-render flag once activate() has kicked off — the
+      // sections it referenced have either been moved into the home pane
+      // (so the CSS no longer matches) or were correctly hidden during
+      // the brief pending window.
+      document.documentElement.removeAttribute('data-dts-pending');
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script><script src="{{ 'nt-page-link-tracking.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "SP design tools sidebar",
+  "tag": "section",
+  "class": "design-tools-sidebar-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP design tools sidebar"
+    }
+  ]
+}
+{% endschema %}

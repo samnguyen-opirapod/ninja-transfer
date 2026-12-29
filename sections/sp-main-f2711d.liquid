@@ -1,0 +1,1166 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--27990374809683__main)
+{%- endcomment -%}
+<script src="{{ 'nt-print-ready.js' | asset_url }}" defer></script><script>
+  (function () {
+    var KEY = 'bsv4_back_top:' + location.pathname;
+    function take() {
+      try { var v = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); return v === '1'; } catch (e) { return false; }
+    }
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var added = take();
+    if (added && 'scrollRestoration' in history) {
+      if (nav && nav.type === 'back_forward') window.scrollTo(0, 0);
+      window.addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 0); });
+    }
+    document.addEventListener('bsv4:added-to-cart', function () {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      /* kept with this history entry: on Back the browser scrolls before this script is parsed */
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted || !take()) return;
+      window.scrollTo(0, 0);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
+  })();
+</script>
+
+<script src="{{ 'nt-edit-design.js' | asset_url }}" defer></script>
+<script>(function(){try{
+  var keys=new URLSearchParams(location.search).get('edit_design');if(!keys)return;
+  var h=document.documentElement,c=document.createElement('div'),img='';
+  try{var k=JSON.parse(sessionStorage.getItem('nt_ed_img')||'null');if(k&&k.k===keys&&/^https:\/\//.test(k.u))img=k.u;}catch(e){}
+  c.className='nt-ed-cover';c.setAttribute('role','status');
+  c.innerHTML='<style>html.nt-ed-opening [data-bsv4-root]{visibility:hidden!important}html.nt-ed-opening [data-bsv4-root] *{visibility:hidden!important}'
+    +'.shopify-section:has(> .nt-ed-cover){background:#f2f2f2}'
+    +'.nt-ed-cover{position:absolute;left:0;right:0;z-index:3;box-sizing:border-box;padding:32px 15px;transition:opacity .2s ease}'
+    +'.nt-ed-cover.is-done{opacity:0;pointer-events:none}'
+    +'.nt-ed-cover__card{box-sizing:border-box;width:100%;max-width:634px;margin:0 auto;padding:20px;border-radius:16px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08)}'
+    +'.nt-ed-cover__t{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:18px;line-height:1.3;font-weight:700;color:#111827}'
+    +'.nt-ed-cover__spin{flex:none;width:18px;height:18px;border:3px solid #D6ECFF;border-top-color:#019AFF;border-radius:50%;animation:ntEdSpin .8s linear infinite}'
+    +'.nt-ed-cover__pic{display:flex;align-items:center;justify-content:center;height:clamp(244px,44vw,400px);border-radius:10px;background:repeating-conic-gradient(#e3e3e3 0% 25%,#f3f3f3 0% 50%) 0 0/16px 16px}'
+    +'.nt-ed-cover__pic img{display:block;width:72%;height:72%;object-fit:contain}'
+    +'@keyframes ntEdSpin{to{transform:rotate(360deg)} }@media (prefers-reduced-motion:reduce){.nt-ed-cover__spin{animation-duration:2.4s} }</style>'
+    +'<div class="nt-ed-cover__card"><p class="nt-ed-cover__t"><span class="nt-ed-cover__spin" aria-hidden="true"></span>Opening your design</p><div class="nt-ed-cover__pic"></div></div>';
+  if(img){var i=new Image();i.alt='';i.onerror=function(){i.remove();};i.src=img;c.querySelector('.nt-ed-cover__pic').appendChild(i);}
+  h.classList.add('nt-ed-opening');
+  document.currentScript.after(c);
+  var over=false;
+  function done(){if(over)return;over=true;h.classList.remove('nt-ed-opening');c.classList.add('is-done');setTimeout(function(){c.remove();},250);}
+  window.__ntEdCover={done:done,cart:fetch("\/".replace(/\/?$/,'/')+'cart.js',{headers:{Accept:'application/json'} }).then(function(r){if(!r.ok)throw new Error('cart '+r.status);return r.json();})};
+  window.__ntEdCover.cart.catch(function(){});
+  setTimeout(done,12000);
+}catch(e){document.documentElement.classList.remove('nt-ed-opening');} })();</script>
+
+<link href="{{ 'bysize-v4.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'nt-measure.js' | asset_url }}" defer></script>
+
+
+  
+    <script>window.__ntUpscaleEnabled = true;</script>
+    <script src="{{ 'nt-upscale.js' | asset_url }}" defer></script>
+  
+
+
+<script>
+window.__ntBgrProductionConfig = {
+  mode:'live',activation:'default',enabled:true,themeId:String(window.Shopify?.theme?.id || ''),productId:6932460994643,experimentKey:'nt_bgr_v1',
+  templateActivation:true,templateSuffix:"gang-upload-v3",builderEngine:"stock",
+  optimizely:{"projectId":"26142430456","campaignId":"4771607703453696","experimentId":"4640327313653760","variationIds":{"control":"6152193181483008","ninja_ai":"4780337073487872"} },
+  assets:{original:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/bysize-v4.js?auto=format,compress&v=153808746638333539231797022906",common:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-common.js?auto=format,compress&v=84660731387404460041797271319",
+    control:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-control.js?auto=format,compress&v=9453285013040216761797440994",treatment:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-treatment.js?auto=format,compress&v=17768007237296289061797538147",
+    client:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-client.js?auto=format,compress&v=158821756018256436401797019560",provider:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-bgr-stock-provider.js?auto=format,compress&v=154261482369871856151797456471",legacy:"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/bg-removal-multi.js?auto=format,compress&v=83654854035013791401795023134"}
+};
+</script>
+<link rel="preload" as="script" href="{{ 'nt-bgr-stock-provider.js' | asset_url }}">
+<link rel="preload" as="script" href="{{ 'bysize-v4.js' | asset_url }}">
+<script src="{{ 'nt-bgr-production-scope.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-runtime.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-theme-hooks.js' | asset_url }}" defer></script>
+<script src="{{ 'nt-bgr-decision.js' | asset_url }}" defer></script>
+
+<script src="{{ 'nt-bgr-production-boot.js' | asset_url }}" defer></script>
+
+<link href="{{ 'bysize-v4-size-gate.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'bysize-v4-size-gate.js' | asset_url }}" defer></script><script src="{{ 'bysize-v4-print-big.js' | asset_url }}" defer></script><link rel="stylesheet" href="{{ 'sp-main-f2711d-s1.css' | asset_url }}" media="all">
+<section class="bsv4" data-bsv4-root data-bsv4-has-sg data-bsv4-stacked data-bsv4-filmjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-film.js?auto=format,compress&v=167210746181340119131793991620" data-bsv4-ab="a" data-bsv4-perks="out" data-section-id="{{ section.id }}" data-state="empty" data-mode="single" data-bsv4-editjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-edit.js?auto=format,compress&v=182827080240508641451796944975" data-bsv4-addtextjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-addtext.js?auto=format,compress&v=71515839476822250041795559286" data-bsv4-aiedcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-aied.css?auto=format,compress&v=168704793571087066011789140079" data-bsv4-bgrjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-bgr.js?auto=format,compress&v=90254263215266392701797456478" data-bsv4-calcjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-calc.js?auto=format,compress&v=74957919906511900421794343738" data-bsv4-calccss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-calc.css?auto=format,compress&v=80647865410066985711783957002" style="--bsv4-step-fs: 20px; --bsv4-step-fs-m: 18px"><div class="bsv4__grid">
+    <div class="bsv4__media"><div data-bsv4-block="upload_preview" ><div class="bsv4-preview bsv4-preview--stagetools" style="--bsv4-mgal-h: 220px" data-bsv4-desktop-tools="stage"><div class="bsv4-only-empty">
+    <div class="bsv4-gallery" data-bsv4-gallery>
+      <div class="bsv4-gallery__stage"><img
+            class="bsv4-gallery__slide is-active"
+            src="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=375 375w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=440 440w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=660 660w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=750 750w, https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="eager"
+            fetchpriority="high"
+            data-bsv4-slide="0"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="1"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="2"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="3"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="4"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="5"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="6"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="7"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="8"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="9"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="10"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="11"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="12"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=375 375w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=440 440w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=660 660w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=750 750w, https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Transfers By Size - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="13"
+          ><img
+            class="bsv4-gallery__slide"
+            src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=1100"
+            srcset="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=375 375w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=440 440w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=660 660w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=750 750w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheets - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="14"
+          ><img
+            class="bsv4-gallery__slide"
+            src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=1100"
+            srcset="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=375 375w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=440 440w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=660 660w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=750 750w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheets - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="15"
+          ><img
+            class="bsv4-gallery__slide"
+            src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=1100"
+            srcset="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=375 375w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=440 440w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=660 660w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=750 750w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheets - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="16"
+          ><img
+            class="bsv4-gallery__slide"
+            src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=1100"
+            srcset="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=375 375w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=440 440w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=660 660w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=750 750w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheets - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="17"
+          ><img
+            class="bsv4-gallery__slide"
+            src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=1100"
+            srcset="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=375 375w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=440 440w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=660 660w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=750 750w, //ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheets - Ninja Transfers"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="18"
+          ><img
+            class="bsv4-gallery__slide"
+            src="https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=1100"
+            srcset="https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=375 375w, https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=440 440w, https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=660 660w, https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=750 750w, https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=1100 1100w"
+            sizes="(max-width: 767px) 220px, 528px"
+            alt="DTF Gang Sheet - Upload"
+            width="1100"
+            height="1100"
+            loading="lazy"
+            
+            data-bsv4-slide="19"
+          ><button type="button" class="bsv4-gallery__arrow bsv4-gallery__arrow--prev" data-bsv4-gal-prev aria-label="Previous image">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="bsv4-gallery__arrow bsv4-gallery__arrow--next" data-bsv4-gal-next aria-label="Next image">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div><div class="bsv4-gallery__thumbs" data-bsv4-gal-thumbs><button type="button" class="bsv4-gallery__thumb is-active" data-bsv4-thumb="0" aria-label="Image 1">
+            <img src="https://ninja-transfers-cdn.imgix.net/DTF_Gang_Sheet_Upload_22c9aa73-9f2b-459c-902f-6d6da73398ce.png?auto=format,compress&v=1767888772&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="1" aria-label="Image 2">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtfcolor.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="2" aria-label="Image 3">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-469894.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="3" aria-label="Image 4">
+            <img src="https://ninja-transfers-cdn.imgix.net/Works_on_any_fabric_1.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="4" aria-label="Image 5">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-694998.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="5" aria-label="Image 6">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="6" aria-label="Image 7">
+            <img src="https://ninja-transfers-cdn.imgix.net/Household_Iron_1.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="7" aria-label="Image 8">
+            <img src="https://ninja-transfers-cdn.imgix.net/Promote_Business_NEW.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="8" aria-label="Image 9">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-289012.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="9" aria-label="Image 10">
+            <img src="https://ninja-transfers-cdn.imgix.net/BizAtHomeDTF.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="10" aria-label="Image 11">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-164346.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="11" aria-label="Image 12">
+            <img src="https://ninja-transfers-cdn.imgix.net/Customize_Soft_ProductsDTF.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="12" aria-label="Image 13">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-206560.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="13" aria-label="Image 14">
+            <img src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-711046.png?auto=format,compress&v=1772640304&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="14" aria-label="Image 15">
+            <img src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-622254.jpg?auto=format,compress&v=1767985629&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="15" aria-label="Image 16">
+            <img src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-237729.jpg?auto=format,compress&v=1767985629&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="16" aria-label="Image 17">
+            <img src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-384878.jpg?auto=format,compress&v=1767985629&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="17" aria-label="Image 18">
+            <img src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-976866.jpg?auto=format,compress&v=1767985629&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="18" aria-label="Image 19">
+            <img src="//ninja-transfers-cdn-2.imgix.net/dtf-gang-sheetsninja-transfers-144685.jpg?auto=format,compress&v=1767985629&w=160" alt="" width="80" height="80" loading="lazy"></button><button type="button" class="bsv4-gallery__thumb" data-bsv4-thumb="19" aria-label="Image 20">
+            <img src="https://ninja-transfers-cdn.imgix.net/ninja-gang-sheet-builderninja-transfers-391392.webp?auto=format,compress&v=1767985629&w=160" alt="" width="80" height="80" loading="lazy"></button></div>
+    </div><button type="button" class="bsv4-videocard" data-bsv4-video-open aria-label="Play product video" style="background-image: url('https://ninja-transfers-cdn.imgix.net/YT-thumbnail-vividaf-instructions.png?auto=format,compress&v=1766073463&w=1100')">
+        <span class="bsv4-videocard__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+      </button>
+      <dialog class="bsv4-videodialog" data-bsv4-video-dialog aria-label="Product video">
+        <button type="button" class="bsv4-modal__close" data-bsv4-video-close aria-label="Close">&times;</button><video playsinline="playsinline" controls="controls" preload="none" class="bsv4-videodialog__video" poster="https://ninja-transfers-cdn.imgix.net/preview_images/6c3d461e431244f5a50c08bb76b1b0fc.thumbnail.0000000000_small.jpg?auto=format,compress&v=1767824027" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/6c3d461e431244f5a50c08bb76b1b0fc/6c3d461e431244f5a50c08bb76b1b0fc.HD-1080p-2.5Mbps-66550524.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" src="https://ninja-transfers-cdn.imgix.net/preview_images/6c3d461e431244f5a50c08bb76b1b0fc.thumbnail.0000000000_small.jpg?auto=format,compress&v=1767824027"></video>
+</dialog></div><h3 class="bsv4-only-uploaded bsv4-step"><span>Step 1:</span> Customize Your Image</h3><div class="bsv4-only-uploaded bsv4-preview__mobtabs" data-bsv4-mobtabs role="tablist">
+    <button type="button" class="bsv4-preview__mobtab is-active" data-bsv4-mobtab="customize" role="tab">Your Image</button>
+    <button type="button" class="bsv4-preview__mobtab" data-bsv4-mobtab="guide" role="tab">Size Guide</button>
+  </div>
+  <div class="bsv4-only-uploaded bsv4-preview__body">
+    <div class="bsv4-preview__tools-col"><p class="bsv4-preview__eyebrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="11" height="11"><path fill="#00C5FF" d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>
+        <span>AI TOOLS</span>
+      </p>
+      <div class="bsv4-preview__tools" data-bsv4-bgr-host></div><div class="bsv4-only-uploading bsv4-preview__tools-skel" aria-hidden="true">
+        <span class="bsv4-skel"></span>
+        <span class="bsv4-skel"></span>
+        <span class="bsv4-skel"></span>
+      </div>
+
+    </div><div class="bsv4-preview__stagewrap"><div class="bsv4-preview__stage-col" data-bsv4-canvas></div><span class="bsv4-ct-orig" data-bsv4-treat-preview></span></div><div class="bsv4-cta__notes bsv4-preview__notes"><div class="nt-design-note" data-collapsed="true">
+  <button type="button" class="nt-design-note__header" aria-expanded="false">
+    <span class="nt-design-note__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+    </span><span class="nt-design-note__title">
+      <strong>Need more than AI Edits? Add Design Notes</strong><span class="nt-design-note__sub">We'll handle the rest before printing</span></span>
+    <span class="nt-design-note__chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </span>
+  </button>
+  <div class="nt-design-note__body">
+    <textarea name="properties[Design Notes]" maxlength="300" placeholder="i.e. Keep the white inside of the text. Change the border of the logo to blue."></textarea>
+  </div>
+</div><link rel="stylesheet" href="{{ 'sp-main-f2711d-s2.css' | asset_url }}" media="all">
+  <script>
+    (function () {
+      if (window.__ntDesignNoteBound) return;
+      window.__ntDesignNoteBound = true;
+      document.addEventListener('click', function (e) {
+        var hdr = e.target.closest('.nt-design-note__header');
+        if (!hdr) return;
+        var box = hdr.closest('.nt-design-note');
+        if (!box) return;
+        var collapsed = box.getAttribute('data-collapsed') !== 'false';
+        box.setAttribute('data-collapsed', collapsed ? 'false' : 'true');
+        hdr.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+      }, false);
+    })();
+  </script></div></div>
+</div></div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="size_guide" ><div class="bsv4-size-guide"><header class="bsv4-size-guide__head"><h3 class="bsv4-size-guide__headline">Ninja Size Guide</h3><p class="bsv4-size-guide__subtext">Hover over any image to enlarge</p></header><div class="bsv4-size-guide__rail" data-bsv4-sg-rail><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="1"
+          data-bsv4-sg-cap-w="11"
+          data-bsv4-sg-cap-h="20"
+          style="--sg-area-x: 50%; --sg-area-y: 30.5%; --sg-area-w: 31.3%; --sg-area-h: 46.4%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>11&quot; x 20&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://ninja-transfers-cdn.imgix.net/Adult_full_front.png?auto=format,compress&v=1732212393" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="2"
+          data-bsv4-sg-cap-w="5"
+          data-bsv4-sg-cap-h="2.5"
+          style="--sg-area-x: 51.7%; --sg-area-y: 39.7%; --sg-area-w: 34%; --sg-area-h: 13.9%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>5&quot; x 2.5&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://ninja-transfers-cdn.imgix.net/Hat_750fc1a6-e948-4f65-895e-e157c1c62844.png?auto=format,compress&v=1732212392" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="3"
+          data-bsv4-sg-cap-w="3.5"
+          data-bsv4-sg-cap-h="6"
+          style="--sg-area-x: 61.9%; --sg-area-y: 34.2%; --sg-area-w: 9.9%; --sg-area-h: 13.8%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>3.5&quot; x 6&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://ninja-transfers-cdn.imgix.net/polo_ecbd35c4-c646-4fe8-a667-25f899845222.png?auto=format,compress&v=1732212393" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="4"
+          data-bsv4-sg-cap-w="7"
+          data-bsv4-sg-cap-h="9"
+          style="--sg-area-x: 50%; --sg-area-y: 41.6%; --sg-area-w: 31.3%; --sg-area-h: 32.8%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>7&quot; x 9&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://ninja-transfers-cdn.imgix.net/New_Tote.png?auto=format,compress&v=1732212393" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="5"
+          data-bsv4-sg-cap-w="11"
+          data-bsv4-sg-cap-h="9"
+          style="--sg-area-x: 50%; --sg-area-y: 33.7%; --sg-area-w: 38.3%; --sg-area-h: 25.5%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>11&quot; x 9&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://ninja-transfers-cdn.imgix.net/New_Youth.png?auto=format,compress&v=1732212394" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure><figure
+          class="bsv4-size-guide__tile"
+          data-bsv4-sg-tile
+          data-bsv4-sg-slot="6"
+          data-bsv4-sg-cap-w="5"
+          data-bsv4-sg-cap-h="10"
+          style="--sg-area-x: 50%; --sg-area-y: 46.2%; --sg-area-w: 19.9%; --sg-area-h: 32.4%;"
+        ><figcaption class="bsv4-size-guide__label"><span data-bsv4-sg-label>5&quot; x 10&quot;</span></figcaption><img class="bsv4-size-guide__garment" src="https://ninja-transfers-cdn.imgix.net/Apron.png?auto=format,compress&v=1732212393" alt="" width="500" height="615" loading="lazy">
+          <span class="bsv4-size-guide__area" aria-hidden="true"><img class="bsv4-size-guide__design" data-bsv4-sg-design alt="" width="200" height="200" hidden>
+          </span>
+        </figure></div>
+
+  <div class="bsv4-size-guide__colors"><p class="bsv4-size-guide__colors-label">Change your preview items to any color below:</p><div class="bsv4-size-guide__swatches"><label class="bsv4-size-guide__swatch" title="White">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#ffffff"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on White"
+            checked
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #ffffff;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Black">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#000000"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Black"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #000000;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Gray">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#d8d8d8"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Gray"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #d8d8d8;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Orange">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#ff3900"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Orange"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #ff3900;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Gold">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#ffc121"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Gold"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #ffc121;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Yellow">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#f5e851"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Yellow"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #f5e851;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Green">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#82d145"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Green"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #82d145;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Mint">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#caf7e5"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Mint"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #caf7e5;"></span>
+        </label><label class="bsv4-size-guide__swatch" title="Blue">
+          <input
+            type="radio"
+            name="bsv4-sg-color-size_guide"
+            value="#005bd3"
+            data-bsv4-sg-swatch
+            aria-label="Preview items on Blue"
+            
+          >
+          <span class="bsv4-size-guide__dot" style="background-color: #005bd3;"></span>
+        </label><label class="bsv4-size-guide__swatch bsv4-size-guide__swatch--custom" title="Custom color">
+        <input type="color" value="#88d4f7" data-bsv4-sg-custom aria-label="Preview items on a custom color">
+        <span class="bsv4-size-guide__dot bsv4-size-guide__dot--rainbow"></span>
+      </label>
+    </div>
+  </div><script type="application/json" data-nt-vbs-cfg>{"layout":"single","size":"M","chest":{"tee":"18,20,22,24,26,28","polo":"18,20,22,24,26,28","hoodie":"20,22,24,26,28,30"},"label":"Color","css":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-view-by-size.css?auto=format,compress&v=62088294202479394671796053944","views":{"tee":{"neck":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-neck.webp?auto=format,compress&v=54249742340119217141796053944","sleeve":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-sleeve.webp?auto=format,compress&v=2281735631526923791796053944"},"polo":{"neck":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-polo-neck.webp?auto=format,compress&v=141331646806917894431796053944","sleeve":"\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-vbs-polo-sleeve.webp?auto=format,compress&v=125987851703283293251796053944"} }}</script><script>(function(){if(window.__ntVbsGate)return;window.__ntVbsGate=1;var d=document.documentElement,src="\/\/ninjatransfers.com\/cdn\/shop\/t\/1064\/assets\/nt-view-by-size.js?auto=format,compress&v=114916255802261939301796054523",done=0,mo;function go(){if(done||!d.classList.contains('ntisg-on'))return;done=1;if(mo)mo.disconnect();var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s);}go();if(!done&&window.MutationObserver){mo=new MutationObserver(go);mo.observe(d,{attributes:true,attributeFilter:['class']});} })();</script>
+  <script>(function(){if(window.__ntIsgWatch)return;window.__ntIsgWatch=1;var mo,rz;function seen(){var c=document.querySelectorAll('[data-bsv4-block="size_guide"]');for(var i=0;i<c.length;i++)if(c[i].getClientRects().length)return true;return false;}function check(){if(window.__ntIsgSeen||!seen())return;window.__ntIsgSeen=1;if(mo)mo.disconnect();window.removeEventListener('resize',onrz);try{document.dispatchEvent(new CustomEvent('nt:isg-seen'));}catch(e){}(window.optimizely=window.optimizely||[]).push({type:'event',eventName:'nt_isg_seen'});}function onrz(){if(!rz)rz=setTimeout(function(){rz=0;check();},250);}function start(){check();if(window.__ntIsgSeen||!window.MutationObserver)return;mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-state','data-bsv4-mobview']});window.addEventListener('resize',onrz);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script></div>
+</div></div>
+
+    <div class="bsv4__info"><h1 class="bsv4__title bsv4-hide-uploaded" >
+              DTF Gang Sheet - Upload
+<span class="bsv4__badge"><span class="bsv4__d">FREE Upgrade to VIVID AF</span><span class="bsv4__m">VIVID AF</span></span></h1><div class="bsv4__meta bsv4-hide-uploaded" style="--bsv4-meta-fs: 14px; --bsv4-meta-fs-m: 11px; --bsv4-meta-zoom: 0.875; --bsv4-meta-zoom-m: 0.6875" ><span class="bsv4__meta-cell"><span class="bsv4__meta-lead"><span class="bsv4__d">As Low As</span><span class="bsv4__m">From</span></span> <strong>$0.02<span class="bsv4-ptop-unit">/sq in</span></strong></span><span class="bsv4__meta-divider" aria-hidden="true">|</span>
+                <span class="bsv4__meta-cell"><span class="bsv4__d">Printed by Ninja. Ships from</span><span class="bsv4__m">Ships from</span> <span class="bsv4__meta-flag"><svg class="nt-flag-us" width="1.15em" height=".805em" viewBox="0 0 20 14" role="img" aria-label="United States" focusable="false" style="display:inline-block;vertical-align:-.08em;border-radius:2px;flex-shrink:0"><rect width="20" height="14" fill="#B22234"/><path fill="#fff" d="M0 1.077h20v1.077H0zM0 3.231h20v1.077H0zM0 5.385h20v1.077H0zM0 7.538h20v1.077H0zM0 9.692h20v1.077H0zM0 11.846h20v1.077H0z"/><rect width="8" height="7.538" fill="#3C3B6E"/></svg>
+</span></span><span class="bsv4__meta-divider" aria-hidden="true">|</span>
+                <span class="bsv4__meta-cell bsv4__meta-rating"><div id="shopify-block-AU3J6TXZUZHFsWEt4d__yotpo_stars" class="shopify-block shopify-app-block">
+
+
+<div class="yotpo-widget-instance"
+    data-yotpo-instance-id="447610"
+    data-yotpo-product-id="6932460994643"
+    data-yotpo-cart-product-id=""
+    data-yotpo-section-id="product"
+    data-yotpo-preloaded-data="">
+</div>
+
+
+
+</div></span></div><ul class="bsv4__icons bsv4-hide-uploaded" style="--bsv4-il-fs: 14px; --bsv4-il-fw: 600; --bsv4-il-fs-m: 13px; --bsv4-il-fw-m: 500" ><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M11 7c0 1.7 1.3 3 3 3s3-1.3 3-3M9 8L7 9v3l2 1v8h10v-8l2-1V9l-2-1-2-1h-2l-3 2-3-2H11L9 8z" stroke="#019AFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="bsv4__icon-label--d">Works on Any Fabric or Color</span><span class="bsv4__icon-label--m">Any fabric or color</span></li><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="7" y="6.5" width="14" height="15" rx="2" stroke="#019AFF" stroke-width="1.4"/><circle cx="14" cy="15" r="3.5" stroke="#019AFF" stroke-width="1.4"/><circle cx="14" cy="15" r="1.2" stroke="#019AFF" stroke-width="1.2"/><circle cx="10" cy="9" r="0.7" fill="#019AFF"/><circle cx="12.5" cy="9" r="0.7" fill="#019AFF"/></svg><span class="bsv4__icon-label--d">Certified for 100+ Washes</span><span class="bsv4__icon-label--m">100+ Washes</span><input type="checkbox" autocomplete="off" id="bsv4-iconpop-dm-{{ section.id }}-2" class="bsv4__iconpop-toggle">
+                      <label class="bsv4__icon-info" for="bsv4-iconpop-dm-{{ section.id }}-2">
+                        <span class="visually-hidden">More about Certified for 100+ Washes</span><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.5 15h-3v-6h3v6zm0-8.5h-3v-3h3v3z"/></svg>
+</label>
+                      <div class="bsv4__icon-modal" role="dialog" aria-label="Certified for 100+ Washes">
+                        <label class="bsv4__icon-modal-backdrop" for="bsv4-iconpop-dm-{{ section.id }}-2" aria-hidden="true"></label>
+                        <div class="bsv4__icon-modal-card">
+                          <label class="bsv4__icon-modal-close" for="bsv4-iconpop-dm-{{ section.id }}-2" aria-label="Close">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18" stroke="#000" stroke-linecap="round"/><path d="M18 6L6 18" stroke="#000" stroke-linecap="round"/></svg>
+                          </label><img class="bsv4__icon-modal-img" src="https://ninja-transfers-cdn.imgix.net/dtf-transfers-by-sizeninja-transfers-54900.png?auto=format,compress&v=1772640304&w=1120" alt="" loading="lazy"><div class="bsv4__icon-modal-text"><p>Ninja Transfers Easy Peel DTF Transfers have been rigorously tested to ensure long-lasting durability. After undergoing 100 machine wash cycles (80°F, normal cycle, line dry) on a 100% cotton shirt, the transfers were evaluated for color retention, peeling, cracking, and overall integrity. The results were overwhelmingly positive, with a “Satisfactory” grade across all criteria, including negligible hand-feel change and no significant signs of delamination or print detachment.</p></div></div>
+                      </div></li><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 6.5l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6L14 6.5z" stroke="#019AFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 17.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z" fill="#019AFF"/></svg><span class="bsv4__icon-label--d">Vibrant Colors & Ultra-fine Details</span><span class="bsv4__icon-label--m">Vibrant Colors & Details</span></li><li><svg class="bsv4__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 6.5l5.5 2v4.5c0 4-2.5 6-5.5 7-3-1-5.5-3-5.5-7V8.5L14 6.5z" stroke="#019AFF" stroke-width="1.4" stroke-linejoin="round" fill="none"/><path d="M11.5 13.5l1.7 1.7 3.3-3.3" stroke="#019AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="bsv4__icon-label--d">100% Satisfaction Guaranteed</span><span class="bsv4__icon-label--m">Satisfaction Guaranteed</span></li></ul><div data-bsv4-block="gang_selector" ><link href="{{ 'guv2-card.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ 'guv2-card-upload.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" /><script> </script>
+<style>
+  /* CLS (2026-11-12): Yotpo reviews (widget 436261) give each review photo its size (inline style) only when
+     that review scrolls into view, so the review grows ~82px under the reader (0.03-0.10 per visit on phones).
+     Hold Yotpo's own box from the start: 82px, 100px from 480px wide on this page (measured 2026-11-12 at
+     360-1600; the by-size-v5 copy of this rule in snippets/nt-yotpo-lazy.liquid does not render here).
+     Once Yotpo sets its inline size this rule no longer matches. */
+  .yotpo-reviews-item .yotpo-single-thumbnail:not([style]) { width: 82px; min-width: 82px; height: 82px; min-height: 82px; }
+  @media (min-width: 480px) {
+    .yotpo-reviews-item .yotpo-single-thumbnail:not([style]) { width: 100px; min-width: 100px; height: 100px; min-height: 100px; }
+  }
+</style>
+
+<div class="gsv4 gsv4--upload gsv4--intent" data-gsv4 data-gsv4-mode="upload" data-gsv4-destination="/apps/ninja-gang-sheet" data-gsv4-require-size="true" data-gsv4-msg-nosize="Please select a size to continue." data-gsv4-msg-noupload="Please upload your gang sheet to continue." data-gsv4-msg-noconfirm="Please confirm your file is print-ready."><div class="gsv4__card gsv4__card--size bsv4-card"><h3 class="gsv4__heading gsv4__heading--price bsv4-only-empty">Prices <span class="gsv4__heading-soft gsv4__heading-soft--d">We&rsquo;ll detect your size automatically. All sheets are 22&quot; wide.</span><span class="gsv4__heading-soft gsv4__heading-soft--m">Size auto-detected &middot; 22&quot; wide</span></h3><h3 class="gsv4__heading gsv4__heading--sizehdr">Size<span class="gsv4__aisize" data-gsv4-aisize hidden></span></h3><div class="gsv4__detecting" aria-live="polite">
+    <div class="gsv4__detecting-text">
+      <div class="gsv4__detecting-title">Detecting Size</div>
+      <div class="gsv4__detecting-msg" data-gsv4-detectmsg>Reading your artwork&hellip;</div>
+    </div>
+    <span class="gsv4__detecting-spin" aria-hidden="true"></span>
+  </div><div class="gsv4__fix" data-gsv4-fix hidden aria-live="polite"><div class="gsv4__fix-banner" data-gsv4-fix-banner>
+      <span class="gsv4__fix-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 10.6v6.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.1" r="1.35" fill="#fff"/></svg></span>
+      <p class="gsv4__fix-title" data-gsv4-fix-title>This gang sheet isn&#39;t 22 inches wide</p>
+      <p class="gsv4__fix-desc" hidden><span data-gsv4-fix-desc></span> <span data-gsv4-fix-lead></span></p>
+    </div>
+    <p class="gsv4__fix-fail" data-gsv4-fix-fail role="alert"></p>
+    <div class="gsv4__fix-gang" data-gsv4-fix-gang><div class="gsv4__fixOpts">
+        <div class="gsv4__fixSlide" data-gsv4-fix-slide>
+          <div class="gsv4__fixSlide-head"><span class="gsv4__fixOptTitle">Set your print size</span></div>
+          <div class="gsv4__fixWidth" data-gsv4-fix-width-row>
+            <input type="range" class="gsv4__fixWidth-range" min="1" max="22" step="0.1" data-gsv4-fix-width-range aria-label="Sheet width in inches (slider)">
+            <span class="gsv4__fixDims">
+              <span class="gsv4__fixDim">
+                <span class="gsv4__fixDim-label">Width (inches)</span>
+                <input type="number" class="gsv4__fixWidth-num" inputmode="decimal" step="0.1" min="1" max="22" data-gsv4-fix-width aria-label="Sheet width in inches">
+              </span><span class="gsv4__fixLock" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg></span>
+              <span class="gsv4__fixDim">
+                <span class="gsv4__fixDim-label">Height (inches)</span>
+                <input type="number" class="gsv4__fixWidth-num gsv4__fixWidth-num--ro" readonly tabindex="-1" data-gsv4-fix-height aria-label="Sheet height in inches (follows width)">
+              </span>
+            </span>
+          </div>
+          <div class="gsv4__fixSlide-foot">
+            <span class="gsv4__fixDpi" data-gsv4-fix-dpi hidden><svg class="gsv4__fixDpi-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f5b400"/><path d="M12 6.5v7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1.5" fill="#fff"/></svg><span data-gsv4-fix-dpi-text></span></span>
+            <button type="button" class="gsv4__fixBtn" data-gsv4-fix-continue>Continue</button>
+          </div>
+        </div>
+      </div>
+      <p class="gsv4__fixNote" data-gsv4-fix-note hidden></p>
+    </div>
+    <div class="gsv4__fix-single" data-gsv4-fix-single>
+      <a class="gsv4__fixOptLink" href="/products/dtf-transfers" data-gsv4-fix-dtf>
+        <span class="gsv4__fixOptText">
+          <span class="gsv4__fixOptTitle">Print this image</span>
+          <span class="gsv4__fixOptDesc">Pick the size and quantity. <span data-gsv4-fix-dtf-size></span></span>
+        </span>
+        <span class="gsv4__fixOptGo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="gsv4__fixOptLink" href="/apps/ninja-gang-sheet" data-gsv4-fix-builder>
+        <span class="gsv4__fixOptText">
+          <span class="gsv4__fixOptTitle">Build a gang sheet with it</span>
+          <span class="gsv4__fixOptDesc">Add copies or more designs to a 22 in wide sheet.</span>
+        </span>
+        <span class="gsv4__fixOptGo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+    <div class="gsv4__fix-busy" data-gsv4-fix-busy>
+      <div class="gsv4__detecting-text">
+        <div class="gsv4__detecting-title" data-gsv4-fix-busy-title>Detecting Size</div>
+        <div class="gsv4__detecting-msg" data-gsv4-fix-busy-msg>Reading your artwork&hellip;</div>
+      </div>
+      <span class="gsv4__detecting-spin" aria-hidden="true"></span>
+    </div>
+    <p class="gsv4__fix-gate" data-gsv4-fix-gate hidden>Choose how to fit your sheet first</p><div class="gsv4__fixActions">
+      <button type="button" class="gsv4__fix-removebtn" data-gsv4-fix-remove>Remove and upload a new file</button>
+    </div>
+  </div><div class="gsv4__sizes gsv4__sizes--locked" role="radiogroup" aria-label="Sheet size"><div class="gsv4__sizes-head" aria-hidden="true"><span>Size</span><span>Price</span><span>Discount</span><span>Templates</span></div><label class="gsv4__size" data-gsv4-sizecard="1 Foot">
+            <input type="radio" name="gsv4-size" value="1 Foot" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">1 Foot</span>
+              <span class="gsv4__size-dims">22 &times; 12 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was hidden></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$16.99</span></span></span><span class="gsv4__size-off" data-gsv4-off hidden></span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-1-Foot.ai" title="22&quot;x1 Foot Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-1-Foot.pdf" title="22&quot;x1 Foot PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="2 Feet">
+            <input type="radio" name="gsv4-size" value="2 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">2 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 24 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$33.98</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$19.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>41% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-2-Feet.ai" title="22&quot;x2 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-2-Feet.pdf" target="_blank" title="22&quot;x2 Feet PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="5 Feet">
+            <input type="radio" name="gsv4-size" value="5 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">5 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 60 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$84.95</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$49.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>41% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-5-Feet.ai" target="_blank" title="22&quot;x5 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-5-Feet.pdf" target="_blank" title="22&quot;x5 Feet PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="7 Feet">
+            <input type="radio" name="gsv4-size" value="7 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">7 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 84 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$118.93</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$69.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>41% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-7-Feet.ai" target="_blank" title="22&quot;x7 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-7-Feet.pdf" title="22&quot;x7 Feet PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="10 Feet">
+            <input type="radio" name="gsv4-size" value="10 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">10 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 120 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$169.90</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$89.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>47% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-10-Feet.ai" target="_blank" title="22&quot;x10 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-10-Feet.pdf" target="_blank" title="22&quot;x10 Feet PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="15 Feet">
+            <input type="radio" name="gsv4-size" value="15 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">15 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 180 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$254.85</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$109.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>57% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-15-Feet.ai" target="_blank" title="AI">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-15-Feet.pdf" target="_blank" title="AI">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="20 Feet">
+            <input type="radio" name="gsv4-size" value="20 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">20 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 240 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$339.80</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$129.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>62% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-20-Feet.ai" target="_blank" title="22&quot;x20 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-20-Feet.pdf" target="_blank" title="22&quot;x20 Feet PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="30 Feet">
+            <input type="radio" name="gsv4-size" value="30 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">30 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 360 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$509.70</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$179.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>65% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"><div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-30-Feet.ai" title="22&quot;x 30 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-30-Feet.pdf" target="_blank" title="22&quot;x 30 Feet PDF Template">PDF</a></p></div></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label><label class="gsv4__size" data-gsv4-sizecard="40 Feet">
+            <input type="radio" name="gsv4-size" value="40 Feet" class="gsv4__size-input">
+            <span class="gsv4__size-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="gsv4__size-namecell">
+              <span class="gsv4__size-name">40 Feet</span>
+              <span class="gsv4__size-dims">22 &times; 480 in</span>
+            </span><span class="gsv4__size-pricecell"><s class="gsv4__size-was" data-gsv4-was><span class=money>$679.60</span></s><span class="gsv4__size-price" data-gsv4-price><span class=money>$210.99</span></span></span><span class="gsv4__size-off" data-gsv4-off>69% off</span><span class="gsv4__size-tmpl"><span class="gsv4__size-tmpl-h">Template</span><span class="gsv4__size-tmpl-links"></span></span><span class="gsv4__size-autoline" data-gsv4-autoline hidden></span>
+          </label></div><div class="gsv4__autonote" data-gsv4-autonote hidden></div><dialog class="gsv4__learndlg" data-gsv4-learndlg>
+    <h4 class="gsv4__learndlg-h">How auto-sizing works</h4>
+    <p class="gsv4__learndlg-p">Gang sheets print on a 22-inch-wide roll, so we automatically set your sheet to 22&quot; wide and match the length to your artwork&rsquo;s proportions &mdash; then round up to the nearest sheet size. Your design isn&rsquo;t stretched; it&rsquo;s only scaled to fit the roll width.</p>
+    <button type="button" class="gsv4__learndlg-ok" data-gsv4-learndlg-ok>Got it</button>
+  </dialog>
+  </div><div class="gsv4__card gsv4__card--film bsv4-card">
+    <h3 class="gsv4__heading gsv4__heading--films">Select film style</h3>
+    <div class="gsv4__films" role="radiogroup" aria-label="Film style"><label class="gsv4__film">
+          <input type="radio" name="gsv4-film" value="VIVID AF" class="gsv4__film-input" checked><span class="gsv4__film-ribbon">Free upgrade</span><span class="gsv4__film-check" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><span class="gsv4__film-icon gsv4__film-icon--wheel"></span><img class="gsv4__film-photo" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/dtfcolor.png?auto=format,compress&v=1772640304&w=420&format=pjpg" alt="Premium DTF example" loading="lazy"><span class="gsv4__film-text">
+            <span class="gsv4__film-name">Premium DTF</span><span class="gsv4__film-sub">VIVID AF</span></span>
+        </label><label class="gsv4__film">
+          <input type="radio" name="gsv4-film" value="Glitter" class="gsv4__film-input" ><span class="gsv4__film-check" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><span class="gsv4__film-icon" style="background-image: url('{{ 'Glitter.jpg' | asset_url }}')"></span><img class="gsv4__film-photo" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/GlitterDTF1.png?auto=format,compress&v=1772039472&w=420&format=pjpg" alt="Glitter example" loading="lazy"><span class="gsv4__film-text">
+            <span class="gsv4__film-name">Glitter</span><span class="gsv4__film-sub">VIVID AF</span></span>
+        </label><label class="gsv4__film">
+          <input type="radio" name="gsv4-film" value="Glow in the Dark" class="gsv4__film-input" ><span class="gsv4__film-check" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><span class="gsv4__film-icon" style="background-image: url('{{ 'Glow.jpg' | asset_url }}')"></span><img class="gsv4__film-photo" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Glow_in_Dark_DTF_Transfers_22.png?auto=format,compress&v=1772039472&w=420&format=pjpg" alt="Glow in the Dark example" loading="lazy"><span class="gsv4__film-text">
+            <span class="gsv4__film-name">Glow in the Dark</span><span class="gsv4__film-sub">VIVID AF</span></span>
+        </label><label class="gsv4__film">
+          <input type="radio" name="gsv4-film" value="Gold Foil" class="gsv4__film-input" ><span class="gsv4__film-check" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><span class="gsv4__film-icon" style="background-image: url('{{ 'Gold.jpg' | asset_url }}')"></span><img class="gsv4__film-photo" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/Gold_Foil_1_1.png?auto=format,compress&v=1772039472&w=420&format=pjpg" alt="Gold Foil example" loading="lazy"><span class="gsv4__film-text">
+            <span class="gsv4__film-name">Gold Foil</span><span class="gsv4__film-sub">1 Color</span></span>
+        </label><label class="gsv4__film">
+          <input type="radio" name="gsv4-film" value="Silver Foil" class="gsv4__film-input" ><span class="gsv4__film-check" aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6.2 4.8 9 10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><span class="gsv4__film-icon" style="background-image: url('{{ 'Silver.jpg' | asset_url }}')"></span><img class="gsv4__film-photo" src="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/silver_foil_1_1.png?auto=format,compress&v=1772039472&w=420&format=pjpg" alt="Silver Foil example" loading="lazy"><span class="gsv4__film-text">
+            <span class="gsv4__film-name">Silver Foil</span><span class="gsv4__film-sub">1 Color</span></span>
+        </label></div>
+    </div><script type="application/json" data-gsv4-variants>
+    [{"id":45253159059539,"o1":"1 Foot","o2":"VIVID AF","available":true,"p":1699,"cap":0,"dp":0},{"id":45253159092307,"o1":"1 Foot","o2":"Glitter","available":true,"p":2124,"cap":0,"dp":0},{"id":45253159125075,"o1":"1 Foot","o2":"Glow in the Dark","available":true,"p":2124,"cap":0,"dp":0},{"id":45253159157843,"o1":"1 Foot","o2":"Gold Foil","available":true,"p":2124,"cap":0,"dp":0},{"id":45253159190611,"o1":"1 Foot","o2":"Silver Foil","available":true,"p":2124,"cap":0,"dp":0},{"id":40497587716179,"o1":"2 Feet","o2":"VIVID AF","available":true,"p":1999,"cap":0,"dp":41},{"id":41169635737683,"o1":"2 Feet","o2":"Glitter","available":true,"p":2699,"cap":0,"dp":41},{"id":42151907655763,"o1":"2 Feet","o2":"Glow in the Dark","available":true,"p":2699,"cap":0,"dp":41},{"id":42439210565715,"o1":"2 Feet","o2":"Gold Foil","available":true,"p":2699,"cap":0,"dp":41},{"id":42439210598483,"o1":"2 Feet","o2":"Silver Foil","available":true,"p":2699,"cap":0,"dp":41},{"id":40497587748947,"o1":"5 Feet","o2":"VIVID AF","available":true,"p":4999,"cap":0,"dp":41},{"id":41169635770451,"o1":"5 Feet","o2":"Glitter","available":true,"p":6749,"cap":0,"dp":41},{"id":42151907688531,"o1":"5 Feet","o2":"Glow in the Dark","available":true,"p":6749,"cap":0,"dp":41},{"id":42439210631251,"o1":"5 Feet","o2":"Gold Foil","available":true,"p":6749,"cap":0,"dp":41},{"id":42439210664019,"o1":"5 Feet","o2":"Silver Foil","available":true,"p":6749,"cap":0,"dp":41},{"id":41728258015315,"o1":"7 Feet","o2":"VIVID AF","available":true,"p":6999,"cap":0,"dp":41},{"id":41728258048083,"o1":"7 Feet","o2":"Glitter","available":true,"p":9449,"cap":0,"dp":41},{"id":42151907721299,"o1":"7 Feet","o2":"Glow in the Dark","available":true,"p":9449,"cap":0,"dp":41},{"id":42439210696787,"o1":"7 Feet","o2":"Gold Foil","available":true,"p":9449,"cap":0,"dp":41},{"id":42439210729555,"o1":"7 Feet","o2":"Silver Foil","available":true,"p":9449,"cap":0,"dp":41},{"id":40497587781715,"o1":"10 Feet","o2":"VIVID AF","available":true,"p":8999,"cap":0,"dp":47},{"id":41169635803219,"o1":"10 Feet","o2":"Glitter","available":true,"p":12149,"cap":0,"dp":47},{"id":42151907754067,"o1":"10 Feet","o2":"Glow in the Dark","available":true,"p":12149,"cap":0,"dp":47},{"id":42439210762323,"o1":"10 Feet","o2":"Gold Foil","available":true,"p":12149,"cap":0,"dp":47},{"id":42439210795091,"o1":"10 Feet","o2":"Silver Foil","available":true,"p":12149,"cap":0,"dp":47},{"id":40502059794515,"o1":"15 Feet","o2":"VIVID AF","available":true,"p":10999,"cap":0,"dp":57},{"id":41169635835987,"o1":"15 Feet","o2":"Glitter","available":true,"p":14849,"cap":0,"dp":57},{"id":42151907786835,"o1":"15 Feet","o2":"Glow in the Dark","available":true,"p":14849,"cap":0,"dp":57},{"id":42439210827859,"o1":"15 Feet","o2":"Gold Foil","available":true,"p":14849,"cap":0,"dp":57},{"id":42439210860627,"o1":"15 Feet","o2":"Silver Foil","available":true,"p":14849,"cap":0,"dp":57},{"id":40497587814483,"o1":"20 Feet","o2":"VIVID AF","available":true,"p":12999,"cap":0,"dp":62},{"id":41169635868755,"o1":"20 Feet","o2":"Glitter","available":true,"p":17549,"cap":0,"dp":62},{"id":42151907819603,"o1":"20 Feet","o2":"Glow in the Dark","available":true,"p":17549,"cap":0,"dp":62},{"id":42439210893395,"o1":"20 Feet","o2":"Gold Foil","available":true,"p":17549,"cap":0,"dp":62},{"id":42439210926163,"o1":"20 Feet","o2":"Silver Foil","available":true,"p":17549,"cap":0,"dp":62},{"id":42254221738067,"o1":"30 Feet","o2":"VIVID AF","available":true,"p":17999,"cap":0,"dp":65},{"id":42254221770835,"o1":"30 Feet","o2":"Glitter","available":true,"p":24299,"cap":0,"dp":65},{"id":42254221803603,"o1":"30 Feet","o2":"Glow in the Dark","available":true,"p":24299,"cap":0,"dp":65},{"id":42439210958931,"o1":"30 Feet","o2":"Gold Foil","available":true,"p":24299,"cap":0,"dp":65},{"id":42439210991699,"o1":"30 Feet","o2":"Silver Foil","available":true,"p":24299,"cap":0,"dp":65},{"id":68214334652499,"o1":"40 Feet","o2":"VIVID AF","available":true,"p":21099,"cap":0,"dp":0},{"id":68214334685267,"o1":"40 Feet","o2":"Glitter","available":true,"p":26374,"cap":0,"dp":0},{"id":68214334718035,"o1":"40 Feet","o2":"Glow in the Dark","available":true,"p":26374,"cap":0,"dp":0},{"id":68214334750803,"o1":"40 Feet","o2":"Gold Foil","available":true,"p":26374,"cap":0,"dp":0},{"id":68214334783571,"o1":"40 Feet","o2":"Silver Foil","available":true,"p":26374,"cap":0,"dp":0},{"id":67679451283539,"o1":"Style #1-9","o2":"VIVID AF","available":true,"p":37,"cap":0,"dp":0},{"id":67679451316307,"o1":"Style #1-9","o2":"Glitter","available":true,"p":50,"cap":0,"dp":0},{"id":67679451349075,"o1":"Style #1-9","o2":"Glow in the Dark","available":true,"p":50,"cap":0,"dp":0},{"id":67679451381843,"o1":"Style #1-9","o2":"Gold Foil","available":true,"p":50,"cap":0,"dp":0},{"id":67679451414611,"o1":"Style #1-9","o2":"Silver Foil","available":true,"p":50,"cap":0,"dp":0},{"id":67679451840595,"o1":"Style #10-19","o2":"VIVID AF","available":true,"p":109,"cap":0,"dp":0},{"id":67679451873363,"o1":"Style #10-19","o2":"Glitter","available":true,"p":147,"cap":0,"dp":0},{"id":67679451906131,"o1":"Style #10-19","o2":"Glow in the Dark","available":true,"p":147,"cap":0,"dp":0},{"id":67679451938899,"o1":"Style #10-19","o2":"Gold Foil","available":true,"p":147,"cap":0,"dp":0},{"id":67679451971667,"o1":"Style #10-19","o2":"Silver Foil","available":true,"p":147,"cap":0,"dp":0},{"id":67679452004435,"o1":"Style #20-29","o2":"VIVID AF","available":true,"p":190,"cap":0,"dp":0},{"id":67679452037203,"o1":"Style #20-29","o2":"Glitter","available":true,"p":257,"cap":0,"dp":0},{"id":67679452069971,"o1":"Style #20-29","o2":"Glow in the Dark","available":true,"p":257,"cap":0,"dp":0},{"id":67679452102739,"o1":"Style #20-29","o2":"Gold Foil","available":true,"p":257,"cap":0,"dp":0},{"id":67679452135507,"o1":"Style #20-29","o2":"Silver Foil","available":true,"p":257,"cap":0,"dp":0},{"id":67679452168275,"o1":"Style #30-39","o2":"VIVID AF","available":true,"p":228,"cap":0,"dp":0},{"id":67679452201043,"o1":"Style #30-39","o2":"Glitter","available":true,"p":308,"cap":0,"dp":0},{"id":67679452233811,"o1":"Style #30-39","o2":"Glow in the Dark","available":true,"p":308,"cap":0,"dp":0},{"id":67679452266579,"o1":"Style #30-39","o2":"Gold Foil","available":true,"p":308,"cap":0,"dp":0},{"id":67679452299347,"o1":"Style #30-39","o2":"Silver Foil","available":true,"p":308,"cap":0,"dp":0},{"id":67679452332115,"o1":"Style #40-49","o2":"VIVID AF","available":true,"p":333,"cap":0,"dp":0},{"id":67679452364883,"o1":"Style #40-49","o2":"Glitter","available":true,"p":450,"cap":0,"dp":0},{"id":67679452397651,"o1":"Style #40-49","o2":"Glow in the Dark","available":true,"p":450,"cap":0,"dp":0},{"id":67679452430419,"o1":"Style #40-49","o2":"Gold Foil","available":true,"p":450,"cap":0,"dp":0},{"id":67679452463187,"o1":"Style #40-49","o2":"Silver Foil","available":true,"p":450,"cap":0,"dp":0},{"id":67679452495955,"o1":"Style #50-59","o2":"VIVID AF","available":true,"p":396,"cap":0,"dp":0},{"id":67679452528723,"o1":"Style #50-59","o2":"Glitter","available":true,"p":535,"cap":0,"dp":0},{"id":67679452561491,"o1":"Style #50-59","o2":"Glow in the Dark","available":true,"p":535,"cap":0,"dp":0},{"id":67679452594259,"o1":"Style #50-59","o2":"Gold Foil","available":true,"p":535,"cap":0,"dp":0},{"id":67679452627027,"o1":"Style #50-59","o2":"Silver Foil","available":true,"p":535,"cap":0,"dp":0},{"id":67679452659795,"o1":"Style #60-69","o2":"VIVID AF","available":true,"p":428,"cap":0,"dp":0},{"id":67679452692563,"o1":"Style #60-69","o2":"Glitter","available":true,"p":578,"cap":0,"dp":0},{"id":67679452725331,"o1":"Style #60-69","o2":"Glow in the Dark","available":true,"p":578,"cap":0,"dp":0},{"id":67679452758099,"o1":"Style #60-69","o2":"Gold Foil","available":true,"p":578,"cap":0,"dp":0},{"id":67679452790867,"o1":"Style #60-69","o2":"Silver Foil","available":true,"p":578,"cap":0,"dp":0},{"id":67679452823635,"o1":"Style #70-79","o2":"VIVID AF","available":true,"p":543,"cap":0,"dp":0},{"id":67679452856403,"o1":"Style #70-79","o2":"Glitter","available":true,"p":733,"cap":0,"dp":0},{"id":67679452889171,"o1":"Style #70-79","o2":"Glow in the Dark","available":true,"p":733,"cap":0,"dp":0},{"id":67679452921939,"o1":"Style #70-79","o2":"Gold Foil","available":true,"p":733,"cap":0,"dp":0},{"id":67679452954707,"o1":"Style #70-79","o2":"Silver Foil","available":true,"p":733,"cap":0,"dp":0},{"id":67679452987475,"o1":"Style #80-89","o2":"VIVID AF","available":true,"p":581,"cap":0,"dp":0},{"id":67679453020243,"o1":"Style #80-89","o2":"Glitter","available":true,"p":784,"cap":0,"dp":0},{"id":67679453053011,"o1":"Style #80-89","o2":"Glow in the Dark","available":true,"p":784,"cap":0,"dp":0},{"id":67679453085779,"o1":"Style #80-89","o2":"Gold Foil","available":true,"p":784,"cap":0,"dp":0},{"id":67679453118547,"o1":"Style #80-89","o2":"Silver Foil","available":true,"p":784,"cap":0,"dp":0},{"id":67679453151315,"o1":"Style #90-99","o2":"VIVID AF","available":true,"p":634,"cap":0,"dp":0},{"id":67679453184083,"o1":"Style #90-99","o2":"Glitter","available":true,"p":856,"cap":0,"dp":0},{"id":67679453216851,"o1":"Style #90-99","o2":"Glow in the Dark","available":true,"p":856,"cap":0,"dp":0},{"id":67679453249619,"o1":"Style #90-99","o2":"Gold Foil","available":true,"p":856,"cap":0,"dp":0},{"id":67679453282387,"o1":"Style #90-99","o2":"Silver Foil","available":true,"p":856,"cap":0,"dp":0},{"id":67679453315155,"o1":"Style #100-109","o2":"VIVID AF","available":true,"p":739,"cap":0,"dp":0},{"id":67679453347923,"o1":"Style #100-109","o2":"Glitter","available":true,"p":998,"cap":0,"dp":0},{"id":67679453380691,"o1":"Style #100-109","o2":"Glow in the Dark","available":true,"p":998,"cap":0,"dp":0},{"id":67679453413459,"o1":"Style #100-109","o2":"Gold Foil","available":true,"p":998,"cap":0,"dp":0},{"id":67679453446227,"o1":"Style #100-109","o2":"Silver Foil","available":true,"p":998,"cap":0,"dp":0},{"id":67679453478995,"o1":"Style #110-119","o2":"VIVID AF","available":true,"p":812,"cap":0,"dp":0},{"id":67679453511763,"o1":"Style #110-119","o2":"Glitter","available":true,"p":1096,"cap":0,"dp":0},{"id":67679453544531,"o1":"Style #110-119","o2":"Glow in the Dark","available":true,"p":1096,"cap":0,"dp":0},{"id":67679453577299,"o1":"Style #110-119","o2":"Gold Foil","available":true,"p":1096,"cap":0,"dp":0},{"id":67679453610067,"o1":"Style #110-119","o2":"Silver Foil","available":true,"p":1096,"cap":0,"dp":0},{"id":67679453642835,"o1":"Style #120-129","o2":"VIVID AF","available":true,"p":865,"cap":0,"dp":0},{"id":67679453675603,"o1":"Style #120-129","o2":"Glitter","available":true,"p":1168,"cap":0,"dp":0},{"id":67679453708371,"o1":"Style #120-129","o2":"Glow in the Dark","available":true,"p":1168,"cap":0,"dp":0},{"id":67679453741139,"o1":"Style #120-129","o2":"Gold Foil","available":true,"p":1168,"cap":0,"dp":0},{"id":67679453773907,"o1":"Style #120-129","o2":"Silver Foil","available":true,"p":1168,"cap":0,"dp":0},{"id":67679453806675,"o1":"Style #130-139","o2":"VIVID AF","available":true,"p":917,"cap":0,"dp":0},{"id":67679453839443,"o1":"Style #130-139","o2":"Glitter","available":true,"p":1238,"cap":0,"dp":0},{"id":67679453872211,"o1":"Style #130-139","o2":"Glow in the Dark","available":true,"p":1238,"cap":0,"dp":0},{"id":67679453904979,"o1":"Style #130-139","o2":"Gold Foil","available":true,"p":1238,"cap":0,"dp":0},{"id":67679453937747,"o1":"Style #130-139","o2":"Silver Foil","available":true,"p":1238,"cap":0,"dp":0},{"id":67679453970515,"o1":"Style #140-149","o2":"VIVID AF","available":true,"p":970,"cap":0,"dp":0},{"id":67679454003283,"o1":"Style #140-149","o2":"Glitter","available":true,"p":1310,"cap":0,"dp":0},{"id":67679454036051,"o1":"Style #140-149","o2":"Glow in the Dark","available":true,"p":1310,"cap":0,"dp":0},{"id":67679454068819,"o1":"Style #140-149","o2":"Gold Foil","available":true,"p":1310,"cap":0,"dp":0},{"id":67679454101587,"o1":"Style #140-149","o2":"Silver Foil","available":true,"p":1310,"cap":0,"dp":0},{"id":67679454134355,"o1":"Style #150-159","o2":"VIVID AF","available":true,"p":1001,"cap":0,"dp":0},{"id":67679454167123,"o1":"Style #150-159","o2":"Glitter","available":true,"p":1351,"cap":0,"dp":0},{"id":67679454199891,"o1":"Style #150-159","o2":"Glow in the Dark","available":true,"p":1351,"cap":0,"dp":0},{"id":67679454232659,"o1":"Style #150-159","o2":"Gold Foil","available":true,"p":1351,"cap":0,"dp":0},{"id":67679454265427,"o1":"Style #150-159","o2":"Silver Foil","available":true,"p":1351,"cap":0,"dp":0},{"id":67679454298195,"o1":"Style #160-169","o2":"VIVID AF","available":true,"p":1026,"cap":0,"dp":0},{"id":67679454330963,"o1":"Style #160-169","o2":"Glitter","available":true,"p":1385,"cap":0,"dp":0},{"id":67679454363731,"o1":"Style #160-169","o2":"Glow in the Dark","available":true,"p":1385,"cap":0,"dp":0},{"id":67679454396499,"o1":"Style #160-169","o2":"Gold Foil","available":true,"p":1385,"cap":0,"dp":0},{"id":67679454429267,"o1":"Style #160-169","o2":"Silver Foil","available":true,"p":1385,"cap":0,"dp":0},{"id":67679454462035,"o1":"Style #170-179","o2":"VIVID AF","available":true,"p":1079,"cap":0,"dp":0},{"id":67679454494803,"o1":"Style #170-179","o2":"Glitter","available":true,"p":1457,"cap":0,"dp":0},{"id":67679454527571,"o1":"Style #170-179","o2":"Glow in the Dark","available":true,"p":1457,"cap":0,"dp":0},{"id":67679454560339,"o1":"Style #170-179","o2":"Gold Foil","available":true,"p":1457,"cap":0,"dp":0},{"id":67679454593107,"o1":"Style #170-179","o2":"Silver Foil","available":true,"p":1457,"cap":0,"dp":0},{"id":67679454625875,"o1":"Style #180-189","o2":"VIVID AF","available":true,"p":1131,"cap":0,"dp":0},{"id":67679454658643,"o1":"Style #180-189","o2":"Glitter","available":true,"p":1527,"cap":0,"dp":0},{"id":67679454691411,"o1":"Style #180-189","o2":"Glow in the Dark","available":true,"p":1527,"cap":0,"dp":0},{"id":67679454724179,"o1":"Style #180-189","o2":"Gold Foil","available":true,"p":1527,"cap":0,"dp":0},{"id":67679454756947,"o1":"Style #180-189","o2":"Silver Foil","available":true,"p":1527,"cap":0,"dp":0},{"id":67679454789715,"o1":"Style #190-199","o2":"VIVID AF","available":true,"p":1184,"cap":0,"dp":0},{"id":67679454822483,"o1":"Style #190-199","o2":"Glitter","available":true,"p":1598,"cap":0,"dp":0},{"id":67679454855251,"o1":"Style #190-199","o2":"Glow in the Dark","available":true,"p":1598,"cap":0,"dp":0},{"id":67679454888019,"o1":"Style #190-199","o2":"Gold Foil","available":true,"p":1598,"cap":0,"dp":0},{"id":67679454920787,"o1":"Style #190-199","o2":"Silver Foil","available":true,"p":1598,"cap":0,"dp":0},{"id":67679454953555,"o1":"Style #200-209","o2":"VIVID AF","available":true,"p":1236,"cap":0,"dp":0},{"id":67679454986323,"o1":"Style #200-209","o2":"Glitter","available":true,"p":1669,"cap":0,"dp":0},{"id":67679455019091,"o1":"Style #200-209","o2":"Glow in the Dark","available":true,"p":1669,"cap":0,"dp":0},{"id":67679455051859,"o1":"Style #200-209","o2":"Gold Foil","available":true,"p":1669,"cap":0,"dp":0},{"id":67679455084627,"o1":"Style #200-209","o2":"Silver Foil","available":true,"p":1669,"cap":0,"dp":0},{"id":67679455215699,"o1":"Style #210-219","o2":"VIVID AF","available":true,"p":1289,"cap":0,"dp":0},{"id":67679455248467,"o1":"Style #210-219","o2":"Glitter","available":true,"p":1740,"cap":0,"dp":0},{"id":67679455281235,"o1":"Style #210-219","o2":"Glow in the Dark","available":true,"p":1740,"cap":0,"dp":0},{"id":67679455314003,"o1":"Style #210-219","o2":"Gold Foil","available":true,"p":1740,"cap":0,"dp":0},{"id":67679455346771,"o1":"Style #210-219","o2":"Silver Foil","available":true,"p":1740,"cap":0,"dp":0},{"id":67679455379539,"o1":"Style #220-229","o2":"VIVID AF","available":true,"p":1341,"cap":0,"dp":0},{"id":67679455412307,"o1":"Style #220-229","o2":"Glitter","available":true,"p":1810,"cap":0,"dp":0},{"id":67679455445075,"o1":"Style #220-229","o2":"Glow in the Dark","available":true,"p":1810,"cap":0,"dp":0},{"id":67679455477843,"o1":"Style #220-229","o2":"Gold Foil","available":true,"p":1810,"cap":0,"dp":0},{"id":67679455510611,"o1":"Style #220-229","o2":"Silver Foil","available":true,"p":1810,"cap":0,"dp":0},{"id":67679455543379,"o1":"Style #230-239","o2":"VIVID AF","available":true,"p":1394,"cap":0,"dp":0},{"id":67679455576147,"o1":"Style #230-239","o2":"Glitter","available":true,"p":1882,"cap":0,"dp":0},{"id":67679455608915,"o1":"Style #230-239","o2":"Glow in the Dark","available":true,"p":1882,"cap":0,"dp":0},{"id":67679455641683,"o1":"Style #230-239","o2":"Gold Foil","available":true,"p":1882,"cap":0,"dp":0},{"id":67679455674451,"o1":"Style #230-239","o2":"Silver Foil","available":true,"p":1882,"cap":0,"dp":0},{"id":67679455707219,"o1":"Style #240-249","o2":"VIVID AF","available":true,"p":1446,"cap":0,"dp":0},{"id":67679455739987,"o1":"Style #240-249","o2":"Glitter","available":true,"p":1952,"cap":0,"dp":0},{"id":67679455772755,"o1":"Style #240-249","o2":"Glow in the Dark","available":true,"p":1952,"cap":0,"dp":0},{"id":67679455805523,"o1":"Style #240-249","o2":"Gold Foil","available":true,"p":1952,"cap":0,"dp":0},{"id":67679455838291,"o1":"Style #240-249","o2":"Silver Foil","available":true,"p":1952,"cap":0,"dp":0},{"id":67679455871059,"o1":"Style #250-259","o2":"VIVID AF","available":true,"p":1499,"cap":0,"dp":0},{"id":67679455903827,"o1":"Style #250-259","o2":"Glitter","available":true,"p":2024,"cap":0,"dp":0},{"id":67679455936595,"o1":"Style #250-259","o2":"Glow in the Dark","available":true,"p":2024,"cap":0,"dp":0},{"id":67679455969363,"o1":"Style #250-259","o2":"Gold Foil","available":true,"p":2024,"cap":0,"dp":0},{"id":67679456002131,"o1":"Style #250-259","o2":"Silver Foil","available":true,"p":2024,"cap":0,"dp":0},{"id":67679456034899,"o1":"Style #260-269","o2":"VIVID AF","available":true,"p":1551,"cap":0,"dp":0},{"id":67679456067667,"o1":"Style #260-269","o2":"Glitter","available":true,"p":2094,"cap":0,"dp":0},{"id":67679456100435,"o1":"Style #260-269","o2":"Glow in the Dark","available":true,"p":2094,"cap":0,"dp":0},{"id":67679456133203,"o1":"Style #260-269","o2":"Gold Foil","available":true,"p":2094,"cap":0,"dp":0},{"id":67679456165971,"o1":"Style #260-269","o2":"Silver Foil","available":true,"p":2094,"cap":0,"dp":0},{"id":67679456198739,"o1":"Style #270-279","o2":"VIVID AF","available":true,"p":1604,"cap":0,"dp":0},{"id":67679456231507,"o1":"Style #270-279","o2":"Glitter","available":true,"p":2165,"cap":0,"dp":0},{"id":67679456264275,"o1":"Style #270-279","o2":"Glow in the Dark","available":true,"p":2165,"cap":0,"dp":0},{"id":67679456297043,"o1":"Style #270-279","o2":"Gold Foil","available":true,"p":2165,"cap":0,"dp":0},{"id":67679456329811,"o1":"Style #270-279","o2":"Silver Foil","available":true,"p":2165,"cap":0,"dp":0},{"id":67679456362579,"o1":"Style #280-309","o2":"VIVID AF","available":true,"p":1656,"cap":0,"dp":0},{"id":67679456395347,"o1":"Style #280-309","o2":"Glitter","available":true,"p":2236,"cap":0,"dp":0},{"id":67679456428115,"o1":"Style #280-309","o2":"Glow in the Dark","available":true,"p":2236,"cap":0,"dp":0},{"id":67679456460883,"o1":"Style #280-309","o2":"Gold Foil","available":true,"p":2236,"cap":0,"dp":0},{"id":67679456493651,"o1":"Style #280-309","o2":"Silver Foil","available":true,"p":2236,"cap":0,"dp":0},{"id":67679456526419,"o1":"Style #310-349","o2":"VIVID AF","available":true,"p":1709,"cap":0,"dp":0},{"id":67679456559187,"o1":"Style #310-349","o2":"Glitter","available":true,"p":2307,"cap":0,"dp":0},{"id":67679456591955,"o1":"Style #310-349","o2":"Glow in the Dark","available":true,"p":2307,"cap":0,"dp":0},{"id":67679456624723,"o1":"Style #310-349","o2":"Gold Foil","available":true,"p":2307,"cap":0,"dp":0},{"id":67679456657491,"o1":"Style #310-349","o2":"Silver Foil","available":true,"p":2307,"cap":0,"dp":0},{"id":67679456690259,"o1":"Style #350-389","o2":"VIVID AF","available":true,"p":1761,"cap":0,"dp":0},{"id":67679456723027,"o1":"Style #350-389","o2":"Glitter","available":true,"p":2377,"cap":0,"dp":0},{"id":67679456755795,"o1":"Style #350-389","o2":"Glow in the Dark","available":true,"p":2377,"cap":0,"dp":0},{"id":67679456788563,"o1":"Style #350-389","o2":"Gold Foil","available":true,"p":2377,"cap":0,"dp":0},{"id":67679456821331,"o1":"Style #350-389","o2":"Silver Foil","available":true,"p":2377,"cap":0,"dp":0},{"id":67679456854099,"o1":"Style #390-429","o2":"VIVID AF","available":true,"p":1814,"cap":0,"dp":0},{"id":67679456886867,"o1":"Style #390-429","o2":"Glitter","available":true,"p":2449,"cap":0,"dp":0},{"id":67679456919635,"o1":"Style #390-429","o2":"Glow in the Dark","available":true,"p":2449,"cap":0,"dp":0},{"id":67679456952403,"o1":"Style #390-429","o2":"Gold Foil","available":true,"p":2449,"cap":0,"dp":0},{"id":67679456985171,"o1":"Style #390-429","o2":"Silver Foil","available":true,"p":2449,"cap":0,"dp":0},{"id":67679457017939,"o1":"Style #430-469","o2":"VIVID AF","available":true,"p":1866,"cap":0,"dp":0},{"id":67679457050707,"o1":"Style #430-469","o2":"Glitter","available":true,"p":2519,"cap":0,"dp":0},{"id":67679457083475,"o1":"Style #430-469","o2":"Glow in the Dark","available":true,"p":2519,"cap":0,"dp":0},{"id":67679457116243,"o1":"Style #430-469","o2":"Gold Foil","available":true,"p":2519,"cap":0,"dp":0},{"id":67679457149011,"o1":"Style #430-469","o2":"Silver Foil","available":true,"p":2519,"cap":0,"dp":0},{"id":67679457181779,"o1":"Style #470-509","o2":"VIVID AF","available":true,"p":1919,"cap":0,"dp":0},{"id":67679457214547,"o1":"Style #470-509","o2":"Glitter","available":true,"p":2591,"cap":0,"dp":0},{"id":67679457247315,"o1":"Style #470-509","o2":"Glow in the Dark","available":true,"p":2591,"cap":0,"dp":0},{"id":67679457280083,"o1":"Style #470-509","o2":"Gold Foil","available":true,"p":2591,"cap":0,"dp":0},{"id":67679457312851,"o1":"Style #470-509","o2":"Silver Foil","available":true,"p":2591,"cap":0,"dp":0},{"id":67679457345619,"o1":"Style #510-528","o2":"VIVID AF","available":true,"p":1999,"cap":0,"dp":0},{"id":67679457378387,"o1":"Style #510-528","o2":"Glitter","available":true,"p":2699,"cap":0,"dp":0},{"id":67679457411155,"o1":"Style #510-528","o2":"Glow in the Dark","available":true,"p":2699,"cap":0,"dp":0},{"id":67679457443923,"o1":"Style #510-528","o2":"Gold Foil","available":true,"p":2699,"cap":0,"dp":0},{"id":67679457476691,"o1":"Style #510-528","o2":"Silver Foil","available":true,"p":2699,"cap":0,"dp":0},{"id":67679457509459,"o1":"Style #529-550","o2":"VIVID AF","available":true,"p":2082,"cap":0,"dp":0},{"id":67679457542227,"o1":"Style #529-550","o2":"Glitter","available":true,"p":2811,"cap":0,"dp":0},{"id":67679457574995,"o1":"Style #529-550","o2":"Glow in the Dark","available":true,"p":2811,"cap":0,"dp":0},{"id":67679457607763,"o1":"Style #529-550","o2":"Gold Foil","available":true,"p":2811,"cap":0,"dp":0},{"id":67679457640531,"o1":"Style #529-550","o2":"Silver Foil","available":true,"p":2811,"cap":0,"dp":0},{"id":67679457673299,"o1":"Style #551-600","o2":"VIVID AF","available":true,"p":2272,"cap":0,"dp":0},{"id":67679457706067,"o1":"Style #551-600","o2":"Glitter","available":true,"p":3067,"cap":0,"dp":0},{"id":67679457738835,"o1":"Style #551-600","o2":"Glow in the Dark","available":true,"p":3067,"cap":0,"dp":0},{"id":67679457771603,"o1":"Style #551-600","o2":"Gold Foil","available":true,"p":3067,"cap":0,"dp":0},{"id":67679457804371,"o1":"Style #551-600","o2":"Silver Foil","available":true,"p":3067,"cap":0,"dp":0},{"id":67679457837139,"o1":"Style #601-650","o2":"VIVID AF","available":true,"p":2461,"cap":0,"dp":0},{"id":67679457869907,"o1":"Style #601-650","o2":"Glitter","available":true,"p":3322,"cap":0,"dp":0},{"id":67679457902675,"o1":"Style #601-650","o2":"Glow in the Dark","available":true,"p":3322,"cap":0,"dp":0},{"id":67679457935443,"o1":"Style #601-650","o2":"Gold Foil","available":true,"p":3322,"cap":0,"dp":0},{"id":67679457968211,"o1":"Style #601-650","o2":"Silver Foil","available":true,"p":3322,"cap":0,"dp":0},{"id":67679458000979,"o1":"Style #651-700","o2":"VIVID AF","available":true,"p":2651,"cap":0,"dp":0},{"id":67679458033747,"o1":"Style #651-700","o2":"Glitter","available":true,"p":3579,"cap":0,"dp":0},{"id":67679458066515,"o1":"Style #651-700","o2":"Glow in the Dark","available":true,"p":3579,"cap":0,"dp":0},{"id":67679458099283,"o1":"Style #651-700","o2":"Gold Foil","available":true,"p":3579,"cap":0,"dp":0},{"id":67679458132051,"o1":"Style #651-700","o2":"Silver Foil","available":true,"p":3579,"cap":0,"dp":0},{"id":67679458164819,"o1":"Style #701-750","o2":"VIVID AF","available":true,"p":2840,"cap":0,"dp":0},{"id":67679458197587,"o1":"Style #701-750","o2":"Glitter","available":true,"p":3834,"cap":0,"dp":0},{"id":67679458230355,"o1":"Style #701-750","o2":"Glow in the Dark","available":true,"p":3834,"cap":0,"dp":0},{"id":67679458263123,"o1":"Style #701-750","o2":"Gold Foil","available":true,"p":3834,"cap":0,"dp":0},{"id":67679458295891,"o1":"Style #701-750","o2":"Silver Foil","available":true,"p":3834,"cap":0,"dp":0},{"id":67679458328659,"o1":"Style #751-800","o2":"VIVID AF","available":true,"p":3029,"cap":0,"dp":0},{"id":67679458361427,"o1":"Style #751-800","o2":"Glitter","available":true,"p":4089,"cap":0,"dp":0},{"id":67679458394195,"o1":"Style #751-800","o2":"Glow in the Dark","available":true,"p":4089,"cap":0,"dp":0},{"id":67679458426963,"o1":"Style #751-800","o2":"Gold Foil","available":true,"p":4089,"cap":0,"dp":0},{"id":67679458459731,"o1":"Style #751-800","o2":"Silver Foil","available":true,"p":4089,"cap":0,"dp":0}]
+  </script><dialog class="gsv4__learndlg gsv4__tmpldlg" data-gsv4-tmpldlg aria-label="Gang Sheet Templates">
+    <h4 class="gsv4__learndlg-h">Gang Sheet Templates</h4>
+    <div class="gsv4__tmpldlg-body" data-gsv4-tmpldlg-body></div>
+    <button type="button" class="gsv4__learndlg-ok" data-gsv4-tmpldlg-close>Close</button>
+  </dialog>
+</div><script>window.__gsv4Liquid = { currency: "$", singleInline: true };</script>
+<script src="{{ 'guv2-card.js' | asset_url }}"></script>
+</div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="size_inputs" ><h3 class="bsv4-step bsv4-step--sheet">Set your print size</h3><div class="bsv4-sizing__intro"><h3 class="bsv4-step"><span>Step 2:</span> Choose your Transfer Sizes</h3><div class="bsv4-sizing__tabs" role="tablist">
+      <button type="button" class="bsv4-sizing__tab is-active" data-bsv4-size-tab="custom" role="tab">
+        <svg viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M2.11111 19C1.53056 19 1.03356 18.7933 0.620139 18.3799C0.206713 17.9664 0 17.4694 0 16.8889V4.22222H14.7778V19H2.11111ZM2.11111 15.8333H12.6667L9.07778 11.0833L6.33333 14.7778L4.64444 12.5083L2.11111 15.8333ZM2.11111 2.11111H0C0 1.53056 0.206713 1.03356 0.620139 0.620139C1.03356 0.206713 1.53056 0 2.11111 0V2.11111ZM4.22222 2.11111V0H6.33333V2.11111H4.22222ZM8.44444 2.11111V0H10.5556V2.11111H8.44444ZM12.6667 2.11111V0H14.7778V2.11111H12.6667ZM16.8889 2.11111V0C17.4694 0 17.9664 0.206713 18.3799 0.620139C18.7933 1.03356 19 1.53056 19 2.11111H16.8889ZM16.8889 16.8889H19C19 17.4694 18.7933 17.9664 18.3799 18.3799C17.9664 18.7933 17.4694 19 16.8889 19V16.8889ZM16.8889 14.7778V12.6667H19V14.7778H16.8889ZM16.8889 10.5556V8.44444H19V10.5556H16.8889ZM16.8889 6.33333V4.22222H19V6.33333H16.8889Z"/></svg>
+        Custom Size
+      </button>
+      <button type="button" class="bsv4-sizing__tab" data-bsv4-size-tab="popular" role="tab">
+        <svg viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M9.5 12.3025L12.1363 14.2975C12.3263 14.4242 12.5162 14.4281 12.7062 14.3094C12.8962 14.1906 12.9517 14.0204 12.8725 13.7987L11.875 10.4975L14.4637 8.645C14.6537 8.5025 14.7092 8.32438 14.63 8.11063C14.5508 7.89687 14.4004 7.79 14.1788 7.79H11.02L9.95125 4.3225C9.87208 4.10083 9.72167 3.99 9.5 3.99C9.27833 3.99 9.12792 4.10083 9.04875 4.3225L7.98 7.79H4.82125C4.59958 7.79 4.44917 7.89687 4.37 8.11063C4.29083 8.32438 4.34625 8.5025 4.53625 8.645L7.125 10.4975L6.1275 13.7987C6.04833 14.0204 6.10375 14.1906 6.29375 14.3094C6.48375 14.4281 6.67375 14.4242 6.86375 14.2975L9.5 12.3025ZM9.5 19C8.18583 19 6.95083 18.7506 5.795 18.2519C4.63917 17.7531 3.63375 17.0763 2.77875 16.2213C1.92375 15.3663 1.24687 14.3608 0.748125 13.205C0.249375 12.0492 0 10.8142 0 9.5C0 8.18583 0.249375 6.95083 0.748125 5.795C1.24687 4.63917 1.92375 3.63375 2.77875 2.77875C3.63375 1.92375 4.63917 1.24687 5.795 0.748125C6.95083 0.249375 8.18583 0 9.5 0C10.8142 0 12.0492 0.249375 13.205 0.748125C14.3608 1.24687 15.3663 1.92375 16.2213 2.77875C17.0763 3.63375 17.7531 4.63917 18.2519 5.795C18.7506 6.95083 19 8.18583 19 9.5C19 10.8142 18.7506 12.0492 18.2519 13.205C17.7531 14.3608 17.0763 15.3663 16.2213 16.2213C15.3663 17.0763 14.3608 17.7531 13.205 18.2519C12.0492 18.7506 10.8142 19 9.5 19ZM9.5 17.1C11.6058 17.1 13.399 16.3598 14.8794 14.8794C16.3598 13.399 17.1 11.6058 17.1 9.5C17.1 7.39417 16.3598 5.60104 14.8794 4.12063C13.399 2.64021 11.6058 1.9 9.5 1.9C7.39417 1.9 5.60104 2.64021 4.12063 4.12063C2.64021 5.60104 1.9 7.39417 1.9 9.5C1.9 11.6058 2.64021 13.399 4.12063 14.8794C5.60104 16.3598 7.39417 17.1 9.5 17.1Z"/></svg>
+        Popular Size
+      </button>
+    </div><p class="bsv4-sizing__help" data-bsv4-mode-custom>Need help with sizing? Choose a <button type="button" class="bsv4-sizing__help-link" data-bsv4-goto-popular>Popular Size</button></p>
+    <p class="bsv4-sizing__help" data-bsv4-mode-popular hidden>
+      Select a print area and we&rsquo;ll size it for you.
+      <span class="bsv4-sizing__tip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.5 15h-3v-6h3v6zm0-8.5h-3v-3h3v3z"/></svg>
+<span class="bsv4-sizing__tip-body" role="tooltip">We scale your design to the maximum width or height suggested for your selected print area. Your artwork is always resized proportionally to maintain its original shape.</span>
+      </span>
+    </p><div class="bsv4-sizing__cols" aria-hidden="true"><span class="bsv4-sizing__col bsv4-sizing__col--w">Width (inches)</span><span class="bsv4-sizing__col bsv4-sizing__col--lock"></span><span class="bsv4-sizing__col bsv4-sizing__col--h">Height (inches)</span><span class="bsv4-sizing__col bsv4-sizing__col--qty">Qty</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--price">Price</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--total">Total</span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--disc"></span>
+    <span class="bsv4-sizing__col bsv4-sizing__col--x"></span>
+  </div>
+</div><div class="bsv4-sizing__rows" data-bsv4-rows></div><div class="bsv4-sizing__skelrow bsv4-only-uploading" aria-hidden="true"><span class="bsv4-sizing__col--w bsv4-skel bsv4-skel--field"></span><span class="bsv4-sizing__col--h bsv4-skel bsv4-skel--field"></span><span class="bsv4-sizing__col--qty bsv4-skel bsv4-skel--field"></span>
+  <span class="bsv4-row__price bsv4-skel"></span>
+  <span class="bsv4-row__total bsv4-skel"></span>
+  <span class="bsv4-sizing__col--disc"></span>
+  <span class="bsv4-sizing__col--x"></span>
+</div><style>
+  .nt-lock-btn{font-family:inherit}
+  /* The tips live in the markup (.nt-lock-tip--on / --off) but are never shown in place: a card's
+     overflow:hidden or a neighbour's stacking cut them off (cart cards, the Power Builder rows). The
+     script below copies the right one into ONE fixed bubble on <body>, above the lock (below when
+     there's no room), so nothing can clip or cover it. */
+  .nt-lock-btn .nt-lock-tip{display:none !important}
+  .nt-lock-float{position:fixed;left:0;top:0;box-sizing:border-box;width:max-content;max-width:min(260px,calc(100vw - 32px));margin:0;padding:12px 14px;border-radius:10px;background:#121827;color:#fff;font-family:inherit;font-size:13px;font-weight:400;font-style:normal;line-height:1.45;letter-spacing:0;text-align:left;text-transform:none;white-space:normal;box-shadow:0 8px 24px rgba(18,24,39,.22);pointer-events:none;z-index:2147483000;}
+  .nt-lock-float[hidden]{display:none}
+  .nt-lock-float b{display:block;margin:0 0 4px;font-size:14px;font-weight:700;line-height:1.3}
+  .nt-lock-float::after{content:"";position:absolute;left:var(--nt-ax,50%);top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#121827}
+  .nt-lock-float.is-below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#121827}
+  /* The inner wrapper carries the padding, so a click on the dialog element itself is the backdrop. */
+  .nt-unlock-dlg{box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-width:none;margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#121827;box-shadow:0 24px 60px rgba(18,24,39,.28);font-family:inherit}
+  .nt-unlock-dlg::backdrop{background:rgba(18,24,39,.45)}
+  .nt-unlock-dlg__in{padding:24px}
+  .nt-unlock-dlg__head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .nt-unlock-dlg__head svg{flex:none;display:block;color:#4298fe}
+  .nt-unlock-dlg__title{margin:0;font-family:inherit;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:0;text-transform:none;color:#121827}
+  .nt-unlock-dlg__body{margin:0 0 20px;font-size:14px;line-height:1.45;color:#394151}
+  .nt-unlock-dlg__acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+  .nt-unlock-dlg__btn{box-sizing:border-box;min-width:0;min-height:40px;margin:0;padding:0 18px;border-radius:10px;box-shadow:none;font-family:inherit;font-size:15px;font-weight:700;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer}
+  .nt-unlock-dlg__btn--no{border:1.5px solid #d2d5db;background:#fff;color:#121827}
+  .nt-unlock-dlg__btn--no:hover{background:#f3f4f6}
+  .nt-unlock-dlg__btn--yes{border:1.5px solid #4298fe;background:#4298fe;color:#fff}
+  .nt-unlock-dlg__btn--yes:hover{background:#2f86ec;border-color:#2f86ec}
+  .nt-unlock-dlg__btn:focus-visible{outline:2px solid #121827;outline-offset:2px}
+</style>
+<script>
+(function () {
+  if (window.__ntUnlockConfirm) return;
+  var TEXT = "Unlocking lets you set any width and height which could distort how your image looks. We'll print your design at exactly the size you enter.";
+  var dlg = null, onYes = null;
+  function build() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'nt-unlock-dlg';
+    dlg.setAttribute('aria-labelledby', 'nt-unlock-dlg-t');
+    dlg.innerHTML = '<div class="nt-unlock-dlg__in"><div class="nt-unlock-dlg__head">' +
+      '<svg viewBox="0 -960 960 960" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M536.5-303.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>' +
+      '<h2 class="nt-unlock-dlg__title" id="nt-unlock-dlg-t">Unlock proportions?</h2></div>' +
+      '<p class="nt-unlock-dlg__body">' + TEXT + '</p>' +
+      '<div class="nt-unlock-dlg__acts"><button type="button" class="nt-unlock-dlg__btn nt-unlock-dlg__btn--no" data-nt-unlock-no>Cancel</button>' +
+      '<button type="button" class="nt-unlock-dlg__btn nt-unlock-dlg__btn--yes" data-nt-unlock-yes>Yes, continue</button></div></div>';
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('[data-nt-unlock-no]')) { dlg.close(); return; } // backdrop / Cancel
+      if (e.target.closest('[data-nt-unlock-yes]')) {
+        var cb = onYes;
+        onYes = null;
+        dlg.close();
+        if (cb) cb();
+      }
+    });
+    dlg.addEventListener('close', function () { onYes = null; });
+    document.body.appendChild(dlg);
+  }
+  window.__ntUnlockConfirm = function (cb) {
+    if (!dlg) build();
+    if (typeof dlg.showModal !== 'function') {
+      if (window.confirm('Unlock proportions?\n\n' + TEXT) && cb) cb();
+      return;
+    }
+    onYes = cb || null;
+    if (!dlg.open) dlg.showModal();
+  };
+  window.__ntUnlockConfirmOpen = function () { return !!(dlg && dlg.open); };
+})();
+</script>
+<script>
+(function () {
+  if (window.__ntLockTipInit) return;
+  window.__ntLockTipInit = true;
+  var tip = null, cur = null;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  function src(btn) {
+    var on = btn.getAttribute('aria-pressed') === 'true';
+    return btn.querySelector(on ? '.nt-lock-tip--off' : '.nt-lock-tip--on');
+  }
+  function hide() { cur = null; if (tip) tip.hidden = true; }
+  function show(btn) {
+    var s = src(btn);
+    if (!s || btn.hidden) { hide(); return; }
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'nt-lock-float';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+    }
+    cur = btn;
+    tip.innerHTML = s.innerHTML;
+    tip.hidden = false;
+    tip.classList.remove('is-below');
+    var r = btn.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
+    var cx = r.left + r.width / 2, left = Math.max(16, Math.min(cx - tw / 2, window.innerWidth - tw - 16));
+    var top = r.top - th - gap;
+    if (top < 8) { top = r.bottom + gap; tip.classList.add('is-below'); }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.setProperty('--nt-ax', Math.max(14, Math.min(tw - 14, cx - left)) + 'px');
+  }
+  if (canHover) {
+    document.addEventListener('mouseover', function (e) {
+      var b = e.target.closest && e.target.closest('.nt-lock-btn');
+      if (b && b !== cur) show(b);
+      else if (!b && cur) hide();
+    });
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) hide(); });
+  }
+  document.addEventListener('focusin', function (e) {
+    var b = e.target.closest && e.target.closest('.nt-lock-btn');
+    if (b && b.matches(':focus-visible')) show(b);
+  });
+  document.addEventListener('focusout', function (e) { if (cur && cur.contains(e.target)) hide(); });
+  // a click flips the lock; the tip follows its new state
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.nt-lock-btn');
+    if (b && b === cur) setTimeout(function () { if (cur === b) show(b); }, 0);
+  });
+  window.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+})();
+</script>
+<style>
+  .bsv4 .bsv4-sizing__col--lock{flex:0 0 4px}
+  .bsv4 .bsv4-row__lockslot{position:relative;flex:0 0 4px;width:4px;align-self:stretch;z-index:1}
+  .bsv4 .bsv4-row__lockslot[hidden]{display:none}
+  /* Popular-mode rows (Owen 2026-10-06): the W/H fields hide but the 4px
+     lockslot + the row's 12px gap left the select 16px right of the custom
+     rows' width column. Collapse the slot too (same :has() pattern as the
+     lock button below) so popular rows left-align with custom rows. */
+  .bsv4 .bsv4-row:has(> [data-bsv4-mode-popular]:not([hidden])) .bsv4-row__lockslot{display:none}
+  .bsv4 .bsv4-row__lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:#c5c7cc;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .bsv4 .bsv4-row__lock:hover{color:#9ca0a8}
+  .bsv4 .bsv4-row__lock:focus-visible{outline:2px solid var(--bsv4-blue,#019aff);outline-offset:1px}
+  .bsv4 .bsv4-row__lock[hidden],.bsv4 .bsv4-row:has(> [data-bsv4-mode-popular]:not([hidden])) .bsv4-row__lock{display:none}
+  .bsv4 .bsv4-row__lock svg{display:block;flex:none}
+  .bsv4 .bsv4-row__lock .bsv4-row__lock-off,.bsv4 .bsv4-row__lock[aria-pressed="true"] .bsv4-row__lock-on{display:none}
+  .bsv4 .bsv4-row__lock[aria-pressed="true"] .bsv4-row__lock-off{display:block}
+  .bsv4 .bsv4-row__lock[aria-pressed="true"],.bsv4 .bsv4-row__lock[aria-pressed="true"]:hover{color:var(--bsv4-blue,#019aff)}
+  .bsv4 figure.bsv4-preview__art .bsv4-preview__frame.bsv4-str img{width:min(98cqw, calc(98cqh * var(--bsv4-str-ar)));height:auto;aspect-ratio:var(--bsv4-str-ar);object-fit:fill}
+  @container (max-width: 560px) {
+    .bsv4 .bsv4-row:has(> .bsv4-row__lockslot){position:relative;column-gap:28px}
+    .bsv4 .bsv4-row__lockslot{position:absolute;grid-column:2;grid-row:1;left:0;top:20px;width:0;height:45px;margin:0}
+    .bsv4 .bsv4-row__lock{left:-14px}
+  }
+</style><script src="{{ 'sp-main-f2711d-j1.js' | asset_url }}"></script><template data-bsv4-row-template>
+  <div class="bsv4-row" data-bsv4-row><label class="bsv4-row__field bsv4-row__field--w" data-bsv4-mode-custom>
+        <input type="number" inputmode="decimal" step="0.25" data-bsv4-w aria-label="Width (inches)">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="w:+" tabindex="-1" aria-label="Increase width"></button>
+          <button type="button" data-bsv4-step="w:-" tabindex="-1" aria-label="Decrease width"></button>
+        </span>
+      </label><span class="bsv4-row__lockslot">
+        <button type="button" class="bsv4-row__lock nt-lock-btn" data-bsv4-lock aria-pressed="false" aria-label="Unlock proportions" hidden>
+          <svg class="bsv4-row__lock-on" viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm296.5-223.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+          <svg class="bsv4-row__lock-off" viewBox="0 -960 960 960" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M536.5-303.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>
+          <span class="nt-lock-tip nt-lock-tip--on" aria-hidden="true"><b>Proportions locked</b>Unlocking lets you set any width and height which could distort how your image looks. We'll print your design at exactly the size you enter.</span>
+          <span class="nt-lock-tip nt-lock-tip--off" aria-hidden="true"><b>Proportions unlocked</b>Click to lock and return to your artwork's original proportions. Height will adjust to match the width.</span>
+        </button>
+      </span><label class="bsv4-row__field bsv4-row__field--h" data-bsv4-mode-custom>
+        <input type="number" inputmode="decimal" step="0.25" data-bsv4-h aria-label="Height (inches)">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="h:+" tabindex="-1" aria-label="Increase height"></button>
+          <button type="button" data-bsv4-step="h:-" tabindex="-1" aria-label="Decrease height"></button>
+        </span>
+      </label><label class="bsv4-row__field bsv4-row__field--select" data-bsv4-mode-popular hidden>
+        <select data-bsv4-popular aria-label="Popular size">
+          <option value="custom">Custom Size</option>
+        </select>
+      </label><div class="bsv4-row__rest" data-bsv4-rest>
+      <label class="bsv4-row__field bsv4-row__field--qty">
+        <input type="number" inputmode="numeric" min="1" value="1" data-bsv4-qty aria-label="Quantity">
+        <span class="bsv4-row__steppers">
+          <button type="button" data-bsv4-step="q:+" tabindex="-1" aria-label="Increase quantity"></button>
+          <button type="button" data-bsv4-step="q:-" tabindex="-1" aria-label="Decrease quantity"></button>
+        </span>
+      </label>
+      <span class="bsv4-row__price" data-bsv4-row-price>&mdash;</span>
+      <span class="bsv4-row__total" data-bsv4-row-total>&mdash;</span><span class="bsv4-row__disc" data-bsv4-row-disc role="cell"></span>
+      <button type="button" class="bsv4-row__remove" data-bsv4-row-remove aria-label="Remove size">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M16.9,15.5l-1.4,1.4L12,13.4l-3.5,3.5 l-1.4-1.4l3.5-3.5L7.1,8.5l1.4-1.4l3.5,3.5l3.5-3.5l1.4,1.4L13.4,12L16.9,15.5z"/></svg>
+      </button>
+    </div><p class="bsv4-row__smart" data-bsv4-smart hidden>
+        Smart Sizing Applied
+        <span class="bsv4-sizing__tip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.5 15h-3v-6h3v6zm0-8.5h-3v-3h3v3z"/></svg>
+<span class="bsv4-sizing__tip-body" role="tooltip">We automatically scale your design to the largest dimension of the popular size you choose, ensuring you only pay for the space you need. For example, a 4”×8” upload becomes 1”×2” when you select a 2”×2” size.</span>
+        </span>
+      </p><p class="bsv4-row__dpi" data-bsv4-dpi hidden></p>
+    <p class="bsv4-row__err" data-bsv4-row-err hidden></p>
+  </div>
+</template><div class="bsv4-sizing__footer">
+  <button type="button" class="bsv4-sizing__add" data-bsv4-add-size>
+    <svg viewBox="-3.001 0 18 17" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5.999,1v15 M13.498,8.5 H-1.501"/></svg>
+    Add another size of this design
+  </button>
+</div><div class="bsv4-sizing__saver bsv4-cta">
+  <p class="bsv4-sizing__saver-head">Want to save time?</p><div class="bsv4-cta__precut bsv4-cta__precut--optional">
+  <label class="bsv4-cta__precut-toggle">
+    <input type="checkbox" autocomplete="off" data-bsv4-precut>
+    <span><strong>Pre-cut my transfers <span class="bsv4-cta__precut-opt">(optional)</span></strong></span>
+  </label><b class="bsv4-cta__precut-each" data-bsv4-precut-each style="white-space:nowrap;font:500 var(--bsv4-fs-12)/1.2 var(--bsv4-font)" hidden></b>
+  <input type="checkbox" autocomplete="off" id="bsv4-precut-info-size_inputs" class="bsv4-cta__precut-info-toggle">
+  <label class="bsv4-cta__precut-info" for="bsv4-precut-info-size_inputs" aria-label="What is pre-cut?"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.5 15h-3v-6h3v6zm0-8.5h-3v-3h3v3z"/></svg>
+</label>
+
+  <div class="bsv4-cta__precut-modal" role="dialog" aria-modal="true" aria-label="What is pre-cut?">
+    <label class="bsv4-cta__precut-modal__backdrop" for="bsv4-precut-info-size_inputs" aria-label="Close"></label>
+    <div class="bsv4-cta__precut-modal__card">
+      <label class="bsv4-cta__precut-modal__close" for="bsv4-precut-info-size_inputs" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M6 6L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          <path d="M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </label>
+      <h4 class="bsv4-cta__precut-modal__title">What is Pre-cut?</h4>
+      <p class="bsv4-cta__precut-modal__lead">Save time and effort by letting us pre-cut your transfers! Ready to apply right out of the box, these are perfect for fast, hassle-free application.</p>
+      <div class="bsv4-cta__precut-compare">
+        <figure class="bsv4-cta__precut-col">
+          <img src="https://ninja-transfers-cdn.imgix.net/un-precut.jpg?auto=format,compress&amp;auto=format,compress&v=1734979380" alt="Transfers delivered on a full sheet, not pre-cut" loading="lazy" width="300" height="300">
+          <figcaption>
+            <strong>Not Pre-cut</strong>
+            <span class="bsv4-cta__precut-time bsv4-cta__precut-time--muted">Time saved: 0</span>
+            <span class="bsv4-cta__precut-basis">Based on 75 transfers</span>
+          </figcaption>
+        </figure>
+        <figure class="bsv4-cta__precut-col">
+          <img src="https://ninja-transfers-cdn.imgix.net/precut.jpg?auto=format,compress&amp;auto=format,compress&v=1734979400" alt="Transfers delivered individually pre-cut" loading="lazy" width="300" height="300">
+          <figcaption>
+            <strong>Pre-cut</strong>
+            <span class="bsv4-cta__precut-time">Time saved: <strong>1 Hour</strong></span>
+            <span class="bsv4-cta__precut-basis">Based on 75 transfers</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="bsv4-card bsv4-only-uploaded" data-bsv4-block="price_table" ><div class="bsv4-pricing" data-bsv4-tier-source="settings">
+  <div class="bsv4-pricing__head">
+    <h3 class="bsv4-pricing__title">Buy More & Save w/ <span class="bsv4-pricing__hl">Cumulative Discounts</span>
+</h3><p class="bsv4-pricing__subtext">We count every DTF Transfer & UV DTF Sticker in your order to ensure you receive the maximum discount per piece.</p></div>
+
+  <div class="bsv4-pricing__card" data-bsv4-tiers role="table">
+    <div class="bsv4-pricing__cols" role="row">
+      <span role="columnheader">Total Qty</span>
+      <span role="columnheader">Price</span>
+      <span role="columnheader">Discount</span>
+    </div>
+    <div class="bsv4-pricing__rows" data-bsv4-tier-rows role="rowgroup"><div class="bsv4-pricing__row" data-bsv4-tier="1" role="row">
+            <span class="bsv4-pricing__qty" role="cell">1-14</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">&nbsp;</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="2" role="row">
+            <span class="bsv4-pricing__qty" role="cell">15-49</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">20% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="3" role="row">
+            <span class="bsv4-pricing__qty" role="cell">50-99</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">30% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="4" role="row">
+            <span class="bsv4-pricing__qty" role="cell">100-249</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">40% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div><div class="bsv4-pricing__row" data-bsv4-tier="5" role="row">
+            <span class="bsv4-pricing__qty" role="cell">250+</span>
+            <span class="bsv4-pricing__price" role="cell"><b data-bsv4-tier-price>&mdash;</b><span class="bsv4-pricing__ea" hidden>ea</span></span><span class="bsv4-pricing__off" role="cell">50% off</span>
+            <span class="bsv4-pricing__msg" data-bsv4-tier-msg role="cell" hidden></span>
+          </div></div>
+  </div><div class="bsv4-pricing__guarantee">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.5l6.3-.7z"/></svg>
+    <p><strong>Ninja Guarantee:</strong> <em>Perfect Prints &middot; Free Art Review &middot; No Extra Fees!</em></p>
+  </div>
+</div>
+</div><div class="bsv4-card dtfut bsv4-hide-uploaded" data-bsv4-block="upload_box" ><link rel="stylesheet" href="{{ 'sp-main-f2711d-s3.css' | asset_url }}" media="all">
+<div class="bsv4-uploader ntub" data-ntub-arm="a"><script>(function(){var m=/[?&]ntub=([ab])(?:[&#]|$)/.exec(location.search),c=document.documentElement.classList,a=m?m[1]:c.contains('ntub-b')?'b':c.contains('ntub-a')?'a':'';if(a)document.currentScript.parentNode.setAttribute('data-ntub-arm',a);})();</script><div class="bsv4-uploader__head">
+    <h2 class="bsv4-uploader__title" data-bsv4-title>Start your order</h2>
+    <p class="bsv4-ptop-head" aria-hidden="true">Start your order</p><span class="ntub-card bsv4-only-empty" aria-hidden="true"></span><span class="ntub-frame bsv4-only-empty" aria-hidden="true"></span>
+    <div class="bsv4-uploader__sources">
+      <button type="button" class="bsv4-uploader__source is-active" data-bsv4-source="upload" data-bsv4-title-text="Start your order">
+        <span class="bsv4-uploader__source-icon" aria-hidden="true"></span>
+        <span class="ntub-lbl"><span class="ntub-lbl__t">Upload</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+      </button><button type="button" class="bsv4-uploader__source" data-bsv4-source="previous" data-bsv4-title-text="Your Previous Designs">
+          <span class="ntub-thumbs" data-ntub-thumbs aria-hidden="true"><i class="ntub-t"></i><i class="ntub-t"></i><i class="ntub-t"></i><i class="ntub-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></i></span>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Previous Uploads</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button><button type="button" class="bsv4-uploader__source" data-bsv4-source="ai" data-bsv4-addlink="ai" data-bsv4-title-text="Describe and Design">
+          <svg class="ntub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></svg>
+          <span class="ntub-lbl"><span class="ntub-lbl__t">Create with AI</span></span><svg class="ntub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </button></div><p class="bsv4-ptop-or" aria-hidden="true">or</p><script>(function(){if(window.__bsv4PtopPrevLogin)return;window.__bsv4PtopPrevLogin=1;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bsv4-source=previous]');if(!b)return;var r=b.closest('[data-bsv4-root]');if(!r||!r.hasAttribute('data-bsv4-stacked')||!matchMedia('(max-width: 1023px)').matches)return;e.preventDefault();e.stopImmediatePropagation();location.href='/customer_authentication/login?return_to=%2Fproducts%2Fpremium-dtf-gang-sheets';},true);})();</script></div>
+  <div class="bsv4-uploader__divider" aria-hidden="true"></div><div class="bsv4-uploader__studio dtfut__panel" data-bsv4-studio-host data-bsv4-v0css="https://ninjatransfers.com/cdn/shop/t/1064/assets/v0-styles.css?auto=format,compress&v=29081170411438501071788376000" hidden></div><div class="bsv4-uploader__panel" data-bsv4-panel="upload"><div class="bsv4-uploader__zone bsv4-only-empty" data-bsv4-dropzone role="button" tabindex="0" aria-label="Upload your gang sheet"><button type="button" class="bsv4-uploader__errclose" data-bsv4-errclose aria-label="Dismiss">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 18 18M18 6 6 18"/></svg>
+      </button>
+      <span class="bsv4-uploader__cloud" aria-hidden="true"><svg class="bsv4-uploader__ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible">
+          <g class="bsv4-uploader__tray"><path d="M4 13v6h16v-6"/></g>
+          <g class="bsv4-uploader__arrow"><path d="M12 14V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/></g>
+        </svg><svg class="bsv4-uploader__ico-err" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7"/><path d="M12 17.5h.01"/></svg>
+      </span><p class="bsv4-uploader__headline"><span class="bsv4-uploader__copy-d">Upload your gang sheet</span><span class="bsv4-uploader__copy-m">Upload your gang sheet</span></p>
+      <p class="bsv4-uploader__hint"><span class="bsv4-uploader__copy-d">Drag & drop your print-ready file, browse, or paste with Ctrl/⌘ + V</span><span class="bsv4-uploader__copy-m">Choose a photo or file</span></p><p class="bsv4-uploader__headline bsv4-uploader__ehead" data-bsv4-ehead hidden></p>
+      <p class="bsv4-uploader__hint bsv4-uploader__esub" data-bsv4-esub aria-live="polite" hidden></p>
+      <span class="bsv4-btn bsv4-btn--primary bsv4-uploader__browse"><span class="bsv4-uploader__copy-d">Browse</span><span class="bsv4-uploader__copy-m">Browse files</span><span class="bsv4-ptop-btn">Upload Any File</span></span><div class="bsv4-uploader__types">
+        <span class="bsv4-uploader__types-label">Accepting all file types</span>
+        <div class="bsv4-uploader__pills"><span class="bsv4-uploader__pill">PNG</span><span class="bsv4-uploader__pill">JPG</span><span class="bsv4-uploader__pill">JPEG</span><span class="bsv4-uploader__pill">SVG</span><span class="bsv4-uploader__pill">PDF</span><span class="bsv4-uploader__pill">AI</span><span class="bsv4-uploader__pill">EPS</span><span class="bsv4-uploader__pill">TIF</span><span class="bsv4-uploader__pill">TIFF</span><span class="bsv4-uploader__pill">WEBP</span><span class="bsv4-uploader__pill">HEIC</span><span class="bsv4-uploader__pill">HEIF</span><span class="bsv4-uploader__pill">AVIF</span><span class="bsv4-uploader__pill">PSD</span><span class="bsv4-uploader__pill">GIF</span><span class="bsv4-uploader__pill">BMP</span><span class="bsv4-uploader__pill bsv4-uploader__pill--more">and more</span>
+        </div>
+      </div><span class="ntub-pop" aria-hidden="true"><span class="ntub-pop__card" data-k="previous"><span class="ntub-pop__t">Reorder artwork you already have</span><span class="ntub-pop__d">Pick from your <span data-ntub-pfiles>saved files</span>: Print Ready art from your past orders (the exact files we printed) and images you&rsquo;ve uploaded. <span class="ntub-nw">No re-uploading needed.</span></span></span><span class="ntub-pop__card" data-k="ai"><span class="ntub-pop__t">Describe it, get print-ready art</span><span class="ntub-pop__d">Type a short idea like &quot;retro sunset with palm trees&quot; and AI generates artwork sized for transfers.</span></span></span>
+    </div><link href="{{ 'bsv4-gang-error-card.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+      <script> </script>
+      <div class="uploadError" data-bsv4-gserr>
+        <div class="uploadError__content"><div class="uploadError__banner">
+            <span class="uploadError__badge" aria-hidden="true"></span>
+            <div class="uploadError__headText"><div class="uploadError__title uploadError__title--single">This gang sheet is not print-ready</div>
+              <div class="uploadError__title uploadError__title--size">Max Size Exceeded</div>
+              <div class="uploadError__title uploadError__title--type">Unsupported File Type</div>
+              <div class="uploadError__title uploadError__title--empty">No Artwork Found</div>
+              <p class="uploadError__paragraph uploadError__paragraph--single">Your file is <span data-gserr-single>this file</span>. Gang sheets need to be 22&quot; wide and saved as PNG, JPG, SVG, PDF, AI, EPS, TIFF, WEBP, HEIC, AVIF, PSD, GIF, BMP. <a href="javascript://" class="uploadError__xcancel" data-gserr-close>Cancel</a></p>
+              <p class="uploadError__paragraph uploadError__paragraph--size">Your upload is <span data-gserr-w>this size</span>&quot; wide. Gang Sheet uploads need to be 22&quot; wide. <a href="javascript://" class="uploadError__xcancel" data-gserr-close>Cancel</a></p>
+              <p class="uploadError__paragraph uploadError__paragraph--long">Your gang sheet is <span data-gserr-long-wh>this size</span>. Gang sheets print up to <span data-gserr-long-max>30 ft</span> long &mdash; upload a shorter sheet, or start from a template below. <a href="javascript://" class="uploadError__xcancel" data-gserr-close>Cancel</a></p>
+              <p class="uploadError__paragraph uploadError__paragraph--resize">Your upload is <span data-gserr-wh>this size</span>. Gang Sheets are 22&quot; wide &mdash; resize your artwork to fit, split it across multiple sheets, or start from a template below. <a href="javascript://" class="uploadError__xcancel" data-gserr-close>Cancel</a></p>
+              <p class="uploadError__paragraph uploadError__paragraph--type">You uploaded <span data-gserr-art>a</span> <span data-gserr-ext>file</span>. Gang Sheet uploads only accept PNG, JPG, SVG, PDF, AI, EPS, TIFF, WEBP, HEIC, AVIF, PSD, GIF, BMP. <a href="javascript://" class="uploadError__xcancel" data-gserr-close>Cancel</a></p>
+              <p class="uploadError__paragraph uploadError__paragraph--empty">We couldn&rsquo;t find any artwork in this file. Upload a PNG, PDF or AI with your design, or start with a template below.</p>
+            </div>
+          </div><div class="uploadError__opts">
+            <div class="uploadError__chooserTitle">You can still print this design.</div>
+            <div class="uploadError__chooserSub">Choose the option that works best for you.</div>
+            <div class="uploadError__optsGrid">
+              <span class="uploadError__preview" data-gserr-preview aria-hidden="true"></span>
+              <div class="uploadError__optsCol">
+                <a class="uploadError__opt" href="/products/dtf-transfers" data-gserr-dtf-base="/products/dtf-transfers" data-gserr-dtf>
+                  <span class="uploadError__optText">
+                    <span class="uploadError__optTitle">Order DTF by Size</span>
+                    <span class="uploadError__optDesc">Simply set a size and choose your quantity.</span>
+                  </span>
+                  <span class="uploadError__optGo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+                <a class="uploadError__opt" href="#" data-gserr-builder>
+                  <span class="uploadError__optText">
+                    <span class="uploadError__optTitle">Build a DTF Gang Sheet</span>
+                    <span class="uploadError__optDesc">Start with a 22&quot; wide sheet and build from there.</span>
+                  </span>
+                  <span class="uploadError__optGo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+                <p class="uploadError__footerlinks">You can also <a href="javascript://" data-gserr-browse>upload a new file</a> or <a href="javascript://" data-gserr-tpltoggle>download a 22&quot; wide Gang Sheet template</a>.</p>
+              </div>
+            </div>
+          </div><div class="uploadError__fix">
+            <div class="uploadError__fixTitle uploadError__fixTitle--resize">Please resize your image</div>
+            <div class="uploadError__fixTitle uploadError__fixTitle--type">Upload a supported file</div>
+            <div class="uploadError__dropstrip" data-gserr-drop>
+              <span class="uploadError__dropcopy"><span class="uploadError__droptitle">Drag and drop your new file</span><span class="uploadError__dropsub">or <a href="javascript://" data-gserr-browse>Browse</a></span></span>
+              <a href="javascript://" class="uploadError__btn uploadError__btn--primary" data-gserr-browse>Browse</a>
+            </div>
+          </div><div class="uploadError__tpl" data-gserr-tpl>
+            <div class="uploadError__tpl-title">or download a Gang Sheet Template</div>
+            <div class="uploadError__templates-list"><div class="uploadError__template-item"><strong>1 Foot:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-1-Foot.ai" title="22&quot;x1 Foot Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-1-Foot.pdf" title="22&quot;x1 Foot PDF Template">PDF</a></p></div></div><div class="uploadError__template-item"><strong>2 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-2-Feet.ai" title="22&quot;x2 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-2-Feet.pdf" target="_blank" title="22&quot;x2 Feet PDF Template">PDF</a></p></div></div><div class="uploadError__template-item"><strong>5 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-5-Feet.ai" target="_blank" title="22&quot;x5 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-5-Feet.pdf" target="_blank" title="22&quot;x5 Feet PDF Template">PDF</a></p></div></div><div class="uploadError__template-item"><strong>7 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-7-Feet.ai" target="_blank" title="22&quot;x7 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-7-Feet.pdf" title="22&quot;x7 Feet PDF Template">PDF</a></p></div></div><div class="uploadError__template-item"><strong>10 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-10-Feet.ai" target="_blank" title="22&quot;x10 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-10-Feet.pdf" target="_blank" title="22&quot;x10 Feet PDF Template">PDF</a></p></div></div><div class="uploadError__template-item"><strong>15 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-15-Feet.ai" target="_blank" title="AI">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-15-Feet.pdf" target="_blank" title="AI">PDF</a></p></div></div><div class="uploadError__template-item"><strong>20 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-20-Feet.ai" target="_blank" title="22&quot;x20 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-20-Feet.pdf" target="_blank" title="22&quot;x20 Feet PDF Template">PDF</a></p></div></div><div class="uploadError__template-item"><strong>30 Feet:</strong> <div class="metafield-rich_text_field"><p> <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-30-Feet.ai" title="22&quot;x 30 Feet Adobe Illustrator Template">AI</a> / <a href="https://cdn.shopify.com/s/files/1/0558/0265/8899/files/gang-sheet-template-22in-x-30-Feet.pdf" target="_blank" title="22&quot;x 30 Feet PDF Template">PDF</a></p></div></div></div>
+          </div></div>
+      </div>
+
+{%- render 'sp-main-f2711d-p1', section: section, product: product -%}
+{% schema %}
+{
+  "name": "SP main f2711d",
+  "tag": "div",
+  "class": "shopify-section--bsv4",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP main f2711d"
+    }
+  ]
+}
+{% endschema %}

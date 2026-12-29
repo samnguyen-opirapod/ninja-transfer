@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "sp-main-c3c44c": {
+      "type": "sp-main-c3c44c",
+      "settings": {}
+    },
+    "sp-trust-stats-bar-8hm8qm": {
+      "type": "sp-trust-stats-bar-8hm8qm",
+      "settings": {}
+    },
+    "sp-how-it-works": {
+      "type": "sp-how-it-works",
+      "settings": {}
+    },
+    "sp-dtf-comparison-table": {
+      "type": "sp-dtf-comparison-table",
+      "settings": {}
+    },
+    "sp-dtf-video-demo": {
+      "type": "sp-dtf-video-demo",
+      "settings": {}
+    },
+    "sp-17089811185e32f53e": {
+      "type": "sp-17089811185e32f53e",
+      "settings": {}
+    },
+    "sp-scroll-cta-popup": {
+      "type": "sp-scroll-cta-popup",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-c3c44c",
+    "sp-trust-stats-bar-8hm8qm",
+    "sp-how-it-works",
+    "sp-dtf-comparison-table",
+    "sp-dtf-video-demo",
+    "sp-17089811185e32f53e",
+    "sp-scroll-cta-popup"
+  ]
+}

@@ -1,0 +1,143 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__greeting_replace_liq)
+{%- endcomment -%}
+<script>
+(function () {
+  function fixImg() {
+    var img = document.querySelector('.rich-text__image img, img[srcset*="ninja-rewards-phone"], img[src*="ninja-rewards-phone"]');
+    if (!img) return;
+    var want = '(min-width: 768px) 48vw, 92vw';
+    if (img.getAttribute('sizes') !== want) img.setAttribute('sizes', want);
+  }
+  // Scroll so a belt's left edge sits at the scroll viewport start (matches CSS snap-align:start).
+  function scrollBeltToCenter(sc, col, smooth) {
+    var scRect = sc.getBoundingClientRect(), colRect = col.getBoundingClientRect();
+    var target = sc.scrollLeft + (colRect.left - scRect.left) - (sc.clientWidth - colRect.width) / 2;
+    var max = sc.scrollWidth - sc.clientWidth;
+    if (target < 0) target = 0;
+    if (target > max) target = max;
+    if (smooth && sc.scrollTo) sc.scrollTo({ left: target, behavior: 'smooth' });
+    else sc.scrollLeft = target;
+  }
+  // Match the frozen label-column cell heights to the belt-grid rows so rows line up.
+  function syncRows() {
+    var labelcol = document.querySelector('[data-nrp-labelcol]');
+    var grid = document.querySelector('.nrp-belts-grid');
+    if (!labelcol || !grid) return;
+    var labels = labelcol.children, cells = grid.children;
+    for (var r = 0; r < labels.length; r++) {
+      var ref = cells[r * 4];
+      if (ref) labels[r].style.height = ref.getBoundingClientRect().height + 'px';
+    }
+  }
+  // Mobile pagination dots: click → snap that belt to the start; highlight whichever is at the start.
+  function wireDots() {
+    var sc = document.querySelector('.nrp-tbl-mobile [data-nrp-scroll]');
+    var hint = document.querySelector('[data-nrp-dots]');
+    if (!sc || !hint || sc.__nrpWired) return;
+    sc.__nrpWired = true;
+    var dots = hint.children;
+    var cols = sc.querySelectorAll('.nrp-colhead');
+    function update() {
+      var centerX = sc.getBoundingClientRect().left + sc.clientWidth / 2;
+      var best = 0, bestD = 1e9;
+      for (var k = 0; k < cols.length; k++) {
+        var r = cols[k].getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - centerX);
+        if (d < bestD) { bestD = d; best = k; }
+      }
+      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('is-active', j === best);
+    }
+    for (var i = 0; i < dots.length; i++) (function (idx) {
+      dots[idx].addEventListener('click', function () { if (cols[idx]) scrollBeltToCenter(sc, cols[idx], true); });
+    })(i);
+    sc.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+  // Mobile: on load, bring the logged-in user's current belt to the start (CSS scroll-snap holds it).
+  function autoScrollToCurrent() {
+    var sc = document.querySelector('.nrp-tbl-mobile [data-nrp-scroll]');
+    if (!sc || sc.__nrpAutoScrolled) return;
+    if (sc.scrollWidth <= sc.clientWidth + 4) return; // not scrollable (desktop) — leave it
+    var cur = sc.querySelector('.nrp-tcard--cur');
+    if (!cur) return;
+    scrollBeltToCenter(sc, cur, false);
+    sc.__nrpAutoScrolled = true;
+  }
+  // Mobile: each belt card fills the whole scroll viewport (full screen); desktop uses 1fr columns.
+  function sizeCards() {
+    var sc = document.querySelector('.nrp-tbl-mobile [data-nrp-scroll]');
+    if (!sc) return;
+    var grid = sc.querySelector('.nrp-belts-grid');
+    if (!grid) return;
+    if (window.matchMedia('(max-width: 720px)').matches) {
+      // Keep the card WIDE (only −26px) so it isn't skinny; the small gap + padding give a SLIGHT
+      // ~9px neighbour peek on each side (the gap, not a narrow card, is what creates the peek).
+      grid.style.setProperty('--nrp-card-w', Math.round(sc.clientWidth - 26) + 'px');
+    } else {
+      grid.style.removeProperty('--nrp-card-w');
+    }
+  }
+  // Perk info icon: desktop uses CSS :hover; touch (no hover) opens a centred modal.
+  // On tap the popover is MOVED to <body> (.nrp-pop--open) so position:fixed escapes the
+  // card's horizontal scroll container — iOS Safari otherwise pins fixed elements to the
+  // scroller (.nrp-table-scroll), so the image rendered inside the card instead of on top.
+  function wireInfo() {
+    if (document.__nrpInfoWired) return;
+    var infos = document.querySelectorAll('[data-nrp-info]');
+    if (!infos.length) return;
+    document.__nrpInfoWired = true;
+    var hoverable = window.matchMedia('(hover: hover)').matches;
+    function closePop(info) {
+      var pop = info.__nrpPop;
+      if (pop) {
+        pop.classList.remove('nrp-pop--open');
+        if (pop.parentNode !== info) info.appendChild(pop); // restore into its .nrp-info
+      }
+      info.classList.remove('is-open');
+    }
+    function closeAll() { for (var m = 0; m < infos.length; m++) closePop(infos[m]); }
+    for (var n = 0; n < infos.length; n++) {
+      (function (info) {
+        var trig = info.querySelector('.nrp-info-i');
+        var pop = info.querySelector('.nrp-pop');
+        if (!trig || !pop) return;
+        info.__nrpPop = pop;
+        trig.addEventListener('click', function (e) {
+          if (hoverable) return;            // desktop: hover/focus handles it
+          e.stopPropagation();
+          var willOpen = !info.classList.contains('is-open');
+          closeAll();
+          if (willOpen) {
+            document.body.appendChild(pop);   // escape the scroll container (iOS fixed fix)
+            pop.classList.add('nrp-pop--open');
+            info.classList.add('is-open');
+          }
+        });
+        pop.addEventListener('click', function () { closePop(info); }); // tap modal closes
+      })(infos[n]);
+    }
+    document.addEventListener('click', function () { if (!hoverable) closeAll(); });
+  }
+  function run() { fixImg(); sizeCards(); syncRows(); wireDots(); wireInfo(); autoScrollToCurrent(); }
+  run();
+  var n = 0, t = setInterval(function () { run(); if (++n >= 12) clearInterval(t); }, 350);
+  window.addEventListener('resize', run, { passive: true });
+  var phone = document.querySelector('.rich-text__image img, img[srcset*="ninja-rewards-phone"], img[src*="ninja-rewards-phone"]');
+  if (phone) phone.addEventListener('load', run);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "SP greeting replace liq",
+  "tag": "section",
+  "class": "ninja-rewards-welcome",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP greeting replace liq"
+    }
+  ]
+}
+{% endschema %}

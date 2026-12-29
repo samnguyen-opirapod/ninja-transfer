@@ -1,0 +1,207 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957060501587__custom_liquid_aKWgni)
+{%- endcomment -%}
+<div class="container   container--large ">
+  <style>
+    /* ===== Base / Desktop ===== */
+    .table-wrap {
+        width: 100%;
+        overflow: hidden; /* prevent tiny scrollbars on desktop */
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        font-family: Arial, sans-serif;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+        vertical-align: top;
+    }
+    th {
+        background-color: #f8f8f8;
+        font-weight: bold;
+    }
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    td:first-child, th:first-child {
+        font-weight: bold;
+        white-space: nowrap;
+    }
+    ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+    ul li {
+        white-space: nowrap; /* desktop: keep tidy columns */
+    }
+
+    /* ===== Mobile (stacked cards) ===== */
+    @media (max-width: 640px) {
+        /* Allow horizontal scroll as a graceful fallback if needed */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Turn the table into stacked “cards” */
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+        thead {
+            /* Hide header row on mobile (labels appear via data-label) */
+            position: absolute;
+            height: 0;
+            width: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+        tbody tr {
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            border-radius: 10px;
+            margin: 12px 0;
+            padding: 8px 0;
+        }
+        tbody tr:nth-child(even) {
+            background: #fff; /* neutralize zebra striping inside cards */
+        }
+        td {
+            border: 0;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 10px 12px;
+            display: flex;
+            gap: 10px;
+        }
+        td:last-child {
+            border-bottom: 0;
+        }
+        /* Show the column name before each cell’s value */
+        td::before {
+            content: attr(data-label);
+            flex: 0 0 42%;
+            min-width: 120px;
+            font-weight: 700;
+            color: #333;
+        }
+        /* Make content wrap nicely on small screens */
+        ul li, td, td * {
+            white-space: normal !important;
+        }
+        /* Tighten fonts slightly for mobile */
+        table {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Sticker Type</th>
+            <th>Description</th>
+            <th>Sizes Available</th>
+            <th>Best Use Cases</th>
+            <th>Waterproof</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td data-label="Sticker Type">Vinyl Stickers</td>
+            <td data-label="Description">Durable, high-quality vinyl stickers available in custom shapes and sizes.</td>
+            <td data-label="Sizes Available">
+                <ul>
+                    <li>Custom sizing up to 10 in. by 10 in.</li>
+                </ul>
+            </td>
+            <td data-label="Best Use Cases">
+                <ul>
+                    <li>Branding</li>
+                    <li>Product Labeling</li>
+                    <li>Promotional Giveaways</li>
+                </ul>
+            </td>
+            <td data-label="Waterproof">Yes</td>
+        </tr>
+
+        <!-- VINYL MAGNETS -->
+        <tr>
+            <td data-label="Sticker Type">Vinyl Magnets</td>
+            <td data-label="Description">Premium vinyl, high-resolution, full-color magnets built to last with 2+ years of outdoor durability. Weather- and fade-resistant for vibrant, durable designs.</td>
+            <td data-label="Sizes Available">
+                <ul>
+                    <li>Custom sizing up to 7 in. by 7 in.</li>
+                </ul>
+            </td>
+            <td data-label="Best Use Cases">
+                <ul>
+                    <li>Branding &amp; Decorating</li>
+                    <li>Personalization</li>
+                    <li>Promotional Handouts</li>
+                </ul>
+            </td>
+            <td data-label="Waterproof">Yes</td>
+        </tr>
+
+        <tr>
+            <td data-label="Sticker Type" style="white-space: nowrap;">Bumper Stickers</td>
+            <td data-label="Description">Designed for vehicle bumpers, these stickers are long-lasting and resistant to outdoor elements.</td>
+            <td data-label="Sizes Available">
+                <ul>
+                    <li>3 in. by 6 in.</li>
+                    <li>3 in. by 9 in.</li>
+                    <li>3 in. by 12 in.</li>
+                </ul>
+            </td>
+            <td data-label="Best Use Cases">
+                <ul>
+                    <li>Slogans</li>
+                    <li>Personal Messages on Vehicles</li>
+                    <li>Advertising &amp; Business Promotion</li>
+                </ul>
+            </td>
+            <td data-label="Waterproof">Yes</td>
+        </tr>
+
+        <tr>
+            <td data-label="Sticker Type">Truck Stickers</td>
+            <td data-label="Description">Larger, heavy-duty stickers made for trucks, ideal for branding or personal expression.</td>
+            <td data-label="Sizes Available">
+                <ul>
+                    <li>8.25 in. by 12.5 in.</li>
+                    <li>12.25 in. by 18.5 in.</li>
+                    <li>16.25 in. by 24.5 in.</li>
+                </ul>
+            </td>
+            <td data-label="Best Use Cases">
+                <ul>
+                    <li>Company Logos</li>
+                    <li>Business Branding</li>
+                    <li>Decorative Truck Decals</li>
+                </ul>
+            </td>
+            <td data-label="Waterproof">Yes</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "SP custom liquid akwgni",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP custom liquid akwgni"
+    }
+  ]
+}
+{% endschema %}

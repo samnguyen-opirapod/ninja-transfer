@@ -1,0 +1,24 @@
+{%- assign policy_body = policy.body | default: page.content -%}
+<section class="shopify-policy__container container container--large" style="max-width:960px;margin:0 auto;padding:48px 20px 72px;">
+  {%- unless policy_body contains '<h1' -%}
+    <div class="shopify-policy__title" style="margin-bottom:24px;">
+      <h1 class="heading-size--page-title">{{ policy.title | default: page.title | escape }}</h1>
+    </div>
+  {%- endunless -%}
+  <div class="shopify-policy__body rte">
+    {{ policy_body }}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "SP Policy",
+  "tag": "div",
+  "class": "shopify-policy-wrapper",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP Policy"
+    }
+  ]
+}
+{% endschema %}

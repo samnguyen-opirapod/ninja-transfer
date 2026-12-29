@@ -1,0 +1,2345 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957078523987__main)
+{%- endcomment -%}
+<link href="{{ 'section-main-product.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ 'pdp.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .d-inline-flex-2{
+    display:inline-flex;
+  }
+  #product-{{ section.id }} .button--solid{
+    
+      background: #3eaeff !important;
+      color:  #ffffff !important;
+    
+  }
+  #product-{{ section.id }} .button--solid:hover{
+    
+      background: #3eaeff !important;
+      color:  #ffffff !important;
+    
+  }
+
+  
+  
+</style>
+
+<script>
+  const allVariants = (function (I) { return [{"id":42545888854099,"title":"Default Title","meta_sqinch":null,"thumb":null,"large":null,"media_id":null,"price":"0.00","inventory_quantity":-104672,"option1":"Default Title","available":true }]; })({  });
+</script><script>
+  function runVisibleGlightbox() {
+    // Destroy existing GLightbox instance if it exists
+    if (window.glightboxInstance && typeof window.glightboxInstance.destroy === 'function') {
+      window.glightboxInstance.destroy();
+    }
+
+    // Clear any previous 'glightbox-visible' classes
+    document.querySelectorAll('.glightbox-visible').forEach(el => {
+      el.classList.remove('glightbox-visible');
+    });
+
+    // Add 'glightbox-visible' class to visible elements
+    document.querySelectorAll('.glightbox').forEach(function(el) {
+      if (el.offsetParent !== null) {
+        el.classList.add('glightbox-visible');
+      }
+    });
+
+    const visibleElements = document.querySelectorAll('.glightbox-visible');
+    visibleElements.forEach(el => {
+      if (el.hasAttribute('tabindex')) {
+        el.removeAttribute('tabindex');
+      }
+    });
+    if (visibleElements.length > 0) {
+      const firstElement = visibleElements[0];
+      if (!firstElement.hasAttribute('tabindex')) {
+        firstElement.setAttribute('tabindex', '-1');
+      }
+      firstElement.focus();
+    }
+
+    if ( typeof GLightbox === 'function') {
+      // Initialize GLightbox only for visible elements
+      window.glightboxInstance = GLightbox({ selector: '.glightbox-visible' });
+    }
+  }
+
+  function _select_gallery_img(){
+    if($(window).outerWidth() > 768){
+      console.log(".variant-img click triggered")
+      setTimeout(function(){
+        $(".onecol-big-thumb .product-gallery-item").removeClass("first");
+        $(".onecol-big-thumb .product-gallery-item:visible").eq(0).addClass("first");
+        console.log(".variant-img click executed")
+        runVisibleGlightbox();
+      },200)
+    }
+  }
+  let ignoreNextMutation = false;
+
+  // Function you want to run on DOM change
+  function updateFirstVisibleItem() {
+    if (ignoreNextMutation) return;
+
+    ignoreNextMutation = true;
+
+    $(".onecol-big-thumb .product-gallery-item").removeClass("first");
+    $(".onecol-big-thumb .product-gallery-item:visible").eq(0).addClass("first");
+    console.log(".variant-img click executed");
+
+    // Allow mutations again after a brief moment
+    setTimeout(() => {
+      ignoreNextMutation = false;
+    }, 50);
+  }
+
+  // Observe DOM changes
+  const targetNode = document.querySelector(".onecol-big-thumb");
+  if (targetNode) {
+    const observer = new MutationObserver((mutationsList) => {
+      for (let mutation of mutationsList) {
+        if (mutation.type === "childList" || mutation.type === "attributes") {
+          updateFirstVisibleItem();
+          break;
+        }
+      }
+    });
+
+    observer.observe(targetNode, {
+      attributes: true,
+      childList: true,
+      subtree: true
+    });
+  }
+
+  // Optionally, trigger once on load
+  $(window).on("load", function () {
+    updateFirstVisibleItem();
+  });
+</script>
+
+
+
+
+<div class="container container--large container--vertical-space-small  container--no-space-mobile  "
+  style=""
+>
+
+  <product-page
+    id="product-{{ section.id }}"
+    class="grid grid--layout grid--gap-xlarge grid-2 grid-lap-1 grid--no-stretch main-product"
+    data-collection="" data-id="6922214080595"
+    data-availability="true"
+  >
+      <div class=" element--is-sticky">
+
+
+<div
+    class="posrel
+    gallery_position
+    product-gallery
+    product-gallery--slider
+    lap--grid--slider-container
+    
+  "
+  data-js-product-gallery
+  style="--border-radius: 0px"
+>
+  <article class="grt-image-gallery">
+    <div class="grt-main-image">
+  <style data-shopify>
+    #product-{{ section.id }} .product-gallery-item .lazy-image img {
+      padding: 0% !important;
+    }.thumbnail-bg-color {
+      background-color: #f6f6f6;
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      border-radius: 8px;
+    }
+    .no-touchevents .product-gallery-item__zoom:hover,
+    .product-gallery-item__zoom{
+      background-color: #f6f6f6 !important
+    }
+    .thumbnail-image {
+      mix-blend-mode: darken;
+    }
+    .product-gallery__thumbnails .thumbnail.active,
+    .no-touchevents .product-gallery__thumbnails .thumbnail:hover{
+      border-radius: 9px;
+    }
+  </style>
+
+  <!-- Gallery image hari --><style>
+      @media(max-width:768px){
+        .gallery_position{position:relative;}
+      }
+      .arrow-key{
+        display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; position: absolute; top: 50%; margin-top:-16px;
+        z-index: 3; background: #fff; border-radius: 50%; box-shadow:0 0.0625rem 0.125rem 0.0625rem #00000026; cursor:pointer;
+      }
+      .arrow-key.disable{opacity:0.5; pointer-events:none;}
+      .arrow-key.next{right:12px;}
+      .arrow-key.prev{left:12px; transform:rotate(180deg)}
+      .css-slider-navigation-container {
+        display: none !important;
+      }
+    </style>
+
+    <a class="arrow-key prev">
+      <svg width="7px" height="9px" viewBox="0 0 7 9" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <polygon id="Triangle" fill="#000000" transform="translate(3.5, 4.5) rotate(90) translate(-3.5, -4.5)" points="3.5 1 8 8 -1 8"></polygon>
+    </g>
+</svg>
+    </a>
+    <a class="arrow-key next">
+      <svg width="7px" height="9px" viewBox="0 0 7 9" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <polygon id="Triangle" fill="#000000" transform="translate(3.5, 4.5) rotate(90) translate(-3.5, -4.5)" points="3.5 1 8 8 -1 8"></polygon>
+    </g>
+</svg>
+    </a>
+
+    <script>
+      function setupThumbnailNavigation() {
+        var _thumb = $(".product-gallery__thumbnails-holder").find(".thumbnail");
+        var _thumbLength = _thumb.length;
+
+        function updateButtons() {
+          var _activeIndex = $(".product-gallery__thumbnails-holder").find(".thumbnail.active").index();
+
+          if (_activeIndex === 0) {
+            $(".arrow-key.prev").addClass("disable");
+          } else {
+            $(".arrow-key.prev").removeClass("disable");
+          }
+
+          if (_activeIndex === (_thumbLength - 1)) {
+            $(".arrow-key.next").addClass("disable");
+          } else {
+            $(".arrow-key.next").removeClass("disable");
+          }
+        }
+
+        function moveToNextSlide() {
+          var _active = $(".product-gallery__thumbnails-holder").find(".thumbnail.active");
+          var _next = _active.next(".thumbnail");
+
+          if (_next.length) {
+            _active.removeClass("active");
+            _next.addClass("active");
+            _next.trigger("click");
+          }
+
+          updateButtons();
+        }
+
+        function moveToPrevSlide() {
+          var _active = $(".product-gallery__thumbnails-holder").find(".thumbnail.active");
+          var _prev = _active.prev(".thumbnail");
+
+          if (_prev.length) {
+            _active.removeClass("active");
+            _prev.addClass("active");
+            _prev.trigger("click");
+          }
+
+          updateButtons();
+        }
+        updateButtons();
+
+       
+          $(".arrow-key.next").off("click").on("click", function () {
+            moveToNextSlide();
+          });
+
+          $(".arrow-key.prev").off("click").on("click", function () {
+            moveToPrevSlide();
+          });
+        
+      }
+      $(function(){
+        setupThumbnailNavigation();
+      });
+       
+    </script>
+  
+  <!-- ./Gallery image hari --><css-slider
+      data-options='
+        {
+          "selector": ".product-gallery-item",
+          "autoHeight": false,
+              "thumbnails": false,
+              "navigation": false,
+            
+"listenScroll": false
+        }
+      '
+      class="css-slider--bottom-navigation element--border-radius"
+    ><div
+    class="grid  grid--slider  grid-1 lap--grid--slider grid--gap-small"
+    style="--mobile-media-width: 100%"
+  ><div data-anim=""
+  id="FeaturedMedia-{{ section.id }}-32681111617619" 
+  class="product-gallery-item  element--border-radius  element--border-radius  hoverimage"
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="32681111617619"
+  data-video
+  tabindex="0"
+  data-index="0"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation lazyloaded
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=480" alt="Free DTF Transfers &amp; UV PermaStickers™ Sample Pack"
+	  srcset="https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=240 240w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=360 360w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=420 420w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=480 480w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=640 640w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=840 840w"
+      class="img "
+	  width="1000"
+	  height="1000"
+		data-ratio="1"
+	  sizes="(max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			fetchpriority="high"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div><div 
+  id="FeaturedMedia-{{ section.id }}-32682406871123" 
+  class="product-gallery-item  element--border-radius  element--border-radius  "
+  data-product-media-type="image"
+  data-product-single-media-wrapper
+  data-media-id="32682406871123"
+  data-video
+  tabindex="0"
+  data-index="1"data-ratio="1" style="padding-top: 100%"><figure 
+	class="lazy-image 
+		 lazy-image--background 
+		
+		 lazy-image--fit 
+		apply-gallery-animation
+	" 
+	 data-ratio="1" style="padding-top: 100%" 
+	data-crop="true"
+>
+
+	 
+	<img
+	  src="https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=480" alt="Free DTF Transfers &amp; UV PermaStickers™ Sample Pack"
+	  srcset="https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=240 240w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=360 360w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=420 420w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=480 480w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=640 640w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=840 840w"
+      class="img "
+	  width="1000"
+	  height="1000"
+		data-ratio="1"
+	  sizes="(max-width: 767px) 100vw, (max-width: 1400px) 50vw, 700px"
+		
+			loading="lazy"
+		
+		
+		
+		onload="this.parentNode.classList.add('lazyloaded');"
+ 	/>
+
+</figure>
+</div></div></css-slider></div><div
+      class="grt-thumbnails product-gallery__thumbnails "
+      aria-hidden="true"
+      style="--border-radius: 0px"
+    >
+      <div class="product-gallery__thumbnails-holder"><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="0"
+            
+              tabindex="0"
+            
+            data-thumb-id="32681111617619"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=56 100w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-DTF-3.png?auto=format,compress&v=1777923547&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1000" height="1000"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button><button
+            data-media-type="image"
+            class="thumbnail element--border-radius"
+            data-index="1"
+            
+              tabindex="0"
+            
+            data-thumb-id="32682406871123"
+          ><figure
+  class="lazy-image lazy-image--small  lazy-image--fit  thumbnail__image"
+  data-ratio style="padding-top: 100%"
+>
+    
+    <img
+      class=""
+      
+        
+          src="https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=76"
+          srcset="https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=56 100w, https://ninja-transfers-cdn.imgix.net/sample-pack-product-UV-3.png?auto=format,compress&v=1777939178&w=76 200w"
+        
+      
+      alt=""
+      loading="lazy"
+      sizes="100px"
+      width="1000" height="1000"
+      onload="this.parentNode.classList.add('lazyloaded')"
+    />
+  
+</figure></button>
+      </div>
+    </div></article>
+
+</div>
+
+  <style>
+    .product-gallery{
+      display:block !important;
+    }
+  </style>
+
+
+<div class="ninja-pricingTier-from-product">
+  
+</div><style>
+    @media(max-width:768px){
+      .video-box.video-wrapper {display: none;}
+    }
+  </style><style>
+    .video-box {position: relative; width: 100%; margin: 0 auto; margin-top:16px;}
+    .productVideoModal__video {width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 2px; object-fit: cover;}
+  </style>
+  <div class="video-box">
+    
+      <!--<video autoplay="" loop="" controls="true" playsinline="" class="productVideoModal__video" muted><source data-src="" type="video/mp4" src=""></video>-->
+    
+  </div>
+<script>
+  $(function(){
+    if($(window).outerWidth() > 768){
+      var videoURL = '</iframe>';
+      $(".videoURL").append(videoURL);
+      console.log(videoURL, "videoURL")
+    }
+
+    $(".product-gallery__thumbnails .thumbnail").click(function(){
+      var _type = $(this).attr("data-media-type");
+      if(_type == "video"){
+        setTimeout(function(){
+          $(".product-gallery-item.css-slide-active").find(".video-popup__play").trigger("click");
+        },1000)
+      }
+    })
+  })
+  $( document )
+  .on(`click`, `video-popup .video-popup__container .video-popup__play`, function( e ) {
+    try {
+      e.stopImmediatePropagation();
+      const getVideoHTML = $( this ).closest( `video-popup` ).find( `template` ).html();
+      const isIframeAvailable = $( this ).closest( `video-popup` ).find( `iframe` ).length;
+
+      if ( isIframeAvailable == 0 ) {
+        $( this ).closest( `video-popup` )
+          .find( `.video-popup__container` )
+          .append( `${ getVideoHTML }` );
+      }
+    } catch ( err ) {
+      console.log( `ERROR video-popup .video-popup__container .video-popup__play`, err.message );
+    }
+  })
+  ;
+</script>
+</div>
+    
+
+    <div class="product-text  element--is-sticky remove-empty-space">
+      <div class="element--hide-on-portable gutter-bottom--small"></div><h1 class="product__title heading-size--page-title "  >
+              Free DTF Transfers &amp; UV PermaStickers™ Sample Pack
+            </h1><div class=" has-bg-style--primary"><div id="shopify-block-ASC9TMno2WG1XRlpBV__yotpo_product_photo_reviews_star_rating_8JmXmU" class="shopify-block shopify-app-block">
+
+
+<div class="yotpo-widget-instance"
+    data-yotpo-instance-id="447610"
+    data-yotpo-product-id="6922214080595"
+    data-yotpo-cart-product-id=""
+    data-yotpo-section-id="product"
+    data-yotpo-preloaded-data="">
+</div>
+
+
+
+</div></div><span
+              class="product__subtitle text-size--large text-color--primary"
+              style="
+                
+                
+              "
+              
+            >
+              FREE
+            </span>
+            
+
+            
+<div class="product__description rte remove-empty-space" >
+                  
+                    <p data-mce-fragment="1"><meta charset="utf-8"><span>Try out our Free Premium DTF Transfer Sample Pack to experience the benefits of DTF transfers firsthand. You'll receive a selection of transfers that demonstrate the superiority of DTF transfers over other options.</span></p>
+<p data-mce-fragment="1"><span>Also included is our DTF PermaStickers™ Sample Pack to experience the benefits of our UV DTF Stickers firsthand. Once you realize that you can place these on just about anything we know you will be back for more of your own.</span></p>
+                  
+                </div>
+<style>
+              .customBadgesPlace {
+                margin-top: 0;
+                display: flex;
+                -moz-column-gap: 20px;
+                    column-gap: 20px;
+                row-gap: 4px;
+                flex-wrap: wrap;
+              }
+              .customBadgesPlace__item {
+                display: inline-flex;
+                gap: 0.7rem;
+                align-items: center;
+                margin-right:16px;
+              }
+              .customBadgesPlace__item[popup=true] {
+                cursor: pointer;
+              }
+              .customBadgesPlace__item__icon {
+                max-width: 16px;
+                width: 100%;
+              }
+              .customBadgesPlace__item a {
+                display: flex;
+                gap: 0.7rem;
+                align-items: center;
+                text-decoration: none;
+                color: rgba(var(--color-foreground), 0.75);
+              }
+              .modalDialog {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 10000;
+                display: none;
+              }
+              .modalDialog .modalDialog__centerCenter__close.modalDialog__overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.659);
+                z-index: -1;
+                cursor: default;
+              }
+              .modalDialog__centerCenter {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                border-radius: 14px;
+                background-color: #fff;
+                max-width: 450px;
+                width: calc(100% - 30px);
+                /* Clean even padding on all 4 sides — no dark header
+                   bar (::before removed) per user reference. The X
+                   close button is positioned absolutely so the video
+                   gets the full padded interior. */
+                padding: 40px;
+              }
+              .modalDialog__centerCenter::before {
+                /* Old dark header bar removed — modal is pure white now. */
+                display: none;
+              }
+              .modalDialog__centerCenter__close {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                width: 30px;
+                height: 30px;
+                cursor: pointer;
+                display: grid;
+                align-items: center;
+                justify-content: center;
+              }
+              .modalDialog__centerCenter__content {
+                display: grid;
+                gap: 0px;
+                width: 100%;
+              }
+              .modalDialog__centerCenter__content--title {
+                font-weight: bold;
+                margin-bottom: 20px;
+                font-size: 2rem;
+                line-height: 120%;
+              }
+              .modalDialog__centerCenter__content--detail {
+                margin-bottom: 20px;
+                line-height: 150%;
+              }
+              .modalDialog__centerCenter__content--detail iframe {
+                /* 16:9 to match the native YouTube video aspect — was 6/4
+                   (1.5:1) which left big black bars top/bottom inside the
+                   iframe, giving a "lopsided padding" look. */
+                aspect-ratio: 16/9;
+                width: 100%;
+              }
+              .modalDialog__centerCenter__content--list {
+                padding-left: 0;
+                list-style: none;
+              }
+              .modalDialog__centerCenter__content--list li {
+                display: flex;
+                justify-content: space-between;
+              }
+              .modalDialog__centerCenter__content--list li._head_ {
+                font-weight: bold;
+              }
+            </style>
+            <script>
+              // MODAL EVENTS START
+              $( document )
+              .on(`click`, `.customBadgesPlace__item[popup="true"]`, function( e ) {
+                try {
+                  e.stopImmediatePropagation();
+                  const getBlockID = $( this ).attr( `block` );
+                  $( `.modalDialog[block="${ getBlockID }"]` ).fadeIn();
+                  const isIframeAvailable = $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe` ).length;
+                  const isIframeOldSrcAvailable = $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe[src-old]` ).length;
+                  if ( isIframeAvailable > 0 && isIframeOldSrcAvailable > 0 ) {
+                    const videoSrc = $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe` ).attr( `src-old` );
+                    $( `.modalDialog[block="${ getBlockID }"] .modalDialog__centerCenter__content--detail iframe` )
+                      .removeAttr( `src-old` )
+                      .attr( `src`, videoSrc );
+                  }
+                } catch ( err ) {
+                  //console.log( `ERROR .customBadgesPlace__item[popup="true"]`, err.message );
+                }
+              })
+              .on(`click`, `.modalDialog__centerCenter__close`, function( e ) {
+                try {
+                  e.stopImmediatePropagation();
+                  $( this ).closest( `.modalDialog` ).fadeOut();
+                  const isIframeAvailable = $( this ).closest( `.modalDialog` ).find( `.modalDialog__centerCenter__content--detail iframe` ).length;
+                  if ( isIframeAvailable > 0 ) {
+                    const videoSrc = $( this ).closest( `.modalDialog` ).find( `.modalDialog__centerCenter__content--detail iframe` ).attr( `src` );
+                    $( this ).closest( `.modalDialog` ).find( `.modalDialog__centerCenter__content--detail iframe` )
+                      .removeAttr( `src` )
+                      .attr( `src-old`, videoSrc );
+                  }
+                } catch ( err ) {
+                  //console.log( `ERROR .modalDialog__centerCenter__close`, err.message );
+                }
+              })
+              ;
+              // MODAL EVENTS END
+            </script>
+              <div class="customBadgesPlace">
+                
+
+                    
+                      <div class="customBadgesPlace__item " item-show-on="beforeUpload" popup="true" block="8c6e679b-fa45-4a68-93c9-acea1712a673__1">
+                        
+                          <img src="https://ninja-transfers-cdn.imgix.net/video_100x_2ead3bc1-840e-4361-b9ba-6acabf361f03_100x.svg?auto=format,compress&v=1678796796" alt="Transfers - Press on Anything" class="customBadgesPlace__item__icon">
+                        
+
+                        <div class="customBadgesPlace__item__title">
+                          Transfers - Press on Anything
+                        </div>
+                      </div>
+                    
+                  
+                  
+                    <div class="modalDialog" data-block="appendtobottom" block="8c6e679b-fa45-4a68-93c9-acea1712a673__1">
+                      <div class="modalDialog__centerCenter" style="max-width: 620px;">
+                        <div class="modalDialog__centerCenter__close">
+                          <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18" stroke="#000" stroke-linecap="round"/><path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"/></svg>
+                        </div>
+
+                        <div class="modalDialog__centerCenter__content">
+                          
+                          
+                            
+                              <div class="modalDialog__centerCenter__content--detail">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/-gUNag-HWYU?si=SJ9PHmIvBMIVqDeF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                              </div>
+                            
+                          
+                          
+                        </div>
+                      </div>
+                      <div class="modalDialog__centerCenter__close modalDialog__overlay">&nbsp;</div>
+                    </div>
+                  
+                
+
+                    
+                      <div class="customBadgesPlace__item " item-show-on="beforeUpload" popup="true" block="8c6e679b-fa45-4a68-93c9-acea1712a673__2">
+                        
+                          <img src="https://ninja-transfers-cdn.imgix.net/video_100x_2ead3bc1-840e-4361-b9ba-6acabf361f03_100x.svg?auto=format,compress&v=1678796796" alt="UV - Apply to Any Hard Surface" class="customBadgesPlace__item__icon">
+                        
+
+                        <div class="customBadgesPlace__item__title">
+                          UV - Apply to Any Hard Surface
+                        </div>
+                      </div>
+                    
+                  
+                  
+                    <div class="modalDialog" data-block="appendtobottom" block="8c6e679b-fa45-4a68-93c9-acea1712a673__2">
+                      <div class="modalDialog__centerCenter" style="max-width: 620px;">
+                        <div class="modalDialog__centerCenter__close">
+                          <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18" stroke="#000" stroke-linecap="round"/><path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"/></svg>
+                        </div>
+
+                        <div class="modalDialog__centerCenter__content">
+                          
+                          
+                            
+                              <div class="modalDialog__centerCenter__content--detail">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/Jyk-ehg2YuE?si=z1axP00T0AuVqhV0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                              </div>
+                            
+                          
+                          
+                        </div>
+                      </div>
+                      <div class="modalDialog__centerCenter__close modalDialog__overlay">&nbsp;</div>
+                    </div>
+                  
+                
+              </div>
+            
+<hr style="display: block; margin-top: 0px; margin-bottom: 15px;">
+              <style>
+                .product-variant__item--radio label {
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 6px;
+                }
+                .product-variant__item--radio label.variant-img{border-color:transparent;}
+                .product-variant__item--radio label > img:not(.vrnt-img) {}
+              </style>
+            
+<div class="sidebar-widget sidebar-widget--none"
+               style="display:none" 
+              
+            ><span class="sidebar-widget__title">Tell Us About Yourself</span><div class="sidebar-widget__content">
+                
+
+                <product-variants
+                  data-main-product-variants
+                  data-variants="1"
+                  data-hide-variants="true"
+                  data-url="/products/free-samples" data-id="{{ section.id }}"
+                  data-style="select"
+                  
+                  
+                  
+                  
+                >
+                  
+
+                  
+                  <div class="product-variants no-js-hidden"
+                     style="display:none" 
+                    
+                  >
+
+                      <div class="product-variant" data-name="product-title-{{ section.id }}" data-js-product-variant>
+
+                      
+                        <span class="product-variant__name text-size--small">Select title</span>
+                      
+<select class="product-variant__container product-variant__container--select text-size--small" id="product-title-{{ section.id }}" data-js-product-variant-container="select"><option class="product-variant-value" value="Default Title" selected>
+                                Default Title
+                              </option>
+                              
+</select></div>
+
+                      <div class="d-inline-flex-2 btngroup8 msg_option1" style="margin-top:-10px; font-size:13px;">
+                        <span class="fctrl">
+                          <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="18px" height="18px" viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+                            <path fill="none" d="M0,0h48v48H0V0z"/>
+                            <path fill="#40ABDF" d="M24,4C12.95,4,4,12.95,4,24s8.95,20,20,20s20-8.95,20-20S35.05,4,24,4z M26,34h-4V22h4V34z M26,18h-4v-4h4 V18z"/>
+                          </svg>
+                        </span>
+                        
+                          <div></div>
+                          <style>
+                            .msg_option1 svg path + path{
+                              fill:#40abdf;
+                            }
+                          </style>
+                        
+                        
+                        
+                      </div>
+                      <style>
+                        .vividAF {
+                        }
+                        @media (max-width: 768px) {
+                          .printType__first {
+                            margin-bottom: 8px;
+                          }
+                        }.msg_option1{display:none !important;}
+                        
+.msg_option2{display:none !important;}
+                        
+.msg_option3{display:none !important;}
+                        
+.msg-div-hide{display:none !important;}</style>
+                      
+</div>
+
+                  <noscript>
+                    <label for="Variants-{{ section.id }}" class="text-size--small" style="display:block;margin-bottom:.75rem">Variants</label>
+                    <select name="id" id="Variants-{{ section.id }}" class="productSelect"
+                       style="display:none!important" 
+                      form="product-form-{{ section.id }}"
+                    ><option data-sq="42545888854099" data-sq-content="null"
+                          selected="selected"
+                          
+                          value="42545888854099"
+                        >
+                          Default Title
+                          
+                          - $0.00
+                        </option></select>
+                  </noscript>
+
+                  <script type="application/json">
+                    [{"id":42545888854099,"title":"Default Title","option1":"Default Title","option2":null,"option3":null,"sku":"00840400510477","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"Free DTF Transfers \u0026 UV PermaStickers™ Sample Pack","public_title":null,"options":["Default Title"],"price":0,"weight":45,"compare_at_price":null,"inventory_management":null,"barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} }]
+                  </script>
+
+                </product-variants>
+                <script>
+                  function updateSelectedVariantLabel() {
+                    const labelContainer = document.querySelector('.selected-variant-label');
+                    if (!labelContainer) return;
+                
+                    const checkedInput = document.querySelector('.product-variant__input:checked');
+                    if (checkedInput) {
+                      labelContainer.textContent = checkedInput.value;
+                    }
+                  }
+                
+                  // Initial update
+                  updateSelectedVariantLabel();
+                
+                  // Update on change
+                  document.addEventListener('change', function (e) {
+                    if (e.target.matches('.product-variant__input')) {
+                      updateSelectedVariantLabel();
+                    }
+                  });
+                </script>
+                            
+              </div>
+            </div>
+
+            <style>
+              .js.product-form__input {
+                position: relative;
+              }
+              .form__label__template {
+                position: absolute;
+                top: -38px;
+                right: 0;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #000;
+              }
+              .form__label__template a {
+                color: #46aae3;
+              }
+              @media(max-width: 749px) {
+                .form__label__template {
+                  color: #6d7a85;
+                  font-size: 12px;
+                }
+                .form__label__template svg {
+                  color: #6d7a85;
+                  width: 16px;
+                  height: 16px;
+                }
+              }
+              span.product-form__input__wrapper {position: relative; display: inline-block; vertical-align: top;}
+              .product-form__input__wrapper-temp {display: block; font-size: 10px; margin-top:4px; position:relative; z-index:4;}
+              .product-form__input__wrapper-temp a {color: #46aae3;}
+              .product-form__input__wrapper-temp p {margin: 0;}
+              .product-variant__item--radio.dtf-gang-sheet-discount{display:inline-flex; flex-flow: column; text-align: center;}
+            </style><script>
+              const allVariantsForTemplates = [
+{
+                  "id": 42545888854099,"option1": "default title","meta_templateFiles": "",
+                  "discount_p": null,
+                  "price": "$0.00",
+                  "compare_at": "",
+                  "variant_hidden": false
+                  
+                }
+];
+              
+              function find_objectsByKeys(array, criteria, multiple = false) {
+                try {
+                  if (!Array.isArray(array)) {
+                    throw new Error("First argument must be an array.");
+                  }
+                  if (typeof criteria !== "object" || criteria === null) {
+                    throw new Error("Second argument must be an object with key-value pairs.");
+                  }
+                  // Filter the array based on multiple key-value criteria
+                  const results = array.filter(item =>Object.entries(criteria).every(([key, value]) => item[key] === value));
+                  // Return results based on the `multiple` flag
+                  return multiple ? (results.length > 0 ? results : null) : results[0] || null;
+                } catch (err) {
+                  console.error(`ERROR find_objectsByKeys: ${err.message}`);
+                  return null;
+                }
+              }
+
+              function getVariantFromURL(c_vid) {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('variant') || c_vid; // Returns the variant ID as a string or null
+              }
+
+              function v_showdiscount() {
+                try {
+                  let c_vid = "42545888854099";
+                  // Ensure allVariantsForTemplates is defined and not empty
+                  if (typeof allVariantsForTemplates !== "undefined" && Array.isArray(allVariantsForTemplates)) {
+                    // Fetch the selected variant ID from the form
+                    c_vid = getVariantFromURL(c_vid);
+                    if (c_vid) {
+                      c_vid = parseInt(c_vid, 10); // Safely convert to a number
+                    } else {
+                      console.warn("No variant ID found.");
+                      return;
+                    }
+                    $(".product-variant__item").removeClass("dtf-gang-sheet-discount");
+                    const get_object = findObjectByKey(allVariantsForTemplates, "id", c_vid, false);
+                    // Find the object by key
+                    var optionList = find_objectsByKeys(allVariantsForTemplates, { option2: get_object.option2, variant_hidden: get_object.variant_hidden }, true);
+                    var sel_list = $(document).find(`.product-variant__container[option="1"] input[type="radio"]`);
+                    console.log(sel_list," :sel_list");
+                    _select_gallery_img();
+                    /* a size with no "% off" text of its own (custom.discount_p) gets one worked out against its 1 Foot sheet —
+                       the rule lives in assets/dtf-gangsheet-film-price.js (window.__ntGsOff), which re-fills these too */
+                    function offOf(o) { return typeof window.__ntGsOff === 'function' ? window.__ntGsOff(optionList, o) : (o && o.discount_p) || ''; }
+                    sel_list.each(function(i){
+                      $(this).parents(".product-variant__item").addClass("dtf-gang-sheet-discount").find(".saving-info").text(offOf(optionList[i]));
+                      $(this).parents(".product-variant__item").find(".nt-vp-price").text((optionList[i]||{}).price || '');
+                      $(this).parents(".product-variant__item").find(".nt-vp-compare").text((optionList[i]||{}).compare_at || '');
+                    })
+                    if ( typeof get_object !== 'undefined' && get_object && typeof manageQuantities === 'function' && typeof customTabelManage === 'function' ) {
+                      // manageQuantities( '', get_object );
+                      customTabelManage( get_object.id );
+                    }
+                  } else {
+                    console.warn("allVariantsForTemplates is undefined or not an array.");
+                  }
+                } catch (err) {
+                  console.error(`ERROR _showdiscount: ${err.message}`);
+                }
+              }
+              $(function(){
+                getTemplateLink();
+                v_showdiscount();
+                $(document).on(`change click`, `.product-variant__container[option="1"] input[type="radio"]`,async function( e ) {
+                  try {
+                    e.stopImmediatePropagation();
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                    getTemplateLink();
+                    v_showdiscount();
+                  } catch ( err ) {
+                    //console.log( `ERROR product-variant__container[option="1"] input[type="radio"]`, err.message );
+                  }
+                })
+                /* Gang sheet: per-button prices differ by FILM (option 2), but
+                   v_showdiscount was only bound to size (option 1). Re-run it
+                   after a film change so the per-button compare/price/% off
+                   reflect the chosen film. Gated to the gang sheet + no
+                   stopImmediatePropagation so the film's own handlers still run. */
+                $(document).on(`change`, `.product-variant__container[option="2"] input[type="radio"]`, function( e ) {
+                  if ((((document.body && document.body.className) || '').indexOf('template-product-build-a-gang-sheet') < 0)) return;
+                  /* v_showdiscount reads the variant from the URL, which Shopify
+                     updates asynchronously after the film change. Poll until the
+                     URL actually changes (up to 3s), THEN re-populate — a fixed
+                     delay races the URL update and reads the stale variant. */
+                  var __before = location.search;
+                  var __n = 0;
+                  var __iv = setInterval(function(){
+                    __n++;
+                    if (location.search !== __before || __n >= 30) {
+                      clearInterval(__iv);
+                      try { v_showdiscount(); } catch(err){}
+                      setTimeout(function(){ try { v_showdiscount(); } catch(err){} }, 200);
+                    }
+                  }, 100);
+                })
+              })
+
+              function getTemplateLink() {
+                try {
+                  if ( typeof allVariantsForTemplates !== 'undefined' && allVariantsForTemplates ) {
+                    let vid = $( `form[action="/cart/add"][data-type="add-to-cart-form"] [name="id"]` ).val();
+
+                    if ( typeof vid !== 'undefined' && vid ) {
+                      vid   = vid * 1;
+                    } else {
+                      return;
+                    }
+                    const getObject =   findObjectByKey( allVariantsForTemplates, 'id', vid );
+
+                    if ( typeof getObject !== 'undefined' && getObject && typeof getObject.meta_templateFiles !== 'undefined' && getObject.meta_templateFiles ) {
+                      const tempFilesEle  =   $( `.product-variant__item` ).length;
+                      if ( tempFilesEle > 0 ) {
+                        $( `.product-variant__item .product-form__input__wrapper-temp` ).remove();
+                        $( `.product-variant__container[option="1"] .product-variant__item > input:checked+label` )
+                          .after( `<div class="product-form__input__wrapper-temp">${ getObject.meta_templateFiles }</div>` );
+                      }
+                    }
+                    if ( typeof getObject !== 'undefined' && getObject && typeof getObject.craftfile !== 'undefined' && getObject.craftfile ) {
+                      console.log("getObject: ",getObject);
+                      if($("#id_craftImage").length){
+                        $("#id_craftImage").val(getObject.craftfile);
+                      }
+                    }
+                  }
+                } catch ( err ) {
+                  //console.log( `ERROR getTemplateLink`, err.message );
+                }
+              }
+            </script><style>
+              questions-block {
+                margin-top: -16px;
+                display: block;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+              }
+              .sampleQuestions__title {
+                font-weight: 700;
+                font-size: 18px;
+                margin-bottom: 18px;
+                color: #111;
+              }
+              .sampleQuestions__item {
+                display: grid;
+                gap: 8px;
+                margin-bottom: 16px;
+              }
+              .sampleQuestions__question {
+                font-weight: 700;
+                font-size: 15px;
+                color: #111;
+                line-height: 1.4;
+              }
+              /* Red asterisk after the question text for required selects. */
+              .sampleQuestions__item:has(.sampleQuestions__select[required]) .sampleQuestions__question::after {
+                content: ' *';
+                color: #dc2626;
+                margin-left: 2px;
+                font-weight: 700;
+              }
+              /* Light-grey pill dropdown */
+              .sampleQuestions__select {
+                appearance: none;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                width: 100%;
+                padding: 14px 44px 14px 18px;
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                background-color: #f9fafb;
+                background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+                background-repeat: no-repeat;
+                background-position: right 16px center;
+                background-size: 16px;
+                font: inherit;
+                font-size: 15px;
+                color: #111;
+                cursor: pointer;
+                line-height: 1.4;
+                transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+              }
+              .sampleQuestions__select:hover {
+                border-color: #d1d5db;
+              }
+              .sampleQuestions__select:focus {
+                outline: none;
+                border-color: #019AFF;
+                background-color: #fff;
+                box-shadow: 0 0 0 3px rgba(1,154,255,0.15);
+              }
+              /* Placeholder option in muted grey while nothing's selected.
+                 :invalid fires because select is required + empty. */
+              .sampleQuestions__select:required:invalid {
+                color: #9ca3af;
+              }
+              .sampleQuestions__select option {
+                color: #111;
+              }
+              .sampleQuestions__select option[value=""] {
+                color: #9ca3af;
+              }
+              .activeValidation::before {
+                position: absolute;
+                content: '';
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                cursor: pointer;
+              }
+              error-msg {
+                color: #dc2626;
+                display: none;
+                font-size: 13px;
+                font-weight: 500;
+                margin-top: 4px;
+              }
+              .sampleQuestions__select.error {
+                border-color: #dc2626;
+                background-color: #fef2f2;
+              }
+              .sampleQuestions__select.error + error-msg {
+                display: block;
+              }
+            </style><script>
+              $(document)
+              .ready(function () {
+                $( `product-form.product-form form` )
+                  .prepend( `<questions-block>
+                
+
+                
+
+                
+                  <div class="sampleQuestions__item" q="2">
+                    <div class="sampleQuestions__question">What do you use to apply your transfers?</div>
+                    <select class="sampleQuestions__select" name="properties[_Question 2]" required="required"><option value="">Make a Selection (Required)</option>
+                      
+                        <option value="Heat Press">Heat Press</option>
+                      
+                        <option value="
+Handheld Press (like Cricut)">
+Handheld Press (like Cricut)</option>
+                      
+                        <option value="
+Household Iron">
+Household Iron</option>
+                      
+                    </select>
+                    <error-msg>Selection Required</error-msg>
+                  </div>
+                
+
+                
+
+                
+              </questions-block>` )
+                  .find( `.product__cart-functions .flex-buttons` )
+                  .addClass( `activeValidation` );
+              })
+              .on(`click`, `product-form.product-form form .product__cart-functions .flex-buttons.activeValidation`, function( e ) {
+                try {
+                  e.stopImmediatePropagation();
+                  const isValidate = sampleValidation();
+
+                  if ( typeof isValidate !== 'undefined' && isValidate ) {
+                    document.querySelector( `product-form.product-form form .product__cart-functions .flex-buttons button[data-main-product-add-to-cart]` ).click();
+                  } else {
+                    /* Validation failed — show red "Selection Required"
+                       warning for 3 seconds, then auto-clear. Each new
+                       failed click resets the timer so the warning stays
+                       visible for a fresh 3s window from the latest
+                       click. The user can still resolve errors manually
+                       by selecting an answer (the change handler clears
+                       a specific select's error as soon as it has a value). */
+                    if ( typeof window.__sampleErrorTimer !== 'undefined' && window.__sampleErrorTimer ) {
+                      clearTimeout( window.__sampleErrorTimer );
+                    }
+                    window.__sampleErrorTimer = setTimeout( function() {
+                      $( `questions-block .sampleQuestions__select.error` ).removeClass( `error` );
+                      window.__sampleErrorTimer = null;
+                    }, 3000 );
+                  }
+
+                  console.log ( 'chaa', isValidate );
+                } catch ( err ) {
+                  console.log( `ERROR product-form.product-form form .product__cart-functions .flex-buttons:has(.activeValidation)`, err.message );
+                }
+              })
+              .on(`change`, `questions-block .sampleQuestions__select`, function( e ) {
+                try {
+                  e.stopImmediatePropagation();
+                  /* Only clear the error on the specific select that just
+                     changed — don't trigger full validation that would
+                     pre-mark every other unanswered question as an error.
+                     Full validation runs only when Add-to-Cart is clicked. */
+                  if ( $(this).val() ) {
+                    $(this).removeClass( `error` );
+                  }
+                } catch ( err ) {
+                  console.log( `ERROR questions-block .sampleQuestions__select`, err.message );
+                }
+              })
+              ;
+              function sampleValidation() {
+                try {
+                  let op1 = false;
+                  let op2 = false;
+                  let op3 = false;
+                  let op4 = false;
+                  
+
+                  
+                    const op2_val = $( `.sampleQuestions__select[name="properties[_Question 2]"]` ).val();
+                    if ( typeof op2_val !== 'undefined' && op2_val ) {
+                      op2 = false
+                      $( `.sampleQuestions__select[name="properties[_Question 2]"]` ).removeClass( `error` );
+                    } else {
+                      op2 = true;
+                      $( `.sampleQuestions__select[name="properties[_Question 2]"]` ).addClass( `error` );
+                    }
+                  
+
+                  
+
+                  
+
+                  if ( op1 == false && op2 == false && op3 == false && op4 == false ) {
+                    return true;
+                  } else {
+                    return false;
+                  }
+                } catch ( err ) {
+                  console.log( `ERROR sampleValidation()`, err.message );
+                }
+              }
+            </script><div class="product-actions" ><product-form
+                id="add-to-cart-{{ section.id }}" class="product-form"  data-ajax-cart data-js-product-form 
+              ><form method="post" action="/cart/add" id="product-form-{{ section.id }}" accept-charset="UTF-8" class="form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" />
+                  <template>
+                    <input type="hidden" name="id" value="42545888854099">
+                  </template>
+                  <script>
+                    document.getElementById('add-to-cart-{{ section.id }}').querySelector('form').append(document.getElementById('add-to-cart-{{ section.id }}').querySelector('template').content.cloneNode(true));
+                    
+                  </script>
+
+                  <div class="form__properties"></div><div class="product__cart-functions prd_6922214080595">
+                    <div class="flex-buttons _grt-samples">
+
+                      
+
+                        <style>
+                          product-quantity {
+                            max-width: max-content;
+                          }
+                        </style>
+                      
+
+                      
+
+                      <button type="submit" name="add" class="
+                        add-to-cart button button--solid button--product button--loader button--move
+                         btnFullWidth
+                        
+                         "
+                        data-js-product-add-to-cart
+                        data-main-product-add-to-cart
+                      >
+                        <span class="button__text" data-js-product-add-to-cart-text>Add to cart</span>
+                        <span class="button__preloader">
+                          <svg class="button__preloader-element" viewBox="25 25 50 50"><circle cx="50" cy="50" r="20" fill="none" stroke-width="4"/></svg>
+                        </span>
+                      </button>
+
+                      
+                    </div>
+
+                      <div class="flex-buttons ">
+                    
+                      </div>
+
+                  </div>
+
+                  
+<input type="hidden" name="product-id" value="6922214080595" /><input type="hidden" name="section-id" value="{{ section.id }}" /></form><script>
+                  
+                  $( document )
+                  .ready(function() {
+                    
+                  })
+                  .on(`click`, `.anotherTransfer`,async function( e ) {
+                    try {
+                      e.stopImmediatePropagation();if($(".__validate_upload").length <= 0){
+                        anotherTransfer = true;
+                        ___isanother = true;
+                        $( `body` ).addClass( `disableCartBar` );
+                        $( this ).closest( `form` ).find( `.add-to-cart[data-main-product-add-to-cart]` ).click();
+                        await addDelay( 1000 );
+                        if ( typeof ElementAvailibility === 'function' ) {
+                          ElementAvailibility ( `#site-cart-sidebar.sidebar.sidebar--opened`, 'refreshAll_', 5 );
+                        }
+                      }else{
+                        $( this ).closest( `form` ).find( `.__validate_upload` ).click();
+                      }
+                    } catch ( err ) {
+                      //console.log( `ERROR .anotherTransfer`, err.message );
+                    }
+                  })
+                  ;
+
+                  function refreshAll_() {
+                    try {
+                      //console.log ( 'refreshAll done' );
+                      const isSecondDropZone = $( `.secondDropZone.secondFileAvailable` ).length;
+                      if ( isSecondDropZone > 0 ) {
+                        const screenWidth = $( window ).width();
+                        //console.log ( 'refreshAll function' );
+
+                        $( `.upload-container .cl-upload--wrapper .cl-upload--input-field .cl-upload--input[type="checkbox"]` ).prop( `checked`, false );
+                        
+                        // field__.clearFiles();
+                        $( `textarea.cl-upload--input` ).val( `` );
+                        $( `.product__cart-functions product-quantity .qty.qty-selector.product__quantity` ).val( `1` );
+                        $( `.secondDropZone` ).removeClass( `secondFileAvailable` );
+
+                        toast( `Added`, `Item added successfully` );
+
+                        setTimeout(() => {
+                          $( `body` ).removeClass( `disableCartBar` );
+                          $( `.loadingScreen__` ).remove();
+
+                          if ( screenWidth > 768 ) {
+                            $( `html, body` ).animate({
+                              scrollTop: $( `.product-variant__container[option="1"]` ).offset().top - 180
+                            }, 500);
+                          }
+                        }, 500);
+                      } else {
+                        location.href = `/products/free-samples?rtype=another`;
+                        $( `.css-slider-dot-navigation .css-slider-dot[data-index="0"]` ).click();
+                        $( `button.filepond--file-action-button.filepond--action-revert-item-processing` ).click();
+                        $( `.cl-upload--errors.open` ).remove();
+
+                        $( `html, body` ).animate({
+                          scrollTop: $( `#site-header` ).offset().top
+                        }, 300);
+                      }
+                    } catch ( err ) {
+                      //console.log( `ERROR refreshAll()`, err.message );
+                    }
+                  }
+
+                  function closeDrawerAfterProductAdded() {
+                    $( `#CartDrawer .drawer__close` ).click();
+                    $( `html, body` ).animate({ scrollTop: 0 }, `fast`);
+                  }
+                </script>
+
+              </product-form>
+              <div class="nodisplay text-center error_msg prd_6922214080595">Only 1 sample pack per customer</div><form method="post" action="/cart/add" id="product-form-installment" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="42545888854099"><input type="hidden" name="product-id" value="6922214080595" /><input type="hidden" name="section-id" value="{{ section.id }}" /></form><script>
+                (function () { var t = document.querySelector('shopify-payment-terms'), r = t && t.shadowRoot && t.shadowRoot.querySelector('*'); if (r) r.setAttribute('style', 'text-align: center;'); })();
+              </script>
+          
+            
+
+
+
+
+
+
+
+<link href="{{ 'reward-point-info-1.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  #__reward_info {display: block;}
+</style>
+<link href="{{ 'reward-point-info-2.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ 'reward-point-info-3.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script> </script>
+
+
+
+
+
+<script>
+  var __cartreward = 0;
+  var qty_field = 1;
+  var _bysize = 0;
+  var _dyn_price =0;
+    $(function(){
+      
+      if(document.querySelector('.customQtyFile__qty')){
+        qty_field = document.querySelector('.customQtyFile__qty').value;  
+      }
+
+      
+        $(document).on("input keyup change", ".widthHeight__value", function () {
+          _qtyupdate();
+        });
+        
+        $(document).on("input keyup change", ".customQtyFile__qty", function () {
+          _qtyupdate();
+        });
+      
+
+      $(".product__quantity").on("keyup",function(){
+        if (typeof _qtyupdate === 'function') _qtyupdate();
+      })
+      $(".qty-button").on("click",function(){
+        if (typeof _qtyupdate === 'function') _qtyupdate();
+      })
+      
+    })
+    
+    var _grtrewardtotalprice = 0;
+    function _qtyupdate(){
+      
+      if($("line-items-custom .customQtyFile__qty").length > 1){
+        _bysize = 1;
+      }
+      //console.log("_bysize: ",_bysize);
+      if(_bysize == 0){
+        if($(".customTabelPlace__item.selected,.pricesTable__item.selected").length){
+          var _dyn = parseFloat($(".customTabelPlace__item.selected,.pricesTable__item.selected").find("discount").text());
+          if (!isNaN(_dyn)) {
+            _dyn_price = _dyn * 100
+          }
+        }
+      }
+      if(_bysize == 1){
+        _grtrewardtotalprice = 0;
+        $("line-items-custom .widthHeight__custom .precut-unit-logic__total .__discountedPrice").each(function(){
+          var grt_text = $(this).text();
+          grt_text = grt_text.replace("$","");
+          var grt_lineprice = parseFloat(grt_text);
+          if (!isNaN(grt_lineprice)) {
+            _grtrewardtotalprice = _grtrewardtotalprice + grt_lineprice
+          }
+          //console.log(_grtrewardtotalprice,"grt_intial: ",grt_lineprice,$(this))
+        })
+      }
+      
+      if(document.querySelector('.main-product .customQtyFile__qty')){
+        qty_field = document.querySelector('.main-product .customQtyFile__qty').value;
+      }
+
+      if(document.querySelector('.main-product .product__quantity')){
+        qty_field = document.querySelector('.main-product .product__quantity').value;
+      }
+      
+      product__reward_func();  
+    }
+    $(function(){
+      /* Section files (bySizeNew.liquid, main-product.liquid, etc.) render
+         reward-point-info as both a fileupload-block child AND a
+         buy_buttons-block child, which produces two <div id="product_reward-
+         point-block"> elements in the DOM with the same id. Each rendered
+         copy of this snippet also runs this $(function(){…}) — and each
+         jQuery .after() / .append() CLONES its argument for every target
+         beyond the first. Multi-upload-wrapper renders three <proceed-to-
+         checkout> elements (mobile footer + desktop sidebar + main); the
+         multiplication produced the duplicate cashback chip the user
+         reported once they switched into multi-upload mode.
+
+         Fix: a one-shot guard ensures the placement logic runs once per
+         page load, all original copies are removed (so no stale id-twin
+         is left in the DOM), and every target selector is :first-only. */
+      if (window.__rewardPointBlockPlaced) return;
+      window.__rewardPointBlockPlaced = true;
+
+      var $originals = $("[id='product_reward-point-block']");
+      if (!$originals.length) return;
+
+      var product_reward = $originals.first().clone(true);
+      $originals.remove();
+
+      if ($(".grt-rewardpointinfo").length) {
+        $(".grt-rewardpointinfo:first").append(product_reward);
+      } else if ($(".customQtyFile").length) {
+        $(".customQtyFile:first").after(product_reward);
+      } else if ($("proceed-to-checkout").length) {
+        $("proceed-to-checkout:first").after(product_reward);
+      } else if ($("product-quantity").length) {
+        $("[data-main-product-add-to-cart]:first").after(product_reward);
+      } else if ($(".gs--wrapper").length) {
+        $(".gs--wrapper:first").after(product_reward);
+      } else {
+        product_reward.addClass("spacingfixed");
+      }
+    })
+    
+    
+  function product__reward_func(){
+      var points_per_dollar = 50;
+      
+        var __point_x = 1;
+        var __point_price = 0.10;
+        var __reward_msg = "false"; 
+      
+        // Read the reward message from the HTML attribute
+        var reward_msg_holder = document.querySelector('.__product-page');
+        var __reward_msg = reward_msg_holder ? reward_msg_holder.getAttribute('data-reward-msg') : "Earning [_point] Ninja Rewards Points ([_savemoney])";
+    
+        var __price = _dyn_price;
+    
+      //console.log("__cartreward: ",__cartreward)
+      __cartreward = 0;
+      if(_bysize == 0){
+        var p__price = _dyn_price
+        var __selected_qty = qty_field || 1;
+        __price = p__price * __selected_qty
+      }
+      if(_bysize == 1){
+        __price = _grtrewardtotalprice * 100
+        //console.log("_grtrewardtotalprice: ",_grtrewardtotalprice)
+      }
+      __price = __price + parseFloat(__cartreward);
+    
+    
+      
+      
+        // Calculate reward points and round up if the decimal part is greater than 0.5
+        //console.log("==============================================__point_x:",__point_x,"_bysize: ",_bysize,"__price:",__price,);
+
+        var __reward_point_raw = (__price * __point_x) / 100;
+        var __reward_point = Math.floor(__reward_point_raw) + ((__reward_point_raw % 1) > 0.5 ? 1 : 0);
+        var __product_reward_raw = (__reward_point / points_per_dollar);
+
+        var __reward_price = (__price * __point_price) / 100;
+        if (isNaN(__reward_price)) __reward_price = 0;
+        // a half cent shows the lower amount: $7.725 is $7.72, never $7.73 (QA-093). The inner round only clears float noise.
+        var __reward_price_amount = (Math.floor(Math.round(__reward_price * 10000) / 100) / 100).toFixed(2);
+        //console.log("__reward_price:",__reward_price,"| __point_price:",__point_price," | __reward_price_amount:",__reward_price_amount)
+
+
+        var __product_reward = Math.floor(__product_reward_raw) + ((__product_reward_raw % 1) > 0.5 ? 1 : 0);
+        __reward_msg = __reward_msg.replace('[_point]', __reward_point);
+        __reward_msg = __reward_msg.replace('[_savemoney]', "$" +__reward_price_amount);
+    
+      //if(__product_reward > 0){
+        
+        // Multi-upload renders the reward block more than once (mobile + desktop footers),
+        // so fill EVERY ".__product-page #__reward_info" and show EVERY matching block — not
+        // just the first. Otherwise the visible (mobile) footer's belt cashback stays empty
+        // while only the off-screen desktop copy gets filled, leaving just the Ninja Cash card.
+        var __reward_infos = document.querySelectorAll('.__product-page #__reward_info');
+        if (__reward_infos.length) {
+          __reward_infos.forEach(function (el) { $(el).html(__reward_msg); });
+          document.querySelectorAll(".__product-page.reward-point-block").forEach(function (b) { b.style.display = "flex"; });
+        } else {
+          console.log("Element with id '__reward_info' not found.");
+        }
+      //}
+    }
+  
+  (function() {
+    
+      $(window).on("load",function(){
+    
+        product__reward_func();
+    
+      })
+    
+  })();
+
+  /* Stop "Learn more" clicks from bubbling up to ancestor click handlers
+     (e.g., the __validate_upload delegated handler on gang-sheet PDPs that
+     shows "Please check the box above to continue"). The link's default
+     navigation (target="_blank" → /pages/ninja-rewards) runs as normal. */
+  $(document).on('click', 'a.reward-crest__signin', function(e) {
+    e.stopPropagation();
+  });
+</script>
+
+
+<style>
+  next-element:not(.enablereward) .reward-point-block{display:none !important;}
+
+  .learn_customTabelPopup__overlay .popup-container{max-width: 600px; width:95%; padding: 24px; background: #fff;}
+  .learn_customTabelPopup__overlay .popup-container p{margin-bottom:16px;}
+  @media(min-width:768px){
+    .learn_customTabelPopup__overlay .popup-container{padding: 40px; background: #fff url('https://ninja-transfers-cdn.imgix.net/lil-ninja.jpg?auto=format,compress&v=1724950215') no-repeat right 39px;
+    min-height: 350px; background-size: 40%; padding-right: 265px;}
+  }
+</style>
+<div class="learn_customTabelPopup__overlay popupoverlay" style="display: none;">
+  <div class="popup-container"> 
+    <span class="popup__close">
+      <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 6L18 18" stroke="#000" stroke-linecap="round"></path>
+        <path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"></path>
+      </svg>
+    </span>
+    <div class="popup-box">
+      <div>
+        <h3></h3>
+        <div class="mrg16"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script>
+  $(function(){
+    var learn_customTabelPopup = $(".learn_customTabelPopup__overlay").clone(true);
+    $(".learn_customTabelPopup__overlay").remove();
+    $("body").append(learn_customTabelPopup);
+    $( document )
+    .on(`click`, `.learn_customTabelPopup__overlay`, function( e ) {
+      $('.learn_customTabelPopup__overlay .popup__close').trigger("click");
+    })
+    .on(`click`, `.learn_customTabelPopup__overlay .popup-container`, function( e ) {
+      e.stopImmediatePropagation();
+    })
+    .on(`click`, `.product_learn_more`, function( e ) {
+      try {
+        e.stopImmediatePropagation();
+        const learn_customTabelPopup__overlay = $( `.learn_customTabelPopup__overlay` ).length;
+        if ( learn_customTabelPopup__overlay > 0 ) {
+          $( `.learn_customTabelPopup__overlay` ).fadeIn();
+          $( `body` ).css( `overflow`, `hidden` );
+        }
+      } catch ( err ) {
+        console.log( `ERROR .learn_customTabelPopup__overlay`, err.message );
+      }
+    })
+    .on(`click`, `.popup__close`, function( e ) {
+        try {
+          e.stopImmediatePropagation();
+          $(this).parents(".popupoverlay").fadeOut();
+          $( `body` ).removeAttr( `style` );
+        } catch ( err ) {
+          console.log( `ERROR .popup__close`, err.message );
+        }
+    });
+  })
+</script>
+  
+                <div class="grt-rewardpointinfo"></div>
+                <div class="grt-payment-terms-extra-block">
+  <div class="payment-terms-extra">
+    Finance with Buy Now Pay Later options
+  </div>
+  <div class="d-flex align-items-center btngroup8 pay-icon-sets">
+    <img src="https://ninja-transfers-cdn.imgix.net/transfer-installments-121724.png?auto=format,compress&v=1734458882" loading="lazy" alt="payment terms" width="400" height="26" />
+  </div><div class="payment-terms-disclaimer">Monthly financing through Klarna issued by WebBank. Other CA resident loans made or arranged pursuant to a California Financing Law license. NMLS # 1353190.</div>
+</div>
+<style data-shopify>
+  .shoppay{width:75px;}
+  .pay-icon-sets{justify-content:center; align-items:center; padding-top:4px;}
+  shopify-payment-terms,.shopify-installments{display:none !important;}
+  .payment-terms-extra {text-align: center; margin-top: 24px; font-size:13px; font-weight:500;}
+  .payment-terms-disclaimer{text-align:center; font-size:8px; line-height:1.35; color:#8a8a8a; max-width:520px; margin:6px auto 0; padding:0 12px;}
+  .grt-payment-terms-extra-block{margin-bottom:40px;}
+  @media(max-width:768px){
+    .pay-icon-sets img{max-width:90%; height:auto; aspect-ratio:400/26;}
+  }
+</style>
+
+              
+
+            </div></div></product-page><script src="{{ 'section-main-product.js' | asset_url }}" defer></script><script>
+    document.body.classList.add('has-bg-style--primary');
+  </script>
+
+</div>
+
+<script>
+  $( document )
+  .on(`click`, `video-popup .video-popup__container .video-popup__play`, function( e ) {
+    try {
+      e.stopImmediatePropagation();
+      const getVideoHTML = $( this ).closest( `video-popup` ).find( `template` ).html();
+      const isIframeAvailable = $( this ).closest( `video-popup` ).find( `iframe` ).length;
+
+      if ( isIframeAvailable == 0 ) {
+        $( this ).closest( `video-popup` )
+          .find( `.video-popup__container` )
+          .append( `${ getVideoHTML }` );
+      }
+    } catch ( err ) {
+      //console.log( `ERROR video-popup .video-popup__container .video-popup__play`, err.message );
+    }
+  })
+
+  
+  ;
+</script>
+
+<script src="{{ 'main-product.js' | asset_url }}"></script>
+
+<style>
+  .css-slider-viewport.processing {
+    opacity: 0;
+  }
+</style>
+
+
+  <style>
+    .filepond--drop-label {
+      background-color: #e6f6ff;
+      border: 2px dashed #46aae3;
+      border-radius: 12px;
+      margin-left: auto;
+      margin-right: auto;
+      font-family: var(--font-body-family);
+      font-size: 18px !important;
+      cursor: pointer;
+      position: relative;
+    }
+    .filepond--drop-label:hover {
+      box-shadow: 0 0 10px #46aae3;
+    }
+    .filepond--drop-label::before {
+      display: none;
+    }
+    .filepond--drop-label::after {
+      display: none;
+    }
+    .filepond--drop-label > label .label__d_n_d {
+      display: block;
+      text-align: center;
+      width: 100%;
+      margin-bottom: 18px;
+      color: #000;
+      font-weight: bold;
+    }
+    .filepond--drop-label > label .label__or {
+      display: block;
+      margin-bottom: 20px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .filepond--drop-label > label .label__files {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      text-align: center;
+      color: gray;
+    }
+    .filepond--drop-label > label b {
+      border: 1px solid #46aae3;
+      background-color: #46aae3;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 30px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      margin-top: 30px;
+      position: relative;
+      cursor: pointer;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .filepond--drop-label > label b:hover {
+      background-color: #005192;
+      color: #fff;
+      box-shadow: 0 0 10px #46aae3;
+    }
+    .filepond--drop-label > label b:hover svg {
+      stroke: #fff;
+    }
+    .customUploaderWrapper__content__svg {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      stroke: #fff;
+      display: inline-block;
+      margin-top: 0;
+    }
+
+    .shopify-block.shopify-app-block [data-upload-field] .cl-upload--wrapper,
+    .upload-container .cl-upload--wrapper {
+      display: grid;
+    }
+    .shopify-block.shopify-app-block [data-upload-field] .cl-upload--label {
+      display: none !important;
+    }
+    
+
+    @media (max-width: 768px) {
+      .product.changeLayout .cl-upload--wrapper {
+        grid-template-columns: auto;
+      }
+      .filepond--drop-label > label .label__d_n_d {
+        display: none;
+      }
+    }
+    .product.changeLayout .cl-upload--wrapper .cl-upload--input-fields .cl-upload--input-field {
+      display: block;
+    }
+  </style>
+
+
+<style>
+  
+  
+</style>
+
+
+<style>
+    /* Make sure the whole button vertically centers its content. The base
+       theme uses asymmetric desktop padding (24px top / 38px bottom) which
+       pushes content above center; override to symmetric padding here.
+       Padding bumped +5px top & bottom = +10px total button height. */
+    .product__cart-functions .add-to-cart[data-main-product-add-to-cart] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 29px;
+      padding-bottom: 29px;
+    }
+    @media (min-width: 768px) {
+      .product__cart-functions .add-to-cart[data-main-product-add-to-cart] {
+        padding-top: 29px;
+        padding-bottom: 29px;
+      }
+    }
+    /* Gift icon rendered as ::before pseudo on the button text. Survives
+       any JS that rewrites .button__text textContent on variant changes. */
+    .product__cart-functions .add-to-cart[data-main-product-add-to-cart] .button__text[data-js-product-add-to-cart-text] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: calc(1em + 4px);
+      line-height: 1;
+    }
+    .product__cart-functions .add-to-cart[data-main-product-add-to-cart] .button__text[data-js-product-add-to-cart-text]::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      background: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 12 20 22 4 22 4 12'/><rect x='2' y='7' width='20' height='5'/><line x1='12' y1='22' x2='12' y2='7'/><path d='M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z'/><path d='M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'/></svg>") no-repeat center / contain;
+    }
+
+    /* ========== Below-CTA disclaimer block ========== */
+    .samples-disclaimer {
+      margin-top: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+    .samples-disclaimer__top {
+      text-align: center;
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+    .samples-disclaimer__top strong {
+      color: #111;
+      font-weight: 700;
+    }
+    .samples-disclaimer__divider {
+      border: 0;
+      border-top: 1px solid #e5e7eb;
+      margin: 0 0 18px;
+    }
+    .samples-disclaimer__features {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .samples-disclaimer__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .samples-disclaimer__feature svg {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      color: #111;
+      margin-top: 2px;
+    }
+    .samples-disclaimer__feature-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .samples-disclaimer__feature-title {
+      color: #111;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    .samples-disclaimer__feature-sub {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.3;
+    }
+    @media (max-width: 480px) {
+      .samples-disclaimer__features {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+
+    /* ========== "FREE / $24.99 value / Free US shipping" price badge ========== */
+    .product__subtitle.samples-pricebadge {
+      display: block !important;
+      color: inherit !important;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      text-transform: none !important;
+    }
+    .samples-pricebadge__row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .samples-pricebadge__free {
+      font-size: 34px;
+      font-weight: 900;
+      color: #019AFF;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .samples-pricebadge__strike {
+      text-decoration: line-through;
+      color: #9ca3af;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .samples-pricebadge__shipping {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 400;
+    }
+    .samples-pricebadge__shipping svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #16a34a;
+    }
+    .samples-pricebadge__shipping-free {
+      color: #16a34a;
+      font-weight: 600;
+    }
+    .samples-pricebadge__shipping-sep {
+      color: #d1d5db;
+      margin: 0 4px;
+    }
+    @media (max-width: 480px) {
+      .samples-pricebadge__free { font-size: 26px; }
+      .samples-pricebadge__strike { font-size: 16px; }
+    }
+
+    /* Reduce the free-samples PDP H1 by 10% per user request — scoped
+       to the `template-product-samples` body class so other product
+       page H1s keep their original 50px size. */
+    body.template-product-samples h1.product__title.heading-size--page-title {
+      font-size: 45px !important;
+      line-height: 50px !important;
+    }
+    @media (max-width: 767px) {
+      body.template-product-samples h1.product__title.heading-size--page-title {
+        font-size: 36px !important;
+        line-height: 40px !important;
+      }
+    }
+
+    /* Hide the "Finance with Buy Now Pay Later" payment-terms block on
+       the free-samples PDP — there's no checkout cost to finance. */
+    .grt-payment-terms-extra-block { display: none !important; }
+
+    /* ── Samples guard: "Already in your cart / shipped" status message.
+       The dimmed-button styling is applied as inline !important styles in
+       JS (see the guard script below) so it always wins the cascade. */
+    .samples-status-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #22a447;
+      font-weight: 700;
+      font-size: 15px;
+      margin: 10px 0 0;
+      line-height: 1.2;
+    }
+    .samples-status-message svg {
+      width: 18px;
+      height: 18px;
+      stroke: #22a447;
+      flex-shrink: 0;
+    }
+  </style>
+  <script>
+    (function() {
+      var SELECTOR = '.product__cart-functions .add-to-cart[data-main-product-add-to-cart] .button__text[data-js-product-add-to-cart-text]';
+      var CUSTOM_TEXT = 'Ship My Free Sample Pack';
+      /* States we should NOT overwrite — leave Sold out / Variant required
+         / Unavailable wording intact. The component-product-form.js script
+         sets these via locale strings during variant changes. */
+      var SKIP_RE = /sold out|variant required|unavailable|out of stock/i;
+      var isOverriding = false;
+
+      function override() {
+        if (isOverriding) return;
+        var el = document.querySelector(SELECTOR);
+        if (!el) return;
+        var current = (el.textContent || '').trim();
+        if (current === CUSTOM_TEXT) return;
+        if (SKIP_RE.test(current)) return;
+        isOverriding = true;
+        el.textContent = CUSTOM_TEXT;
+        isOverriding = false;
+      }
+
+      function init() {
+        override();
+        var el = document.querySelector(SELECTOR);
+        if (!el) return;
+        var mo = new MutationObserver(override);
+        mo.observe(el, { childList: true, characterData: true, subtree: true });
+      }
+
+      /* Replace the simple "FREE" subtitle with the richer price badge:
+           [FREE]  [$24.99 value strikethrough]
+           🚚 Free US shipping · Delivered in 3–5 days
+         To change the strikethrough value or shipping copy, edit the
+         strings below in main-product.liquid. */
+      function enhanceFreeBadge() {
+        var subtitles = document.querySelectorAll('.product-text .product__subtitle');
+        for (var i = 0; i < subtitles.length; i++) {
+          var el = subtitles[i];
+          if (el.dataset.samplesEnhanced) continue;
+          var txt = (el.textContent || '').trim();
+          /* Only enhance the element that currently reads exactly "FREE"
+             (case-insensitive). Skip vendor / description subtitles. */
+          if (!/^free$/i.test(txt)) continue;
+          el.dataset.samplesEnhanced = 'true';
+          el.classList.add('samples-pricebadge');
+          el.innerHTML =
+            '<div class="samples-pricebadge__row">' +
+              '<span class="samples-pricebadge__free" style="font-size:34px;font-weight:900;color:#019AFF;line-height:1;letter-spacing:-0.02em;display:inline-block">FREE</span>' +
+            '</div>' +
+            '<div class="samples-pricebadge__shipping">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<rect x="1" y="6" width="14" height="11" rx="1"/>' +
+                '<path d="M15 9h4l3 3v5h-7z"/>' +
+                '<circle cx="6" cy="18.5" r="1.8"/>' +
+                '<circle cx="18" cy="18.5" r="1.8"/>' +
+              '</svg>' +
+              '<span class="samples-pricebadge__shipping-free">Free US shipping</span>' +
+              '<span class="samples-pricebadge__shipping-sep">•</span>' +
+              '<span>Delivered in 3–5 days</span>' +
+            '</div>';
+          break; /* only one match per page */
+        }
+      }
+
+      /* Inject the below-CTA disclaimer block ("Limit one per household",
+         100% Free + Ships in 24h Amazon Shipping). Placed once,
+         immediately after .product__cart-functions. */
+      function injectDisclaimer() {
+        if (document.querySelector('.samples-disclaimer')) return;
+        var cartFunctions = document.querySelector('.product__cart-functions');
+        if (!cartFunctions) return;
+        var html =
+          '<div class="samples-disclaimer">' +
+            '<p class="samples-disclaimer__top">' +
+              '<strong>Limit one per household.</strong> No credit card. No Subscription. 100% Free!' +
+            '</p>' +
+            '<hr class="samples-disclaimer__divider">' +
+            '<div class="samples-disclaimer__features">' +
+              '<div class="samples-disclaimer__feature">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' +
+                  '<polyline points="9 12 11 14 15 10"/>' +
+                '</svg>' +
+                '<div class="samples-disclaimer__feature-text">' +
+                  '<span class="samples-disclaimer__feature-title">100% Free</span>' +
+                  '<span class="samples-disclaimer__feature-sub">No strings attached</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="samples-disclaimer__feature">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<rect x="1" y="6" width="14" height="11" rx="1"/>' +
+                  '<path d="M15 9h4l3 3v5h-7z"/>' +
+                  '<circle cx="6" cy="18.5" r="1.8"/>' +
+                  '<circle cx="18" cy="18.5" r="1.8"/>' +
+                '</svg>' +
+                '<div class="samples-disclaimer__feature-text">' +
+                  '<span class="samples-disclaimer__feature-title">Ships in 24h</span>' +
+                  '<span class="samples-disclaimer__feature-sub">Amazon Shipping</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        cartFunctions.insertAdjacentHTML('afterend', html);
+      }
+
+      /* ── Sample Pack add-to-cart guard ──────────────────────────────
+         Disable the "Ship My Free Sample Pack" button when either:
+           (a) the signed-in customer already has a fulfilled (or
+               partially-fulfilled) past order for product 6922214080595, or
+           (b) a Sample Pack is already in the current cart.
+         (a) is computed server-side in Liquid; (b) is queried client-side
+         from /cart.js so AJAX-added items count too. */
+      var SAMPLES_PRODUCT_ID = 6922214080595;
+      var SAMPLES_ALREADY_FULFILLED = false;
+      var SAMPLES_BUYER_TAG = false;
+      var BUTTON_SELECTOR = '.product__cart-functions .add-to-cart[data-main-product-add-to-cart]';
+      var STATUS_CLASS = 'samples-status-message';
+
+      /* Module state. The button is "dead" when ANY of these hold, in
+         priority order:
+           1. taggedBuyer — customer has the 'Samples_Buyer' tag (green msg)
+           2. fulfilled   — customer already received a pack (green msg)
+           3. inCart      — a pack is already in the cart (green msg)
+         Otherwise it is alive. NOTE: unanswered questions no longer dim
+         the button — the existing sampleValidation() click handler shows
+         the red "Selection Required" markers instead. */
+      var guardState = {
+        taggedBuyer: SAMPLES_BUYER_TAG,
+        fulfilled: SAMPLES_ALREADY_FULFILLED,
+        inCart: false
+      };
+
+      /* Dimming is applied as INLINE !important styles so it always wins
+         over the theme's button stylesheet (an inline !important beats a
+         stylesheet !important). A CSS class alone was losing the cascade. */
+      function dimButton(btn) {
+        btn.style.setProperty('background-color', '#b3d8f7', 'important');
+        btn.style.setProperty('background-image', 'none', 'important');
+        btn.style.setProperty('border-color', '#b3d8f7', 'important');
+        btn.style.setProperty('box-shadow', 'none', 'important');
+        btn.style.setProperty('opacity', '1', 'important');
+        btn.style.setProperty('cursor', 'not-allowed', 'important');
+        btn.style.setProperty('pointer-events', 'none', 'important');
+        var t = btn.querySelector('.button__text');
+        if (t) t.style.setProperty('color', '#ffffff', 'important');
+      }
+      function undimButton(btn) {
+        ['background-color', 'background-image', 'border-color', 'box-shadow',
+         'opacity', 'cursor', 'pointer-events'].forEach(function (p) {
+          btn.style.removeProperty(p);
+        });
+        var t = btn.querySelector('.button__text');
+        if (t) t.style.removeProperty('color');
+      }
+
+      function setDead(reason, message) {
+        var btn = document.querySelector(BUTTON_SELECTOR);
+        if (!btn) return;
+        btn.setAttribute('disabled', 'disabled');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.dataset.samplesGuard = reason;
+        /* Also neutralize the jQuery validation wrapper so a click in the
+           padding around the button can't trigger add-to-cart. */
+        var wrap = btn.closest('.flex-buttons');
+        if (wrap) wrap.style.setProperty('pointer-events', 'none', 'important');
+        dimButton(btn);
+        if (message) { injectStatusMessage(reason, message); }
+        else { removeStatusMessage(); }
+      }
+
+      function setAlive() {
+        var btn = document.querySelector(BUTTON_SELECTOR);
+        if (btn) {
+          btn.removeAttribute('disabled');
+          btn.removeAttribute('aria-disabled');
+          delete btn.dataset.samplesGuard;
+          var wrap = btn.closest('.flex-buttons');
+          if (wrap) wrap.style.removeProperty('pointer-events');
+          undimButton(btn);
+        }
+        removeStatusMessage();
+      }
+
+      function applyGuardState() {
+        if (guardState.taggedBuyer) { setDead('purchased', 'Already Purchased in Past'); return; }
+        if (guardState.fulfilled) { setDead('fulfilled', 'Already shipped to you'); return; }
+        if (guardState.inCart)    { setDead('in_cart', 'Already in your cart'); return; }
+        setAlive();
+      }
+
+      function removeStatusMessage() {
+        var msg = document.querySelector('.' + STATUS_CLASS);
+        if (msg) msg.remove();
+      }
+
+      function injectStatusMessage(reason, label) {
+        removeStatusMessage();
+        var msg = document.createElement('div');
+        msg.className = STATUS_CLASS;
+        msg.dataset.state = reason;
+        msg.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="20 6 9 17 4 12"/>' +
+          '</svg>' +
+          '<span>' + label + '</span>';
+        var btn = document.querySelector(BUTTON_SELECTOR);
+        if (!btn) return;
+        var anchor = btn.closest('.product__cart-functions') || btn.parentElement;
+        if (anchor && anchor.parentElement) {
+          anchor.insertAdjacentElement('afterend', msg);
+        }
+      }
+
+      function isSamplesInCart() {
+        return fetch('/cart.js', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+          .then(function (r) { return r.json(); })
+          .then(function (c) {
+            return Array.isArray(c.items) && c.items.some(function (i) {
+              return Number(i.product_id) === SAMPLES_PRODUCT_ID;
+            });
+          })
+          .catch(function () { return false; });
+      }
+
+      function refreshCartState() {
+        if (guardState.taggedBuyer || guardState.fulfilled) { applyGuardState(); return; }
+        isSamplesInCart().then(function (inCart) {
+          guardState.inCart = inCart;
+          applyGuardState();
+        });
+      }
+
+      function evaluateSamplesGuard() {
+        applyGuardState();
+        refreshCartState();
+      }
+
+      /* Re-check after the theme refreshes the cart (component-cart.js
+         fires no public event, so listen broadly + on focus). */
+      document.addEventListener('cart:refresh', refreshCartState);
+      document.addEventListener('cart:updated', refreshCartState);
+      window.addEventListener('pageshow', evaluateSamplesGuard);
+      window.addEventListener('focus', refreshCartState);
+
+      function bootSamplesEnhancements() {
+        init();
+        injectDisclaimer();
+        enhanceFreeBadge();
+        evaluateSamplesGuard();
+        /* The add-to-cart button may mount slightly after this runs, so
+           re-apply the tag/fulfilled/in-cart guard a couple of times. */
+        setTimeout(evaluateSamplesGuard, 400);
+        setTimeout(evaluateSamplesGuard, 1200);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootSamplesEnhancements);
+      } else {
+        bootSamplesEnhancements();
+      }
+    })();
+  </script>
+<script>
+  $(function(){
+    $('[data-block="appendtobottom"]').each(function() {
+      var _cpopup = $(this);
+      $("body").append(_cpopup.clone(true))
+      _cpopup.remove();
+    })
+  })
+</script>
+
+
+
+<style>
+  .gs--button{text-align: center; padding: var(--button-padding); display: block; border-style: solid; border-radius: var(--border-radius-buttons); font-weight: var(--font-weight-body-primary-bold);
+    cursor: pointer; border-width: var(--border-width-buttons); color: #fff; transition: all 175ms linear; height:3.125rem; text-transform:uppercase; border-color:transparent; justify-content: center;}
+</style>
+<script>
+  var _isload = 0;
+  var _ccalled = 0;
+  function setVariantIMG() {
+    setTimeout(function() {
+      $(".product-variant__item input:checked").eq(0).trigger("click");
+      if(_isload != 1) {
+        console.log("_ccalled: ",_ccalled++);
+        setVariantIMG();
+      }
+    },300)
+  }
+
+  $(function() {
+    setTimeout(function() {
+      /**  Move **/
+      var _pricetable = $(".customTabelPopup__overlay").clone(true);
+      $(".customTabelPopup__overlay").remove();
+      $("body").append(_pricetable)
+      /**  ./Move **/
+
+      
+    }, 50);
+
+    
+  })
+  .on(`click`, `.customTabelPopup__close`, function( e ) {
+    try {
+      e.stopImmediatePropagation();
+      $( `.customTabelPopup__overlay` ).fadeOut();
+      $( `.product.container.container--large` ).css( `z-index`, `unset` );
+      $( `body` ).removeAttr( `style` );
+    } catch ( err ) {
+      console.log( `ERROR .customTabelPopup__close`, err.message );
+    }
+  })
+</script>
+
+{% schema %}
+{
+  "name": "SP main c3c44c",
+  "tag": "div",
+  "class": "mount-css-slider mount-toggles mount-product-page mount-show-more",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP main c3c44c"
+    }
+  ]
+}
+{% endschema %}

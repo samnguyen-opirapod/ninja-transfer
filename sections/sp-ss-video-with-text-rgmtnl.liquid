@@ -1,0 +1,637 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957062369363__ss_video_with_text_rGMTnL)
+{%- endcomment -%}
+<style>
+  }
+  .image-with-text-{{ section.id }} .grid {
+    margin-bottom: 0;
+  }
+
+  image-with-text-{{ section.id }}__text--caption p {
+    padding:0;
+    margin:0;
+  }
+  
+  .image-with-text-{{ section.id }} .grid__item {
+    position: relative;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0px auto;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}.image-with-text-{{ section.id }} .grid__item {
+      max-width: 50% !important;
+    }
+
+    .image-with-text-{{ section.id }}__grid--reverse {
+      flex-direction: row-reverse !important;
+    }
+  }
+  
+  .image-with-text-{{ section.id }}__media {
+    min-height: 100%;
+    overflow: visible;
+  }
+  
+  .image-with-text-{{ section.id }}__media--small {
+    height: 19.4rem;
+  }
+  
+  .image-with-text-{{ section.id }}__media--large {
+    height: 43.5rem;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .image-with-text-{{ section.id }}__media--small {
+      height: 31.4rem;
+    }
+  
+    .image-with-text-{{ section.id }}__media--large {
+      height: 69.5rem;
+    }
+  }
+  
+  .image-with-text-{{ section.id }}__media--placeholder {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .image-with-text-{{ section.id }}__media--placeholder:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(18,18,18, 0.04);
+  }
+  
+  .image-with-text-{{ section.id }}__media--placeholder.image-with-text-{{ section.id }}__media--adapt {
+    height: 20rem;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .image-with-text-{{ section.id }}__media--placeholder.image-with-text-{{ section.id }}__media--adapt {
+      height: 30rem;
+    }
+  }
+  
+  .image-with-text-{{ section.id }}__media--placeholder > svg {
+    position: absolute;
+    left: 50%;
+    height: auto;
+    max-width: 80rem;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    fill: currentColor;
+  }
+  
+  .section-{{ section.id }} .image-with-text-{{ section.id }}__content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+    justify-content: center;
+    align-self: center;
+    padding-top: 27px;
+    padding-bottom: 27px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .image-with-text-{{ section.id }} .grid__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  
+  .section-{{ section.id }} .image-with-text-{{ section.id }}__media-item:after {
+    border-radius: 0px;
+    box-shadow: 0px 4px 5px rgba(18,18,18, 0);
+  }
+
+  .section-{{ section.id }}.image-with-text-{{ section.id }}__text-item:after {
+    border-radius: 0px;
+    box-shadow: 0px 4px 5px rgba(18,18,18, 0);
+  }
+  
+  .image-with-text-{{ section.id }} .image-with-text-{{ section.id }}__media-item > * {
+    border-radius: 0px;
+    overflow: hidden;
+    box-shadow: 0px 4px 5px rgba(18,18,18, 0);
+  }
+  
+  .image-with-text-{{ section.id }} .global-media-settings {
+    overflow: hidden !important;
+  }
+  
+  .image-with-text-{{ section.id }} .image-with-text-{{ section.id }}__text-item > * {
+    border-radius: 0px;
+    overflow: hidden;
+    box-shadow: 0px 4px 5px rgba(18,18,18, 0);
+  }
+  
+  .image-with-text-{{ section.id }}__content--mobile-right > * {
+    align-self: flex-end;
+    text-align: right;
+  }
+  
+  .image-with-text-{{ section.id }}__content--mobile-center > * {
+    align-self: center;
+    text-align: center;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }} .image-with-text-{{ section.id }}__content {
+      gap: 20px;
+      padding-top: 36px;
+      padding-bottom: 36px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+    
+    .image-with-text-{{ section.id }}__grid--reverse .image-with-text-{{ section.id }}__content {
+      margin-left: auto;
+    }
+  
+    .image-with-text-{{ section.id }}__content--bottom {
+      justify-content: flex-end;
+      align-self: flex-end;
+    }
+  
+    .image-with-text-{{ section.id }}__content--top {
+      justify-content: flex-start;
+      align-self: flex-start;
+    }
+  
+    .image-with-text-{{ section.id }}__content--desktop-right > * {
+      align-self: flex-end;
+      text-align: right;
+    }
+  
+    .image-with-text-{{ section.id }}__content--desktop-left > * {
+      align-self: flex-start;
+      text-align: left;
+    }
+  
+    .image-with-text-{{ section.id }}__content--desktop-center > * {
+      margin:0;
+      align-self: center;
+      text-align: center;
+    }
+  }
+  
+  .section-{{ section.id }} .image-with-text-{{ section.id }}__media-item {
+    z-index: 2;
+  }
+  
+  .image-with-text-{{ section.id }}__content {
+    border-radius: 0px;
+    box-shadow: 0px 4px 5px rgba(18,18,18, 0);
+  }
+  
+  
+  /* check for flexbox gap in older Safari versions */
+  @supports not (inset: 10px) {
+    .image-with-text-{{ section.id }} .grid {
+      margin-left: 0;
+    }
+  }
+</style><style data-shopify>.section-{{ section.id }} {
+    border-top: solid #000000 0px;
+    border-bottom: solid #000000 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  
+  .section-{{ section.id }}-settings {
+    margin: 0 auto;
+    padding-top: 0px;
+    padding-bottom: 27px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .image-with-text-{{ section.id }}__grid-{{ section.id }} {
+    display:flex;
+    flex-direction: row;
+    padding: 20px;
+    border-radius: 20px;
+    background-color: #f2f2f2;
+  }
+  
+  .image-with-text-{{ section.id }}__grid-{{ section.id }} img {
+    max-width: 100%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: static !important;
+    border-radius:20px
+  }
+
+  .image-with-text-{{ section.id }}__grid-{{ section.id }} video,
+  .image-with-text-{{ section.id }}__grid-{{ section.id }} iframe {
+    display: block;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    box-shadow: none;
+    border: 0px;
+    border-radius:20px
+  }
+  
+  .image-with-text-{{ section.id }}__grid-{{ section.id }} .image-with-text-{{ section.id }}__text-item {
+    width: 100%;
+  }
+
+  .image-with-text-{{ section.id }}-overlay-{{ section.id }} {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #f7f6f6;
+    z-index: 2;
+    border-radius:20px
+  }
+
+  .image-with-text-{{ section.id }}-overlay-{{ section.id }}.hide {
+    display: none;
+  }
+
+  .image-with-text-{{ section.id }}-overlay-{{ section.id }} img,
+  .image-with-text-{{ section.id }}-overlay-{{ section.id }} svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius:20px
+  }
+
+  .image-with-text-{{ section.id }}-video-btn-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 4;
+    transition: all 0.25s ease 0s;
+  }
+  
+  .image-with-text-{{ section.id }}-video-btn-{{ section.id }}:hover {
+    transition: all 0.25s ease 0s;
+    transform: translate(-50%,-50%) scale(1.1);
+  }
+
+  .image-with-text-{{ section.id }}-video-btn-{{ section.id }}.hide {
+    display: none;
+  }
+
+  .image-with-text-{{ section.id }}-btn-{{ section.id }} {
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    -moz-background-clip: border;
+    -webkit-background-clip: border;
+    background-clip: border-box;
+
+    -moz-background-clip: padding;
+    -webkit-background-clip: padding;
+    background-clip: padding-box;
+
+    -moz-background-clip: content;
+    -webkit-background-clip: content;
+    background-clip: content-box;
+    width: 30px;
+    height: 30px;
+  }
+
+  .image-with-text-{{ section.id }}-btn-{{ section.id }} img,
+  .image-with-text-{{ section.id }}-btn-{{ section.id }} svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  
+  @media screen and (max-width: 749px) {
+    .image-with-text-{{ section.id }}__grid-{{ section.id }} {
+      flex-direction: column;
+    }
+    .section-{{ section.id }}.image-with-text-{{ section.id }} .grid__item {
+      max-width:100% !important;
+    }
+
+    .section-{{ section.id }} {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      padding-left: 0px;
+      padding-right: 0px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+
+    .section-{{ section.id }} {
+      margin-top: 0px;
+      margin-bottom: 0px;
+    }
+    
+    .section-{{ section.id }}-settings {
+      padding: 0 5rem;
+      padding-top: 0px;
+      padding-bottom: 36px;
+      padding-left: 8rem;
+      padding-right: 8rem;
+    }
+
+    .image-with-text-{{ section.id }}-btn-{{ section.id }} {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  
+  @media screen and (max-width: 749px) {
+     .image-with-text-{{ section.id }}__grid-{{ section.id }} {
+       flex-direction: column;
+       padding: 15px;
+     }
+
+    .image-with-text-{{ section.id }} .grid__item {
+      width:100%;
+    }
+  }</style>
+  <style>
+    .section-{{ section.id }}-settings {
+      max-width: 100rem;
+    }
+  </style>
+
+
+
+  <style>
+    
+    
+    
+  
+    .image-with-text-{{ section.id }}__heading-heading_QcnK6P {
+      margin: 0px;
+      margin-top: 0px;
+      color: #000000;
+      font-size: 27.2px;
+      line-height: 130%;
+      font-weight: 600;
+    }
+
+    .image-with-text-{{ section.id }}__text-heading_QcnK6P {
+      margin-top: 0.0px;
+    }
+    
+    .image-with-text-{{ section.id }}__text-heading_QcnK6P p,
+    .image-with-text-{{ section.id }}__text-heading_QcnK6P li,
+    .image-with-text-{{ section.id }}__text-heading_QcnK6P a {
+      margin: 0px;
+      color: ;
+      font-size: 0.0px;
+      line-height: %;
+    }
+
+    .image-with-text-{{ section.id }}__text-heading_QcnK6P p {
+      display: block;
+      min-height: 12px;
+    }
+    
+    .image-with-text-{{ section.id }}__button-heading_QcnK6P {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      color:;
+      font-size: 0.0px;
+      line-height: %;
+      transition: all 0.3s ease 0s;
+    }
+    
+    .image-with-text-{{ section.id }}__button-heading_QcnK6P:hover {
+      transition: all 0.3s ease 0s;
+      color:;
+    }
+    @media(min-width: 750px) {
+      .image-with-text-{{ section.id }}__heading-heading_QcnK6P {
+        margin-top: 0px;
+        font-size:32px;
+      }
+
+      .image-with-text-{{ section.id }}__text-heading_QcnK6P {
+        margin-top: px;
+      }
+      
+      .image-with-text-{{ section.id }}__text-heading_QcnK6P p,
+      .image-with-text-{{ section.id }}__text-heading_QcnK6P li,
+      .image-with-text-{{ section.id }}__text-heading_QcnK6P a {
+        font-size:px;
+      }
+      
+      .image-with-text-{{ section.id }}__button-heading_QcnK6P {
+        font-size: px;
+      }
+    }
+  </style>
+    <style>
+      .image-with-text-{{ section.id }}__heading-heading_QcnK6P {
+        font-family: Inter, sans-serif;
+        font-weight: 600;
+        font-style: normal;
+      }
+    </style>
+
+
+
+  
+
+  <style>
+    
+    
+    
+  
+    .image-with-text-{{ section.id }}__heading-text_AjcYew {
+      margin: 0px;
+      margin-top: 0px;
+      color: ;
+      font-size: 0.0px;
+      line-height: %;
+      font-weight: ;
+    }
+
+    .image-with-text-{{ section.id }}__text-text_AjcYew {
+      margin-top: 0.0px;
+    }
+    
+    .image-with-text-{{ section.id }}__text-text_AjcYew p,
+    .image-with-text-{{ section.id }}__text-text_AjcYew li,
+    .image-with-text-{{ section.id }}__text-text_AjcYew a {
+      margin: 0px;
+      color: #000000;
+      font-size: 13.6px;
+      line-height: 130%;
+    }
+
+    .image-with-text-{{ section.id }}__text-text_AjcYew p {
+      display: block;
+      min-height: 12px;
+    }
+    
+    .image-with-text-{{ section.id }}__button-text_AjcYew {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      color:;
+      font-size: 0.0px;
+      line-height: %;
+      transition: all 0.3s ease 0s;
+    }
+    
+    .image-with-text-{{ section.id }}__button-text_AjcYew:hover {
+      transition: all 0.3s ease 0s;
+      color:;
+    }
+    @media(min-width: 750px) {
+      .image-with-text-{{ section.id }}__heading-text_AjcYew {
+        margin-top: px;
+        font-size:px;
+      }
+
+      .image-with-text-{{ section.id }}__text-text_AjcYew {
+        margin-top: 0px;
+      }
+      
+      .image-with-text-{{ section.id }}__text-text_AjcYew p,
+      .image-with-text-{{ section.id }}__text-text_AjcYew li,
+      .image-with-text-{{ section.id }}__text-text_AjcYew a {
+        font-size:16px;
+      }
+      
+      .image-with-text-{{ section.id }}__button-text_AjcYew {
+        font-size: px;
+      }
+    }
+  </style>
+
+     <style>
+      .image-with-text-{{ section.id }}__text-text_AjcYew p,
+      .image-with-text-{{ section.id }}__text-text_AjcYew li,
+      .image-with-text-{{ section.id }}__text-text_AjcYew a {
+        font-family: Inter, sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+
+
+  
+
+
+<div class="image-with-text-{{ section.id }} ssvideosection isolate section-{{ section.id }}" style="background-color:#ffffff; background-image: ;">
+  <div class="section-{{ section.id }}-settings"><div class="image-with-text-{{ section.id }}__grid-{{ section.id }} image-with-text-{{ section.id }}__grid  ">
+      <div class="image-with-text-{{ section.id }}__media-item image-with-text-{{ section.id }}__media-item--50 grid__item">
+        <div style="border:none;border-radius:20px" id="image-with-text-{{ section.id }}-media-{{ section.id }}" class="image-with-text-{{ section.id }}__media image-with-text-{{ section.id }}__media--adapt">
+
+              <div class="image-with-text-{{ section.id }}-overlay-element image-with-text-{{ section.id }}-overlay-{{ section.id }}">
+                <img src="https://ninja-transfers-cdn.imgix.net/NT_Commercial_Cover.png?auto=format,compress&v=1731944343&w=800" alt="" loading="lazy">
+              </div>
+
+              <div class="image-with-text-{{ section.id }}-video-btn-element image-with-text-{{ section.id }}-video-btn-{{ section.id }}">
+                <div id="image-with-text-{{ section.id }}-btn-second" class="image-with-text-{{ section.id }}-btn-{{ section.id }}">
+                    <img src="https://ninja-transfers-cdn.imgix.net/Play_Icon_eafc4e0e-a146-4627-8691-dcb0152c489b_1.jpg?auto=format,compress&v=1710424555&w=800" alt="">
+                </div>
+              </div>
+
+
+
+
+
+<video playsinline="playsinline" controls="controls" muted="muted" preload="none" id="vid" poster="https://ninja-transfers-cdn.imgix.net/preview_images/50d06cbaef57438d8ddf5a0525972347.thumbnail.0000000000_small.jpg?auto=format,compress&v=1722892437"><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/50d06cbaef57438d8ddf5a0525972347/50d06cbaef57438d8ddf5a0525972347.HD-720p-1.6Mbps-32797241.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" src="https://ninja-transfers-cdn.imgix.net/preview_images/50d06cbaef57438d8ddf5a0525972347.thumbnail.0000000000_small.jpg?auto=format,compress&v=1722892437"></video>
+
+
+        </div>
+      </div>
+      <div class="image-with-text-{{ section.id }}__text-item image-with-text-{{ section.id }}__text-item-{{ section.id }}" >
+        <div id="ImageWithText--{{ section.id }}" class="image-with-text-{{ section.id }}__content image-with-text-{{ section.id }}__content-{{ section.id }} image-with-text-{{ section.id }}__content--desktop-left image-with-text-{{ section.id }}__content--mobile-left image-with-text-{{ section.id }}__content-- content-container"><p class="image-with-text-{{ section.id }}__heading image-with-text-{{ section.id }}__heading-heading_QcnK6P" >
+                  Ninja Transfers&#39; Story
+                </p><div class="ninja-image-text image-with-text-{{ section.id }}__text image-with-text-{{ section.id }}__text-text_AjcYew" >
+                  <p>Ninja Transfers leverages over a decade of experience in custom apparel. During the 2020 pandemic, we tested new technologies and discovered the potential of DTF transfers, eventually perfecting a formula through rigorous testing. Initially used for our own apparel, we now help decorators and businesses nationwide. Our mascot epitomizes our dedication to speed, quality, and service, with no minimums. As the only transfer we specialize in, we are true experts in DTF transfers.</p>
+                </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function ImageVideoWithTextInit() {
+    let mediatemplate19957062369363__ss_video_with_text_rGMTnL = document.querySelector('#image-with-text-{{ section.id }}-media-{{ section.id }}');
+    if(mediatemplate19957062369363__ss_video_with_text_rGMTnL) {
+      let btn = mediatemplate19957062369363__ss_video_with_text_rGMTnL.querySelector('.image-with-text-{{ section.id }}-video-btn-element');
+      let frame = mediatemplate19957062369363__ss_video_with_text_rGMTnL.querySelector('iframe');
+      let videoElement = mediatemplate19957062369363__ss_video_with_text_rGMTnL.querySelector('#vid');
+      let wrapper = mediatemplate19957062369363__ss_video_with_text_rGMTnL.querySelector('.image-with-text-{{ section.id }}-overlay-element');
+
+      if(btn) {
+        btn.addEventListener('click', () => {
+          if(frame) {
+            frame.src += "&mute=1&autoplay=1";
+          }
+          if(videoElement) {
+            videoElement.play();
+          }
+          btn.classList.add('hide');
+          wrapper.classList.add('hide');
+        });
+      }
+
+      if(wrapper) {
+        wrapper.addEventListener('click', () => {
+          if(frame) {
+            frame.src += "&mute=1&autoplay=1";
+          }
+          if(videoElement) {
+            videoElement.play();
+          }
+          wrapper.classList.add('hide');
+          btn.classList.add('hide');
+        }) 
+      }
+      
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', ImageVideoWithTextInit);
+  
+  if (Shopify.designMode) {
+     document.addEventListener('shopify:section:unload', ImageVideoWithTextInit);
+     document.addEventListener('shopify:section:load', ImageVideoWithTextInit);
+  }
+  
+</script>
+
+{% schema %}
+{
+  "name": "SP ss video with",
+  "tag": "div",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP ss video with"
+    }
+  ]
+}
+{% endschema %}

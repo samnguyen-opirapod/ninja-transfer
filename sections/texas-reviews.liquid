@@ -1,0 +1,151 @@
+{%- comment -%}
+  Ninja Transfers / NT Reviews — captured from https://ninjatransfers.com/pages/texas
+  Markup is kept verbatim (asset URLs resolved through asset_url).
+{%- endcomment -%}
+<div class="txlp-reviews">
+  <div class="txlp-reviews__inner container--large">
+
+    <div class="txlp-reviews__rating">
+      <div class="txlp-reviews__stars" aria-hidden="true">★★★★★</div><div class="txlp-reviews__score">
+          4.9<span class="txlp-reviews__outof">/5</span></div><div class="txlp-reviews__count">35,000+ verified reviews</div></div><div class="txlp-reviews__cards"><div class="txlp-reviews__card" ><div class="txlp-reviews__cardtitle">100% Quality Guaranteed</div><div class="txlp-reviews__carddetail">Perfect prints, free art review, zero hidden fees.</div></div><div class="txlp-reviews__card" ><div class="txlp-reviews__cardtitle">G7 Color Standardized</div><div class="txlp-reviews__carddetail">100+ linearized DTF printers, calibrated weekly.</div></div><div class="txlp-reviews__card" ><div class="txlp-reviews__cardtitle">500,000+ businesses</div><div class="txlp-reviews__carddetail">Printshops, makers and brands press with Ninja.</div></div></div><div class="txlp-reviews__mascot">
+        <img
+          src="{{ 'Texas_Ninja_Kick.png' | asset_url }}"
+          srcset="{{ 'Texas_Ninja_Kick.png' | asset_url }} 180w, {{ 'Texas_Ninja_Kick.png' | asset_url }} 360w, {{ 'Texas_Ninja_Kick.png' | asset_url }} 540w"
+          sizes="180px"
+          alt=""
+          width="1024"
+          height="1536"
+          loading="lazy">
+      </div></div>
+</div>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --txlp-band: #ffffff;
+    --txlp-card: #FFFFFF;
+    --txlp-line: #E4E4E6;
+    --txlp-ink: #2B2B2B;
+    --txlp-ink-muted: #5A5B60;
+    --txlp-gold: #F9DE43;
+  }
+
+  #shopify-section-{{ section.id }} .txlp-reviews {
+    background: var(--txlp-band);
+    color: var(--txlp-ink);
+    padding: 30px 0;
+  }
+  /* Constrained by the theme's .container--large — see the hero for the rationale. */
+  #shopify-section-{{ section.id }} .txlp-reviews__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .txlp-reviews__rating { text-align: center; }
+  #shopify-section-{{ section.id }} .txlp-reviews__stars {
+    color: var(--txlp-gold);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__score {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__outof {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--txlp-ink-muted);
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__count {
+    font-size: 14px;
+    color: var(--txlp-ink-muted);
+  }
+
+  #shopify-section-{{ section.id }} .txlp-reviews__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__card {
+    background: var(--txlp-card);
+    border: 1px solid var(--txlp-line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__cardtitle {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__carddetail {
+    font-size: 14px;
+    color: var(--txlp-ink-muted);
+    line-height: 1.45;
+  }
+
+  #shopify-section-{{ section.id }} .txlp-reviews__mascot {
+    width: 180px;
+    height: 266px;
+    position: relative;
+    align-self: center;
+    flex: none;
+  }
+  #shopify-section-{{ section.id }} .txlp-reviews__mascot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .txlp-reviews { padding: 56px 0; }
+    #shopify-section-{{ section.id }} .txlp-reviews__inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 48px;
+      align-items: center;
+    }
+    #shopify-section-{{ section.id }} .txlp-reviews__rating { text-align: left; }
+    #shopify-section-{{ section.id }} .txlp-reviews__stars {
+      font-size: 20px;
+      letter-spacing: 0.08em;
+    }
+    #shopify-section-{{ section.id }} .txlp-reviews__score {
+      font-size: 34px;
+      line-height: 1.15;
+    }
+    #shopify-section-{{ section.id }} .txlp-reviews__outof { font-size: 18px; }
+    #shopify-section-{{ section.id }} .txlp-reviews__cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    #shopify-section-{{ section.id }} .txlp-reviews__card {
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    #shopify-section-{{ section.id }} .txlp-reviews__cardtitle {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    #shopify-section-{{ section.id }} .txlp-reviews__mascot { align-self: auto; }
+  }
+</style>
+
+
+
+
+{% schema %}
+{
+  "name": "NT Reviews",
+  "settings": [],
+  "tag": "section",
+  "presets": [
+    {
+      "name": "NT Reviews"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "sp-design-tools-redirect-f26f22": {
+      "type": "sp-design-tools-redirect-f26f22",
+      "settings": {}
+    },
+    "sp-nt-tool-v2-9c1252": {
+      "type": "sp-nt-tool-v2-9c1252",
+      "settings": {}
+    },
+    "sp-global-richtext-xemlcj-efa03a": {
+      "type": "sp-global-richtext-xemlcj-efa03a",
+      "settings": {}
+    },
+    "sp-before-after-elfjwf-6d0301": {
+      "type": "sp-before-after-elfjwf-6d0301",
+      "settings": {}
+    },
+    "sp-global-richtext-yqddjg-0623b7": {
+      "type": "sp-global-richtext-yqddjg-0623b7",
+      "settings": {}
+    },
+    "sp-ss-media-grid-aarfg4-d3a63d": {
+      "type": "sp-ss-media-grid-aarfg4-d3a63d",
+      "settings": {}
+    },
+    "sp-global-richtext-m39ifk-eb7812": {
+      "type": "sp-global-richtext-m39ifk-eb7812",
+      "settings": {}
+    },
+    "sp-custom-liquid-dxdkfg": {
+      "type": "sp-custom-liquid-dxdkfg",
+      "settings": {}
+    },
+    "sp-nt-tool-faq-72af5c": {
+      "type": "sp-nt-tool-faq-72af5c",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-design-tools-redirect-f26f22",
+    "sp-nt-tool-v2-9c1252",
+    "sp-global-richtext-xemlcj-efa03a",
+    "sp-before-after-elfjwf-6d0301",
+    "sp-global-richtext-yqddjg-0623b7",
+    "sp-ss-media-grid-aarfg4-d3a63d",
+    "sp-global-richtext-m39ifk-eb7812",
+    "sp-custom-liquid-dxdkfg",
+    "sp-nt-tool-faq-72af5c"
+  ]
+}

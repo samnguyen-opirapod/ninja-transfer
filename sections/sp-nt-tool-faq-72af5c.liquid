@@ -1,0 +1,61 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957067186259__nt_tool_faq)
+{%- endcomment -%}
+<link href="{{ 'nt-tool-v2.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<div class="ntt ntt--faq-only"><section class="ntt-faq" aria-label="FAQs" data-ntt-faq>
+    <h2>FAQs</h2>
+    <div class="ntt-faq__card"><div class="ntt-faq__it" >
+          <button type="button" class="ntt-faq__q" aria-expanded="false">
+            <span>How does the Ninja Upscale work?</span>
+            <span class="ntt-faq__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="ntt-faq__a" hidden><p>Our AI upscaling tool enhances image clarity and sharpness effortlessly, utilizing cutting-edge algorithms to analyze and refine details. With a single click, you can transform low-resolution images into stunning, high-definition visuals. Experience the power of AI with our user-friendly upscaling solution, making every image a masterpiece.</p></div>
+        </div><div class="ntt-faq__it" >
+          <button type="button" class="ntt-faq__q" aria-expanded="false">
+            <span>Which file types can be uploaded?</span>
+            <span class="ntt-faq__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="ntt-faq__a" hidden><p>The Ninja Upscaler accepts almost all popular image file types including JPEG, PNG, PDF, PSD, TIFF, AI, EPS</p></div>
+        </div><div class="ntt-faq__it" >
+          <button type="button" class="ntt-faq__q" aria-expanded="false">
+            <span>Can I upscale an image without a loss in detail?</span>
+            <span class="ntt-faq__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="ntt-faq__a" hidden><p>With Ninja Upscale, you can effortlessly enhance any photograph while maintaining its quality, ensuring that every detail remains sharp and vibrant. Unlike older techniques that often lead to pixelation and blurriness, our advanced photo editing tool has been trained on thousands of real images, allowing it to automatically analyze and recognize elements in your uploads. In just moments, you can enlarge your images without losing any clarity.</p></div>
+        </div><div class="ntt-faq__it" >
+          <button type="button" class="ntt-faq__q" aria-expanded="false">
+            <span>Is Ninja Upscale free to use?</span>
+            <span class="ntt-faq__ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </button>
+          <div class="ntt-faq__a" hidden><p>Yes our Ninja Upscale is 100% free, no sign up required!</p></div>
+        </div></div>
+  </section>
+  <script>
+  (function () {
+    /* accordion, one open at a time, scoped to this FAQ */
+    var s = document.currentScript, f = s && s.previousElementSibling;
+    if (!f || !f.matches('[data-ntt-faq]') || f.hasAttribute('data-ntt-faq-ready')) return;
+    f.setAttribute('data-ntt-faq-ready', '');
+    var qs = [].slice.call(f.querySelectorAll('.ntt-faq__q'));
+    qs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        qs.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); o.nextElementSibling.hidden = true; });
+        if (open) { b.setAttribute('aria-expanded', 'true'); b.nextElementSibling.hidden = false; }
+      });
+    });
+  })();
+  </script></div>
+
+{% schema %}
+{
+  "name": "SP nt tool faq",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nt tool faq"
+    }
+  ]
+}
+{% endschema %}

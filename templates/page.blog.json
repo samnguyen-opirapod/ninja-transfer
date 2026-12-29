@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "sp-main-faeef9": {
+      "type": "sp-main-faeef9",
+      "settings": {}
+    },
+    "sp-blog-posts-gwdkiw": {
+      "type": "sp-blog-posts-gwdkiw",
+      "settings": {}
+    },
+    "sp-blog-posts-lqm6nl": {
+      "type": "sp-blog-posts-lqm6nl",
+      "settings": {}
+    },
+    "sp-blog-posts-xzdxdl": {
+      "type": "sp-blog-posts-xzdxdl",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-faeef9",
+    "sp-blog-posts-gwdkiw",
+    "sp-blog-posts-lqm6nl",
+    "sp-blog-posts-xzdxdl"
+  ]
+}

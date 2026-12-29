@@ -1,0 +1,122 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064990803__rtp_seo)
+{%- endcomment -%}
+<style>
+  #rtpseo-{{ section.id }} { --seo-blue: #019aff; --seo-tile: #e8f4ff; --seo-ink: #0f172a; --seo-text: #334155; --seo-line: #e5e7eb; padding: 56px 0 72px; color: var(--seo-text); }
+  #rtpseo-{{ section.id }} .rtpseo__in { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  #rtpseo-{{ section.id }} h2, #rtpseo-{{ section.id }} h4, #rtpseo-{{ section.id }} p, #rtpseo-{{ section.id }} ul, #rtpseo-{{ section.id }} ol { margin: 0; }
+  #rtpseo-{{ section.id }} .rtpseo__h2 { font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; color: var(--seo-ink); }
+  #rtpseo-{{ section.id }} .rtpseo__h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--seo-ink); }
+  #rtpseo-{{ section.id }} .rtpseo__top .rtpseo__h4 { margin-top: 10px; font-size: 18px; font-weight: 600; color: var(--seo-text); }
+  #rtpseo-{{ section.id }} .rtpseo__p { margin-top: 14px; font-size: 16px; line-height: 1.65; max-width: 860px; }
+  #rtpseo-{{ section.id }} a { color: var(--seo-blue); text-decoration: underline; text-underline-offset: 2px; }
+  #rtpseo-{{ section.id }} .rtpseo__block { margin-top: 48px; }
+  #rtpseo-{{ section.id }} .rtpseo__tiles { list-style: none; padding: 0; margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  #rtpseo-{{ section.id }} .rtpseo__tile { background: var(--seo-tile); border-radius: 16px; padding: 20px; font-size: 15px; line-height: 1.55; }
+  /* Tile icon position (section setting): Inline = a 22px circle on the label's line, the sentence below starting at
+     the card's left padding edge (no indent); Corner = a 40px badge half outside the card's top-left corner. */
+  #rtpseo-{{ section.id }} .rtpseo__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--seo-blue); color: #fff; }
+  #rtpseo-{{ section.id }} .rtpseo__ic svg { width: 13px; height: 13px; }
+  #rtpseo-{{ section.id }} .rtpseo__tile-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  #rtpseo-{{ section.id }} .rtpseo__tile-label { display: block; font-size: 16px; line-height: 1.35; color: var(--seo-ink); }
+  #rtpseo-{{ section.id }} .rtpseo__tile-text { display: block; }
+  #rtpseo-{{ section.id }} .rtpseo__tiles--corner { margin-top: 38px; row-gap: 36px; }
+  #rtpseo-{{ section.id }} .rtpseo__tiles--corner .rtpseo__tile { position: relative; padding-top: 34px; }
+  #rtpseo-{{ section.id }} .rtpseo__tiles--corner .rtpseo__ic { position: absolute; top: -20px; left: 20px; width: 40px; height: 40px; box-shadow: 0 0 0 4px #fff; }
+  #rtpseo-{{ section.id }} .rtpseo__tiles--corner .rtpseo__ic svg { width: 20px; height: 20px; }
+  /* Stacked = a plain 28px blue line icon (no circle), then the label, then the sentence, 8px apart. */
+  #rtpseo-{{ section.id }} .rtpseo__tiles--stacked .rtpseo__tile-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  #rtpseo-{{ section.id }} .rtpseo__tiles--stacked .rtpseo__ic { width: 28px; height: 28px; border-radius: 0; background: none; color: var(--seo-blue); }
+  #rtpseo-{{ section.id }} .rtpseo__tiles--stacked .rtpseo__ic svg { width: 28px; height: 28px; }
+  #rtpseo-{{ section.id }} .rtpseo__steps { list-style: none; padding: 0; margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: rtpseo; }
+  #rtpseo-{{ section.id }} .rtpseo__step { counter-increment: rtpseo; position: relative; border: 1px solid var(--seo-line); border-radius: 16px; padding: 20px; font-size: 15px; line-height: 1.55; background: #fff; }
+  #rtpseo-{{ section.id }} .rtpseo__step::before { content: counter(rtpseo); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--seo-blue); color: #fff; font-weight: 800; font-size: 15px; margin-bottom: 12px; }
+  /* Step number position (section setting): Inline = a 22px badge at the start of the first line; the following lines
+     wrap back to the card's left padding edge (inline box, not a float or hanging indent). */
+  /* Timeline = no cards: 32px dots (white ring) centered over 4 equal columns, text centered under each dot (14px
+     gap), one 2px line from the center of dot 1 to the center of dot 4. Vertical (line down the left) below 750px. */
+  #rtpseo-{{ section.id }} .rtpseo__steps--timeline { position: relative; column-gap: 24px; }
+  #rtpseo-{{ section.id }} .rtpseo__steps--timeline::before { content: ''; position: absolute; z-index: 0; top: 15px; height: 2px; left: calc((100% - 72px) / 8); right: calc((100% - 72px) / 8); background: #80c8ff; }
+  #rtpseo-{{ section.id }} .rtpseo__steps--timeline .rtpseo__step { border: 0; border-radius: 0; background: none; padding: 46px 0 0; text-align: center; justify-self: center; width: 100%; max-width: 260px; }
+  #rtpseo-{{ section.id }} .rtpseo__steps--timeline .rtpseo__step::before { position: absolute; z-index: 1; top: 0; left: 50%; width: 32px; height: 32px; margin: 0 0 0 -16px; font-size: 14px; box-shadow: 0 0 0 3px #fff; }
+  /* Timeline box (setting, default on): the tiles' light blue + 16px corners around the steps; the line's insets add the
+     box padding so it still runs dot 1 center to dot 4 center; dot rings take the box color. */
+  #rtpseo-{{ section.id }} .rtpseo__steps--boxed { background: var(--seo-tile); border-radius: 16px; padding: 28px; }
+  #rtpseo-{{ section.id }} .rtpseo__steps--boxed::before { top: 43px; left: calc(28px + (100% - 56px - 72px) / 8); right: calc(28px + (100% - 56px - 72px) / 8); }
+  #rtpseo-{{ section.id }} .rtpseo__steps--boxed .rtpseo__step::before { box-shadow: 0 0 0 3px var(--seo-tile); }
+  #rtpseo-{{ section.id }} .rtpseo__steps--inline .rtpseo__step::before { display: inline-flex; width: 22px; height: 22px; font-size: 12px; line-height: 1; margin: 0 8px 0 0; vertical-align: top; position: relative; top: 0.6px; }
+  #rtpseo-{{ section.id }} .rtpseo__rest { margin-top: 48px; font-size: 16px; line-height: 1.65; }
+  #rtpseo-{{ section.id }} .rtpseo__rest h4 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--seo-ink); margin: 0 0 10px; }
+  #rtpseo-{{ section.id }} .rtpseo__rest h4:not(:first-child) { margin-top: 28px; }
+  #rtpseo-{{ section.id }} .rtpseo__rest p { margin: 0 0 10px; }
+  #rtpseo-{{ section.id }} .rtpseo__rest ul { margin: 0 0 10px; padding-left: 22px; list-style: disc; }
+  #rtpseo-{{ section.id }} .rtpseo__rest li { margin: 4px 0; list-style: inherit; }
+  @media (max-width: 999px) {
+    #rtpseo-{{ section.id }} .rtpseo__tiles, #rtpseo-{{ section.id }} .rtpseo__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 749px) {
+    #rtpseo-{{ section.id }} .rtpseo__in { padding: 0 16px; }
+    #rtpseo-{{ section.id }} .rtpseo__h2 { font-size: 24px; }
+    #rtpseo-{{ section.id }} .rtpseo__block, #rtpseo-{{ section.id }} .rtpseo__rest { margin-top: 36px; }
+    #rtpseo-{{ section.id }} .rtpseo__tiles, #rtpseo-{{ section.id }} .rtpseo__steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-width: 999px) {
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 749px) {
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline::before { display: none; }
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline .rtpseo__step { padding: 0 0 24px 48px; text-align: left; justify-self: stretch; max-width: none; }
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline .rtpseo__step:last-child { padding-bottom: 0; }
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline .rtpseo__step::before { top: -4.4px; left: 0; margin: 0; }
+    #rtpseo-{{ section.id }} .rtpseo__steps--boxed { padding: 20px; }
+    #rtpseo-{{ section.id }} .rtpseo__steps--timeline .rtpseo__step:not(:last-child)::after { content: ''; position: absolute; z-index: 0; top: 11.6px; left: 15px; width: 2px; height: 100%; background: #80c8ff; }
+  }
+</style>
+<section class="rtpseo" id="rtpseo-{{ section.id }}">
+  <div class="rtpseo__in">
+    <div class="rtpseo__top"><h2 class="rtpseo__h2"><strong>High-Quality DTF Transfers Ready to Press</strong></h2><h4 class="rtpseo__h4"><strong>Transform Your Apparel with Our Ready to Press DTF Transfers</strong></h4><p class="rtpseo__p">Looking for a quick and efficient way to customize your apparel? Our &nbsp;are the perfect solution. With dozens of different categories, including <a href="/pages/holidays-dtf-transfers">Holidays</a>, <a href="/pages/sports-dtf-transfers">Sports</a>, <a href="/pages/animal-ready-to-press-dtf-transfers">Animals</a>, <a href="/pages/charities-causes-dtf-transfers">Charities & Causes</a>, and more, our pre-made transfers offer vibrant colors, durable prints, and ease of use for any project.</p></div><div class="rtpseo__block"><h4 class="rtpseo__h4">Why Choose Our DTF Transfers?</h4><ul class="rtpseo__tiles rtpseo__tiles--none"><li class="rtpseo__tile" ><span class="rtpseo__tile-head"><span class="rtpseo__tile-label"><strong>Vivid Colors</strong>:</span>
+          </span>
+          <span class="rtpseo__tile-text">Our DTF transfers provide stunning, full-color prints that stand out.</span>
+        </li><li class="rtpseo__tile" ><span class="rtpseo__tile-head"><span class="rtpseo__tile-label"><strong>Durability</strong>:</span>
+          </span>
+          <span class="rtpseo__tile-text">These transfers are designed to withstand 60+ washes without fading or cracking.</span>
+        </li><li class="rtpseo__tile" ><span class="rtpseo__tile-head"><span class="rtpseo__tile-label"><strong>Easy Application</strong>:</span>
+          </span>
+          <span class="rtpseo__tile-text">Simply press and go! Our transfers are ready to press right out of the package.</span>
+        </li><li class="rtpseo__tile" ><span class="rtpseo__tile-head"><span class="rtpseo__tile-label"><strong>Versatile</strong>:</span>
+          </span>
+          <span class="rtpseo__tile-text">Perfect for <a href="/collections/t-shirts">t-shirts</a>, <a href="/collections/hoodies">hoodies</a>, <a href="/collections/bags">bags</a>, and more.</span>
+        </li></ul>
+    </div><div class="rtpseo__block"><h4 class="rtpseo__h4">How to Apply Our DTF Transfers</h4><p class="rtpseo__p">Applying our DTF transfers is simple and straightforward. Follow these steps for the best results:</p><ol class="rtpseo__steps rtpseo__steps--timeline rtpseo__steps--boxed"><li class="rtpseo__step" >Position the transfer on a smooth surface without large wrinkles; use heat-resistant tape for stability when needed.</li><li class="rtpseo__step" >Press at 310°F (155°C) with medium-high pressure for 13 seconds; test first and use a Silicone Upper Platen Cover to protect garments. Adjust heat or pressure if garments scorch.</li><li class="rtpseo__step" >Peel hot or cool with NinjaTransfers' Easy Peel Technology. If design doesn’t stick, re-press with increased heat/pressure until successful.</li><li class="rtpseo__step" >After peeling, re-press with parchment paper or t-shirt material for ~15 seconds to enhance durability and softness; use a guard sheet for a glossy finish.</li></ol>
+    </div><div class="rtpseo__rest"><h4>Benefits of DTF Transfers Ready to Press</h4><ul>
+<li>
+<strong>Cost-Effective</strong>: Affordable and ideal for small or large batch production.</li>
+<li>
+<strong>Time-Saving</strong>: No need for additional cutting or weeding.</li>
+<li>
+<strong>High Detail</strong>: Captures intricate designs and fine details perfectly.</li>
+<li>
+<strong>Eco-Friendly</strong>: Our transfers use eco-friendly inks and materials.</li>
+</ul><h4>Perfect for Every Project</h4><p>Our ready to press DTF Transfers are suitable for various applications, including:</p><ul>
+<li>Custom Apparel</li>
+<li>Promotional Items</li>
+<li>Team Uniforms</li>
+<li>Personalized Gifts</li>
+<li>Event Merchandise</li>
+</ul></div></div>
+</section>
+
+{% schema %}
+{
+  "name": "SP rtp seo",
+  "tag": "section",
+  "class": "section-rtp-seo",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP rtp seo"
+    }
+  ]
+}
+{% endschema %}

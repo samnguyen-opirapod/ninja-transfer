@@ -1,0 +1,334 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-categories'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957060239443__nbc_grouped)
+{%- endcomment -%}
+<link href="{{ 'nb-categories.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<div class="nbc nbc--sticky nbc--no-counts" data-nbc style="--nbc-pt: 32px; --nbc-pb: 56px; --nbc-cols-w: 6; --nbc-cols-d: 6; --nbc-cols-s: 5; --nbc-cols-t: 4; --nbc-cols-p: 2; --nbc-blue: #019aff;"><div class="nbc-wrap nbc-jumptext-m">Jump to:</div><div class="nbc-jumpbar" data-nbc-bar>
+      <nav class="nbc-wrap nbc-barrow" aria-label="Jump to a category group"><span class="nbc-jumptext">Jump to:</span><div class="nbc-seg" data-nbc-seg>
+          <div class="nbc-jumps" data-nbc-jumps><a class="nbc-jump is-active" aria-current="true" href="#nbc-tops" data-nbc-jump="nbc-tops">Tops<span>5</span></a><a class="nbc-jump" href="#nbc-t-shirts-by-style" data-nbc-jump="nbc-t-shirts-by-style">T-Shirts by Style<span>4</span></a><a class="nbc-jump" href="#nbc-hoodies-sweatshirts" data-nbc-jump="nbc-hoodies-sweatshirts">Hoodies &amp; Sweatshirts<span>6</span></a><a class="nbc-jump" href="#nbc-jackets-vests" data-nbc-jump="nbc-jackets-vests">Jackets &amp; Vests<span>3</span></a><a class="nbc-jump" href="#nbc-bottoms" data-nbc-jump="nbc-bottoms">Bottoms<span>2</span></a><a class="nbc-jump" href="#nbc-hats-by-style" data-nbc-jump="nbc-hats-by-style">Hats by Style<span>6</span></a><a class="nbc-jump" href="#nbc-bags-accessories" data-nbc-jump="nbc-bags-accessories">Bags &amp; Accessories<span>5</span></a><a class="nbc-jump" href="#nbc-women" data-nbc-jump="nbc-women">Women<span>4</span></a><a class="nbc-jump" href="#nbc-kids-baby" data-nbc-jump="nbc-kids-baby">Kids &amp; Baby<span>4</span></a><a class="nbc-jump" href="#nbc-workwear-safety" data-nbc-jump="nbc-workwear-safety">Workwear &amp; Safety<span>2</span></a></div><span class="nbc-fade nbc-fade--l" aria-hidden="true"></span>
+          <span class="nbc-fade nbc-fade--r" aria-hidden="true"></span>
+          <button type="button" class="nbc-more nbc-more--l" data-nbc-more="-1" tabindex="-1" aria-hidden="true">&lsaquo;</button>
+          <button type="button" class="nbc-more nbc-more--r" data-nbc-more="1" tabindex="-1" aria-hidden="true">&rsaquo;</button>
+        </div>
+      </nav>
+    </div><div class="nbc-wrap nbc-groups"><section class="nbc-group" id="nbc-tops" aria-labelledby="nbc-h-tops" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-tops">Tops</h2><span class="nbc-sub">5 categories &middot; 1,548 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/t-shirts" >
+        <span class="nbc-plate"><img src="{{ 'blank-t-shirts-615798.webp' | asset_url }}" alt="T-Shirts" width="600" height="600" loading="eager" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">T&#8209;Shirts</span><span class="nbc-brands"><span class="nbc-b">Gildan</span><span class="nbc-b">Next Level</span><span class="nbc-b">Bella + Canvas</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.41</span></span><span class="nbc-count">818 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/polos" >
+        <span class="nbc-plate"><img src="{{ 'blank-polos-857238.jpg' | asset_url }}" alt="Polos" width="600" height="600" loading="eager" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Polos</span><span class="nbc-brands"><span class="nbc-b">Core 365</span><span class="nbc-b">Team 365</span><span class="nbc-b">UltraClub</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$5.71</span></span><span class="nbc-count">430 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/tank-tops" >
+        <span class="nbc-plate"><img src="{{ 'blank-tank-tops-699796.jpg' | asset_url }}" alt="Tank Tops" width="600" height="600" loading="eager" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Tank Tops</span><span class="nbc-brands"><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Next Level</span><span class="nbc-b">Gildan</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.08</span></span><span class="nbc-count">55 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/woven-shirts" >
+        <span class="nbc-plate"><img src="{{ 'blank-woven-shirts-922180.jpg' | asset_url }}" alt="Woven Shirts" width="600" height="600" loading="eager" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Woven Shirts</span><span class="nbc-brands"><span class="nbc-b">Devon &amp; Jones</span><span class="nbc-b">Harriton</span><span class="nbc-b">Core 365</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$13.60</span></span><span class="nbc-count">172 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/moisture-wicking-polos" >
+        <span class="nbc-plate"><img src="{{ 'blank-moisture-wicking-polos-837455.jpg' | asset_url }}" alt="Moisture Wicking Polos" width="600" height="600" loading="eager" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Moisture Wicking Polos</span><span class="nbc-brands"><span class="nbc-b">Core 365</span><span class="nbc-b">Devon &amp; Jones</span><span class="nbc-b">Team 365</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$6.69</span></span><span class="nbc-count">73 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-t-shirts-by-style" aria-labelledby="nbc-h-t-shirts-by-style" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-t-shirts-by-style">T-Shirts by Style</h2><span class="nbc-sub">4 categories &middot; 656 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/short-sleeve-t-shirts" >
+        <span class="nbc-plate"><img src="{{ 'blank-short-sleeve-t-shirts-885786.png' | asset_url }}" alt="Short Sleeve T-Shirts" width="600" height="600" loading="eager" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Short Sleeve T&#8209;Shirts</span><span class="nbc-brands"><span class="nbc-b">Gildan</span><span class="nbc-b">Next Level</span><span class="nbc-b">Bella + Canvas</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.41</span></span><span class="nbc-count">298 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/long-sleeve-t-shirts" >
+        <span class="nbc-plate"><img src="{{ 'blank-long-sleeve-t-shirts-949742.png' | asset_url }}" alt="Long Sleeve T-Shirts" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Long Sleeve T&#8209;Shirts</span><span class="nbc-brands"><span class="nbc-b">Gildan</span><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Hanes</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$3.68</span></span><span class="nbc-count">125 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/performance-shirts" >
+        <span class="nbc-plate"><img src="{{ 'blank-performance-shirts-361337.png' | asset_url }}" alt="Performance Shirts" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Performance Shirts</span><span class="nbc-brands"><span class="nbc-b">Team 365</span><span class="nbc-b">Jerzees</span><span class="nbc-b">Gildan</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$3.60</span></span><span class="nbc-count">103 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/cotton-shirts" >
+        <span class="nbc-plate"><img src="{{ 'blank-cotton-shirts-444823.jpg' | asset_url }}" alt="Cotton T-Shirts" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Cotton T&#8209;Shirts</span><span class="nbc-brands"><span class="nbc-b">Gildan</span><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Hanes</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.25</span></span><span class="nbc-count">130 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-hoodies-sweatshirts" aria-labelledby="nbc-h-hoodies-sweatshirts" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-hoodies-sweatshirts">Hoodies &amp; Sweatshirts</h2><span class="nbc-sub">6 categories &middot; 1,146 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/sweatshirts" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-sweatshirts-985103.png?auto=format,compress&v=1749225111&amp;width=600" alt="Sweatshirts" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-sweatshirts-985103.png?auto=format,compress&v=1749225111&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-sweatshirts-985103.png?auto=format,compress&v=1749225111&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-sweatshirts-985103.png?auto=format,compress&v=1749225111&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-sweatshirts-985103.png?auto=format,compress&v=1749225111&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Sweatshirts</span><span class="nbc-brands"><span class="nbc-b">Gildan</span><span class="nbc-b">Independent Trading Co.</span><span class="nbc-b">Bella + Canvas</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$5.83</span></span><span class="nbc-count">642 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/hoodies" >
+        <span class="nbc-plate"><img src="{{ 'blank-hoodies-434446.jpg' | asset_url }}" alt="Hoodies" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Hoodies</span><span class="nbc-brands"><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">J. America</span><span class="nbc-b">Jerzees</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$8.56</span></span><span class="nbc-count">106 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/crewneck-sweatshirts" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-crewnecks-980231.png?auto=format,compress&v=1749225002&amp;width=600" alt="Crewnecks" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-crewnecks-980231.png?auto=format,compress&v=1749225002&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-crewnecks-980231.png?auto=format,compress&v=1749225002&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-crewnecks-980231.png?auto=format,compress&v=1749225002&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-crewnecks-980231.png?auto=format,compress&v=1749225002&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Crewnecks</span><span class="nbc-brands"><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Independent Trading Co.</span><span class="nbc-b">Next Level</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$5.83</span></span><span class="nbc-count">66 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/pullover-hoodies" >
+        <span class="nbc-plate nbc-plate--photo nbc-plate--model"><img src="https://ninja-transfers-cdn.imgix.net/p170_c5_p.jpg?auto=format,compress&v=1737430523&amp;width=600" alt="Pullover Hoodies" srcset="https://ninja-transfers-cdn.imgix.net/p170_c5_p.jpg?auto=format,compress&v=1737430523&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/p170_c5_p.jpg?auto=format,compress&v=1737430523&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/p170_c5_p.jpg?auto=format,compress&v=1737430523&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/p170_c5_p.jpg?auto=format,compress&v=1737430523&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Pullover Hoodies</span><span class="nbc-brands"><span class="nbc-b">Independent Trading Co.</span><span class="nbc-b">J. America</span><span class="nbc-b">Jerzees</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$9.21</span></span><span class="nbc-count">116 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/full-zip-hoodies" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-full-zip-hoodies-728083.png?auto=format,compress&v=1749225034&amp;width=600" alt="Full-Zip Hoodies" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-full-zip-hoodies-728083.png?auto=format,compress&v=1749225034&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-full-zip-hoodies-728083.png?auto=format,compress&v=1749225034&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-full-zip-hoodies-728083.png?auto=format,compress&v=1749225034&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-full-zip-hoodies-728083.png?auto=format,compress&v=1749225034&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Full&#8209;Zip Hoodies</span><span class="nbc-brands"><span class="nbc-b">Independent Trading Co.</span><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Berne Apparel</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$8.56</span></span><span class="nbc-count">49 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/blank-quarter-zips" >
+        <span class="nbc-plate nbc-plate--photo"><img src="https://ninja-transfers-cdn.imgix.net/c2-sport-5102-quarter-zip-pulloverc2-sport-963939.jpg?auto=format,compress&v=1762462504&amp;width=600" alt="Quarter-Zips" srcset="https://ninja-transfers-cdn.imgix.net/c2-sport-5102-quarter-zip-pulloverc2-sport-963939.jpg?auto=format,compress&v=1762462504&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/c2-sport-5102-quarter-zip-pulloverc2-sport-963939.jpg?auto=format,compress&v=1762462504&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/c2-sport-5102-quarter-zip-pulloverc2-sport-963939.jpg?auto=format,compress&v=1762462504&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/c2-sport-5102-quarter-zip-pulloverc2-sport-963939.jpg?auto=format,compress&v=1762462504&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img" style="object-position:49.512% 14.355%;">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Quarter&#8209;Zips</span><span class="nbc-brands"><span class="nbc-b">AllPro</span><span class="nbc-b">Jerzees</span><span class="nbc-b">Badger</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$10.02</span></span><span class="nbc-count">167 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-jackets-vests" aria-labelledby="nbc-h-jackets-vests" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-jackets-vests">Jackets &amp; Vests</h2><span class="nbc-sub">3 categories &middot; 494 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/jackets-coats" >
+        <span class="nbc-plate"><img src="{{ 'Blank_Outerwear.png' | asset_url }}" alt="Jackets" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Jackets</span><span class="nbc-brands"><span class="nbc-b">Core 365</span><span class="nbc-b">North End</span><span class="nbc-b">Team 365</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$8.58</span></span><span class="nbc-count">411 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/blank-full-zip-jackets" >
+        <span class="nbc-plate nbc-plate--photo nbc-plate--model"><img src="https://ninja-transfers-cdn.imgix.net/core-365-ce708-mens-techno-lite-three-layer-knit-tech-shellcore-365-288809.jpg?auto=format,compress&v=1762458689&amp;width=600" alt="Full-Zip Jackets" srcset="https://ninja-transfers-cdn.imgix.net/core-365-ce708-mens-techno-lite-three-layer-knit-tech-shellcore-365-288809.jpg?auto=format,compress&v=1762458689&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/core-365-ce708-mens-techno-lite-three-layer-knit-tech-shellcore-365-288809.jpg?auto=format,compress&v=1762458689&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/core-365-ce708-mens-techno-lite-three-layer-knit-tech-shellcore-365-288809.jpg?auto=format,compress&v=1762458689&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/core-365-ce708-mens-techno-lite-three-layer-knit-tech-shellcore-365-288809.jpg?auto=format,compress&v=1762458689&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img" style="object-position:49.121% 37.5%;">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Full&#8209;Zip Jackets</span><span class="nbc-brands"><span class="nbc-b">Core 365</span><span class="nbc-b">Dri Duck</span><span class="nbc-b">North End</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$19.50</span></span><span class="nbc-count">53 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/fleece-jackets" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-fleece-jackets-944228.png?auto=format,compress&v=1749225029&amp;width=600" alt="Fleece Jackets" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-fleece-jackets-944228.png?auto=format,compress&v=1749225029&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-fleece-jackets-944228.png?auto=format,compress&v=1749225029&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-fleece-jackets-944228.png?auto=format,compress&v=1749225029&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-fleece-jackets-944228.png?auto=format,compress&v=1749225029&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Fleece Jackets</span><span class="nbc-brands"><span class="nbc-b">Devon &amp; Jones</span><span class="nbc-b">Harriton</span><span class="nbc-b">Core 365</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$22.84</span></span><span class="nbc-count">30 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-bottoms" aria-labelledby="nbc-h-bottoms" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-bottoms">Bottoms</h2><span class="nbc-sub">2 categories &middot; 185 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/pants" >
+        <span class="nbc-plate"><img src="{{ 'blank-pants-293942.jpg' | asset_url }}" alt="Pants" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Pants</span><span class="nbc-brands"><span class="nbc-b">Independent Trading Co.</span><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Jerzees</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$7.44</span></span><span class="nbc-count">151 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/shorts" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-shorts-461668.png?auto=format,compress&v=1749225099&amp;width=600" alt="Shorts" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-shorts-461668.png?auto=format,compress&v=1749225099&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-shorts-461668.png?auto=format,compress&v=1749225099&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-shorts-461668.png?auto=format,compress&v=1749225099&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-shorts-461668.png?auto=format,compress&v=1749225099&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Shorts</span><span class="nbc-brands"><span class="nbc-b">Badger</span><span class="nbc-b">Augusta Sportswear</span><span class="nbc-b">Boxercraft</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$6.24</span></span><span class="nbc-count">34 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-hats-by-style" aria-labelledby="nbc-h-hats-by-style" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-hats-by-style">Hats by Style</h2><span class="nbc-sub">6 categories &middot; 816 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/hats" >
+        <span class="nbc-plate"><img src="{{ 'blank-hats-300132.png' | asset_url }}" alt="Hats" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Hats</span><span class="nbc-brands"><span class="nbc-b">Flexfit</span><span class="nbc-b">Yupoong</span><span class="nbc-b">Atlantis Headwear</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.64</span></span><span class="nbc-count">484 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/baseball-caps" >
+        <span class="nbc-plate nbc-plate--photo"><img src="https://ninja-transfers-cdn.imgix.net/flexfit-6277-adult-wooly-6-panel-capflexfit-883143.jpg?auto=format,compress&v=1749231965&amp;width=600" alt="Baseball Caps" srcset="https://ninja-transfers-cdn.imgix.net/flexfit-6277-adult-wooly-6-panel-capflexfit-883143.jpg?auto=format,compress&v=1749231965&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/flexfit-6277-adult-wooly-6-panel-capflexfit-883143.jpg?auto=format,compress&v=1749231965&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/flexfit-6277-adult-wooly-6-panel-capflexfit-883143.jpg?auto=format,compress&v=1749231965&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/flexfit-6277-adult-wooly-6-panel-capflexfit-883143.jpg?auto=format,compress&v=1749231965&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Baseball Caps</span><span class="nbc-brands"><span class="nbc-b">Flexfit</span><span class="nbc-b">Dri Duck</span><span class="nbc-b">Big Accessories</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.64</span></span><span class="nbc-count">72 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/snapback-hats" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-snapback-hats-534037.png?auto=format,compress&v=1749225101&amp;width=600" alt="Snapback Hats" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-snapback-hats-534037.png?auto=format,compress&v=1749225101&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-snapback-hats-534037.png?auto=format,compress&v=1749225101&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-snapback-hats-534037.png?auto=format,compress&v=1749225101&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-snapback-hats-534037.png?auto=format,compress&v=1749225101&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Snapback Hats</span><span class="nbc-brands"><span class="nbc-b">Richardson</span><span class="nbc-b">Valucap</span><span class="nbc-b">LEGACY</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$5.44</span></span><span class="nbc-count">110 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/trucker-hats" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-trucker-hats-966751.png?auto=format,compress&v=1749225121&amp;width=600" alt="Trucker Hats" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-trucker-hats-966751.png?auto=format,compress&v=1749225121&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-trucker-hats-966751.png?auto=format,compress&v=1749225121&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-trucker-hats-966751.png?auto=format,compress&v=1749225121&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-trucker-hats-966751.png?auto=format,compress&v=1749225121&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Trucker Hats</span><span class="nbc-brands"><span class="nbc-b">Richardson</span><span class="nbc-b">Valucap</span><span class="nbc-b">LEGACY</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$5.17</span></span><span class="nbc-count">52 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/beanies" >
+        <span class="nbc-plate"><img src="{{ 'blank-beanies-466559.jpg' | asset_url }}" alt="Beanies" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Beanies</span><span class="nbc-brands"><span class="nbc-b">Sportsman</span><span class="nbc-b">Atlantis Headwear</span><span class="nbc-b">Imperial</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$3.49</span></span><span class="nbc-count">54 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/performance-hats" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-performance-hats-856244.png?auto=format,compress&v=1749225068&amp;width=600" alt="Performance Hats" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-performance-hats-856244.png?auto=format,compress&v=1749225068&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-performance-hats-856244.png?auto=format,compress&v=1749225068&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-performance-hats-856244.png?auto=format,compress&v=1749225068&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-performance-hats-856244.png?auto=format,compress&v=1749225068&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Performance Hats</span><span class="nbc-brands"><span class="nbc-b">Imperial</span><span class="nbc-b">Dri Duck</span><span class="nbc-b">Richardson</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.64</span></span><span class="nbc-count">44 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-bags-accessories" aria-labelledby="nbc-h-bags-accessories" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-bags-accessories">Bags &amp; Accessories</h2><span class="nbc-sub">5 categories &middot; 522 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/bags" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-bags-512944.png?auto=format,compress&v=1749225059&amp;width=600" alt="Bags" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-bags-512944.png?auto=format,compress&v=1749225059&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-bags-512944.png?auto=format,compress&v=1749225059&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-bags-512944.png?auto=format,compress&v=1749225059&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-bags-512944.png?auto=format,compress&v=1749225059&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Bags</span><span class="nbc-brands"><span class="nbc-b">Liberty Bags</span><span class="nbc-b">Q-Tees</span><span class="nbc-b">Independent Trading Co.</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$0.97</span></span><span class="nbc-count">255 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/accessories" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-accessories-203811.png?auto=format,compress&v=1749225054&amp;width=600" alt="Accessories" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-accessories-203811.png?auto=format,compress&v=1749225054&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-accessories-203811.png?auto=format,compress&v=1749225054&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-accessories-203811.png?auto=format,compress&v=1749225054&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-accessories-203811.png?auto=format,compress&v=1749225054&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Accessories</span><span class="nbc-brands"><span class="nbc-b">Port Authority</span><span class="nbc-b">Q-Tees</span><span class="nbc-b">Sportsman</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.42</span></span><span class="nbc-count">87 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/drinkware" >
+        <span class="nbc-plate"><img src="{{ 'blank-drinkware-815242.png' | asset_url }}" alt="Drinkware" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Drinkware</span><span class="nbc-brands"><span class="nbc-b">MakerFlo Crafts</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.00</span></span><span class="nbc-count">87 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/tote-bags" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-tote-bags-680974.png?auto=format,compress&v=1749225102&amp;width=600" alt="Tote Bags" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-tote-bags-680974.png?auto=format,compress&v=1749225102&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-tote-bags-680974.png?auto=format,compress&v=1749225102&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-tote-bags-680974.png?auto=format,compress&v=1749225102&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-tote-bags-680974.png?auto=format,compress&v=1749225102&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Tote Bags</span><span class="nbc-brands"><span class="nbc-b">Liberty Bags</span><span class="nbc-b">The Artisan Collection by Reprime</span><span class="nbc-b">OAD</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.47</span></span><span class="nbc-count">72 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/backpacks" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-backpacks-653157.png?auto=format,compress&v=1749224987&amp;width=600" alt="Backpacks" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-backpacks-653157.png?auto=format,compress&v=1749224987&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-backpacks-653157.png?auto=format,compress&v=1749224987&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-backpacks-653157.png?auto=format,compress&v=1749224987&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-backpacks-653157.png?auto=format,compress&v=1749224987&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Backpacks</span><span class="nbc-brands"><span class="nbc-b">MERET</span><span class="nbc-b">Liberty Bags</span><span class="nbc-b">OAD</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.80</span></span><span class="nbc-count">21 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-women" aria-labelledby="nbc-h-women" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-women">Women</h2><span class="nbc-sub">4 categories &middot; 537 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/women" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-womens-apparel-853586.png?auto=format,compress&v=1749225127&amp;width=600" alt="Women&#39;s Apparel" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-womens-apparel-853586.png?auto=format,compress&v=1749225127&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-womens-apparel-853586.png?auto=format,compress&v=1749225127&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-womens-apparel-853586.png?auto=format,compress&v=1749225127&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-womens-apparel-853586.png?auto=format,compress&v=1749225127&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Women&#39;s Apparel</span><span class="nbc-brands"><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Next Level</span><span class="nbc-b">Gildan</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.41</span></span><span class="nbc-count">422 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/womens-t-shirts" >
+        <span class="nbc-plate"><img src="{{ 'womens-t-shirts-667928.jpg' | asset_url }}" alt="Women&#39;s T-Shirts" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Women&#39;s T&#8209;Shirts</span><span class="nbc-brands"><span class="nbc-b">Next Level</span><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Gildan</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$1.41</span></span><span class="nbc-count">49 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/womens-polos" >
+        <span class="nbc-plate nbc-plate--photo nbc-plate--model"><img src="https://ninja-transfers-cdn.imgix.net/78181_5n_p.jpg?auto=format,compress&v=1737434086&amp;width=600" alt="Women&#39;s Polos" srcset="https://ninja-transfers-cdn.imgix.net/78181_5n_p.jpg?auto=format,compress&v=1737434086&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/78181_5n_p.jpg?auto=format,compress&v=1737434086&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/78181_5n_p.jpg?auto=format,compress&v=1737434086&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/78181_5n_p.jpg?auto=format,compress&v=1737434086&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Women&#39;s Polos</span><span class="nbc-brands"><span class="nbc-b">Devon &amp; Jones</span><span class="nbc-b">Harriton</span><span class="nbc-b">Core 365</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$7.76</span></span><span class="nbc-count">37 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/crop-tops" >
+        <span class="nbc-plate nbc-plate--photo"><img src="https://ninja-transfers-cdn.imgix.net/93455_f_fm_018a39ae-1c9e-44bb-aa53-e32a7e420742.jpg?auto=format,compress&v=1775669849&amp;width=600" alt="Crop Tops" srcset="https://ninja-transfers-cdn.imgix.net/93455_f_fm_018a39ae-1c9e-44bb-aa53-e32a7e420742.jpg?auto=format,compress&v=1775669849&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/93455_f_fm_018a39ae-1c9e-44bb-aa53-e32a7e420742.jpg?auto=format,compress&v=1775669849&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/93455_f_fm_018a39ae-1c9e-44bb-aa53-e32a7e420742.jpg?auto=format,compress&v=1775669849&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/93455_f_fm_018a39ae-1c9e-44bb-aa53-e32a7e420742.jpg?auto=format,compress&v=1775669849&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img" style="object-position:48.926% 27.93%;">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Crop Tops</span><span class="nbc-brands"><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Next Level</span><span class="nbc-b">Boxercraft</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$4.65</span></span><span class="nbc-count">29 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-kids-baby" aria-labelledby="nbc-h-kids-baby" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-kids-baby">Kids &amp; Baby</h2><span class="nbc-sub">4 categories &middot; 192 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/kids" >
+        <span class="nbc-plate"><img src="{{ 'blank-kids-apparel-582026.png' | asset_url }}" alt="Kids Apparel" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Kids Apparel</span><span class="nbc-brands"><span class="nbc-b">Gildan</span><span class="nbc-b">Team 365</span><span class="nbc-b">Bella + Canvas</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.35</span></span><span class="nbc-count">94 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/infants-toddlers" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-toddler-infant-apparel-346709.png?auto=format,compress&v=1749225117&amp;width=600" alt="Toddler &amp; Infant" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-toddler-infant-apparel-346709.png?auto=format,compress&v=1749225117&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-toddler-infant-apparel-346709.png?auto=format,compress&v=1749225117&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-toddler-infant-apparel-346709.png?auto=format,compress&v=1749225117&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-toddler-infant-apparel-346709.png?auto=format,compress&v=1749225117&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Toddler &amp; Infant</span><span class="nbc-brands"><span class="nbc-b">Rabbit Skins</span><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Tultex</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.09</span></span><span class="nbc-count">50 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/youth-t-shirts" >
+        <span class="nbc-plate"><img src="{{ 'youth_shirt.png' | asset_url }}" alt="Youth T-Shirts" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Youth T&#8209;Shirts</span><span class="nbc-brands"><span class="nbc-b">Bella + Canvas</span><span class="nbc-b">Gildan</span><span class="nbc-b">Next Level</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.41</span></span><span class="nbc-count">35 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/youth-sweatshirts" >
+        <span class="nbc-plate nbc-plate--photo nbc-plate--model"><img src="https://ninja-transfers-cdn.imgix.net/tt96y_rk_p.jpg?auto=format,compress&v=1762459001&amp;width=600" alt="Youth Sweatshirts" srcset="https://ninja-transfers-cdn.imgix.net/tt96y_rk_p.jpg?auto=format,compress&v=1762459001&amp;width=200 200w, https://ninja-transfers-cdn.imgix.net/tt96y_rk_p.jpg?auto=format,compress&v=1762459001&amp;width=300 300w, https://ninja-transfers-cdn.imgix.net/tt96y_rk_p.jpg?auto=format,compress&v=1762459001&amp;width=400 400w, https://ninja-transfers-cdn.imgix.net/tt96y_rk_p.jpg?auto=format,compress&v=1762459001&amp;width=600 600w" width="600" height="750" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img" style="object-position:50.098% 16.309%;">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Youth Sweatshirts</span><span class="nbc-brands"><span class="nbc-b">Jerzees</span><span class="nbc-b">Gildan</span><span class="nbc-b">Bella + Canvas</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$6.48</span></span><span class="nbc-count">13 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section><section class="nbc-group" id="nbc-workwear-safety" aria-labelledby="nbc-h-workwear-safety" ><div class="nbc-head"><h2 class="nbc-h2" id="nbc-h-workwear-safety">Workwear &amp; Safety</h2><span class="nbc-sub">2 categories &middot; 137 styles</span></div><div class="nbc-grid"><a class="nbc-card" href="/collections/safety-colors" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-safety-apparel-303350.png?auto=format,compress&v=1749225091&amp;width=600" alt="Safety Apparel" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-safety-apparel-303350.png?auto=format,compress&v=1749225091&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-safety-apparel-303350.png?auto=format,compress&v=1749225091&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-safety-apparel-303350.png?auto=format,compress&v=1749225091&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-safety-apparel-303350.png?auto=format,compress&v=1749225091&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Safety Apparel</span><span class="nbc-brands"><span class="nbc-b">Core 365</span><span class="nbc-b">Team 365</span><span class="nbc-b">Jerzees</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$2.25</span></span><span class="nbc-count">125 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a><a class="nbc-card" href="/collections/workwear-jackets" >
+        <span class="nbc-plate"><img src="https://ninjatransfers.com/cdn/shop/collections/blank-workwear-jackets-694655.png?auto=format,compress&v=1749225133&amp;width=600" alt="Workwear Jackets" srcset="https://ninjatransfers.com/cdn/shop/collections/blank-workwear-jackets-694655.png?auto=format,compress&v=1749225133&amp;width=200 200w, https://ninjatransfers.com/cdn/shop/collections/blank-workwear-jackets-694655.png?auto=format,compress&v=1749225133&amp;width=300 300w, https://ninjatransfers.com/cdn/shop/collections/blank-workwear-jackets-694655.png?auto=format,compress&v=1749225133&amp;width=400 400w, https://ninjatransfers.com/cdn/shop/collections/blank-workwear-jackets-694655.png?auto=format,compress&v=1749225133&amp;width=600 600w" width="600" height="600" loading="lazy" sizes="(max-width: 767px) 46vw, (max-width: 999px) 23vw, 221px" decoding="async" class="nbc-img">
+</span>
+        <span class="nbc-body"><span class="nbc-name">Workwear Jackets</span><span class="nbc-brands"><span class="nbc-b">Kishigo</span><span class="nbc-b">Devon &amp; Jones</span><span class="nbc-b">Dri Duck</span></span><span class="nbc-foot">
+            <span class="nbc-meta"><span class="nbc-price" data-nbc-filled><span class="nbc-price-label">From</span><span class="nbc-price-amt">$13.62</span></span><span class="nbc-count">12 styles</span>
+            </span><span class="nbc-shop">Shop</span></span>
+        </span>
+      </a></div></section></div>
+</div>
+
+<script src="{{ 'nb-categories.js' | asset_url }}" defer></script>
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP nbc grouped",
+  "tag": "section",
+  "class": "nbc-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nbc grouped"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+<style>
+  .sp-card-grid .product-item{display:flex;flex-direction:column;background:#fff;border-radius:12px}
+  .sp-card-grid .product-item__image{display:block;position:relative;overflow:hidden;background:#f6f6f6;border-radius:10px}
+  .sp-card-grid .product-item__image .second-image-box,.sp-card-grid .product-item__image .product-item__image-figure{position:absolute;inset:0;padding-top:0!important;width:100%;height:100%;margin:0}
+  .sp-card-grid .product-item__image .product-item__image-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
+  .sp-card-grid .bh-qb-wrap{position:absolute;left:8px;right:8px;bottom:8px;z-index:3}
+  .sp-card-grid .bh-qb-trigger{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;background:rgba(255,255,255,.94);color:#111;border:1px solid #e5e7eb;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+  .sp-card-grid .bh-qb-trigger svg{width:14px;height:13px;stroke:currentColor}
+  .sp-card-grid .card__text-wrapper{padding-top:10px}
+  .sp-card-grid .bh-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:6px}
+  .sp-card-grid .bh-sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+  .sp-card-grid .bh-sw-more{font-size:11px;color:#4b5563;font-weight:600;margin-left:2px}
+  .sp-card-grid .bh-card-price-row{font-weight:700;font-size:14px;margin-bottom:4px;color:#111}
+  .sp-card-grid .bh-card-brand-logo img{height:16px;width:auto;display:block;margin-bottom:4px}
+  .sp-card-grid .bh-card-title{font-size:13px;font-weight:600;line-height:1.35;color:#111;text-decoration:none}
+</style>
+<div class="container container--large container--vertical-space-small sp-card-grid" style="max-width:1400px;margin:0 auto;padding:40px 20px 72px;">
+  <h1 class="heading-size--page-title" style="margin:0 0 18px;">Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:10px;max-width:620px;margin-bottom:28px;">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t | default: 'Search products, transfers, blanks...' }}" style="flex:1;height:46px;padding:0 14px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;">
+    <button type="submit" style="height:46px;padding:0 22px;background:#019aff;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer;">{{ 'general.search.submit' | t | default: 'Search' }}</button>
+  </form>
+  {%- if search.performed -%}
+    <p style="margin:0 0 20px;color:#4b5563;font-size:15px;">
+      {%- if search.results_count == 0 -%}
+        {{ 'general.search.no_results' | t | default: 'No results found' }} for "{{ search.terms | escape }}"
+      {%- else -%}
+        {{ search.results_count }} results for "{{ search.terms | escape }}"
+      {%- endif -%}
+    </p>
+    {%- paginate search.results by 24 -%}
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' or item.variants != blank -%}
+            {%- render 'ba-product-card', product: item, section_id: section.id, uid: forloop.index -%}
+          {%- else -%}
+            <a href="{{ item.url }}" style="display:block;padding:18px;border:1px solid #e5e7eb;border-radius:12px;text-decoration:none;color:#111;background:#fff;">
+              <strong style="display:block;margin-bottom:6px;">{{ item.title | escape }}</strong>
+              <span style="font-size:13px;color:#6b7280;">{{ item.object_type | capitalize }}</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "SP Search",
+  "tag": "div",
+  "class": "sp-search-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP Search"
+    }
+  ]
+}
+{% endschema %}

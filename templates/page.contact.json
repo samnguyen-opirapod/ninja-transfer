@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-ss-video-with-text-6ptqub": {
+      "type": "sp-ss-video-with-text-6ptqub",
+      "settings": {}
+    },
+    "sp-ss-video-with-text-rgmtnl": {
+      "type": "sp-ss-video-with-text-rgmtnl",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-ss-video-with-text-6ptqub",
+    "sp-ss-video-with-text-rgmtnl"
+  ]
+}

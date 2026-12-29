@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "sp-main-18801e": {
+      "type": "sp-main-18801e",
+      "settings": {}
+    },
+    "sp-ss-delivery-timer-gnnvj-6c653c": {
+      "type": "sp-ss-delivery-timer-gnnvj-6c653c",
+      "settings": {}
+    },
+    "sp-1729110016e80efe0a": {
+      "type": "sp-1729110016e80efe0a",
+      "settings": {}
+    },
+    "sp-cfa6df9f-c507-4e7a-9828-8d5514c8": {
+      "type": "sp-cfa6df9f-c507-4e7a-9828-8d5514c8",
+      "settings": {}
+    },
+    "sp-blocks-hawbcv": {
+      "type": "sp-blocks-hawbcv",
+      "settings": {}
+    },
+    "sp-ss-video-grid-5-br9fmr": {
+      "type": "sp-ss-video-grid-5-br9fmr",
+      "settings": {}
+    },
+    "sp-ss-video-with-text-8hzqce": {
+      "type": "sp-ss-video-with-text-8hzqce",
+      "settings": {}
+    },
+    "sp-ss-video-grid-socials-3-mr67fk": {
+      "type": "sp-ss-video-grid-socials-3-mr67fk",
+      "settings": {}
+    },
+    "sp-17089768476ca6d730-b7ff10": {
+      "type": "sp-17089768476ca6d730-b7ff10",
+      "settings": {}
+    },
+    "sp-custom-liquid-uhwcdp": {
+      "type": "sp-custom-liquid-uhwcdp",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-18801e",
+    "sp-ss-delivery-timer-gnnvj-6c653c",
+    "sp-1729110016e80efe0a",
+    "sp-cfa6df9f-c507-4e7a-9828-8d5514c8",
+    "sp-blocks-hawbcv",
+    "sp-ss-video-grid-5-br9fmr",
+    "sp-ss-video-with-text-8hzqce",
+    "sp-ss-video-grid-socials-3-mr67fk",
+    "sp-17089768476ca6d730-b7ff10",
+    "sp-custom-liquid-uhwcdp"
+  ]
+}

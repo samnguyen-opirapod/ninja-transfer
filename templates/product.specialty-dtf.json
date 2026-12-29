@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "sp-main-159c21": {
+      "type": "sp-main-159c21",
+      "settings": {}
+    },
+    "sp-17296933803a307a2d": {
+      "type": "sp-17296933803a307a2d",
+      "settings": {}
+    },
+    "sp-6ff89c20-9a60-4c71-b742-ac9fc906": {
+      "type": "sp-6ff89c20-9a60-4c71-b742-ac9fc906",
+      "settings": {}
+    },
+    "sp-custom-liquid-acxcnh": {
+      "type": "sp-custom-liquid-acxcnh",
+      "settings": {}
+    },
+    "sp-text-columns-images-bpgxqx": {
+      "type": "sp-text-columns-images-bpgxqx",
+      "settings": {}
+    },
+    "sp-2e66c744-ebfb-410c-9f02-00a9bf30": {
+      "type": "sp-2e66c744-ebfb-410c-9f02-00a9bf30",
+      "settings": {}
+    },
+    "sp-17089768476ca6d730-f87b78": {
+      "type": "sp-17089768476ca6d730-f87b78",
+      "settings": {}
+    },
+    "sp-custom-liquid-cmlfac": {
+      "type": "sp-custom-liquid-cmlfac",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-159c21",
+    "sp-17296933803a307a2d",
+    "sp-6ff89c20-9a60-4c71-b742-ac9fc906",
+    "sp-custom-liquid-acxcnh",
+    "sp-text-columns-images-bpgxqx",
+    "sp-2e66c744-ebfb-410c-9f02-00a9bf30",
+    "sp-17089768476ca6d730-f87b78",
+    "sp-custom-liquid-cmlfac"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "sp-main-0c41d6": {
+      "type": "sp-main-0c41d6",
+      "settings": {}
+    },
+    "sp-ss-delivery-timer-gnnvj-29a2be": {
+      "type": "sp-ss-delivery-timer-gnnvj-29a2be",
+      "settings": {}
+    },
+    "sp-pdp-related-products-ptbykf": {
+      "type": "sp-pdp-related-products-ptbykf",
+      "settings": {}
+    },
+    "sp-1729110215f6e43893": {
+      "type": "sp-1729110215f6e43893",
+      "settings": {}
+    },
+    "sp-effa8e3a-e3db-4857-9864-ef0c791e": {
+      "type": "sp-effa8e3a-e3db-4857-9864-ef0c791e",
+      "settings": {}
+    },
+    "sp-ss-video-grid-5-6zyf48": {
+      "type": "sp-ss-video-grid-5-6zyf48",
+      "settings": {}
+    },
+    "sp-ss-video-with-text-yalndq": {
+      "type": "sp-ss-video-with-text-yalndq",
+      "settings": {}
+    },
+    "sp-17089768476ca6d730-005544": {
+      "type": "sp-17089768476ca6d730-005544",
+      "settings": {}
+    },
+    "sp-custom-liquid-hn7x9a": {
+      "type": "sp-custom-liquid-hn7x9a",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-0c41d6",
+    "sp-ss-delivery-timer-gnnvj-29a2be",
+    "sp-pdp-related-products-ptbykf",
+    "sp-1729110215f6e43893",
+    "sp-effa8e3a-e3db-4857-9864-ef0c791e",
+    "sp-ss-video-grid-5-6zyf48",
+    "sp-ss-video-with-text-yalndq",
+    "sp-17089768476ca6d730-005544",
+    "sp-custom-liquid-hn7x9a"
+  ]
+}

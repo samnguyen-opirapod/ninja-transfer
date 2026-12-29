@@ -1,0 +1,229 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-home'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (template--19957060403283__ss_faq_2_BwMTkb.html).
+{%- endcomment -%}
+<style data-shopify="">.section-ba-faq-padding {
+    padding-top: 6px;
+    padding-bottom: 18px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-ba-faq-padding {
+      padding-top: 8px;
+      padding-bottom: 24px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+  }
+
+  .section-ba-faq {
+    --faq-header-font-size: 32px;
+    --faq-question-font-size: 16px;
+    --faq-answer-font-size: 16px;
+    --faq-more-questions-font-size: 16px;
+    --faq-background-color: #fafafa;
+    --faq-header-color: #121212;
+    --faq-content-color: #121212;
+    --faq-link-color: #000000;
+    --faq-line-color: #121212;
+  }
+
+  /* General style to remove arrows */
+    details > summary {
+      list-style: none;
+    }
+    
+    /* Remove default arrow icon from Chrome, Safari and Opera */
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    
+    /* Remove default arrow icon from Firefox */
+    details > summary {
+      /* Your custom styles for the summary element */
+    }
+    
+    details > summary::-moz-list-bullet {
+      display: none;
+    }
+
+  .ss-faq-details {
+    transition: all 0.2s;
+    padding: 10px 2px;
+  }
+  
+  .ss-faq-question {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    font-weight: 700;
+    color: var(--faq-content-color);
+    font-size: var(--faq-question-font-size);
+    cursor: pointer;
+  }
+  
+  .ss-faq-question::after {
+    content: '\FE62';
+    font-size:calc(16px + 4px);
+    transition: all 0.2s ease;
+  }
+
+    details[open] .ss-faq-question::after {
+          transform: rotate(90deg);
+    }
+
+  .ss-accordion {
+    border-bottom: 0.1px var(--faq-line-color) solid;
+  }
+
+  .ss-accordion-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .ss-faq-content p {
+    font-size: var(--faq-answer-font-size);
+    padding-left:2px;
+    margin: 5px 0;
+    color: var(--faq-content-color);
+  }
+
+  .ss-faq-header {
+    text-align:center;
+    font-size: var(--faq-header-font-size);
+    font-weight: 700;
+    color: var(--faq-header-color);
+    margin: 16px 0;
+    line-height: calc(1 + .3/max(1,var(--font-heading-scale)));
+  }
+
+  .ss-extra-text {
+    font-size: var(--faq-more-questions-font-size);
+  }
+  
+  .ss-extra-text a {
+    font-weight: 700;
+    color: var(--faq-link-color);
+    font-size: var(--faq-more-questions-font-size);
+  }
+
+  @media screen and (max-width: 750px) {
+    .ss-faq-header {
+       font-size:calc(32px * 0.8);
+    }
+  }</style>
+  <div style="background-color:#fafafa;" class="section-ba-faq">
+    <div class="page-width section-ba-faq-padding">
+      <div class="ss_faq_wrapper">
+        <p class="ss-faq-header">Frequently Asked Questions</p>
+        <div class="ss-accordion-wrapper">
+          
+            
+            <div class="ss-accordion">
+              <details class="ss-faq-details">
+                <summary class="ss-faq-question">
+                  What types of blank apparel do you offer?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>We have a wide range of blank apparel to choose from, including t-shirts, hoodies, polos, sweatpants, jackets, and more. Whether you’re looking for everyday basics or something more professional, we’ve got you covered.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details class="ss-faq-details">
+                <summary class="ss-faq-question">
+                  Are there any minimum order requirements for wholesale apparel?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>No, we don’t have minimum order requirements. Whether you need just one item or hundreds, you’re free to order exactly what you need.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details class="ss-faq-details">
+                <summary class="ss-faq-question">
+                  Can I mix and match styles and colors in one order?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>Yes, you can mix and match different styles, colors, and sizes within a single order. This flexibility makes it easy to get exactly what you need for any project.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details class="ss-faq-details">
+                <summary class="ss-faq-question">
+                  Do you have blank apparel for kids?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>Yes, we offer a variety of options for kids, including <a href="/collections/youth-t-shirts" title="Youth T-Shirts">youth t-shirts</a> and <a href="/collections/youth-sweatshirts" title="Youth Hoodies">youth hoodies</a>. We also offer a wide selection of <a href="/collections/infants-toddlers" title="Infant & Toddler Apparel">infant &amp; toddler apparel</a>. These are perfect for school events, sports teams, or everyday wear.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+            
+            <div class="ss-accordion">
+              <details class="ss-faq-details">
+                <summary class="ss-faq-question">
+                  Can I customize the blank apparel I purchase?
+                </summary>
+                <div class="ss-faq-content">
+                  <div class="metafield-rich_text_field"><p>Our wholesale blank apparel is a top choice for customization. Whether you're working with <a href="/" title="DTF Transfers">DTF transfers</a>, embroidery, or any other method, you'll get professional results every time.</p></div>
+                </div>
+              </details>
+            </div>
+          
+          
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA FAQ",
+  "settings": [],
+  "tag": "section",
+  "class": "section",
+  "presets": [
+    {
+      "name": "BA FAQ"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,407 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_hero_v4)
+{%- endcomment -%}
+<style>
+  /* ---------- LAYER 1 · the locked background ---------- */
+  .nrv4-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    color: #FFFFFF;
+    background: linear-gradient(135deg,
+      #233abd 0%,
+      #0d1b4f 100%);
+    padding: 96px 24px 88px;
+    container-type: inline-size;
+  }
+  /* The geometric pattern. Two dot fields and two soft arcs, all in CSS, so it
+     scales to any width with nothing to crop and no image to 404. */
+  .nrv4-{{ section.id }}::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.34) 1px, transparent 0),
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.20) 1px, transparent 0);
+    background-size: 22px 22px, 34px 34px;
+    background-position: 0 0, 11px 11px;
+    -webkit-mask-image: radial-gradient(120% 90% at 8% 50%, #000 0%, transparent 62%),
+                        radial-gradient(90% 80% at 96% 40%, #000 0%, transparent 60%);
+            mask-image: radial-gradient(120% 90% at 8% 50%, #000 0%, transparent 62%),
+                        radial-gradient(90% 80% at 96% 40%, #000 0%, transparent 60%);
+  }
+  .nrv4-{{ section.id }}::after {
+    content: ''; position: absolute; inset: -20% -10%; pointer-events: none;
+    opacity: 0.39285714285714285;
+    background:
+      radial-gradient(closest-side, transparent 78%, rgba(255,255,255,.42) 79%, transparent 81%),
+      radial-gradient(closest-side, transparent 66%, rgba(255,255,255,.28) 67%, transparent 69%);
+    background-repeat: no-repeat;
+    background-position: 12% 120%, 88% -20%;
+    background-size: 78% 150%, 62% 130%;
+  }
+
+  /* ---------- LAYER 2 · the slots ---------- */
+  .nrv4-{{ section.id }} .nrv4__wrap {
+    position: relative; z-index: 2;
+    max-width: 1160px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .nrv4-{{ section.id }} .nrv4__copy { text-align: left; }
+
+  .nrv4-{{ section.id }} .nrv4__badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(1,154,255,.16); border: 1px solid rgba(1,154,255,.4);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 12px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: #8ECBFF; margin-bottom: 24px;
+  }
+  .nrv4-{{ section.id }} .nrv4__h {
+    font-size: clamp(30px, 4.9cqw, 56px);
+    font-weight: 800; line-height: 1.06; letter-spacing: -.031em;
+    margin: 0 0 20px; text-wrap: balance;
+  }
+  .nrv4-{{ section.id }} .nrv4__h span { color: #019aff; }
+  .nrv4-{{ section.id }} .nrv4__sub {
+    font-size: clamp(15px, 1.65cqw, 19px);
+    line-height: 1.55; color: rgba(255,255,255,.78);
+    margin: 0 0 32px; max-width: 520px; text-wrap: pretty;
+  }
+  .nrv4-{{ section.id }} .nrv4__sub strong { color: #FFFFFF; }
+  /* Both buttons are EXACTLY the same size even though the words differ
+     (Aidan, 2026-08-19). inline-grid with equal 1fr columns sizes every button
+     to the widest label, and shrink-wraps to the pair rather than stretching
+     across the column. Do not change this back to flex — flex sizes each
+     button to its own text, which is the thing being fixed. */
+  .nrv4-{{ section.id }} .nrv4__btns {
+    display: inline-grid; grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(10px, .9cqw, 16px); align-items: stretch;
+    margin-bottom: clamp(28px, 2.8cqw, 44px);
+  }
+  .nrv4-{{ section.id }} .nrv4__cta {
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; white-space: nowrap; text-align: center;
+    border-radius: 10px; font-weight: 800;
+    font-size: clamp(13px, 1.05cqw, 16px);
+    padding: clamp(12px, 1cqw, 16px) clamp(16px, 1.7cqw, 28px);
+    border: 1px solid transparent;
+    background: #019aff; color: #FFFFFF;
+  }
+  .nrv4-{{ section.id }} .nrv4__cta--ghost {
+    background: rgba(255,255,255,.08); color: #FFFFFF;
+    border-color: rgba(255,255,255,.28);
+  }
+  /* The stats row NEVER breaks onto a second row (Aidan, 2026-08-19). nowrap
+     plus cqw-scaled type and gaps is what holds all three on one line down to
+     390px. Do not add flex-wrap here. */
+  .nrv4-{{ section.id }} .nrv4__stats {
+    display: flex; align-items: center; flex-wrap: nowrap;
+    gap: clamp(10px, 2.4cqw, 28px);
+  }
+  .nrv4-{{ section.id }} .nrv4__stat {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  }
+  .nrv4-{{ section.id }} .nrv4__stat-v {
+    font-size: clamp(14px, 1.9cqw, 22px); font-weight: 800; white-space: nowrap;
+  }
+  .nrv4-{{ section.id }} .nrv4__stat-l {
+    font-size: clamp(9px, 1.12cqw, 13px); line-height: 1.25;
+    color: rgba(255,255,255,.6); text-wrap: pretty;
+  }
+  .nrv4-{{ section.id }} .nrv4__rule {
+    width: 1px; flex: 0 0 1px; height: clamp(24px, 2.9cqw, 34px);
+    background: rgba(255,255,255,.18);
+  }
+
+  /* ---------- the rungs ----------
+     These behave exactly like the tiered ladder in `sections/nr-hero.liquid`
+     (its belt_style:tiers branch), and that is deliberate — Aidan asked for the
+     SAME component at every width, 2026-08-19:
+
+       "they dont take the colour, or change to a different thing...
+        they scale and position like the rung in nr hero did"
+
+     TWO FORMS, ONE COMPONENT — and the switch is the 2-column -> 1-column change,
+     nothing else:
+
+     1. TWO COLUMNS: horizontal bars. Ninja, belt name, entry gift, "Earn 10%"
+        right-justified. Translucent white, no accent fill on the highlight.
+
+     2. ONE COLUMN: the bars become the small belt CHIPS, centred under the copy,
+        reading BELT / EARNS / 2% on three lines with a chevron between each. Here
+        the chip DOES carry its belt colour (tint, border and text, faded back) —
+        that is deliberate and Aidan asked for it specifically. The ninja and the
+        entry gift drop off; the gift is a large-view-only note.
+
+     3. Everything is a clamp() in cqw, so it SCALES continuously with the
+        section instead of snapping at a breakpoint, and the rungs POSITION by
+        stepped percentage widths off a shared left edge (below) rather than by
+        fixed pixel indents. Pixel indents were the bug: 26/52/78px is a
+        different proportion at 1440 than it is at 390.
+
+     cqw = 1% of this section's own width (container-type is set on the root),
+     so these track the section even inside the members-portal pane. -------- */
+  .nrv4-{{ section.id }} .nrv4__ladder {
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: clamp(6px, .5cqw, 12px);
+    /* Aidan: the bars were too long. Reining the LADDER in shrinks all four
+       together, so the taper and the shared left edge are untouched. */
+    width: 88%;
+  }
+  .nrv4-{{ section.id }} .nrv4__rung {
+    display: flex; flex-direction: row; align-items: center; text-align: left;
+    box-sizing: border-box; min-width: 0;
+    gap: clamp(8px, .7cqw, 14px);
+    padding: clamp(8px, .55cqw, 13px) clamp(12px, 1cqw, 20px);
+    border-radius: clamp(10px, .7cqw, 14px);
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(2px);
+  }
+  .nrv4-{{ section.id }} .nrv4__rung-ninja {
+    width: clamp(22px, 2.35cqw, 44px); height: clamp(22px, 2.35cqw, 44px);
+    object-fit: contain; flex: 0 0 auto;
+  }
+  /* name + what the belt gets you, stacked, so the rate can hold the right edge */
+  .nrv4-{{ section.id }} .nrv4__rung-txt {
+    display: flex; flex-direction: column; gap: 1px;
+    flex: 0 0 auto; min-width: 0;
+  }
+  .nrv4-{{ section.id }} .nrv4__rung-name {
+    font-weight: 700; font-size: clamp(13px, 1.15cqw, 20px);
+    white-space: nowrap; line-height: 1.2;
+  }
+  /* the entry gift the belt carries — part of the rung's content */
+  /* ONE line, not two competing ones (Aidan, 2026-08-19): the entry gift and the
+     Dojo Defender note used to stack and fight each other. They now read as a single
+     line joined by a thin "+". */
+  .nrv4-{{ section.id }} .nrv4__rung-mid {
+    display: flex; flex-direction: row; align-items: baseline;
+    gap: clamp(4px, .4cqw, 7px);
+    flex: 1 1 auto; min-width: 0; justify-content: flex-end; text-align: right;
+    padding-right: clamp(8px, .8cqw, 16px);
+  }
+  .nrv4-{{ section.id }} .nrv4__rung-plus {
+    font-size: clamp(10px, .8cqw, 14px); font-weight: 700;
+    color: rgba(255,255,255,.40); flex: 0 0 auto;
+  }
+  /* BLACK BELT is the exception: it carries two notes, so it gets TWO LINES and a
+     THICKER bar to hold them (Aidan, 2026-08-19). Gift on line 1, the Dojo Defender
+     on line 2 — so no "+" joiner, and the bar grows instead of the line running long. */
+  .nrv4-{{ section.id }} .nrv4__rung--hi .nrv4__rung-mid {
+    flex-direction: column; align-items: flex-end;
+    gap: clamp(1px, .12cqw, 3px);
+  }
+  .nrv4-{{ section.id }} .nrv4__rung--hi .nrv4__rung-plus { display: none; }
+  .nrv4-{{ section.id }} .nrv4__rung--hi {
+    padding: clamp(14px, 1.1cqw, 22px) clamp(12px, 1cqw, 20px) !important;
+    align-items: center;
+    /* the two note lines must always fit — never let this bar be sized by the
+       single-line rungs above it */
+    min-height: calc(2.9em + clamp(28px, 2.2cqw, 44px));
+  }
+  /* Black Belt KEEPS ITS TAPER WIDTH like every other bar — do not widen it to make
+     content fit. The taper is the convention; the note text gets shortened instead. */
+  .nrv4-{{ section.id }} .nrv4__rung--hi .nrv4__rung-mid { flex: 1 1 auto; min-width: 0; }
+  .nrv4-{{ section.id }} .nrv4__rung-gift {
+    font-size: clamp(12px, .95cqw, 17px); line-height: 1.35; font-weight: 600;
+    color: rgba(255,255,255,.92); white-space: nowrap;
+  }
+  /* The Dojo Defender line on the Black Belt. It is an ACCENT, deliberately in
+     the accent colour and not in the gift line, because the plush is a separate
+     thing and does not count as the belt's entry gift (Aidan, 2026-08-19). */
+  .nrv4-{{ section.id }} .nrv4__rung-accent {
+    font-size: clamp(11px, .88cqw, 16px); line-height: 1.35;
+    font-weight: 600; color: #019aff;
+    white-space: nowrap;
+  }
+  /* chip-only text — desktop uses the full name + the "Earn" prefix instead */
+  .nrv4-{{ section.id }} .nrv4__rung-short,
+  .nrv4-{{ section.id }} .nrv4__rung-verb { display: none; }
+
+  /* "Earn 10%" — right-justified in every rung */
+  .nrv4-{{ section.id }} .nrv4__rung-rate {
+    font-weight: 800; font-size: clamp(14px, 1.22cqw, 24px);
+    color: #FFFFFF; flex: 0 0 auto; margin-left: auto;
+    white-space: nowrap; text-align: right;
+  }
+  .nrv4-{{ section.id }} .nrv4__rung-rate em {
+    display: block; font-style: normal; font-weight: 700;
+    font-size: clamp(8px, .52cqw, 11px); letter-spacing: .08em;
+    text-transform: uppercase; color: rgba(255,255,255,.55);
+  }
+  /* The highlight stays in the SAME white language — brighter, not blue, not a
+     different card. Do not reintroduce an accent fill here. */
+  .nrv4-{{ section.id }} .nrv4__rung--hi {
+    background: rgba(255,255,255,.13);
+    border-color: rgba(255,255,255,.30);
+  }
+  .nrv4-{{ section.id }} .nrv4__rung--hi .nrv4__rung-rate {
+    font-size: clamp(15px, 1.45cqw, 28px);
+  }
+  .nrv4-{{ section.id }} .nrv4__rung--hi .nrv4__rung-ninja {
+    width: clamp(28px, 3.1cqw, 56px); height: clamp(28px, 3.1cqw, 56px);
+  }@keyframes nrv4-float-{{ section.id }} { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+  .nrv4-{{ section.id }} .nrv4__rung--hi { animation: nrv4-float-{{ section.id }} 4s ease-in-out infinite; }/* Stepped widths: all rungs share the LEFT edge, each one below ends shorter,
+     so the ladder tapers. A percentage taper holds its shape at every width —
+     which is the whole point. Generated from the block count, so adding or
+     removing a belt re-steps automatically. */.nrv4-{{ section.id }} .nrv4__rung:nth-of-type(1) { width: 100%; }.nrv4-{{ section.id }} .nrv4__rung:nth-of-type(2) { width: 92%; }.nrv4-{{ section.id }} .nrv4__rung:nth-of-type(3) { width: 84%; }.nrv4-{{ section.id }} .nrv4__rung:nth-of-type(4) { width: 76%; }/* One breakpoint, on the SECTION's own width. The slots stack and the rungs
+     go full width — the SAME rungs, just wider. Nothing is restyled here. */
+  @container (max-width: 820px) {
+    .nrv4-{{ section.id }} .nrv4__wrap { grid-template-columns: minmax(0,1fr); gap: 32px; }
+
+    /* ===== SINGLE COLUMN: the whole thing centres up =====
+       Aidan, 2026-08-19: "when the hero switches from 2 column to 1 that's when the
+       cards need to occur and they need to fall under the copy and be centred under
+       the ctas and stats... the ctas can stack... the 3 stats should be centred at
+       every single column size... it needs to look good and clean and thought out."
+       So the trigger for chips IS the 2col->1col switch, and at that point every
+       element in the column centres on the same axis. */
+    .nrv4-{{ section.id }} .nrv4__copy { text-align: center; }
+    /* the pill read badly on a phone — smaller, allowed to wrap, centred */
+    .nrv4-{{ section.id }} .nrv4__badge {
+      font-size: clamp(10px, 2.6cqw, 12px); padding: 6px 12px;
+      margin-bottom: 18px; max-width: 100%; text-wrap: balance;
+      justify-content: center;
+    }
+    .nrv4-{{ section.id }} .nrv4__sub { margin-left: auto; margin-right: auto; }
+    /* CTAs stack, still exactly the same size as each other, centred */
+    .nrv4-{{ section.id }} .nrv4__btns {
+      grid-auto-flow: row; justify-content: center;
+      width: min(340px, 100%); margin-left: auto; margin-right: auto;
+    }
+    /* the three stats stay on ONE row and stay CENTRED at every single-column width */
+    .nrv4-{{ section.id }} .nrv4__stats { justify-content: center; }
+    .nrv4-{{ section.id }} .nrv4__stat { align-items: center; text-align: center; }
+
+    /* SMALLER SCREENS: the belt chips, BORROWED VERBATIM in shape from
+       `sections/nr-hero.liquid`'s phone branch (its lines 261-290). Aidan asked for
+       these specifically and by name. The recipe that makes them read as small
+       squares rather than stretched bars:
+
+         flex: 0 0 auto          -> each chip sizes to its CONTENT. Do NOT use
+                                    flex:1 — that stretches them into bars again,
+                                    which was my error on the previous two passes.
+         flex-direction:
+           column-reverse        -> DOM order is name,rate; reversing puts the RATE
+                                    ON TOP with the belt word tiny underneath.
+         the ninja is HIDDEN     -> there is no room for it on a chip.
+         gap: 0, padding 11px 4px, radius 7px, row centered with a 10px gap.
+
+       Only the colours differ from nr-hero: that section sits on a PALE banner so it
+       uses dark ink and per-belt rate colours. v4 sits on the deep blue gradient, so
+       the chips stay the translucent WHITE treatment and every rate stays white —
+       no belt colours, per Aidan. Do not port nr-hero's #5A6473/#C9A200/etc here. */
+    .nrv4-{{ section.id }} .nrv4__ladder {
+      width: 100%; align-self: center;
+      flex-direction: row; justify-content: center; align-items: stretch;
+      gap: clamp(16px, 5cqw, 26px); margin: 0 auto;
+    }
+    .nrv4-{{ section.id }} .nrv4__rung {
+      width: auto !important; flex: 0 0 auto; position: relative;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 1px;
+      padding: clamp(9px, 2.6cqw, 14px) clamp(8px, 2.4cqw, 14px);
+      border-radius: clamp(9px, 2.6cqw, 14px);
+      /* the WHOLE card carries the belt's theme, faintly — --nrv4-belt is set as an
+         inline style per block. Plain rgba first so an old browser still gets a chip. */
+      background: rgba(255,255,255,.08);
+      background: color-mix(in srgb, var(--nrv4-belt, #FFF) 14%, transparent);
+      border: 1px solid rgba(255,255,255,.16);
+      border-color: color-mix(in srgb, var(--nrv4-belt, #FFF) 32%, transparent);
+      box-shadow: none; backdrop-filter: blur(2px);
+    }
+    .nrv4-{{ section.id }} .nrv4__rung--hi {
+      background: color-mix(in srgb, var(--nrv4-belt, #FFF) 22%, transparent);
+      border-color: color-mix(in srgb, var(--nrv4-belt, #FFF) 48%, transparent);
+    }
+    /* no ninja, no gift, no accent, no full belt name on a chip.
+       The gift note is deliberately DESKTOP-ONLY — Aidan: bigger in the large view,
+       drops off in the small view. */
+    .nrv4-{{ section.id }} .nrv4__rung-ninja,
+    .nrv4-{{ section.id }} .nrv4__rung-mid,
+    .nrv4-{{ section.id }} .nrv4__rung-name { display: none; }
+    .nrv4-{{ section.id }} .nrv4__rung-txt { align-items: center; flex: 0 0 auto; gap: 0; }
+    /* the chip reads on three lines: BELT / EARNS / 2% — his sketch.
+       Belt word and EARNS are the belt colour, faded back; the rate is the belt
+       colour at full strength. */
+    .nrv4-{{ section.id }} .nrv4__rung-short,
+    .nrv4-{{ section.id }} .nrv4__rung-verb {
+      display: block; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; line-height: 1.25;
+      font-size: clamp(7px, 2.1cqw, 10px);
+      color: var(--nrv4-belt, #FFFFFF); opacity: .62;
+    }
+    .nrv4-{{ section.id }} .nrv4__rung-rate,
+    .nrv4-{{ section.id }} .nrv4__rung--hi .nrv4__rung-rate {
+      margin-left: 0; text-align: center;
+      font-size: clamp(15px, 4.4cqw, 22px); line-height: 1.1;
+      color: var(--nrv4-belt, #FFFFFF);
+    }
+    /* "EARN" is its own line on a chip, so the inline prefix goes away */
+    .nrv4-{{ section.id }} .nrv4__rung-rate em { display: none; }
+
+    /* chevrons between the chips, centred in the gap and spaced evenly */
+    .nrv4-{{ section.id }} .nrv4__rung + .nrv4__rung::before {
+      content: ''; position: absolute; top: 50%;
+      left: calc(-1 * (clamp(16px, 5cqw, 26px) / 2) - 3px);
+      width: 6px; height: 6px; margin-top: -4px;
+      border-right: 2px solid rgba(255,255,255,.42);
+      border-bottom: 2px solid rgba(255,255,255,.42);
+      transform: rotate(-45deg);
+    }
+  }
+</style>
+
+<div class="nrv4-{{ section.id }}">
+  <div class="nrv4__wrap">
+
+    <div class="nrv4__copy"><div class="nrv4__badge">Ninja Rewards · Free for every customer</div><h1 class="nrv4__h">
+        Every DTF Order <span>Pays You Back.</span>
+      </h1><div class="nrv4__sub"><p>Earn up to <strong>10% Ninja Cash</strong> — real store credit — on every DTF transfer order, automatically. No points math, no sign-up hoops.</p></div><div class="nrv4__btns"><a class="nrv4__cta" href="/products/dtf-transfers">Start Earning</a><a class="nrv4__cta nrv4__cta--ghost" href="#how-it-works">See How It Works</a></div><div class="nrv4__stats"><div class="nrv4__stat" >
+              <span class="nrv4__stat-v">250,000+</span>
+              <span class="nrv4__stat-l">ninjas earning</span>
+            </div><div class="nrv4__rule"></div><div class="nrv4__stat" >
+              <span class="nrv4__stat-v" style="color:#21af70;">2%–10%</span>
+              <span class="nrv4__stat-l">back on every order</span>
+            </div><div class="nrv4__rule"></div><div class="nrv4__stat" >
+              <span class="nrv4__stat-v">$0</span>
+              <span class="nrv4__stat-l">to join, ever</span>
+            </div></div></div><div class="nrv4__ladder"><div class="nrv4__rung"
+               style="--nrv4-belt: #d9e2f2;" ><img class="nrv4__rung-ninja" src="https://ninja-transfers-cdn.imgix.net/White_Ninja.png?auto=format,compress&w=120" alt="White Belt" width="44" height="44" loading="lazy"><span class="nrv4__rung-txt">
+              <span class="nrv4__rung-name">White Belt</span><span class="nrv4__rung-short">White</span>
+              <span class="nrv4__rung-verb">EARNS</span>
+            </span><span class="nrv4__rung-rate"><em>Earn</em>2%
+              </span></div><div class="nrv4__rung"
+               style="--nrv4-belt: #ffcc00;" ><img class="nrv4__rung-ninja" src="https://ninja-transfers-cdn.imgix.net/Yellow_Ninja.png?auto=format,compress&w=120" alt="Yellow Belt" width="44" height="44" loading="lazy"><span class="nrv4__rung-txt">
+              <span class="nrv4__rung-name">Yellow Belt</span><span class="nrv4__rung-short">Yellow</span>
+              <span class="nrv4__rung-verb">EARNS</span>
+            </span><span class="nrv4__rung-rate"><em>Earn</em>4%
+              </span></div><div class="nrv4__rung"
+               style="--nrv4-belt: #4fa8ff;" ><img class="nrv4__rung-ninja" src="https://ninja-transfers-cdn.imgix.net/Blue_Ninja.png?auto=format,compress&w=120" alt="Blue Belt" width="44" height="44" loading="lazy"><span class="nrv4__rung-txt">
+              <span class="nrv4__rung-name">Blue Belt</span><span class="nrv4__rung-short">Blue</span>
+              <span class="nrv4__rung-verb">EARNS</span>
+            </span><span class="nrv4__rung-rate"><em>Earn</em>6%
+              </span></div><div class="nrv4__rung nrv4__rung--hi"
+               style="--nrv4-belt: #aeb6c2;" ><img class="nrv4__rung-ninja" src="https://ninja-transfers-cdn.imgix.net/Black_Ninja.png?auto=format,compress&w=140" alt="Black Belt" width="44" height="44" loading="lazy"><span class="nrv4__rung-txt">
+              <span class="nrv4__rung-name">Black Belt</span><span class="nrv4__rung-short">Black</span>
+              <span class="nrv4__rung-verb">EARNS</span>
+            </span><span class="nrv4__rung-rate"><em>Earn</em>10%
+              </span></div></div></div>
+</div>
+
+{% schema %}
+{
+  "name": "SP nr hero v4",
+  "tag": "section",
+  "class": "nr-hero-section nr-hero-v4-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr hero v4"
+    }
+  ]
+}
+{% endschema %}

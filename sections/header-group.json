@@ -1,0 +1,48 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "nt-announcement": {
+      "type": "nt-announcement",
+      "settings": {}
+    },
+    "nt-mobile-bar": {
+      "type": "nt-mobile-bar",
+      "settings": {}
+    },
+    "nt-header": {
+      "type": "nt-header",
+      "settings": {}
+    },
+    "nt-nav": {
+      "type": "nt-nav",
+      "settings": {}
+    },
+    "ba-announcement": {
+      "type": "ba-announcement",
+      "settings": {}
+    },
+    "ba-mobile-bar": {
+      "type": "ba-mobile-bar",
+      "settings": {}
+    },
+    "ba-header": {
+      "type": "ba-header",
+      "settings": {}
+    },
+    "ba-mega-nav": {
+      "type": "ba-mega-nav",
+      "settings": {}
+    }
+  },
+  "order": [
+    "nt-announcement",
+    "nt-mobile-bar",
+    "nt-header",
+    "nt-nav",
+    "ba-announcement",
+    "ba-mobile-bar",
+    "ba-header",
+    "ba-mega-nav"
+  ]
+}

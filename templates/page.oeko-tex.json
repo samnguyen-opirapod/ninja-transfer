@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "sp-main-4bfef6": {
+      "type": "sp-main-4bfef6",
+      "settings": {}
+    },
+    "sp-538b6855-b227-436b-93dd-1ee8190e": {
+      "type": "sp-538b6855-b227-436b-93dd-1ee8190e",
+      "settings": {}
+    },
+    "sp-rich-text-8dcbgx": {
+      "type": "sp-rich-text-8dcbgx",
+      "settings": {}
+    },
+    "sp-ec6587ba-f878-4434-be88-4a024189": {
+      "type": "sp-ec6587ba-f878-4434-be88-4a024189",
+      "settings": {}
+    },
+    "sp-90c1ce03-81d0-416e-b4c7-df57e28e": {
+      "type": "sp-90c1ce03-81d0-416e-b4c7-df57e28e",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main-4bfef6",
+    "sp-538b6855-b227-436b-93dd-1ee8190e",
+    "sp-rich-text-8dcbgx",
+    "sp-ec6587ba-f878-4434-be88-4a024189",
+    "sp-90c1ce03-81d0-416e-b4c7-df57e28e"
+  ]
+}

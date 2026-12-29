@@ -1,0 +1,452 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957076590675__ss_faq_5_Ea9nQa)
+{%- endcomment -%}
+<style data-shopify>@font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  
+  .section-{{ section.id }} {
+    border-top: solid #000000 0px;
+    border-bottom: solid #000000 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  
+  .section-{{ section.id }}-settings {
+    margin: 0 auto;
+    padding-top: 27px;
+    padding-bottom: 27px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .faq-heading-{{ section.id }} {
+    text-align: center;
+  }
+
+  .faq-heading-{{ section.id }} * {
+    margin: 0;
+    font-size: 40px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+  }
+
+  .faq-items-{{ section.id }} {
+    margin-top: 23px;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    padding: 0px 0px;
+  }
+
+  .faq-item-{{ section.id }} {
+    background-color: #ffffff;
+    border-bottom: 1px solid #000000;
+    padding: 0px 24px;
+  }
+  .faq-item-{{ section.id }}:not(.active) {border-bottom: 1px solid #000000;}
+
+  .faq-item-{{ section.id }} {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+
+  .faq-item-{{ section.id }}:last-child {
+     border-bottom: 0px;
+     border-bottom-left-radius: 8px;
+     border-bottom-right-radius: 8px;
+  }
+
+  .faq-top-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: all 0.25s ease 0s;
+    padding: 21px 0px 18px;
+    cursor: pointer;
+  }
+
+  .faq-item-{{ section.id }}.active .faq-top-{{ section.id }} {
+    transition: all 0.25s ease 0s;border-bottom: 3px solid ;
+    
+  }
+
+  .faq-top-{{ section.id }} svg {
+    display: block;
+    flex: 0 0 24px;
+    height: 13px;
+    transition: all 0.25s ease 0s; 
+  }
+
+  .faq-item-{{ section.id }}.active .faq-top-{{ section.id }} svg {
+    transition: all 0.25s ease 0s; 
+    transform: rotate(180deg);
+  }
+
+  .faq-question-{{ section.id }} {
+    margin: 0px;
+    font-size: 16px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+    font-weight: 700;
+  }
+
+  .faq-bottom-{{ section.id }} {
+    transition: all 0.25s ease 0s;
+    max-height: 0px;
+    overflow: hidden;
+  }
+
+  .faq-item-{{ section.id }}.active .faq-bottom-{{ section.id }} {
+    /*max-height: 100vh;*/
+    max-height: 100%;
+    transition: all 0.25s ease 0s;
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+
+  .faq-answer-{{ section.id }} {
+    text-align: left;
+  }
+
+  .faq-answer-{{ section.id }} * {
+    margin: 0px;
+    font-size: 14px;
+    color: #000000;
+    line-height: 150%;
+    text-transform: unset;
+  }
+
+  .faq-answer-{{ section.id }} p {
+    display: block;
+    min-height: 16px;
+  }
+
+  .faq-answer-{{ section.id }} a {
+    color: #5d7fc0;
+    text-decoration: underline;
+  }
+
+  .faq-link-{{ section.id }} {
+    margin-top: 27px;
+    display: block;
+    width: 100%;
+    max-width: fit-content;
+    font-size: 18px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.25s ease 0s;
+    position: relative;
+  }
+
+  .faq-link-{{ section.id }}:hover {
+    transition: all 0.25s ease 0s;
+    color: #000000;
+  }
+
+  .faq-link-{{ section.id }}:after {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    left: 0;
+    bottom: -2px;
+    content: '';
+    background-color: #000000;
+    transition: all 0.25s ease 0s;
+  }
+
+  .faq-link-{{ section.id }}:hover:after {
+    transition: all 0.25s ease 0s;
+    background-color: #000000;
+  }
+  
+  @media(min-width: 1024px) {
+
+    .section-{{ section.id }} {
+      margin-top: 0px;
+      margin-bottom: 0px;
+    }
+    
+    .section-{{ section.id }}-settings {
+      padding: 0 5rem;
+      padding-top: 36px;
+      padding-bottom: 36px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+
+    .faq-heading-{{ section.id }} {
+      text-align: center;
+    }
+
+    .faq-heading-{{ section.id }} * {
+      font-size: 40px;
+    }
+
+    .faq-items-{{ section.id }} {
+      margin-top: 30px;
+      padding: 0px 0px;
+    }
+
+    .faq-item-{{ section.id }} {
+      padding: 0px 32px;
+    }
+
+    .faq-top-{{ section.id }} {
+      padding: 28px 0px 24px;
+    }
+
+    .faq-question-{{ section.id }} {
+      font-size: 16px;
+    }
+  
+    .faq-item-{{ section.id }}.active .faq-bottom-{{ section.id }} {
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    .faq-answer-{{ section.id }} {
+      text-align: left;
+    }
+
+    .faq-answer-{{ section.id }} * {
+      font-size: 14px;
+    }
+
+    .faq-link-{{ section.id }} {
+      margin-top: 36px;
+      font-size: 18px;
+    }
+  }</style>
+  <style>
+    .section-{{ section.id }}-settings {
+      max-width: 90rem;
+    }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+   .faq-link-{{ section.id }} {
+      margin-left: auto;
+      margin-right: auto;
+    } 
+  </style>
+
+
+
+  <style>
+    @media(min-width: 1024px) {
+     .faq-link-{{ section.id }} {
+        margin-left: auto;
+        margin-right: auto;
+      } 
+    }
+  </style>
+
+
+<div class="section-{{ section.id }} faq-{{ section.id }}" style="background-color:#ffffff; background-image: ;">
+    <div class="section-{{ section.id }}-settings">
+        
+          <div class="faq-heading-{{ section.id }}  faq-product-heading"><p>FAQs</p></div>
+        
+      <div class="faq-items-{{ section.id }} faq-block-container">
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">What materials are used for your custom vinyl stickers?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Our custom vinyl stickers are crafted from premium, weatherproof vinyl, ensuring vibrant, high-resolution designs that are durable for over two years, even in outdoor conditions.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">Are the stickers waterproof and suitable for outdoor use?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Yes, our stickers are both waterproof and weatherproof, making them ideal for outdoor applications. They are designed to withstand exposure to wind, rain, and sunlight without fading or peeling.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">What sizes and shapes are available for custom stickers?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>We offer vinyl stickers up to 10" x 10" in size. For shapes, we provide a variety of options, including standard circles and squares, as well as custom shapes designed to match your vision perfectly.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">How do I apply the stickers, and can they be removed without leaving residue?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Applying our stickers is straightforward: simply peel from the backing and place on a clean, smooth surface. They can be removed without leaving any sticky residue behind.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">What is the minimum order quantity for custom stickers?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>The minimum order quantity for vinyl stickers is 100 pieces.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">Can I see a proof of my design before final printing?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Currently, we do not offer proofs for custom stickers.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">How long does production and shipping take?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>All sticker orders are processed and shipped within 2-3 business days.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">Are there discounts for bulk orders?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Yes, we offer tiered pricing with discounts increasing based on the order quantity. Save up 65% when ordering 2,000 or more stickers!</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">Can I customize the finish of my stickers?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Absolutely, you can choose between a sleek matte or gloss finish to best suit your design preferences.</p></div>
+            </div>
+          </div>
+        
+          <div class="faq-item-{{ section.id }}">
+            <div class="faq-top-{{ section.id }} faq-product-ques">
+              <p class="faq-question-{{ section.id }} product__subtitle">Are your stickers safe for use on drinkware and other items that require washing?</p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="13" viewBox="0 0 24 13"><g><g><path d="M1.32 0C1 0 .633.141.38.384.138.634 0 1 0 1.314c0 .342.139.686.38.91l10.28 10.07a1.32 1.32 0 0 0 1.87 0l10.29-10.07c.241-.224.378-.568.38-.91 0-.314-.141-.684-.39-.93a1.33 1.33 0 0 0-1.87 0L11.6 9 2.27.404C2 .148 1.678 0 1.32 0z"></path></g></g></svg>
+            </div>
+            <div class="faq-bottom-{{ section.id }} faq-product-answer">
+              <div class="faq-answer-{{ section.id }}"><p>Yes, our stickers are dishwasher safe when applied to <a href="/collections/drinkware" title="Blank Drinkware">drinkware</a>, ensuring they maintain their appearance even after repeated washes.</p></div>
+            </div>
+          </div>
+        
+      </div>
+      
+    </div>
+</div>
+
+<script>
+  function initFAQ5() {
+    
+    let faqstemplate19957076590675__ss_faq_5_Ea9nQa = document.querySelectorAll('.faq-item-{{ section.id }}');
+
+    faqstemplate19957076590675__ss_faq_5_Ea9nQa.forEach(el => {
+      let toggle = el.querySelector('.faq-top-{{ section.id }}');
+    
+      toggle.addEventListener('click', (e) => {
+        let parent = e.currentTarget.closest('.faq-item-{{ section.id }}');
+    
+        if (parent) {
+          
+    
+          parent.classList.toggle('active');
+        }
+      });
+    });
+  }
+
+  function bootFAQ5_template19957076590675__ss_faq_5_Ea9nQa(){initFAQ5();}
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootFAQ5_template19957076590675__ss_faq_5_Ea9nQa);
+  } else {
+    bootFAQ5_template19957076590675__ss_faq_5_Ea9nQa();
+  }
+  
+  if (Shopify.designMode) {
+     document.addEventListener('shopify:section:unload', initFAQ5);
+     document.addEventListener('shopify:section:load', initFAQ5);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "SP ss faq 5",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP ss faq 5"
+    }
+  ]
+}
+{% endschema %}

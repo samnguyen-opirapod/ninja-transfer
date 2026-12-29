@@ -1,0 +1,15 @@
+{%- comment -%}
+  Blank-apparel-only stylesheets (loaded after the global theme styles).
+{%- endcomment -%}
+{{ 'component-blanks-home.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-collection-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-sidebar.css' | asset_url | stylesheet_tag }}
+{{ 'component-modal.css' | asset_url | stylesheet_tag }}
+{{ 'component-popup.css' | asset_url | stylesheet_tag }}
+{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+<style id="ba-card-image-fix">
+  .product-item__image { position: relative !important; overflow: hidden !important; background: #f6f6f6; }
+  .product-item__image .second-image-box { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+  .product-item__image .product-item__image-figure { position: absolute !important; inset: 0 !important; padding-top: 0 !important; width: 100% !important; height: 100% !important; }
+  .product-item__image .product-item__image-figure img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important; opacity: 1 !important; }
+</style>

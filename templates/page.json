@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "sp-page-dynamic": {
+      "type": "sp-page-dynamic",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-page-dynamic"
+  ]
+}

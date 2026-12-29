@@ -1,0 +1,9 @@
+
+.hp-section,
+.hp-section *,
+.hero-section-root,
+.hero-section-root *,
+.ninja-rewards-stats,
+.ninja-rewards-stats * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

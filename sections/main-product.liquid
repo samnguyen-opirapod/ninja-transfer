@@ -1,0 +1,32 @@
+<main id="main" class="main-content ninja-simple">
+  <div class="ninja-product">
+    <div class="ninja-product__media">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 1200 | image_tag: alt: product.title }}
+      {%- endif -%}
+    </div>
+    <div class="ninja-product__info">
+      <h1>{{ product.title }}</h1>
+      <p class="ninja-product__price">{{ product.price | money }}</p>
+      <div class="rte">{{ product.description }}</div>
+      {%- form 'product', product -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="ninja-button" {% unless product.available %}disabled{% endunless %}>
+          {%- if product.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product"
+    }
+  ]
+}
+{% endschema %}

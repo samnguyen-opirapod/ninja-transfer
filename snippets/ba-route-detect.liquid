@@ -1,0 +1,67 @@
+{%- liquid
+  assign ba_route = 'none'
+  assign col_h = ''
+  assign _tpl = ba_tpl | default: template.name | downcase | strip
+  assign _suf = ba_suf | default: template.suffix | downcase | strip
+  assign _ch = ba_ch | default: collection.handle | downcase | strip
+  assign _rp = ba_rp | default: request.path | downcase | strip
+
+  if _tpl == 'collection'
+    if _suf == 'blank-apparel'
+      assign ba_route = 'ba-home'
+      assign col_h = _ch | default: 'blank-apparel'
+    elsif _suf == 'blank-brands'
+      assign ba_route = 'ba-brands'
+      assign col_h = _ch | default: 'blank-apparel-brands'
+    elsif _suf == 'blank-categories'
+      assign ba_route = 'ba-categories'
+      assign col_h = _ch | default: 'blank-apparel-categories'
+    elsif _suf == 'blank-leaf'
+      assign ba_route = 'ba-leaf'
+      assign col_h = _ch | default: 't-shirts'
+    elsif _suf == 'supplies' or _suf == 'heat-presses'
+      assign ba_route = 'ba-supplies'
+      assign col_h = _ch | default: _suf
+    endif
+  elsif _tpl == 'product' and _suf == 'blank-apparel'
+    assign ba_route = 'ba-product'
+  endif
+
+  if ba_route == 'none'
+    if _tpl == 'collection' and _ch != ''
+      assign col_h = _ch
+    elsif _tpl == '404' and _rp != ''
+      assign rp = _rp
+      assign rp_fr = rp | slice: 0, 4
+      if rp_fr == '/fr/'
+        assign rp = rp | remove_first: '/fr'
+      endif
+      assign rp_prefix = rp | slice: 0, 13
+      if rp_prefix == '/collections/'
+        assign col_h = rp | remove_first: '/collections/' | split: '/' | first | split: '?' | first | strip
+      endif
+    endif
+
+    if col_h == 'blank-apparel'
+      assign ba_route = 'ba-home'
+    elsif col_h == 'blank-apparel-brands'
+      assign ba_route = 'ba-brands'
+    elsif col_h == 'blank-apparel-categories'
+      assign ba_route = 'ba-categories'
+    elsif col_h == 'supplies' or col_h == 'heat-presses'
+      assign ba_route = 'ba-supplies'
+    elsif col_h != ''
+      assign blank_handles = '|t-shirts|short-sleeve-t-shirts|long-sleeve-t-shirts|hoodies|sweatshirts|crewneck-sweatshirts|polos|hats|blank-mens-hats|jackets-coats|jackets|bags|tank-tops|youth-t-shirts|youth|drinkware|fleece|activewear|workwear|pants-shorts|womens|mens|gildan|bella-canvas|next-level|comfort-colors|hanes|team-365|jerzees|independent-trading-co|ultraclub|tultex|flexfit|yupoong|adams|core-365|champion|adidas|under-armour|carhartt|nike|columbia|'
+      assign col_token = '|' | append: col_h | append: '|'
+      if blank_handles contains col_token
+        assign ba_route = 'ba-leaf'
+      endif
+    endif
+  endif
+
+  if mode == 'handle'
+    echo col_h
+  else
+    echo ba_route
+  endif
+-%}

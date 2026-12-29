@@ -1,0 +1,15 @@
+{%- comment -%}
+  Live delivery countdown host & channel templates (consumed by nt-countdown-shim.js and nt-announcement.liquid).
+{%- endcomment -%}
+<div class="headerCountdown" style="display:none!important"></div>
+<div class="headerCountdown_mobile" style="display:none!important"></div>
+<script>
+  (function(){
+    var tpl = {
+      desk: '<div class="delivery-info-block"><div class="grt-msg-box"><div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div><div class="second-line"><strong>Free Shipping</strong> on Orders $75+</div></div><div class="grt-time-box">[TIMER]</div></div>',
+      mob: '<div class="delivery-info-block"><div class="grt-msg-box"><div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div><div class="second-line"><strong>Free Shipping</strong> on Orders $75+</div></div><div class="grt-time-box">[TIMER]</div></div>',
+      prod: 'Fastest Delivery Option <strong>[DATE]</strong> if ordered in <strong>[TIMER]</strong>'
+    };
+    (window.__ntCountdownQ = window.__ntCountdownQ || []).push({ Mon: tpl, Tue: tpl, Wed: tpl, Thu: tpl, Fri: tpl });
+  })();
+</script>

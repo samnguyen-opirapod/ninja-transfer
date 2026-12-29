@@ -1,0 +1,263 @@
+{%- comment -%}__chrome_guard{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign ba_is_blanks_chrome = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories' or ba_route == 'ba-product' or ba_route == 'ba-supplies'
+    assign ba_is_blanks_chrome = true
+  endif
+-%}
+{%- if ba_is_blanks_chrome == true -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (sections--19957079965779__mobile_rotating_bar_xhGEDd.html).
+{%- endcomment -%}
+<div class="mrb-wrapper" id="mrb-ba-mobile-bar" data-interval="4000" data-geo-sub="0" style="
+    --mrb-bg: #fff4df;
+    --mrb-text: #fba500;
+    --mrb-pad-y-mobile: 10px;
+    --mrb-pad-y-tablet: 12px;
+    --mrb-font-mobile: 12px;
+    --mrb-font-tablet: 16px;
+  "><div class="mrb-track"><div class="mrb-slide mrb-slide--active" data-index="0" data-has-live="0">
+            <p><strong>Order Blanks Today, Get them in 1-2 days!</strong></p>
+          </div><div class="mrb-slide" data-index="1" data-has-live="0">
+            <p><strong>Free Ship on Blank Apparel $59+</strong></p>
+          </div></div></div>
+
+<style>
+  .mrb-wrapper {
+    display: none;
+    width: 100%;
+    background: var(--mrb-bg, #d5f0ff);
+    color: var(--mrb-text, #000);
+    overflow: hidden;
+    position: relative;
+  }
+  @media (max-width: 1198px) {
+    .mrb-wrapper { display: block; }
+    /* Kill the 1px white border between the announcement bar and this rotating bar */
+    announcement-bar.announcemen-wrapper { border-bottom: 0 !important; }
+  }
+  .mrb-track {
+    position: relative;
+    min-height: calc(var(--mrb-font-mobile, 13px) * 1.6 + (var(--mrb-pad-y-mobile, 8px) * 2));
+  }
+  .mrb-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Horizontal padding uses --gutter-container so the bar's inner edge
+       aligns with other container--large elements (header, nav, hero). */
+    padding: var(--mrb-pad-y-mobile, 8px) var(--gutter-container, 20px);
+    font-size: var(--mrb-font-mobile, 13px);
+    line-height: 1.35;
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease-in-out, visibility 0.35s ease-in-out;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) and (max-width: 1198px) {
+    .mrb-track { min-height: calc(var(--mrb-font-tablet, 16px) * 1.6 + (var(--mrb-pad-y-tablet, 12px) * 2)); }
+    .mrb-slide {
+      font-size: var(--mrb-font-tablet, 16px);
+      padding: var(--mrb-pad-y-tablet, 12px) var(--gutter-container, 30px);
+    }
+  }
+  .mrb-slide.mrb-slide--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .mrb-slide p { margin: 0; display: inline; }
+  .mrb-slide strong, .mrb-slide b { font-weight: 700; }
+  .mrb-slide .mrb-timer,
+  .mrb-slide .mrb-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style><script>
+  (function(){
+    var root = document.getElementById('mrb-ba-mobile-bar');
+    if (!root) return;
+
+    var track = root.querySelector('.mrb-track');
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.mrb-slide'));
+    if (!slides.length) return;
+
+    var interval = parseInt(root.getAttribute('data-interval'), 10) || 4000;
+    var current = 0;
+    // Rotation list = the slides currently in play. Zone messaging (below)
+    // rebuilds it; CMS-only pages never touch it.
+    var rotation = slides.slice();
+
+    // Cache original content so we can re-inject [TIMER]/[DATE] each tick,
+    // plus the CMS originals so a zone change away can restore them.
+    slides.forEach(function(s){
+      s.setAttribute('data-template', s.innerHTML);
+      s.setAttribute('data-cms', s.innerHTML);
+      s.setAttribute('data-cms-live', s.getAttribute('data-has-live') || '0');
+    });
+
+    function getLiveParts(){
+      var src = document.querySelector('.headerCountdown_mobile');
+      if (!src) return { timer: '', date: '' };
+      var t = src.querySelector('time');
+      var d = src.querySelector('date');
+      var timerText = '';
+      if (t) {
+        // Pull only the numeric spans (skip the ":" separator parts).
+        var nums = t.querySelectorAll('.countdown-part:not(.grt-countdonw-dot) .countdown-number');
+        if (nums.length >= 3) {
+          timerText = nums[0].textContent + 'h ' + nums[1].textContent + 'm ' + nums[2].textContent + 's';
+        } else {
+          timerText = (t.textContent || '').trim();
+        }
+      }
+      return {
+        timer: timerText,
+        date:  d ? d.textContent : ''
+      };
+    }
+
+    function renderSlide(slide){
+      if (slide.getAttribute('data-has-live') !== '1') return;
+      var tpl = slide.getAttribute('data-template') || '';
+      var p = getLiveParts();
+      var html = tpl
+        .replace(/\[TIMER\]/g, '<span class="mrb-timer">' + p.timer + '</span>')
+        .replace(/\[DATE\]/g,  '<span class="mrb-date">'  + p.date  + '</span>');
+      // PERF/INP 2026-11-05: this runs every second; patch only the timer/date
+      // text when the slide structure is unchanged (helper in snippets/countdown.liquid).
+      if (typeof window.__ntPatchHtml === 'function') window.__ntPatchHtml(slide, html);
+      else slide.innerHTML = html;
+    }
+
+    // Initial render of active slide
+    renderSlide(slides[0]);
+
+    function advance(){
+      if (rotation.length < 2) return;
+      var prev = rotation[current];
+      current = (current + 1) % rotation.length;
+      var next = rotation[current];
+      renderSlide(next);
+      prev.classList.remove('mrb-slide--active');
+      next.classList.add('mrb-slide--active');
+    }
+
+    // Live-update the countdown text on the active slide every second
+    setInterval(function(){
+      var active = rotation[current];
+      if (active && active.getAttribute('data-has-live') === '1') {
+        renderSlide(active);
+      }
+    }, 1000);
+
+    setInterval(advance, interval);
+
+    // ── Zone messaging (nt-geo) ──────────────────────────────────────────
+    // Mirrors the desktop bar (countdown.liquid applyZoneSub): when the
+    // resolved zone carries bar-sub templates, they REPLACE the static CMS
+    // slides in the rotation. The [TIMER]/[DATE] slide is kept as-is — it is
+    // already zone-aware through the countdown shim. Zones without bar-sub
+    // (national) keep the CMS copy untouched.
+    var zoneFp = null;
+    function zoneLines(){
+      if (!window.NTGeo || typeof NTGeo.templateFor !== 'function') return [];
+      var out = [];
+      for (var i = 1; i <= 5; i++){
+        var t = NTGeo.templateFor(i === 1 ? 'bar-sub' : 'bar-sub-' + i);
+        if (t) out.push(t);
+      }
+      return out;
+    }
+    function applyZone(){
+      var lines = zoneLines();
+      var fp = lines.join('|');
+      if (fp === zoneFp) return; // diff-gated — no churn on every broadcast
+      zoneFp = fp;
+      var statics = slides.filter(function(s){ return s.getAttribute('data-cms-live') !== '1'; });
+      if (lines.length){
+        // Need more slots than the CMS provided? Create bare slides.
+        while (statics.length < lines.length){
+          var d = document.createElement('div');
+          d.className = 'mrb-slide';
+          d.setAttribute('data-has-live', '0');
+          d.setAttribute('data-cms-live', '0');
+          track.appendChild(d);
+          slides.push(d);
+          statics.push(d);
+        }
+        statics.forEach(function(s, i){
+          if (i < lines.length){
+            var live = (lines[i].indexOf('[TIMER]') !== -1 || lines[i].indexOf('[DATE]') !== -1) ? '1' : '0';
+            // Wrap like the CMS richtext does: .mrb-slide is display:flex, and
+            // bare inline children lose the whitespace BETWEEN flex items
+            // ("Shipping" + "on" ran together). One <p> = one flex item.
+            var wrapped = '<p>' + lines[i] + '</p>';
+            s.setAttribute('data-template', wrapped);
+            s.setAttribute('data-has-live', live);
+            s.innerHTML = wrapped;
+            if (live === '1') renderSlide(s);
+            s.removeAttribute('data-zoff');
+          } else {
+            s.setAttribute('data-zoff', '1'); // surplus CMS slide sits out this zone
+          }
+        });
+      } else {
+        // Back to CMS copy; zone-created extras (no CMS original) sit out.
+        statics.forEach(function(s){
+          var cms = s.getAttribute('data-cms');
+          if (cms === null){
+            s.setAttribute('data-zoff', '1');
+          } else {
+            s.setAttribute('data-template', cms);
+            s.setAttribute('data-has-live', s.getAttribute('data-cms-live') || '0');
+            s.innerHTML = cms;
+            s.removeAttribute('data-zoff');
+          }
+        });
+      }
+      rotation = slides.filter(function(s){ return !s.hasAttribute('data-zoff'); });
+      slides.forEach(function(s){ s.classList.remove('mrb-slide--active'); });
+      current = 0;
+      if (rotation.length){
+        renderSlide(rotation[0]);
+        rotation[0].classList.add('mrb-slide--active');
+      }
+    }
+    // nt-geo.js is a deferred head script, so it evaluates AFTER this inline
+    // one — wire on DOMContentLoaded (subscribe replays current state).
+    function wireGeo(){
+      if (root.getAttribute('data-geo-sub') !== '1') return true; // blanks bar: never zone-swap
+      if (window.NTGeo && typeof NTGeo.subscribe === 'function'){
+        NTGeo.subscribe(applyZone);
+        return true;
+      }
+      return false;
+    }
+    if (!wireGeo()) document.addEventListener('DOMContentLoaded', wireGeo);
+  })();
+</script>
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Mobile Bar",
+  "settings": [],
+  "tag": "div",
+  "class": "shopify-section-group-header-group mobile-rotating-bar-section",
+  "presets": [
+    {
+      "name": "BA Mobile Bar"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+:root {
+  --window-height: 100vh;
+}
+
+.ninja-page {
+  position: relative;
+}
+
+/* The source hides the announcement bar on phones with a top-of-body style. */
+@media (max-width: 749px) {
+  .shopify-section.mount-announcement-bar {
+    display: none !important;
+  }
+}
+
+/* Cart count bubble styling that lives in a global source style block. */
+.area--cart .icon-button__label {
+  background-color: #019aff !important;
+  color: #fff !important;
+}

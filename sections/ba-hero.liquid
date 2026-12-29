@@ -1,0 +1,341 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-home'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (template--19957060403283__blanks_hero.html).
+{%- endcomment -%}
+<style>
+  #blanks-hero-ba-hero *,
+  #blanks-hero-ba-hero *::before,
+  #blanks-hero-ba-hero *::after { box-sizing: border-box; }
+
+  #blanks-hero-ba-hero {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Hero ===== */
+  #blanks-hero-ba-hero .nbh-hero {
+    position: relative;
+    background: #fff;
+    overflow: hidden;
+  }
+  #blanks-hero-ba-hero .nbh-hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 40px 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  #blanks-hero-ba-hero .nbh-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Eyebrow */
+  #blanks-hero-ba-hero .nbh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fffbf0;
+    border: 1px solid #fde89a;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9a6400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  #blanks-hero-ba-hero .nbh-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    background: #fba500;
+    border-radius: 50%;
+    animation: nbh-pulse-ba-hero 2s infinite;
+  }
+  @keyframes nbh-pulse-ba-hero {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* Headline */
+  #blanks-hero-ba-hero .nbh-h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    max-width: 800px;
+    color: #2a2a2a;
+  }
+  #blanks-hero-ba-hero .nbh-highlight { color: #fba500; }
+
+  /* Trust Bar: 2x2 grid of flat grey tiles, each sized to its label so a label never wraps */
+  #blanks-hero-ba-hero .nbh-trust-bar {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  #blanks-hero-ba-hero .nbh-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3a3a4a;
+    background: #FAFAFA;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  #blanks-hero-ba-hero .nbh-trust-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fba500;
+    flex-shrink: 0;
+  }
+  #blanks-hero-ba-hero .nbh-trust-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #blanks-hero-ba-hero .nbh-trust-label {
+    white-space: nowrap;
+  }
+
+  /* Description */
+  #blanks-hero-ba-hero .nbh-description {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.65;
+    max-width: 800px;
+    margin-bottom: 0;
+  }
+  #blanks-hero-ba-hero .nbh-description p { margin: 0; }
+  #blanks-hero-ba-hero .nbh-description a { color: inherit; text-decoration: underline; }
+
+  /* ===== Category Nav ===== */
+  #blanks-hero-ba-hero .nbh-cat-nav {
+    position: relative;
+    background: #fafafa;
+  }
+  #blanks-hero-ba-hero .nbh-cat-nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.85rem 40px;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  #blanks-hero-ba-hero .nbh-cat-nav-inner::-webkit-scrollbar { display: none; }
+  #blanks-hero-ba-hero .nbh-cat-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    height: 56px;
+    background: transparent;
+    border: 1px solid #E0E0E0;
+    border-radius: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  #blanks-hero-ba-hero .nbh-cat-card::after {
+    content: "›";
+    font-size: 18px;
+    font-weight: 400;
+    color: #bbb;
+    margin-left: 2px;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  #blanks-hero-ba-hero .nbh-cat-card:hover {
+    background: #fff;
+    border-color: #ddd;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+  #blanks-hero-ba-hero .nbh-cat-card:hover::after {
+    color: #888;
+    transform: translateX(2px);
+  }
+  #blanks-hero-ba-hero .nbh-cat-card.nbh-active {
+    background: #fff;
+    border-color: #fba500;
+    box-shadow: inset 3px 0 0 #fba500, 0 1px 8px rgba(251,165,0,0.1);
+  }
+  #blanks-hero-ba-hero .nbh-cat-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  #blanks-hero-ba-hero .nbh-cat-card-icon svg { width: 24px; height: 24px; }
+  #blanks-hero-ba-hero .nbh-cat-card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #222;
+    letter-spacing: -0.01em;
+  }
+  #blanks-hero-ba-hero .nbh-cat-card.nbh-active .nbh-cat-card-label { color: #1a1a1a; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 700px) {
+    #blanks-hero-ba-hero .nbh-hero-inner { padding: 1.25rem 20px 1rem; flex-direction: column; align-items: flex-start; gap: 16px; }
+    #blanks-hero-ba-hero .nbh-h1 { font-size: 1.75rem; margin-bottom: 10px; }
+    #blanks-hero-ba-hero .nbh-eyebrow { margin-bottom: 8px; }
+    #blanks-hero-ba-hero .nbh-description { font-size: 0.82rem; line-height: 1.5; }
+    /* Trust bar: compact content-sized tiles that reflow as a row wraps; labels never break */
+    #blanks-hero-ba-hero .nbh-trust-bar { display: flex; flex-wrap: wrap; width: 100%; gap: 6px; }
+    #blanks-hero-ba-hero .nbh-trust-item {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      font-size: 11px;
+      gap: 6px;
+      border-radius: 8px;
+    }
+    #blanks-hero-ba-hero .nbh-trust-icon { width: 14px; height: 14px; }
+    #blanks-hero-ba-hero .nbh-trust-icon svg { width: 14px; height: 14px; }
+    /* Category nav */
+    #blanks-hero-ba-hero .nbh-cat-nav-inner { padding: 0.65rem 8px 0.65rem 20px; }
+    #blanks-hero-ba-hero .nbh-cat-card { height: 48px; padding: 0 12px; gap: 8px; }
+    #blanks-hero-ba-hero .nbh-cat-card-icon { width: 30px; height: 30px; }
+    #blanks-hero-ba-hero .nbh-cat-card-icon svg { width: 20px; height: 20px; }
+    #blanks-hero-ba-hero .nbh-cat-card-label { font-size: 0.75rem; }
+    /* Right-edge fade gradient indicating horizontal scrollability */
+    #blanks-hero-ba-hero .nbh-cat-nav::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(250,250,250,0) 0%, #fafafa 100%);
+    }
+  }
+</style>
+
+<div id="blanks-hero-ba-hero">
+
+  <!-- Hero -->
+  <header class="nbh-hero">
+    <div class="nbh-hero-inner">
+
+      <!-- Left -->
+      <div class="nbh-left"><h1 class="nbh-h1"> {{ section.settings.heading }} <span class="nbh-highlight"> {{ section.settings.heading_highlight | escape }}</span></h1><div class="nbh-description">{% if section.settings.subheading != blank %}<p>{{ section.settings.subheading | escape }}</p>{% endif %}</div></div>
+
+      <!-- Trust Bar -->
+      <div class="nbh-trust-bar"><div class="nbh-trust-item">
+            <span class="nbh-trust-icon"><svg viewBox="0 0 24 24" ><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="nbh-trust-label">1-2 Day Delivery</span>
+          </div><div class="nbh-trust-item">
+            <span class="nbh-trust-icon"><svg viewBox="0 0 24 24" ><path d="M1 4h12v11H1z"/><path d="M13 8h4l4 4v3h-8z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+            <span class="nbh-trust-label">Free Shipping $59+</span>
+          </div><div class="nbh-trust-item">
+            <span class="nbh-trust-icon"><svg viewBox="0 0 24 24" ><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></span>
+            <span class="nbh-trust-label">No minimums</span>
+          </div><div class="nbh-trust-item">
+            <span class="nbh-trust-icon"><svg viewBox="0 0 24 24" ><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3H4a1 1 0 0 0-1 1v5.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+            <span class="nbh-trust-label">Bulk Discounts</span>
+          </div></div>
+
+    </div>
+  </header>
+
+  <!-- Category Nav --><nav class="nbh-cat-nav">
+      <div class="nbh-cat-nav-inner"><a href="/collections/t-shirts" class="nbh-cat-card">
+              <span class="nbh-cat-card-icon" style="background:#f0f4ff"><img src="{{ 'ba-blank-t-shirts-615798.webp' | asset_url }}" alt="Blank T-Shirts - Ninja Transfers" width="48" height="48" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+</span>
+              <span class="nbh-cat-card-label">T-Shirts</span>
+            </a><a href="/collections/hoodies" class="nbh-cat-card">
+              <span class="nbh-cat-card-icon" style="background:#f0f4ff"><img src="{{ 'ba-blank-hoodies-434446.jpg' | asset_url }}" alt="Blank Hoodies - Ninja Transfers" width="48" height="48" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+</span>
+              <span class="nbh-cat-card-label">Hoodies</span>
+            </a><a href="/collections/sweatshirts" class="nbh-cat-card">
+              <span class="nbh-cat-card-icon" style="background:#f0f4ff"><img src="{{ 'ba-blank-sweatshirts-985103.png' | asset_url }}" alt="Blank Sweatshirts - Ninja Transfers" width="48" height="48" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+</span>
+              <span class="nbh-cat-card-label">Sweatshirts</span>
+            </a><a href="/collections/hats" class="nbh-cat-card">
+              <span class="nbh-cat-card-icon" style="background:#f0f4ff"><img src="{{ 'ba-blank-hats-300132.png' | asset_url }}" alt="Blank Hats - Ninja Transfers" width="48" height="48" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+</span>
+              <span class="nbh-cat-card-label">Hats</span>
+            </a><a href="/collections/polos" class="nbh-cat-card">
+              <span class="nbh-cat-card-icon" style="background:#f0f4ff"><img src="{{ 'ba-blank-polos-857238.jpg' | asset_url }}" alt="Blank Polos - Ninja Transfers" width="48" height="48" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+</span>
+              <span class="nbh-cat-card-label">Polos</span>
+            </a><a href="/collections/bags" class="nbh-cat-card">
+              <span class="nbh-cat-card-icon" style="background:#f0f4ff"><img src="{{ 'ba-blank-bags-512944.png' | asset_url }}" alt="Blank Bags - Ninja Transfers" width="48" height="48" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+</span>
+              <span class="nbh-cat-card-label">Bags</span>
+            </a></div>
+    </nav></div>
+
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Blank Apparel at"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlight",
+      "default": "Wholesale Prices"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Top Brands. Better Blanks. 2,500+ styles to choose from."
+    }
+  ],
+  "tag": "div",
+  "presets": [
+    {
+      "name": "BA Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "nt-hero": {
+      "type": "nt-hero",
+      "settings": {}
+    },
+    "nt-value-props": {
+      "type": "nt-value-props",
+      "settings": {}
+    },
+    "nt-what-is-dtf": {
+      "type": "nt-what-is-dtf",
+      "settings": {}
+    },
+    "nt-process": {
+      "type": "nt-process",
+      "settings": {}
+    },
+    "nt-choose-dtf": {
+      "type": "nt-choose-dtf",
+      "settings": {}
+    },
+    "nt-pressing-video": {
+      "type": "nt-pressing-video",
+      "settings": {}
+    },
+    "nt-features": {
+      "type": "nt-features",
+      "settings": {}
+    },
+    "nt-fleet": {
+      "type": "nt-fleet",
+      "settings": {}
+    },
+    "nt-reviews": {
+      "type": "nt-reviews",
+      "settings": {}
+    },
+    "nt-faq": {
+      "type": "nt-faq",
+      "settings": {}
+    },
+    "nt-cta": {
+      "type": "nt-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "nt-hero",
+    "nt-value-props",
+    "nt-what-is-dtf",
+    "nt-process",
+    "nt-choose-dtf",
+    "nt-pressing-video",
+    "nt-features",
+    "nt-fleet",
+    "nt-reviews",
+    "nt-faq",
+    "nt-cta"
+  ]
+}

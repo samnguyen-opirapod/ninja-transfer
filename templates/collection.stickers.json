@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "sp-banner-fb9118": {
+      "type": "sp-banner-fb9118",
+      "settings": {}
+    },
+    "sp-1762793437bd6ff965": {
+      "type": "sp-1762793437bd6ff965",
+      "settings": {}
+    },
+    "sp-rich-text-anf4af": {
+      "type": "sp-rich-text-anf4af",
+      "settings": {}
+    },
+    "sp-custom-liquid-akwgni": {
+      "type": "sp-custom-liquid-akwgni",
+      "settings": {}
+    },
+    "sp-ss-faq-9-ejcpzn": {
+      "type": "sp-ss-faq-9-ejcpzn",
+      "settings": {}
+    },
+    "sp-collection-grid": {
+      "type": "sp-collection-grid",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-banner-fb9118",
+    "sp-1762793437bd6ff965",
+    "sp-rich-text-anf4af",
+    "sp-custom-liquid-akwgni",
+    "sp-ss-faq-9-ejcpzn",
+    "sp-collection-grid"
+  ]
+}

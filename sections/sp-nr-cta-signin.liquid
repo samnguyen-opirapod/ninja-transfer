@@ -1,0 +1,66 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957064302675__nr_cta_signin)
+{%- endcomment -%}
+<link href="{{ 'nr-shell.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<style>
+  .nrb-{{ section.id }} .nrb__ninja {
+    width: 84px; height: auto;
+    object-fit: contain; margin: 0 0 18px;
+  }
+  .nrb-{{ section.id }}.nrx--center .nrb__ninja { margin-left: auto; margin-right: auto; }
+  .nrb-{{ section.id }} .nrb__sub strong { color: #21af70; }
+  .nrb-{{ section.id }} .nrb__btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+  .nrb-{{ section.id }}.nrx--center .nrb__btns { justify-content: center; }
+  .nrb-{{ section.id }} .nrb__btns .nrx-cta { margin-top: 0; }
+  .nrb-{{ section.id }} .nrb__foot { font-size: 12px; line-height: 1.6; color: var(--nrx-body); margin: 22px 0 0; }
+
+  @media (max-width: 767px) {
+    .nrb-{{ section.id }} .nrb__ninja { width: 64px; }
+    .nrb-{{ section.id }} .nrb__btns { gap: 10px; margin-top: 24px; }
+  }
+</style>
+
+<div class="nrb-{{ section.id }} nrx nrx--grey nrx--ovblack nrx--center"
+     style="
+       --nrx-g1:#233abd;
+       --nrx-g2:#0d1b4f;
+       --nrx-pt:80px;
+       --nrx-pb:80px;
+       --nrx-ptm:52px;
+       --nrx-pbm:52px;
+       --nrx-fx:50%;
+       --nrx-fy:50%;
+       --nrx-fxm:50%;
+       --nrx-fym:50%;
+       --nrx-zoom:1.0;
+       --nrx-zoomm:1.0;
+       --nrx-ova:0.5;
+       --nrx-max:1160px;
+       --nrx-measure:640px;
+       --nrx-hsize:30px;
+       --nrx-hsizem:24px;
+       --nrx-ssize:16px;
+       --nrx-ssizem:15px;
+     ">
+
+  
+
+  <div class="nrx-wrap">
+    <div class="nrx-measure"><h2 class="nrx-h">Already a Customer? You May Have Cash Waiting.</h2><div class="nrx-sub nrb__sub"><p>Past orders count. Sign in to your Ninja Rewards dashboard to see your balance, your current belt, and exactly how much more spend unlocks the next rate.</p></div><div class="nrb__btns"><a class="nrx-cta nrx-cta--accent"
+               href="/pages/welcome">Sign In to View Your Rewards</a></div></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP nr cta signin",
+  "tag": "section",
+  "class": "nr-cta-section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP nr cta signin"
+    }
+  ]
+}
+{% endschema %}

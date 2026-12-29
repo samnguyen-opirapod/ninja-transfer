@@ -1,0 +1,1613 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (page-faq)
+{%- endcomment -%}
+<style>
+  .faqPlusAppTitle:after, .faqPlusAppTitle:before {
+    content: '' !important;
+    position: absolute !important;
+    right: 1.25em !important;
+    top: 1.25em !important;
+    width: 2px !important;
+    height: 0.75em !important;
+    background-color: #ffffff !important;
+    -webkit-transition: all 0.2s !important;
+    transition: all 0.2s !important;
+    left: unset !important;
+  }
+  .faqPlusAppFaq:hover {
+    background-color: #133337 !important;
+  }
+  .faqPlusAppTitle:hover {
+    cursor: pointer;
+  }
+  label.faqPlusAppTitle {
+    cursor: pointer;
+  }
+  .faqPlusAppTitle,
+.faqPlusAppContent {
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+  -webkit-transition: all 0.2s;
+  transition: all 0.2s;
+}
+
+  .faqPlusAppContent, .faqPlusAppContent span, .faqPlusAppContent p {
+    font-size: 15px !important;
+    font-weight: normal !important;
+    color: #133337;
+    background-color: #eeeeee;
+    font-style: unset !important;
+    font-family: inherit !important;
+  }
+
+  .faqPlusAppTitle {
+    padding: 1em !important;
+    display: block !important;
+    margin-bottom: 0 !important;
+    font-style: unset !important;
+    text-transform: unset !important;
+    padding-right: 30px !important;
+    letter-spacing: inherit !important;
+    font-weight: bold !important;
+    font-size: 16px !important;
+    color: #ffffff !important;
+    width: 100%;
+    display: block;
+  }
+
+  .faqPlusAppContent ul li {
+    list-style: circle !important;
+    color: #133337 !important;
+  }
+
+  .faqPlusAppContent ol li {
+    list-style: decimal !important;
+    color: #133337 !important;
+  }
+
+  .faqPlusAppContent div p sub {
+    vertical-align: sub;
+  }
+
+  .faqPlusAppContent div p sup {
+    vertical-align: super;
+  }
+
+  .faqPlusAppContent ul, .faqPlusAppContent ol {
+    padding-left: 1em !important;
+    padding-bottom: 1em !important;
+    margin-left: 1em !important;
+  }
+
+  .faqPlusAppContent a:link {
+    color: green;
+    background-color: transparent;
+    text-decoration: underline;
+  }
+  
+  .faqPlusAppContent a:hover, .faqPlusAppContent a span:hover {
+    color: green;
+    background-color: transparent;
+    text-decoration: underline;
+  }
+
+  .faqPlusAppToggle {
+    display: none !important;
+  }
+  
+  .faqPlusAppTitle:after {
+    -webkit-transform: rotate(90deg) !important;
+    transform: rotate(90deg) !important;
+    border-color: #fff !important;
+  }
+  
+  .faqPlusAppContent {
+    max-height: 0;
+    overflow: hidden;
+  }
+  
+  .faqPlusAppToggle:checked + .faqPlusAppTitle + .faqPlusAppContent {
+    box-shadow: none;
+  }
+
+  #easy-faq-app-top-section {
+    background-position: center;
+  }
+
+  @media (min-width: 767px) {
+    #easy-faq-app-top-section {
+      background-size: cover;
+      background-repeat: no-repeat;
+      height: 356px;
+    }
+}
+  
+  #easy-faq-app-header {
+    padding-top: 50px;
+    font-size: 40px;
+    font-weight: bold;
+    text-transform: initial; 
+  }
+
+  /* Toggle happens here */
+  .faqPlusAppToggle:checked + .faqPlusAppTitle + .faqPlusAppContent {
+    max-height: 100%;
+  }
+  
+  .faqPlusAppToggle:checked + .faqPlusAppTitle:before {
+    -webkit-transform: rotate(90deg) !important;
+    transform: rotate(90deg) !important;
+  }
+
+  .easy-faq-search-bar input {
+    width: 40%;
+    margin: 0 auto;
+    border-radius: 10px;
+    height: 44px;
+    font-size: 18px;
+    padding: 10px 18px;
+    background: #fff;
+  }
+
+.faq-plus-app-sidebar {
+  float: right;
+    display: inline-block;
+    right: 10%;
+    padding-top: 30px;
+    width: 25%;
+    padding-left: 30px;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+.faq-app-categories a{
+  border: 1px solid transparent;
+  font-style: unset;
+    display: block;
+    padding: 14px 15px;
+    vertical-align: middle;
+    text-decoration: none;
+}
+
+.faq-app-categories li {
+  border-bottom: 1px solid #42a9de;
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+.sticky-faq-sidebar {
+  position: fixed;
+  top: 150px;
+  z-index: 10000;
+}
+
+.easy-faq-contact-details {
+  display: table;
+  margin: 0 auto;
+}
+
+.easy-faq-contact-details p {
+  margin: 0;
+}
+
+.easy-faq-contact-email-info, .easy-faq-contact-phone-info {
+  display: grid;
+  grid-template-columns: 34px auto;
+  grid-gap: 0 1rem;
+  text-align: left;
+  width: 400px;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.easy-faq-contact-email-info, .easy-faq-contact-phone-info {
+  margin: 0;
+}
+
+.easy-faq-contact-email-info-image, .easy-faq-contact-phone-info-image {
+  width: 100%;
+}
+
+.faq-header a {
+  border-bottom: 1px solid transparent;
+  transition: all .2s ease;
+  color: #fff;
+  text-decoration: none;
+}
+
+#easy-faq-search-bar-section {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.easy-faq-contact-email-info-details p:first-child, .easy-faq-contact-phone-info-details p:first-child {
+  font-weight: bold;
+}
+
+.easy-faq-double-detail-box {
+  text-align: center;
+  display: inline-block;
+  padding: 20px;
+}
+
+.easy-faq-single-detail-box {
+  text-align: center;
+  display: block;
+  padding-top: 20px;
+}
+
+.easy-faq-single-detail-box img, .easy-faq-double-detail-box img {
+  display: inline-block;
+    max-width: 34px;
+    margin-right: 14px;
+}
+
+.easy-faq-single-detail-box-details {
+  display: inline-block;
+  text-align: left;
+}
+
+.easy-faq-single-detail-box-details p {
+  margin: 0;
+}
+
+.easy-faq-single-detail-box-details p:first-child {
+  font-weight: bold;
+}
+
+.easy-faq-single-detail-box-details p a[href^=tel] {
+  color: #fff !important;
+}
+
+main#MainContent {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.main-content--no-template {
+  padding-top: 0;
+}
+
+.active-faq-category {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.easy-faq-single-detail-box-details p a:hover {
+  cursor: pointer;
+}
+
+.page-container, #PageContainer {
+  transform: none !important;
+  overflow: visible;
+}
+
+#faq-plus-app-template-three {
+  display: flex;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+}
+
+.faq-plus-app-container {
+  width: 70%;
+    display: -webkit-box;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    flex-direction: column;
+}
+
+.faq-plus-app-container-search {
+  width: 100%;
+  display: block;
+  padding: 14px;
+  padding-top: 0;
+}
+
+@media only screen and (max-width: 960px) {
+  .faq-plus-app-sidebar {
+    display: none !important;
+  }
+  .faq-plus-app-container{
+    width: 100%;
+    display: block;
+    padding: 14px;
+  }
+  #easy-faq-app-header {
+    font-size: 30px;
+  }
+}
+
+.faq-plus-app-sidebar {
+  width: 25%;
+  height: 100%;
+  overflow: auto;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 5%;
+  overflow: hidden;
+}
+
+@media only screen and (max-width: 960px) {
+  .easy-faq-double-detail-box {
+    display: inline-block;
+    padding: 14px;
+  }
+  #easy-faq-app-top-section {
+    height: 100%;
+  }
+  #easy-faq-app-top-section {
+    background-size: cover;
+  }
+  .easy-faq-contact-details {
+    text-align: center;
+    padding-bottom: 10px;
+  }
+  #easy-faq-search-bar-section {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  #easy-faq-app-header {
+    padding-top: 20px;
+  }
+  .easy-faq-single-detail-box img, .easy-faq-double-detail-box img {
+    max-width: 28px;
+    margin-right: 10px;
+  }
+  }
+
+  @media only screen and (max-width: 960px) {
+
+    .introTextFaqPlus {
+      padding: 14px;
+    }
+  
+    .footerTextFaqPlus {
+      padding: 14px;
+    }
+  
+    .faq-plus-accordian {
+      margin: 0 auto !important;
+    }
+  
+    .faq-plus-accordian h2 {
+      padding-top: 0px !important;
+    }
+  
+    .easy-faq-search-bar input {
+      width: 90%;
+    }
+  }
+
+  .faqPlusAppContent img {
+    max-width: 100%;
+    border: 0;
+  }
+
+  .faq-plus-accordian {
+    margin: 0 auto;
+    max-width: 900px;
+  }
+
+  .faqPlusAppFaqCategory {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+    padding-top: 16px;
+    padding-bottom: 2px;
+    text-transform: capitalize;
+    text-align: left;
+    font-style: unset;
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+
+  .faqPlusAppFaq {
+    position: relative;
+    margin-bottom: 12px;
+    background: #42a9de;
+  }
+
+  #faq-plus-app {
+    padding-top: 0px;
+  }
+
+  .faqPlusAppAnswer {
+    margin: 0;
+    padding: 1em 1em 1em 1em;
+    line-height: 1.5;
+  }
+  
+  </style>
+    <div id="faq-plus-app" itemscope itemtype="https://schema.org/FAQPage">
+
+      
+
+      
+  <style>
+    .faq-plus-app-row h2::after {
+      content: none;
+    }
+    .faq-plus-accordian h2::after {
+      content: none;
+    } 
+  </style>
+
+
+      <script type="text/javascript">
+
+        // Add an event listener listening for scroll
+        window.addEventListener("scroll", navHighlighter);
+
+        function navHighlighter() {
+          const sections = document.querySelectorAll(".faq-plus-accordian section[id]");
+      
+          // Get current scroll position
+          let scrollY = window.pageYOffset;
+      
+          // Now we loop through sections to get height, top and ID values for each
+          sections.forEach(current => {
+            const sectionHeight = current.offsetHeight;
+            const sectionTop = current.offsetTop - 20;
+            sectionId = current.getAttribute("id");
+      
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+              document
+                .querySelector(".faq-sidebar-navigation a[href*=" + sectionId + "]")
+                .classList.add("active-faq-category");
+            } else {
+              document
+                .querySelector(".faq-sidebar-navigation a[href*=" + sectionId + "]")
+                .classList.remove("active-faq-category");
+            }
+          });
+        }
+      </script>
+
+      <style>
+      .faq-plus-accordian-section {
+        scroll-margin-top: 3em;
+      }
+      </style>
+
+      <div id="easy-faq-app-top-section" style="background-image: url(https://ninja-transfers-cdn.imgix.net/banner.png?auto=format,compress&v=1710437934); margin-bottom: 30px;">
+      <h1 id="easy-faq-app-header" style="text-align: center; color:#fff"><span>Frequently Asked Questions</span></h1>
+
+        <div id="easy-faq-search-bar-section" class="easy-faq-search-bar" style="text-align: center"><input type="text" onkeyup="easyFaqSearchFaq(event)" placeholder="What can we help you with?" /></div>
+
+        
+
+        
+    <div class="easy-faq-contact-details">
+
+    <div class="easy-faq-double-detail-box">
+      <img alt="Email Support" src="https://faqs-plus.herokuapp.com/public/images/email.png">
+      <div class="easy-faq-single-detail-box-details">
+        <p style="color:#fff">Livechat Support</p>
+        <p><a style="color:#fff" href="mailto:24/7">24/7</a></p>
+      </div>
+    </div>
+
+    <div class="easy-faq-double-detail-box">
+    <img alt="Phone Support" src="https://faqs-plus.herokuapp.com/public/images/phone.png">
+    <div class="easy-faq-single-detail-box-details">
+      <p style="color:#fff">Phone Support</p>
+      <p style="color:#fff">888-356-3665</p>
+    </div>
+  </div>
+
+  </div>
+
+        
+
+        
+
+      </div>
+
+
+      <div class="introTextFaqPlus" style="margin: auto; padding-bottom: 30px; text-align: left; max-width: 900px"><p>Check most frequently asked questions here. If you still need help then please contact us via live chat 24/7 or phone at 888-356-3665.</p></div>
+
+      <div><span id="easy-faq-app-search-bar"></span></div>
+      
+      <div id="faq-plus-app-template-three" class="faq-plus-accordian"><div class="faq-plus-app-container" id="easy-faq-app-default-display">
+  <div class="faq-plus-accordian"><section id="ArtworkSizing" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Artwork & Sizing</h2>
+      <div id="are-there-art-or-setup-fees-when-placing-dtf-transfer-orders-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-0-0" />
+          <label for="toggle-ArtworkSizing-0-0" class="faqPlusAppTitle" itemprop="name">Are There Art Or Setup Fees When Placing DTF Transfer Orders?</label>
+        <div class="faqPlusAppContent" data-search-id="65679a46e5ece31b2a2c00b3" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><strong>No, we do not have art or setup fees when placing orders for DTF transfers through us.</strong></p>
+<p>Simply upload your art on DTF Transfers By Size and leave any specific notes for our designers such as:</p>
+<ul>
+<li>Remove white background</li>
+<li>Change image size to 2x4</li>
+<li>Swap the black ink out with blue ink</li>
+</ul>
+<p>Gang sheets print exactly as submitted, so make any changes to your files before you build or upload a sheet.</p>
+<p><em><strong><a href="/products/dtf-transfers?variant=40776414330963" target="_blank" rel="noopener">Place your order for DTF Transfers By Size here.</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="can-i-have-multiple-designs-and-sizes-on-1-dtf-transfer-gang-sheet-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-1-0" />
+          <label for="toggle-ArtworkSizing-1-0" class="faqPlusAppTitle" itemprop="name">Can I Have Multiple Designs And Sizes On 1 DTF Transfer Gang Sheet?</label>
+        <div class="faqPlusAppContent" data-search-id="65679aebe5ece31b2a2c00b5" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><strong>Yes, you can have multiple designs and sizes on one DTF Transfer Gang Sheet.</strong></p>
+<p>Gang sheets are the perfect solution to get multiple designs and variations of sizes all printed together conveniently for you. All gang sheets are 22 inches wide and come in lengths from 1 foot up to 40 feet.</p>
+<p>The longer the roll, the better price per square inch you receive, so take advantage and get one of our largest gang sheets&nbsp;<a href="/products/premium-dtf-gang-sheets">here</a>.<br><br><strong>Note:</strong>&nbsp;Uploaded gang sheets print exactly as submitted, so upload a print-ready file. Otherwise, you can build your own gang sheet&nbsp;<a href="/products/build-your-own-gang-sheet">here</a>&nbsp;on a roll or get them pre-cut for you on our&nbsp;<a href="/products/dtf-transfers" target="_blank" rel="noopener">Transfers By Size </a>product page.</p></div>
+      	</div>
+		  </div>
+      <div id="can-specific-hex-color-codes-be-matched-when-ordering-dtf-transfers-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-2-0" />
+          <label for="toggle-ArtworkSizing-2-0" class="faqPlusAppTitle" itemprop="name">Can Specific Hex Color Codes Be Matched When Ordering DTF Transfers?</label>
+        <div class="faqPlusAppContent" data-search-id="65f87c492b863a1e1dc44132" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Absolutely! When you add your art to the <a href="/products/dtf-transfers">DTF Transfers By Size</a> product page, you can enter your hex code for our designers to match in our "Notes To Designers", text box.</p></div>
+      	</div>
+		  </div>
+      <div id="can-you-clean-my-dtf-transfer-artwork-or-remove-background-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-3-0" />
+          <label for="toggle-ArtworkSizing-3-0" class="faqPlusAppTitle" itemprop="name">Can You Clean My DTF Transfer Artwork Or Remove Background?</label>
+        <div class="faqPlusAppContent" data-search-id="65679a7de5ece31b2a2c00b4" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><strong>Yes, our uploader can automatically remove your background.</strong></p>
+<p>Our talented team of designers will make sure your art looks perfect for print or you can use our free tool - <a href="/pages/background-remover">Ninja Background Remover</a>.</p>
+<p>Any special requests, such as remove a background, change the color, etc., can be left in the&nbsp;<strong>Notes for our Designers</strong>&nbsp;section after you upload your design on our products page.</p>
+<p><em><strong><a href="/products/dtf-transfers?variant=40776414330963" target="_blank" rel="noopener">Order your DTF Transfers By Size here.</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="do-i-have-to-mirror-my-art-when-uploading-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-4-0" />
+          <label for="toggle-ArtworkSizing-4-0" class="faqPlusAppTitle" itemprop="name">Do I Have to Mirror my Art When Uploading?</label>
+        <div class="faqPlusAppContent" data-search-id="65f849b12b863a1e1dc4410e" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>No, you do not need to mirror your artwork when uploading it to our website. As long as you upload a high resolution or vector file, we'll be able to turn your artwork into a DTF transfer or UV DTF 3D PermaSticker&trade;.</p></div>
+      	</div>
+		  </div>
+      <div id="is-there-assistance-available-if-i-m-unable-to-convert-a-file-myself-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-5-0" />
+          <label for="toggle-ArtworkSizing-5-0" class="faqPlusAppTitle" itemprop="name">Is There Assistance Available if I'm Unable to Convert a File Myself?</label>
+        <div class="faqPlusAppContent" data-search-id="65f2036deee564b681e112e4" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We accept a wide range of files types, including:</p>
+<ul>
+<li><strong>PSD (Photoshop)</strong></li>
+<li><strong>PNG</strong></li>
+<li><strong>PDF</strong></li>
+<li><strong>AI (Adobe Illustrator)</strong></li>
+<li><strong>JPG</strong></li>
+<li><strong>SVG</strong></li>
+</ul>
+<p><strong>Our preference:</strong> SVG files work best because it allows us to re-size artwork without losing any quality. However, as long as you upload a file (PNG, JPG, PDF) with 300 DPI, we'll be able to re-size the image to your liking, without losing any quality whatsoever.</p>
+<p>If you're having trouble converting your design to one of these file types, or having issues getting a high resolution, we'll be happy to help. Contact us at 888-356-3665 and we'll get your design in order for you.&nbsp;</p></div>
+      	</div>
+		  </div>
+      <div id="what-file-types-should-i-use-when-uploading-my-artwork-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-6-0" />
+          <label for="toggle-ArtworkSizing-6-0" class="faqPlusAppTitle" itemprop="name">What File Types Should I Use When Uploading My Artwork?</label>
+        <div class="faqPlusAppContent" data-search-id="656799e9e5ece31b2a2c00b1" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p dir="ltr">Ninja Transfers does not charge for any file or art setup, however, when uploading your art, the following file types are preferred.</p>
+<ul dir="ltr">
+<li><strong>PSD </strong>(Photoshop)</li>
+<li><strong>PNG</strong></li>
+<li><strong>PDF</strong></li>
+<li><strong>AI </strong>(Adobe Illustrator)</li>
+<li><strong>JPG</strong></li>
+<li><strong>SVG</strong></li>
+</ul>
+<p dir="ltr"><strong>Pro Tip:</strong> For the cleanest print result, we recommend using a high-resolution file at 300 DPI or higher.</p>
+<p dir="ltr">For best results:</p>
+<ul dir="ltr">
+<li>Use artwork that is 300 DPI or higher</li>
+<li>Avoid transparency effects in the design</li>
+<li>Make sure the file is clean, sharp, and properly sized</li>
+<li>Don't use screenshots or photos taken with a phone camera</li>
+<li>Avoid blurry, pixelated, or low-quality files</li>
+</ul>
+<p dir="ltr">In general, the cleaner and higher quality your file is, the better your final transfer will print.</p></div>
+      	</div>
+		  </div>
+      <div id="what-size-dtf-transfers-should-i-order-for-women-s-shirts-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-7-0" />
+          <label for="toggle-ArtworkSizing-7-0" class="faqPlusAppTitle" itemprop="name">What Size DTF Transfers Should I Order For Women's Shirts?</label>
+        <div class="faqPlusAppContent" data-search-id="65679c03e5ece31b2a2c00b8" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For women's shirts, a 9" by 9" DTF Transfer design typically works the best.</p>
+<p>Although there can be a large variance in sizing between a Women's XS and a Women's 2XL, we still find that the 9" by 9" sizing works well.</p>
+<p>For information on&nbsp;Adult sizing&nbsp;and&nbsp;Youth sizing, check our other FAQ sections.</p></div>
+      	</div>
+		  </div>
+      <div id="what-size-dtf-transfers-should-i-order-for-youth-sizes-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-8-0" />
+          <label for="toggle-ArtworkSizing-8-0" class="faqPlusAppTitle" itemprop="name">What Size DTF Transfers Should I Order For Youth Sizes?</label>
+        <div class="faqPlusAppContent" data-search-id="65679bcce5ece31b2a2c00b7" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For youth shirts, a 8" by 8" DTF Transfer is suitable.</p>
+<p>Although there's a fairly large variance in sizing between a Youth XS and a Youth L &amp; Youth XL, an 8" by 8" DTF Transfer design is still suitable.</p>
+<p>For information on&nbsp;Adult sizing&nbsp;and&nbsp;Women's sizing, check our other FAQ's.</p></div>
+      	</div>
+		  </div>
+      <div id="what-size-transfer-should-i-order-for-a-full-back-print-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-9-0" />
+          <label for="toggle-ArtworkSizing-9-0" class="faqPlusAppTitle" itemprop="name">What Size Transfer Should I Order for a Full Back Print?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f218eee564b681e112bf" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For full back shirt prints, we recommend 11" to 13" wide by 13" to 15" tall, depending on the size of the shirt. 12" x 14" is a good average for adult shirts and 10" x 12" for youth.</p></div>
+      	</div>
+		  </div>
+      <div id="what-size-transfers-should-i-order-for-adult-shirts--2xl---5xl" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-10-0" />
+          <label for="toggle-ArtworkSizing-10-0" class="faqPlusAppTitle" itemprop="name">What Size Transfers Should I Order For Adult Shirts? 2XL - 5XL</label>
+        <div class="faqPlusAppContent" data-search-id="65679b59e5ece31b2a2c00b6" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For adult shirts, even with a size scale of Adult S through Adult 5XL, 11" by 11" or larger is recommended.&nbsp;</p>
+<p>However, with DTF transfers you are able to modify the sizes as you like and still retain the bulk discount pricing on the whole order.</p>
+<p>If you prefer to modify the design size based on shirt size, we recommend the following:</p>
+<p><strong>Adult Small through 2XL:</strong>&nbsp;11" by 11" or larger</p>
+<p><strong>Adult 3XL through 5XL:&nbsp;</strong>12" by 14" or larger</p>
+<p>For information on&nbsp;<a href="/a/faq#what-size-dtf-transfers-should-i-order-for-youth-sizes-" target="_blank" rel="noopener">Youth sizing</a>&nbsp;and&nbsp;<a href="/a/faq#what-size-dtf-transfers-should-i-order-for-women-s-shirts-">Women's sizing</a>, check our other FAQ sections.</p></div>
+      	</div>
+		  </div>
+      <div id="what-is-the-appropriate-size-for-a-left-side-chest-logo-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ArtworkSizing-11-0" />
+          <label for="toggle-ArtworkSizing-11-0" class="faqPlusAppTitle" itemprop="name">What is the Appropriate Size for a Left Side Chest Logo?</label>
+        <div class="faqPlusAppContent" data-search-id="65f84fab2b863a1e1dc4410f" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For a left chest logo, we recommend the following sizes:</p>
+<ul>
+<li><strong>Size range</strong>: 2.5"-4.5" width, 2.5"-4.5" height</li>
+<li><strong>Average size</strong>: 3.5"W x 2"H Adult, 2.5"W x 1.5"H Youth</li>
+<li><strong>Standard placement</strong>: Approx. 3" down from the bottom of the collar, centered at the edge of the collar, or 4-6" over from the centerline</li>
+</ul></div>
+      	</div>
+		  </div></section><section id="BlankApparel" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Blank Apparel</h2>
+      <div id="blank-apparel-pricing" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-0-1" />
+          <label for="toggle-BlankApparel-0-1" class="faqPlusAppTitle" itemprop="name">Blank Apparel Pricing</label>
+        <div class="faqPlusAppContent" data-search-id="6567a127e5ece31b2a2c00cc" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We offer a variety of blank apparel options. Current prices are shown on each product page:</p>
+<ul>
+<li><strong>T-Shirts:</strong>&nbsp;<a href="/collections/t-shirts" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Hoodies:</strong>&nbsp;<a href="/collections/hoodies" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Tank Tops:</strong>&nbsp;<a href="/collections/tank-tops" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Polos:</strong>&nbsp;<a href="/collections/polos" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Hats:</strong>&nbsp;<a href="/collections/hats" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Accessories (Towels, Aprons, etc.):</strong>&nbsp;<a href="/collections/accessories" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Bags:</strong>&nbsp;<a href="/collections/bags" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Infant &amp; Toddler:</strong>&nbsp;<a href="/collections/infants-toddlers" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Kids:</strong>&nbsp;<a href="/collections/kids" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Outerwear:</strong>&nbsp;<a href="/collections/jackets-coats" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Pants:</strong>&nbsp;<a href="/collections/pants" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Shorts:</strong>&nbsp;<a href="/collections/shorts" target="_blank" rel="noopener">View catalog here</a></li>
+<li><strong>Women:</strong>&nbsp;<a href="/collections/women" target="_blank" rel="noopener">View catalog here</a></li>
+</ul>
+<p><em><strong><a href="/collections/blank-apparel" target="_blank" rel="noopener">Visit our entire blank apparel catalog here.</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="can-i-combine-different-types-of-wholesale-apparel-in-one-bulk-order-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-1-1" />
+          <label for="toggle-BlankApparel-1-1" class="faqPlusAppTitle" itemprop="name">Can I combine different types of wholesale apparel in one bulk order?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc36b150ec20356b47a6b" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">Yes, you can combine different types of apparel, such as <a class="in-cell-link" href="/collections/t-shirts" target="_blank" rel="noopener">t-shirts</a>, <a class="in-cell-link" href="/collections/hoodies" target="_blank" rel="noopener">hoodies</a>, and <a class="in-cell-link" href="/collections/hats" target="_blank" rel="noopener">hats</a>, in one bulk order to meet all your needs in a single shipment.</span></p></div>
+      	</div>
+		  </div>
+      <div id="can-i-include-different-styles--sizes--and-colors-in-my-order-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-2-1" />
+          <label for="toggle-BlankApparel-2-1" class="faqPlusAppTitle" itemprop="name">Can I include different styles, sizes, and colors in my order?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc3bd150ec20356b47a6d" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">Yes you can. Feel free to mix styles, sizes, and colors in your order to get exactly what you&rsquo;re looking for.</span></p></div>
+      	</div>
+		  </div>
+      <div id="do-you-have-a-minimum-order-requirement-for-blank-apparel-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-3-1" />
+          <label for="toggle-BlankApparel-3-1" class="faqPlusAppTitle" itemprop="name">Do you have a minimum order requirement for blank apparel?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc2f4150ec20356b47a69" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">No, we have no minimum order requirements for blank apparel. Whether you need a single item or a large bulk order, you can purchase exactly what you need without any restrictions.</span></p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-bulk-wholesale-discounts-for-blank-apparel-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-4-1" />
+          <label for="toggle-BlankApparel-4-1" class="faqPlusAppTitle" itemprop="name">Do you offer bulk wholesale discounts for blank apparel?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc315150ec20356b47a6a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">Yes, we offer competitive bulk discounts for larger orders. The more you order, the more you save. It&rsquo;s a great way to keep costs down if you&rsquo;re ordering for a team, business, or event.</span></p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-free-shipping-on-blank-apparel-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-5-1" />
+          <label for="toggle-BlankApparel-5-1" class="faqPlusAppTitle" itemprop="name">Do you offer free shipping on blank apparel?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc3d7150ec20356b47a6e" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, blank apparel orders of $59 or more ship free within the contiguous United States.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-provide-physical-color-swatches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-6-1" />
+          <label for="toggle-BlankApparel-6-1" class="faqPlusAppTitle" itemprop="name">Do you provide physical color swatches?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc29b150ec20356b47a66" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">Not right now. That said, we can provide digital color swatches when they&rsquo;re available. Just reach out to our team, and we&rsquo;ll help you out.</span></p></div>
+      	</div>
+		  </div>
+      <div id="how-fast-is-your-shipping-for-blank-apparel-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-7-1" />
+          <label for="toggle-BlankApparel-7-1" class="faqPlusAppTitle" itemprop="name">How Fast is Your Shipping for Blank Apparel?</label>
+        <div class="faqPlusAppContent" data-search-id="667db6bfb9a35111d2a11dc9" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Blank apparel orders placed by 4:30pm ET ship the same business day and arrive in 1 to 2 business days. For free shipping, see "Do you offer free shipping on blank apparel?"</p></div>
+      	</div>
+		  </div>
+      <div id="how-do-i-match-blank-apparel-items-for-color-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-8-1" />
+          <label for="toggle-BlankApparel-8-1" class="faqPlusAppTitle" itemprop="name">How do I match blank apparel items for color?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc2b5150ec20356b47a67" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">To keep colors consistent, it&rsquo;s best to stick with the same color name from the same manufacturer. Also, check the fabric type, different materials can sometimes make the same color look a little different.</span></p></div>
+      	</div>
+		  </div>
+      <div id="how-do-i-measure-blank-apparel-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-9-1" />
+          <label for="toggle-BlankApparel-9-1" class="faqPlusAppTitle" itemprop="name">How do I measure blank apparel?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc260150ec20356b47a64" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">Measuring blank apparel doesn&rsquo;t have to be tricky. For the length, measure from where the collar meets the shoulder all the way to the bottom. For the width, measure across the chest from one underarm seam to the other.</span></p></div>
+      	</div>
+		  </div>
+      <div id="what-is-the-difference-between-sewn-tags--tear-away-tags--and-heat-pressed-labels-on-shirts-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-10-1" />
+          <label for="toggle-BlankApparel-10-1" class="faqPlusAppTitle" itemprop="name">What is the difference between sewn tags, tear-away tags, and heat-pressed labels on shirts?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc2dc150ec20356b47a68" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1"><strong>Sewn Tags:</strong> These are stitched in and meant to stay put.<br><strong>Tear-Away Tags:</strong> Lightly attached and designed to be easily removed. Just pull gently while holding the fabric steady.<br><strong>Heat-Pressed Labels:</strong> Printed directly onto the shirt for a seamless, tag-free look. These are permanent.</span></p></div>
+      	</div>
+		  </div>
+      <div id="what-popular-brands-of-blank-apparel-do-you-offer-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-11-1" />
+          <label for="toggle-BlankApparel-11-1" class="faqPlusAppTitle" itemprop="name">What popular brands of blank apparel do you offer?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc3a2150ec20356b47a6c" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">We carry some of the best-known brands out there, like <a class="in-cell-link" href="/collections/bella-canvas" target="_blank" rel="noopener">Bella + Canvas</a>, <a class="in-cell-link" href="/collections/gildan" target="_blank" rel="noopener">Gildan</a>, <a class="in-cell-link" href="/collections/hanes" target="_blank" rel="noopener">Hanes</a>, <a class="in-cell-link" href="/collections/next-level" target="_blank" rel="noopener">Next Level</a>, and more. These brands are known for their quality, comfort, and durability, making them perfect for your needs.</span></p></div>
+      	</div>
+		  </div>
+      <div id="when-do-you-update-your-stock-for-blank-apparel-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-12-1" />
+          <label for="toggle-BlankApparel-12-1" class="faqPlusAppTitle" itemprop="name">When do you update your stock for blank apparel?</label>
+        <div class="faqPlusAppContent" data-search-id="676dc27f150ec20356b47a65" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><span data-sheets-root="1">We&rsquo;re always working to keep our stock updated. As soon as a style, size, or color becomes available from the manufacturer, we restock it. If you don&rsquo;t see what you&rsquo;re looking for, chances are it&rsquo;ll be back soon.</span></p></div>
+      	</div>
+		  </div>
+      <div id="where-can-i-find-a-size-chart-or-guide-for-clothing-items-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-BlankApparel-13-1" />
+          <label for="toggle-BlankApparel-13-1" class="faqPlusAppTitle" itemprop="name">Where Can I Find a Size Chart or Guide for Clothing Items?</label>
+        <div class="faqPlusAppContent" data-search-id="65f4b70eae2e16d430ac27d8" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>On each of our blank apparel product pages, you'll find a 'Size Chart' dropdown in our product description section. There, you'll find an exact breakdown of how each piece of clothing will look.</p></div>
+      	</div>
+		  </div></section><section id="NinjaPatches" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Ninja Patches</h2>
+      <div id="are-there-minimum-order-quantities-when-ordering-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-0-2" />
+          <label for="toggle-NinjaPatches-0-2" class="faqPlusAppTitle" itemprop="name">Are There Minimum Order Quantities When Ordering Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f3291f22cccf6386b06d48" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes. Most patch types have a minimum order of 10 patches per design, per size. Ninja Flex patches and Tackle Twill Letters have a minimum of 25. Visit Ninja Patches to get yours today!</p></div>
+      	</div>
+		  </div>
+      <div id="are-your-patches-heat-pressable-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-1-2" />
+          <label for="toggle-NinjaPatches-1-2" class="faqPlusAppTitle" itemprop="name">Are Your Patches Heat Pressable?</label>
+        <div class="faqPlusAppContent" data-search-id="65f3336d22cccf6386b06d58" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, every patch type we offer comes with a heat applied backing. Some patch types can also be ordered with a peel and stick or Velcro backing. The order builder on Ninja Patches lists the backings available for the patch type you pick.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-sample-packs-for-your-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-2-2" />
+          <label for="toggle-NinjaPatches-2-2" class="faqPlusAppTitle" itemprop="name">Do You Offer Sample Packs For Your Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f329bb22cccf6386b06d4f" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, we offer a Bundle Pack Sample so you can see and feel our patch types before you order. You can also purchase a sample of just one patch type.</p>
+<p><strong>Bundle Pack Sample:</strong>&nbsp;$9.99</p>
+<p><strong>Sample of 1 Patch:</strong>&nbsp;$0.99</p>
+<p>Click&nbsp;<a href="https://ninjapatches.com/products/patch-samples?variant=47304344043839" target="_blank" rel="noopener">here</a> to order your patch sample pack.</p></div>
+      	</div>
+		  </div>
+      <div id="how-does-pricing-work-for-custom-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-3-2" />
+          <label for="toggle-NinjaPatches-3-2" class="faqPlusAppTitle" itemprop="name">How Does Pricing Work For Custom Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f3300122cccf6386b06d51" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We've made patch ordering easier than ever before! As you build your custom patch by choosing a style and size, our website will give you your exact price per patch.&nbsp;<strong>NO ART OR SETUP FEES.</strong>&nbsp;And with our bulk discount pricing,&nbsp;<strong>the more you buy, the more you save!</strong></p>
+<p>Place your custom patch order&nbsp;<a href="https://ninjapatches.com/" target="_blank" rel="noopener">here</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="how-many-washes-will-patches-last-after-pressing-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-4-2" />
+          <label for="toggle-NinjaPatches-4-2" class="faqPlusAppTitle" itemprop="name">How Many Washes Will Patches Last After Pressing?</label>
+        <div class="faqPlusAppContent" data-search-id="65f3325822cccf6386b06d53" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Our custom patches are built to last 50+ wash cycles. Use cold water when machine washing.</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-press-a-patch-using-a-heat-press" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-5-2" />
+          <label for="toggle-NinjaPatches-5-2" class="faqPlusAppTitle" itemprop="name">How To Press a Patch Using a Heat Press</label>
+        <div class="faqPlusAppContent" data-search-id="65f3329b22cccf6386b06d54" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For step-by-step pressing instructions on how to press one of our custom patches using a standard heat press, click <a href="https://ninjapatches.com/pages/heatpress-instructions-for-garments" target="_blank" rel="noopener">here.</a>&nbsp;</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-apply-a-peel---stick-patch" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-6-2" />
+          <label for="toggle-NinjaPatches-6-2" class="faqPlusAppTitle" itemprop="name">How to Apply a Peel & Stick Patch</label>
+        <div class="faqPlusAppContent" data-search-id="65f3333922cccf6386b06d57" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For step-by-step instructions on how to apply a peel and stick patch, click&nbsp;<a href="https://ninjapatches.com/pages/peel-and-stick-application-instructions" target="_blank" rel="noopener">here.</a>&nbsp;</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-press-a-patch-using-a-hat-press" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-7-2" />
+          <label for="toggle-NinjaPatches-7-2" class="faqPlusAppTitle" itemprop="name">How to Press a Patch Using a Hat Press</label>
+        <div class="faqPlusAppContent" data-search-id="65f332d622cccf6386b06d55" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For step-by-step instructions on how to press a patch onto a hat using a hat press, click<a href="https://ninjapatches.com/pages/heatpress-instructions-for-hats" target="_blank" rel="noopener"> here.</a>&nbsp;</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-press-a-patch-using-a-household-iron" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-8-2" />
+          <label for="toggle-NinjaPatches-8-2" class="faqPlusAppTitle" itemprop="name">How to Press a Patch Using a Household Iron</label>
+        <div class="faqPlusAppContent" data-search-id="65f3330b22cccf6386b06d56" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For step-by-step instructions on how to press a patch using a household iron, click&nbsp;<a href="https://ninjapatches.com/pages/iron-instructions-for-garments" target="_blank" rel="noopener">here</a>.&nbsp;</p></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-size-options-for-3d-embroidered-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-9-2" />
+          <label for="toggle-NinjaPatches-9-2" class="faqPlusAppTitle" itemprop="name">What Are Your Size Options For 3D Embroidered Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31eb222cccf6386b06d36" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><ul>
+<li>2"</li>
+<li>2.5"</li>
+<li>3"</li>
+<li>3.5"</li>
+<li>4"</li>
+<li>4.5"</li>
+<li>5"</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-size-options-for-embroidered-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-10-2" />
+          <label for="toggle-NinjaPatches-10-2" class="faqPlusAppTitle" itemprop="name">What Are Your Size Options For Embroidered Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31da822cccf6386b06d32" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><ul>
+<li>2"</li>
+<li>2.5"</li>
+<li>3"</li>
+<li>3.5"</li>
+<li>4"</li>
+<li>4.5"</li>
+<li>5"</li>
+<li>6"</li>
+<li>7"</li>
+<li>8"</li>
+<li>9"</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-size-options-for-full-color-printed-and-print---embroidered-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-11-2" />
+          <label for="toggle-NinjaPatches-11-2" class="faqPlusAppTitle" itemprop="name">What Are Your Size Options For Full Color Printed and Print + Embroidered Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31df922cccf6386b06d33" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><ul>
+<li>1"</li>
+<li>1.5"</li>
+<li>2"</li>
+<li>2.5"</li>
+<li>3"</li>
+<li>3.5"</li>
+<li>4"</li>
+<li>4.5"</li>
+<li>5"</li>
+<li>6"</li>
+<li>7"</li>
+<li>8"</li>
+<li>9"</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-size-options-for-pvc-rubber--genuine-leather--and-faux-leather-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-12-2" />
+          <label for="toggle-NinjaPatches-12-2" class="faqPlusAppTitle" itemprop="name">What Are Your Size Options For PVC Rubber, Genuine Leather, and Faux Leather Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31e4d22cccf6386b06d34" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><ul>
+<li>1.5"</li>
+<li>2"</li>
+<li>2.5"</li>
+<li>3"</li>
+<li>3.5"</li>
+<li>4"</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-size-options-for-woven-patches-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-13-2" />
+          <label for="toggle-NinjaPatches-13-2" class="faqPlusAppTitle" itemprop="name">What Are Your Size Options For Woven Patches?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31e8922cccf6386b06d35" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><ul>
+<li>1.5"</li>
+<li>2"</li>
+<li>2.5"</li>
+<li>3"</li>
+<li>3.5"</li>
+<li>4"</li>
+<li>4.5"</li>
+<li>5"</li>
+<li>6"</li>
+<li>7"</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-size-patch-should-i-get-for-garments-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-14-2" />
+          <label for="toggle-NinjaPatches-14-2" class="faqPlusAppTitle" itemprop="name">What Size Patch Should I Get For Garments?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31f4c22cccf6386b06d38" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Sizing for patches on garments all depends on where you'd like to apply the patch. Here's a quick breakdown of our recommended placement areas and the corresponding size options:</p>
+<ul>
+<li><strong>Left/Right Chest:&nbsp;</strong>1-4 inches</li>
+<li><strong>Sleeves:&nbsp;</strong>1-2.5 inches</li>
+<li><strong>Back of T-shirt, Under Collar:&nbsp;</strong>1-3 inches</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-size-patch-should-i-get-for-a-hat-or-beanie-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-15-2" />
+          <label for="toggle-NinjaPatches-15-2" class="faqPlusAppTitle" itemprop="name">What Size Patch Should I Get For a Hat or Beanie?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31efb22cccf6386b06d37" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Anything from 1-inch to 4-inches will work perfectly for hats and beanies. You can view our patch comparison page&nbsp;<a href="https://ninjapatches.com/pages/patch-comparison-page" target="_blank" rel="noopener">here</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="will-i-get-a-virtual-art-proof-on-my-patch-before-production-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPatches-16-2" />
+          <label for="toggle-NinjaPatches-16-2" class="faqPlusAppTitle" itemprop="name">Will I Get a Virtual Art Proof on My Patch Before Production?</label>
+        <div class="faqPlusAppContent" data-search-id="65f31fad22cccf6386b06d39" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Every patch order includes a free digital proof that you see as you order. On select patch types you can also add a physical stitchout proof: we sew a real patch and send you a photo to approve before production begins. A stitchout adds about 3 to 5 business days.</p>
+<p>For more information, visit <a href="https://ninjapatches.com/">Ninja Patches here</a>.</p></div>
+      	</div>
+		  </div></section><section id="NinjaPrinthouse" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Ninja Printhouse</h2>
+      <div id="can-i-return-a-customized-item-through-ninja-printhouse-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-0-3" />
+          <label for="toggle-NinjaPrinthouse-0-3" class="faqPlusAppTitle" itemprop="name">Can I Return a Customized Item Through Ninja Printhouse?</label>
+        <div class="faqPlusAppContent" data-search-id="65f86ad42b863a1e1dc44123" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Unfortunately, we are unable to accept returns on customized items unless there is a defect or error in the customization. If you believe there is an issue with your customized item, please contact our customer service team for assistance.</p></div>
+      	</div>
+		  </div>
+      <div id="does-ninja-printhouse-offer-names---numbers-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-1-3" />
+          <label for="toggle-NinjaPrinthouse-1-3" class="faqPlusAppTitle" itemprop="name">Does Ninja Printhouse Offer Names & Numbers?</label>
+        <div class="faqPlusAppContent" data-search-id="65f869f22b863a1e1dc44122" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We do! Ninja Printhouse gives our customers the ability to personalize your apparel with distinct names and numbers.</p></div>
+      	</div>
+		  </div>
+      <div id="does-ninja-printhouse-offer-print-on-demand-services-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-2-3" />
+          <label for="toggle-NinjaPrinthouse-2-3" class="faqPlusAppTitle" itemprop="name">Does Ninja Printhouse Offer Print on Demand Services?</label>
+        <div class="faqPlusAppContent" data-search-id="65f86bcd2b863a1e1dc44124" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We now offer Print on Demand via our Shopify App NinjaPOD! Visit <a href="https://www.ninjaprintondemand.com" target="_blank" rel="noopener">NinjaPrintonDemand.com</a> to learn more!</p></div>
+      	</div>
+		  </div>
+      <div id="does-ninja-printhouse-offer-screen-printing-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-3-3" />
+          <label for="toggle-NinjaPrinthouse-3-3" class="faqPlusAppTitle" itemprop="name">Does Ninja Printhouse Offer Screen Printing?</label>
+        <div class="faqPlusAppContent" data-search-id="65f869542b863a1e1dc44121" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Of course we do! Ninja Printhouse has perfected our screen printing process to produce high-quality, custom apparel quickly for customers in the United States and Canada. Our quality craftsmanship, responsive service, and lightning-fast turnaround make us a reliable screen printing company you can depend on no matter where you&rsquo;re located.</p></div>
+      	</div>
+		  </div>
+      <div id="how-do-i-upload-my-artwork-in-the-ninja-printhouse-design-studio-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-4-3" />
+          <label for="toggle-NinjaPrinthouse-4-3" class="faqPlusAppTitle" itemprop="name">How Do I Upload my Artwork in the Ninja Printhouse Design Studio?</label>
+        <div class="faqPlusAppContent" data-search-id="65f867f02b863a1e1dc44120" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Easy! You can upload your own logo, image, or artwork and add it to the product selected directly in the Design Studio. Simply click "Upload Art" and select the file you'd like to use.</p></div>
+      	</div>
+		  </div>
+      <div id="what-products-can-you-customize-through-ninja-printhouse-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-5-3" />
+          <label for="toggle-NinjaPrinthouse-5-3" class="faqPlusAppTitle" itemprop="name">What Products Can You Customize Through Ninja Printhouse?</label>
+        <div class="faqPlusAppContent" data-search-id="65f86d1d2b863a1e1dc44127" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We have thoughtfully curated a selection of thousands of apparel and promotional items from marque brands like Nike, Carhartt, The North Face, Stanley, New Era and More, ensuring you consistently find precisely what you're looking for. Click <strong>"Get Started"</strong> on the homepage to view our full product catalog.</p></div>
+      	</div>
+		  </div>
+      <div id="what-is-ninja-printhouse-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-NinjaPrinthouse-6-3" />
+          <label for="toggle-NinjaPrinthouse-6-3" class="faqPlusAppTitle" itemprop="name">What is Ninja Printhouse?</label>
+        <div class="faqPlusAppContent" data-search-id="65f86c562b863a1e1dc44126" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Ninja Printhouse makes it effortless to purchase fully customized apparel and promotional products, blind shipped directly to customers. We have no Art or Setup fees and offer Rush Shipping as fast as 2 Days.</p></div>
+      	</div>
+		  </div></section><section id="Ordering" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Ordering</h2>
+      <div id="are-there-minimum-quantity-requirements-when-placing-orders-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-0-4" />
+          <label for="toggle-Ordering-0-4" class="faqPlusAppTitle" itemprop="name">Are There Minimum Quantity Requirements When Placing Orders?</label>
+        <div class="faqPlusAppContent" data-search-id="65679d3ce5ece31b2a2c00ba" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><div class="description">
+<p>No, we do not have minimum order quantities for our DTF or UV DTF products. However, we do have minimums per design for some of our other custom products:</p>
+<ul>
+<li><strong>3D Puff and 3D Glitter Puff Transfers:</strong> 10</li>
+<li><strong>Spangle Transfers:</strong> 10</li>
+<li><strong>Custom Magnets and Soft Vinyl Keychains:</strong> 20</li>
+<li><strong>Vinyl Stickers:</strong> 100</li>
+<li><strong>Bumper Stickers:</strong> 50</li>
+<li><strong>Truck Stickers:</strong> 2</li>
+<li><strong>Wall Graphics, Window Clings and Floor Graphics:</strong> 2</li>
+</ul>
+</div></div>
+      	</div>
+		  </div>
+      <div id="can-i-cancel-my-order-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-1-4" />
+          <label for="toggle-Ordering-1-4" class="faqPlusAppTitle" itemprop="name">Can I Cancel My Order?</label>
+        <div class="faqPlusAppContent" data-search-id="65679d8ee5ece31b2a2c00bc" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>If your order hasn't made it to our production queue, we can cancel it and refund you in full. Please keep in mind that DTF transfer orders ship the same or next business day, so contact us as soon as you can.</p>
+<p>We know things happen and will always do our best to accommodate our customers.</p>
+<p>For assistance on canceling your order, contact us in live chat or at <a href="tel:888-356-3665">888-356-3665</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="can-i-get-a-copy-of-ninja-transfers-w9-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-2-4" />
+          <label for="toggle-Ordering-2-4" class="faqPlusAppTitle" itemprop="name">Can I get a copy of Ninja Transfers W9?</label>
+        <div class="faqPlusAppContent" data-search-id="68792de52d653f33721949ad" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, you can click <a href="https://drive.google.com/uc?export=download&amp;id=1RTlp3LP9EKxoKekI5coHLXCG-JtOsdo8" target="_blank" rel="noopener">here</a> to download a copy of Ninja Transfers' W9.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-3d-puff-print-transfers-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-3-4" />
+          <label for="toggle-Ordering-3-4" class="faqPlusAppTitle" itemprop="name">Do You Offer 3D Puff Print Transfers?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f6d7eee564b681e112cc" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, we do! You can order your custom 3D Puff Transfers <a href="/products/3d-puff-transfers">here</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-clothing-tags-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-4-4" />
+          <label for="toggle-Ordering-4-4" class="faqPlusAppTitle" itemprop="name">Do You Offer Clothing Tags?</label>
+        <div class="faqPlusAppContent" data-search-id="65f4b5c8ae2e16d430ac27d7" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, we do! We offer downloadable, fully edittable custom clothing tags for your apparel. Click <a href="/pages/free-neck-tag-template">here</a> and download our four free tag templates.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-wholesale-apparel-suitable-for-printing-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-5-4" />
+          <label for="toggle-Ordering-5-4" class="faqPlusAppTitle" itemprop="name">Do You Offer Wholesale Apparel Suitable for Printing?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f137eee564b681e112be" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, we offer wholesale blank apparel suitable for printing. Visit <a href="/collections/blank-apparel">Ninja Blanks</a> to browse our wide selection of blank apparel, including, shirts, jackets, hats, bags, and more.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-provide-proofs-mockups-before-proceeding-with-the-printing-process-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-6-4" />
+          <label for="toggle-Ordering-6-4" class="faqPlusAppTitle" itemprop="name">Do You Provide Proofs/Mockups Before Proceeding With the Printing Process?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1ece4eee564b681e112bb" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>No, we do not provide proofs or mockups of your design on DTF Transfer or UV DTF 3D PermaSticker orders.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-sell-decals-for-vehicles-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-7-4" />
+          <label for="toggle-Ordering-7-4" class="faqPlusAppTitle" itemprop="name">Do You Sell Decals for Vehicles?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f9b6eee564b681e112ce" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, our UV DTF 3D PermaStickers are perfect to decorate vehicles with. You can order your UV DTF 3D PermaStickers <a href="/products/uv-dtf-stickers-decals-by-size">here</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-sell-holographic-uv-dtf-3d-permastickers-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-8-4" />
+          <label for="toggle-Ordering-8-4" class="faqPlusAppTitle" itemprop="name">Do You Sell Holographic UV DTF 3D PermaStickers?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f933eee564b681e112cd" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>No, at this time we do not offer holographic UV DTF 3D PermaStickers.</p></div>
+      	</div>
+		  </div>
+      <div id="does-ninja-transfers-offer-tax-exemption-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-9-4" />
+          <label for="toggle-Ordering-9-4" class="faqPlusAppTitle" itemprop="name">Does Ninja Transfers offer tax exemption?</label>
+        <div class="faqPlusAppContent" data-search-id="68ee887c353c2005234af8cb" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes. Ninja Transfers offers sales tax exemption for eligible organizations such as schools, government agencies, and nonprofits. To apply, visit our <a href="https://account.ninjatransfers.com/pages/882ee7ee-0fb5-4f14-b74f-c7a11852aa8b">Tax Exemption page,</a> navigate to your profile, and upload your valid state-issued certificate for quick review and approval. Once approved, you can shop tax-free on future orders.</p></div>
+      	</div>
+		  </div>
+      <div id="how-can-i-check-the-status-of-my-order-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-10-4" />
+          <label for="toggle-Ordering-10-4" class="faqPlusAppTitle" itemprop="name">How Can I Check the Status of My Order?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f65beee564b681e112cb" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>When your order ships, we email you a tracking number and a link to track your package. You can also log in to your account and open Order History to see your order's status and tracking. If you need more help, contact us in live chat or at 888-356-3665.</p></div>
+      	</div>
+		  </div>
+      <div id="how-can-i-order-my-product-in-a-custom-size-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-11-4" />
+          <label for="toggle-Ordering-11-4" class="faqPlusAppTitle" itemprop="name">How Can I Order My Product in a Custom Size?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1ef1beee564b681e112bd" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>To get a custom size on your DTF transfer, check off the "Custom Size" option after uploading your artwork. Then, you'll be able to input the dimensions you'd like.</p></div>
+      	</div>
+		  </div>
+      <div id="how-do-i-order-custom-glitter-dtf-transfers-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-12-4" />
+          <label for="toggle-Ordering-12-4" class="faqPlusAppTitle" itemprop="name">How Do I Order Custom Glitter DTF Transfers?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f5c2eee564b681e112ca" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>To order custom glitter DTF transfers, they must be ordered through our <a href="/products/build-your-own-gang-sheet">DTF Gang Sheet Online Builder</a> or <a href="/products/premium-dtf-gang-sheets">DTF Gang Sheet Upload</a>. We do not offer the glitter option for DTF Transfers By Size.</p>
+<p>On the gang sheet builder and upload page, simply click the glitter option under the size options and you're gang sheet will be printed with glitter film.</p></div>
+      	</div>
+		  </div>
+      <div id="how-do-i-place-an-order-for-custom-embroidery-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-13-4" />
+          <label for="toggle-Ordering-13-4" class="faqPlusAppTitle" itemprop="name">How Do I Place an Order for Custom Embroidery?</label>
+        <div class="faqPlusAppContent" data-search-id="65f4ba1cae2e16d430ac27db" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>For a custom embroidery order, visit <a href="https://www.ninjaprinthouse.com/">Ninja Printhouse</a> and click the 'Embroidery' button under the 'Services' dropdown. There, you'll be able to place your fully custom embroidery order!</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-order-a-free-premium-dtf-transfer-sample-pack" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-14-4" />
+          <label for="toggle-Ordering-14-4" class="faqPlusAppTitle" itemprop="name">How To Order A Free Premium DTF Transfer Sample Pack</label>
+        <div class="faqPlusAppContent" data-search-id="65679dc3e5ece31b2a2c00bd" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Ninja Transfers offers Premium DTF Transfer Sample Packs for free, directly on our website.</p>
+<p>To order, you can click the link below. All sample packs are sent via USPS and have an estimated delivery time of 5-7 business days, based on your location.</p>
+<p>Our DTF Transfer Sample Pack includes:&nbsp;</p>
+<ul>
+<li>Several DTF Transfers that demonstrate the quality and vibrancy of DTF</li>
+<li>A selection of our premium UV DTF PermaStickers - vibrant, durable 3D stickers that work on any hard material&nbsp;</li>
+</ul>
+<p><em><strong><a href="/products/free-samples" target="_blank" rel="noopener">Get Your Premium DTF Transfer Sample Pack Here</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="how-to-order-dtf-gang-sheets-online" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-15-4" />
+          <label for="toggle-Ordering-15-4" class="faqPlusAppTitle" itemprop="name">How To Order DTF Gang Sheets Online</label>
+        <div class="faqPlusAppContent" data-search-id="65679eade5ece31b2a2c00bf" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>First, you'll need to choose the length of your DTF Gang Sheet. All gang sheets are 22 inches wide, and lengths run from 1 foot up to 40 feet.</p>
+<p>After selecting the size of your DTF Gang Sheet, you'll then upload the artwork for it. We accept most common file types, including PNG, PDF, AI, EPS and SVG.</p>
+<p><strong>Our Recommendation:&nbsp;</strong>We prefer vector files when uploading DTF Gang Sheets, because they give the best image quality. Gang sheets print exactly as submitted, so upload a print-ready file.</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-order-dtf-transfers-by-size-online" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-16-4" />
+          <label for="toggle-Ordering-16-4" class="faqPlusAppTitle" itemprop="name">How To Order DTF Transfers By Size Online</label>
+        <div class="faqPlusAppContent" data-search-id="65679e59e5ece31b2a2c00be" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><strong>Follow these four simple steps to get your artwork uploaded and order placed:</strong></p>
+<ol>
+<li>Upload your designs (any file type works, up to 5GB)</li>
+<li>Leave a detailed note on any tweaks you'd like done to your design (specific sizing, color change, background removed, etc.)</li>
+<li>Select your DTF Transfer size and cut option (pre-cut or rolled)</li>
+<li>Select your quantity. There's no limit on how many DTF Transfers you can order!</li>
+</ol>
+<p>For a step-by-step guide on how to place your order for DTF Transfers by size, watch our tutorial below.</p>
+<p><strong><iframe src="https://www.youtube.com/embed/4V8FFuzUhuo" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></strong></p></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-content-standards-for-copyright-material" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-17-4" />
+          <label for="toggle-Ordering-17-4" class="faqPlusAppTitle" itemprop="name">What Are Your Content Standards for Copyright Material</label>
+        <div class="faqPlusAppContent" data-search-id="65f1ff10eee564b681e112d6" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p class="MuiTypography-root jss125 MuiTypography-body1">We understand that people have diverse perspectives as communicated through the custom designs they create. However, we must balance our customers' goals and freedom of expression with the potential negative impact on others and the general public.</p>
+<p class="MuiTypography-root jss125 MuiTypography-body1">The view our full content standards on what we will print, <a href="/pages/content-standards">click here</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="what-if-there-is-an-issue-with-my-order-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-18-4" />
+          <label for="toggle-Ordering-18-4" class="faqPlusAppTitle" itemprop="name">What If There Is An Issue With My Order?</label>
+        <div class="faqPlusAppContent" data-search-id="65679d65e5ece31b2a2c00bb" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><div class="description">
+<p>If there are any issues with your DTF Transfers order, we're happy to work with you and resolve any problems. Whether it's an issue with quality, color, or quantity, we'll work to ensure you're satisfied with your order.</p>
+<p>Contact us via our livechat system with any issues, and please include photo(s) as a reference point. You may also contact us directly through our customer service line, 888-356-3665.</p>
+</div></div>
+      	</div>
+		  </div>
+      <div id="what-should-i-do-if-my-order-is-late-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-19-4" />
+          <label for="toggle-Ordering-19-4" class="faqPlusAppTitle" itemprop="name">What Should I Do if My Order is Late?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1ee45eee564b681e112bc" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>If you're order is running late, please contact us directly at 888-356-3665 and we'll do everything we can to ensure your order gets to you as soon as possible.</p></div>
+      	</div>
+		  </div>
+      <div id="where-is-ninja-transfers-located-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Ordering-20-4" />
+          <label for="toggle-Ordering-20-4" class="faqPlusAppTitle" itemprop="name">Where Is Ninja Transfers Located?</label>
+        <div class="faqPlusAppContent" data-search-id="65679f83e5ece31b2a2c00c8" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Ninja Transfers proudly prints and ships all orders from two locations in the United States.</p>
+<p>Our main location, which includes our sales and service departments is located in Philadelphia, Pennsylvania. We have also recently opened a production facility in San Diego, California to give our West Coast customers even faster turnaround times.</p></div>
+      	</div>
+		  </div></section><section id="Pricing" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Pricing</h2>
+      <div id="dtf-transfers-by-size---dtf-gang-sheet-pricing" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Pricing-0-5" />
+          <label for="toggle-Pricing-0-5" class="faqPlusAppTitle" itemprop="name">DTF Transfers By Size & DTF Gang Sheet Pricing</label>
+        <div class="faqPlusAppContent" data-search-id="6567a0a8e5ece31b2a2c00ca" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>DTF Transfers By Size pricing is dependant on two things:</p>
+<ul>
+<li><strong>Size of the design</strong></li>
+<li><strong>Quantity of the order</strong></li>
+</ul>
+<p>Refer to our price calculator on our <strong><a href="/products/dtf-transfers">DTF Transfers By Size</a></strong> Product Page for precise pricing on size and quantity combinations.</p>
+<p>DTF Gang Sheet pricing is solely dependant on the size of the gang sheet you choose. We DO NOT charge anything extra for the amount of designs on your gang sheet. You can insert as many designs as you'd like for your gang sheet order, just as long as they fit on the gang sheet size you chose.</p>
+<p><em><strong><a href="/products/premium-dtf-gang-sheets">Order your DTF Gang Sheet here</a></strong></em></p>
+<p>&nbsp;</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-charge-per-color-on-my-designs-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Pricing-1-5" />
+          <label for="toggle-Pricing-1-5" class="faqPlusAppTitle" itemprop="name">Do You Charge Per Color On My Designs?</label>
+        <div class="faqPlusAppContent" data-search-id="6567a16fe5ece31b2a2c00cd" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>No, all of our pricing is based solely on size and quantity. You can add as many colors as you'd like to your DTF Transfer designs and the price will remain the same.</p></div>
+      	</div>
+		  </div>
+      <div id="wholesale---bulk-discount-pricing" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Pricing-2-5" />
+          <label for="toggle-Pricing-2-5" class="faqPlusAppTitle" itemprop="name">Wholesale & Bulk Discount Pricing</label>
+        <div class="faqPlusAppContent" data-search-id="6567a018e5ece31b2a2c00c9" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Ninja Transfers offers wholesale and bulk discount pricing.</p>
+<p>When ordering DTF Transfers by Size, we automatically apply bulk quantity discounts to total price in your cart. Basically, the more transfers you buy, the more money you will save on your total order.&nbsp;</p>
+<h3><strong>Ninja Transfers Bulk Quantity Discounts</strong></h3>
+<ul>
+<li><strong>QTY 1-14:</strong>&nbsp;0% Off Entire Order<br><br></li>
+<li><strong>QTY 15-49:</strong> 20% Off Entire Order<br><br></li>
+<li><strong>QTY 50-99:</strong> 30% Off Entire Order<br><br></li>
+<li><strong>QTY 100-249:</strong> 40% Off Entire Order<br><br></li>
+<li><strong>QTY 250+:</strong> 50% Off Entire Order</li>
+</ul>
+<p><strong>Note</strong>: Discounts are applied by total order quantity, not by design quantity.&nbsp;</p>
+<p><em>Example: 100 of a 4x4 design and 200 of a 3x3 design will qualify you for 250+, 50% off pricing on your order.</em></p></div>
+      	</div>
+		  </div></section><section id="Shipping" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Shipping</h2>
+      <div id="can-i-pickup-my-order-at-your-location-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Shipping-0-6" />
+          <label for="toggle-Shipping-0-6" class="faqPlusAppTitle" itemprop="name">Can I Pickup My Order At Your Location?</label>
+        <div class="faqPlusAppContent" data-search-id="65679f35e5ece31b2a2c00c7" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, we offer order pickup from our Philadelphia location only. If you are within a 30-mile radius of our location, you'll see the pickup option at checkout.</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-offer-international-shipping" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Shipping-1-6" />
+          <label for="toggle-Shipping-1-6" class="faqPlusAppTitle" itemprop="name">Do You Offer International Shipping</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f3e8eee564b681e112c2" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Outside of the United States, the only other country we ship to is Canada. However, this may change in the near future</p></div>
+      	</div>
+		  </div>
+      <div id="do-you-ship-to-canada-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Shipping-2-6" />
+          <label for="toggle-Shipping-2-6" class="faqPlusAppTitle" itemprop="name">Do You Ship To Canada?</label>
+        <div class="faqPlusAppContent" data-search-id="65f2001beee564b681e112da" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, we offer shipping to Canada.</p></div>
+      	</div>
+		  </div>
+      <div id="how-quickly-can-i-receive-my-order-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Shipping-3-6" />
+          <label for="toggle-Shipping-3-6" class="faqPlusAppTitle" itemprop="name">How Quickly Can I Receive My Order?</label>
+        <div class="faqPlusAppContent" data-search-id="65679f06e5ece31b2a2c00c6" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We know your deadlines matter, so we work hard to make sure your order arrives on time based on the shipping option you choose at checkout.</p>
+<p><strong>Note:&nbsp;</strong>If your order is time sensitive, please choose our <strong>1 or 2 Day Guaranteed</strong> shipping options.</p>
+<ul>
+<li>At checkout, we provide several shipping options to help expedite your order.</li>
+<li>Orders that are $75+ shipped within the USA (with the exception of Alaska and Hawaii) can receive free shipping through UPS Ground (5-7 business days)</li>
+</ul>
+<p>We ship proudly out of Philadelphia, PA and San Diego, CA.</p></div>
+      	</div>
+		  </div>
+      <div id="what-are-your-shipping-options-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-Shipping-4-6" />
+          <label for="toggle-Shipping-4-6" class="faqPlusAppTitle" itemprop="name">What Are Your Shipping Options?</label>
+        <div class="faqPlusAppContent" data-search-id="65679cdbe5ece31b2a2c00b9" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We have multiple shipping options available for you at checkout so you can receive your order as fast as possible.</p>
+<p>To qualify for free shipping, your order must be at least $75 in total.</p>
+<p><strong>Shipping Options</strong></p>
+<p>UPS Ground Shipping (5-7 Business Days) $6.99</p>
+<p><br>Expedited Options (cost calculated at checkout)</p>
+<ul>
+<li>Expedited Shipping (3-5 Business Days)</li>
+<li>Guaranteed 2 Day Delivery (2 Business Days)</li>
+<li>Guaranteed 1 Day Delivery (1 Business Day)</li>
+<li>Guaranteed Next Day Early (As Early as 12pm Next Day)</li>
+<li>Saturday Delivery (Available for orders after Thursday @ 2pm) - Your address must be eligible with UPS to qualify</li>
+</ul></div>
+      	</div>
+		  </div></section><section id="ToolsTips" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Tools & Tips</h2>
+      <div id="are-dtf-transfers-durable-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-0-7" />
+          <label for="toggle-ToolsTips-0-7" class="faqPlusAppTitle" itemprop="name">Are DTF transfers durable?</label>
+        <div class="faqPlusAppContent" data-search-id="68f67b2bdea383ab921ea292" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes. DTF transfers are highly durable and hold up well over repeated washes when applied correctly. Ninja Transfers use commercial-grade inks and adhesive powder for maximum stretch and crack resistance. They withstand 100+ washes without fading or peeling.</p></div>
+      	</div>
+		  </div>
+      <div id="are-dtf-transfers-kid-safe-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-1-7" />
+          <label for="toggle-ToolsTips-1-7" class="faqPlusAppTitle" itemprop="name">Are DTF transfers kid-safe?</label>
+        <div class="faqPlusAppContent" data-search-id="68f67de3dea383ab921ea294" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>High-quality DTF transfers are non-toxic once pressed and safe to wear, including on children&rsquo;s apparel. Ninja Transfers are printed with <a href="/pages/dtf-company-with-oeko-tex-certification">OEKO-TEX</a> certified inks, meaning they are safe for skin contact after application.</p></div>
+      	</div>
+		  </div>
+      <div id="are-dtf-transfers-waterproof-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-2-7" />
+          <label for="toggle-ToolsTips-2-7" class="faqPlusAppTitle" itemprop="name">Are DTF transfers waterproof?</label>
+        <div class="faqPlusAppContent" data-search-id="68f67ca3dea383ab921ea293" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, once pressed, DTF transfers are waterproof and bond permanently to fabric fibers. They are ideal for t-shirts, hoodies, tote bags, jerseys, and lightweight outerwear. Ninja Transfers are water-resistant and laundry-safe after pressing.</p></div>
+      	</div>
+		  </div>
+      <div id="are-your-dtf-transfers-lightweight-and-breathable-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-3-7" />
+          <label for="toggle-ToolsTips-3-7" class="faqPlusAppTitle" itemprop="name">Are Your DTF Transfers Lightweight and Breathable?</label>
+        <div class="faqPlusAppContent" data-search-id="6567a1a2e5ece31b2a2c00ce" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><div class="description">
+<p>Our DTF Transfers are extremely lightweight and versatile. They work great on lightweight polyester / moisture wicking material and are very breathable across all fabric types.</p>
+</div></div>
+      	</div>
+		  </div>
+      <div id="can-dtf-transfers-go-in-the-dryer-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-4-7" />
+          <label for="toggle-ToolsTips-4-7" class="faqPlusAppTitle" itemprop="name">Can DTF transfers go in the dryer?</label>
+        <div class="faqPlusAppContent" data-search-id="68f67a94dea383ab921ea291" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, Ninja Transfers' high-quality DTF transfers are washer and dryer safe and are tested to 100+ wash cycles. For best longevity, dry on the lowest heat setting or hang dry, and avoid fabric softener.</p></div>
+      	</div>
+		  </div>
+      <div id="can-you-press-dtf-at-home-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-5-7" />
+          <label for="toggle-ToolsTips-5-7" class="faqPlusAppTitle" itemprop="name">Can you press DTF at home?</label>
+        <div class="faqPlusAppContent" data-search-id="68f68b17dea383ab921ea2a0" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Yes, you can press DTF transfers at home and all you need is a household iron. While using a traditional heat press is recommended for best results, Ninja Transfers DTF transfers can still be applied with just an iron -- watch our iron-on instructions <a href="/pages/iron-instructions-for-dtf-transfers">here</a>. Ninja Transfers are beginner-friendly and work even on affordable entry-level presses.</p></div>
+      	</div>
+		  </div>
+      <div id="dtf-transfers--hot-vs--cool-peel" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-6-7" />
+          <label for="toggle-ToolsTips-6-7" class="faqPlusAppTitle" itemprop="name">DTF Transfers: Hot Vs. Cool Peel</label>
+        <div class="faqPlusAppContent" data-search-id="6567a38fe5ece31b2a2c00d3" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Ninja Transfers provides premium DTF Transfers that are powered by Easy Peel Technology, so you can peel hot or cool.</p>
+<p>Press with medium to high pressure at 310&deg;F-320&deg;F for about 12 seconds on cotton.</p>
+<p>Remove pressure and heat, wait a few seconds, then lift the transfer from one corner and gently peel it back.</p>
+<p>Place the parchment paper included with your order on the design and press again for about 12 seconds to enhance feel, increase durability and remove shine.</p>
+<p>Settings for other fabrics are in our <a href="/pages/heat-press-instructions-for-dtf-transfers">DTF Pressing Guide</a>.</p>
+<p><em><strong><a href="/products/dtf-transfers" target="_blank" rel="noopener">Order your DTF Transfers By Size here</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="do-dtf-transfers-crack-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-7-7" />
+          <label for="toggle-ToolsTips-7-7" class="faqPlusAppTitle" itemprop="name">Do DTF transfers crack?</label>
+        <div class="faqPlusAppContent" data-search-id="68f682b3dea383ab921ea295" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>DTF transfers only crack if pressed incorrectly -- usually from low heat, uneven pressure, or insufficient press time. When properly applied, Ninja Transfers are stretch-tested and designed not to crack, even on athletic wear and ribbed fabrics.</p></div>
+      	</div>
+		  </div>
+      <div id="how-are-dtf-transfers-made-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-8-7" />
+          <label for="toggle-ToolsTips-8-7" class="faqPlusAppTitle" itemprop="name">How Are DTF Transfers Made?</label>
+        <div class="faqPlusAppContent" data-search-id="6567a33de5ece31b2a2c00d2" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Here at Ninja Transfer, we've spent years perfecting the art of printing DTF Transfers.</p>
+<p>From investing into the industry-leading Industrial DTF Printers and Dryers, to calculating the exact formula for Premium Matte Inks and TPU Powders to print on the highest quality of film, it's no secret as to why Ninja Transfers has grown so quickly in the DTF Transfer space.</p></div>
+      	</div>
+		  </div>
+      <div id="how-it-works--dtf-alignment-ruler-set-tool-kit" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-9-7" />
+          <label for="toggle-ToolsTips-9-7" class="faqPlusAppTitle" itemprop="name">How It Works: DTF Alignment Ruler Set Tool Kit</label>
+        <div class="faqPlusAppContent" data-search-id="6567a6c5e5ece31b2a2c00e2" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Align our rulers to the neckline (We added markings for Crews and V-Necks) of your garment. Use&nbsp;the easy to read measurements on the DTF alignment ruler set to perfectly place your design time after time. Each ruler has double sided markings, one side for Crews, One side for V-Neck</p>
+<p>Our DTF Alignment Ruler Set gives you everything you need to produce consistent professional-quality results. We sell five different ruler sets to ensure your DTF transfer placement is picture perfect, no matter the size of the garmet. All of the ruler sets are made from strong, durable PVC material that won't peel or fade. The measurements are clearly visible on the ruler guides, making it easier to quickly line it up with the collar of the garment, saving you hours of repositioning and second guessing. Other tools included are pins and measuring tape, plus a placement guide.</p>
+<p><strong>Our DTF Alignment Ruler Set includes:</strong></p>
+<div><strong>1 X</strong>&nbsp;2XL-6XL Alignment Ruler</div>
+<div><strong>1 X</strong>&nbsp;Adult Alignment Ruler</div>
+<div><strong>1 X</strong>&nbsp;Youth&nbsp;Alignment Ruler</div>
+<div><strong>1 X</strong>&nbsp;Toddler&nbsp;Alignment Ruler</div>
+<div><strong>1 X</strong>&nbsp;Infant&nbsp;Alignment Ruler</div>
+<div><strong>1 X</strong>&nbsp;Soft measuring tape</div>
+<div><strong>40 X</strong>&nbsp;Multi-color pins</div>
+<div><strong>1 X</strong>&nbsp;Product Placement&nbsp;Guide</div>
+<div>&nbsp;</div>
+<div><em><strong><a href="/products/dtf-alignment-ruler-set" target="_blank" rel="noopener">Purchase your DTF Alignment Ruler Set here</a>.</strong></em></div></div>
+      	</div>
+		  </div>
+      <div id="how-do-i-avoid-dtf-film-peeling-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-10-7" />
+          <label for="toggle-ToolsTips-10-7" class="faqPlusAppTitle" itemprop="name">How do I avoid DTF film peeling?</label>
+        <div class="faqPlusAppContent" data-search-id="68f679d6dea383ab921ea290" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>DTF film peeling is almost always caused by not enough pressure or heat during the press. To prevent peeling, press at 310&deg;F-320&deg;F on cotton with medium to high pressure for about 12 seconds, let it cool for a few seconds, then peel. If any part doesn&rsquo;t stick, lay the film back down and press again with more pressure and 15&deg;F more heat. Always finish with a final press of about 12 seconds using parchment paper or <a href="/products/silicone-garment-protector">Ninja&rsquo;s Silicone Garment Protector</a> to fully bond the adhesive and prevent edge lift or peeling over time.</p>
+<p>Watch our DTF heat pressing tutorial video <a href="/pages/heat-press-instructions-for-dtf-transfers">here</a> for further information</p></div>
+      	</div>
+		  </div>
+      <div id="how-to-press-dtf-transfers-with-a-traditional-heat-press" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-11-7" />
+          <label for="toggle-ToolsTips-11-7" class="faqPlusAppTitle" itemprop="name">How to press DTF Transfers with a traditional heat press</label>
+        <div class="faqPlusAppContent" data-search-id="6567a4dbe5ece31b2a2c00db" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>To ensure your DTF transfer looks professionally pressed every time, follow these four simple steps. We recommend watching our step-by-step tutorial:</p>
+<p><iframe src="https://www.youtube.com/embed/wdZh8GebwuQ?si=zF_yxREl115OFx9o" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p>
+<p><strong>1. Position Your Design</strong></p>
+<p>Position your transfer in the desired location and make sure you are not pressing over large wrinkles. Heat-resistant tape is recommended when pressing on hats or when using a household iron to prevent the transfer from moving. You'll learn when it's needed with experience</p>
+<p><strong>2. Press</strong></p>
+<p>Press the transfer at 310&deg;F-320&deg;F on cotton with medium to high pressure for about 12 seconds. It is always recommended to test one piece first. Use a&nbsp;<a href="/products/silicone-garment-protector">Silicone Garment Protector</a> to protect your garment from touching the iron directly. You cannot damage the transfer by pressing with more heat, pressure, or time, however, it could scorch the garment.&nbsp;&nbsp;</p>
+<p>If your settings are scorching the garment, the first step would be to reduce pressure. If that doesn&rsquo;t work, retain the reduced pressure and reduce the heat by 10-15&deg;F.&nbsp; With a little practice, you&rsquo;ll find the right settings for each garment and material.</p>
+<p><strong>3. Peel Hot After a Few Seconds</strong></p>
+<p>With our proprietary Easy Peel Technology, you can peel hot or cool. Wait a few seconds (or more) and peel! If parts of the design are not sticking, lay it back down and press again with added pressure and heat (+15&deg;F).&nbsp; If unsuccessful, increase heat by 15&deg;F increments until it works. Remember, the great thing about NinjaTransfers is that repeated pressing won't damage the transfer.</p>
+<p><strong>4. Final Press &amp; Wash Instructions</strong></p>
+<p><strong>Important: While the majority of other DTF companies advise you to press it just once, this is improper. After hundreds of wash tests, we have found that a final press is imperative to create a superior product.</strong></p>
+<p>After the design is transferred onto the garment, with the film peeled off, cover the design with provided parchment paper or a single layer of t-shirt material and press for about 12 seconds. By doing so, it enhances the value of your product by greatly improving the durability and softness as well as reducing the shine. For a glossy look, use a guard sheet for the second and final press instead. For best results and longevity, wash the garment inside out in cold water and dry on low heat or hang to dry. Washing it with standard settings is fine, but it lasts longer with more delicate settings.</p>
+<p>For step-by-step pressing instructions for household irons or a Cricut EasyPress, click<a href="/pages/application-instructions-for-dtf-transfers-heat-sources">&nbsp;here</a>.</p></div>
+      	</div>
+		  </div>
+      <div id="washing-instructions-after-pressing-your-dtf-transfers" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-12-7" />
+          <label for="toggle-ToolsTips-12-7" class="faqPlusAppTitle" itemprop="name">Washing Instructions After Pressing Your DTF Transfers</label>
+        <div class="faqPlusAppContent" data-search-id="6567a28ae5ece31b2a2c00d0" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p><strong>How to Machine Wash:</strong></p>
+<ol>
+<li>Turn your pressed shirt inside-out before washing.</li>
+<li>Separate similar colors, weight, and textures. Make sure to not overfill the washer.</li>
+<li>Use mild detergent and avoid bleach with cold water on a gentle cycle.</li>
+</ol>
+<p>We recommend waiting&nbsp;<strong>at least 24 hours</strong>&nbsp;after pressing to wash your DTF garments to ensure the transfer is completely adhered to the material and the adhesive is fully cured and locked in. This will ensure that it is durable in the long term.</p>
+<p>Warm water, harsh detergents, and aggressive wash cycles can damage both the garment and the transfer itself.</p>
+<p><strong>How to Dry:</strong></p>
+<p>We recommend hang-drying on a plastic hanger, but a drier works fine if you follow the steps below.</p>
+<ol>
+<li>Turn your pressed shirts inside-out before drying.</li>
+<li>Separate similar colors, weight, and textures.</li>
+<li>Use the lowest possible heat setting or Permanent Press.</li>
+</ol>
+<p><em><strong><a href="/products/dtf-transfers" target="_blank" rel="noopener">Get your own DTF Transfers today by clicking here</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="what-are-dtf-transfers-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-13-7" />
+          <label for="toggle-ToolsTips-13-7" class="faqPlusAppTitle" itemprop="name">What Are DTF Transfers?</label>
+        <div class="faqPlusAppContent" data-search-id="6567a3c4e5ece31b2a2c00d4" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>DTF Transfers, which stands for Direct to Film Transfers, are an incredible new way of transfering any image onto any material or color without having to worry about technical printing specs you may have had to worry about in the past.</p>
+<p>Every transfer is printed the same way with the same underbase. There are exceptions to this rule of course, but generally speaking, everything is the same on every material you transfer onto, making it much easier to have confidence that all transfers will adhere and appear as you desire on every order.</p>
+<p>There is no limit to the color range, number of colors, or quantity that you can order in DTF transfers.&nbsp;&nbsp;</p>
+<p>This wasn't possible with screen printing transfers because you needed to make sure that you were ordering the correct ink type for the garments you would be printing. It would also be quite cost prohibitive to order a small quantity of screen print transfers, especially when ordering a high color count. With DTF transfers, this is a thing of the past.</p>
+<p>You no longer have to be a t-shirt genius. Your orders will be more profitable and consistent with DTF transfers.</p>
+<p><em><strong><a href="/products/dtf-transfers">Order your DTF Transfers By Size here</a></strong></em></p></div>
+      	</div>
+		  </div>
+      <div id="what-should-i-do-if-my-transfer-is-not-pressing-correctly-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-14-7" />
+          <label for="toggle-ToolsTips-14-7" class="faqPlusAppTitle" itemprop="name">What Should I Do if My Transfer is Not Pressing Correctly?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1fca8eee564b681e112cf" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>If your transfer is not applying correctly, stop peeling, lay it back down, and trouble shoot as follows:</p>
+<ul>
+<li>If some or all of the design does not transfer AND it was cool when peeling, it means there was not enough heat, pressure, or time. Press your transfer again with more pressure and time first (+5-10 seconds).</li>
+<li>If that doesn&rsquo;t work, try 15&deg;F heat increments until you find the sweet spot. You truly cannot damage the transfer by pressing multiple times.</li>
+</ul></div>
+      	</div>
+		  </div>
+      <div id="what-types-of-fabrics-can-dtf-transfers-be-pressed-onto-" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-ToolsTips-15-7" />
+          <label for="toggle-ToolsTips-15-7" class="faqPlusAppTitle" itemprop="name">What Types of Fabrics Can DTF Transfers be Pressed Onto?</label>
+        <div class="faqPlusAppContent" data-search-id="65f1f3aaeee564b681e112c0" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>DTF Transfers can be pressed onto almost every type of fabric. From common fabrics like 100% cotton and 50/50 polyester blends, to more niche options like denim, leather, and satin.</p></div>
+      	</div>
+		  </div></section><section id="TutorialVideos" class="faq-plus-accordian-section"> <h2 class="faqPlusAppFaqCategory">Tutorial Videos</h2>
+      <div id="watch--how-to-build-a-dtf-transfer-gang-sheet-in-ninja-transfers--gang-sheet-builder" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-TutorialVideos-0-8" />
+          <label for="toggle-TutorialVideos-0-8" class="faqPlusAppTitle" itemprop="name">WATCH: How To Build A DTF Transfer Gang Sheet In Ninja Transfers' Gang Sheet Builder</label>
+        <div class="faqPlusAppContent" data-search-id="6567a885e5ece31b2a2c00e7" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Watch our step-by-step guide on building a DTF Gang Sheet through our online builder.</p>
+<p><iframe src="https://www.youtube.com/embed/Ll6PkpnLxjg?si=iIW3sTNelcO60_B2" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p></div>
+      	</div>
+		  </div>
+      <div id="watch--how-to-get-the-best-results-when-pressing-dtf-transfers" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-TutorialVideos-1-8" />
+          <label for="toggle-TutorialVideos-1-8" class="faqPlusAppTitle" itemprop="name">WATCH: How To Get The Best Results When Pressing DTF Transfers</label>
+        <div class="faqPlusAppContent" data-search-id="659452159ed3c764cb21a63a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Press your DTF transfers like a pro by following our step-by-step guide below!<iframe src="https://www.youtube.com/embed/SpQ3D3t9gTE?si=bBR2HfnozWi0lSwH" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p></div>
+      	</div>
+		  </div>
+      <div id="watch--how-to-upload-a-dtf-transfer-gang-sheet-from-ninja-transfers" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-TutorialVideos-2-8" />
+          <label for="toggle-TutorialVideos-2-8" class="faqPlusAppTitle" itemprop="name">WATCH: How To Upload a DTF Transfer Gang Sheet from Ninja Transfers</label>
+        <div class="faqPlusAppContent" data-search-id="6567a815e5ece31b2a2c00e6" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Watch our video below on submitting a DTF transfer gang sheet order.</p>
+<p><iframe src="https://www.youtube.com/embed/uMxo07e2NXw" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p></div>
+      	</div>
+		  </div>
+      <div id="watch--how-to-add-names---numbers-in-ninja-gang-sheet-builder" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-TutorialVideos-3-8" />
+          <label for="toggle-TutorialVideos-3-8" class="faqPlusAppTitle" itemprop="name">WATCH: How to Add Names & Numbers in Ninja Gang Sheet Builder</label>
+        <div class="faqPlusAppContent" data-search-id="66aa59252504174a54862c9d" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Adding names and numbers to the&nbsp;<a href="/products/build-your-own-gang-sheet">Ninja Gang Sheet Builder</a>&nbsp;is as simple as it gets. With just a few clicks, you can customize your sheets and get them ready for action.</p>
+<p>Watch the video below for a step-by-step guide:</p>
+<p><iframe src="https://www.youtube.com/embed/pg4Y-QB5Dm8" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p></div>
+      	</div>
+		  </div>
+      <div id="watch--step-by-step-tutorial-on-ordering-dtf-transfers-by-size" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-TutorialVideos-4-8" />
+          <label for="toggle-TutorialVideos-4-8" class="faqPlusAppTitle" itemprop="name">WATCH: Step-By-Step Tutorial On Ordering DTF Transfers By Size</label>
+        <div class="faqPlusAppContent" data-search-id="6567a7bfe5ece31b2a2c00e5" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>We make ordering DTF transfers by size a breeze!</p>
+<p><iframe src="https://www.youtube.com/embed/eixuXOZecEE?t=5s" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p></div>
+      	</div>
+		  </div>
+      <div id="watch--uv-dtf-application-tutorial-video" class="faqPlusAppFaq" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+	    	  <input type="checkbox" class="faqPlusAppToggle" id="toggle-TutorialVideos-5-8" />
+          <label for="toggle-TutorialVideos-5-8" class="faqPlusAppTitle" itemprop="name">WATCH: UV DTF Application Tutorial Video</label>
+        <div class="faqPlusAppContent" data-search-id="6567a90ae5ece31b2a2c00e8" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        	<div class="faqPlusAppAnswer" itemprop="text"><p>Watch below to ensure every press is perfect when applying UV DTF PermaStickers.</p>
+<p><iframe src="https://www.youtube.com/embed/vF4IFKdGrBQ?t=6s" width="560" height="314" allowfullscreen="allowfullscreen"></iframe></p></div>
+      	</div>
+		  </div></section></div>
+  </div><div id="faq-plus-app-sidebar" class="faq-plus-app-sidebar"><div id="fixed-sidebar"></div><nav class="faq-sidebar-navigation"><ul id="faq-app-categories" class="faq-app-categories"><li><a href="#ArtworkSizing" class="faq-app-category-individual" style="color: #000000">Artwork & Sizing</a></li><li><a href="#BlankApparel" class="faq-app-category-individual" style="color: #000000">Blank Apparel</a></li><li><a href="#NinjaPatches" class="faq-app-category-individual" style="color: #000000">Ninja Patches</a></li><li><a href="#NinjaPrinthouse" class="faq-app-category-individual" style="color: #000000">Ninja Printhouse</a></li><li><a href="#Ordering" class="faq-app-category-individual" style="color: #000000">Ordering</a></li><li><a href="#Pricing" class="faq-app-category-individual" style="color: #000000">Pricing</a></li><li><a href="#Shipping" class="faq-app-category-individual" style="color: #000000">Shipping</a></li><li><a href="#ToolsTips" class="faq-app-category-individual" style="color: #000000">Tools & Tips</a></li><li><a href="#TutorialVideos" class="faq-app-category-individual" style="color: #000000">Tutorial Videos</a></li></ul></nav></div></div>
+
+      
+
+      
+  <script>
+
+  const faqsToSearch = [{"category":"Artwork & Sizing","faqs":[{"category":"Artwork & Sizing","question":"Are There Art Or Setup Fees When Placing DTF Transfer Orders?","searchKeywords":["setup fees","artwork","placing order"],"searchId":"65679a46e5ece31b2a2c00b3"},{"category":"Artwork & Sizing","question":"Can I Have Multiple Designs And Sizes On 1 DTF Transfer Gang Sheet?","searchKeywords":["designs","gang sheet","gang sheet builder"],"searchId":"65679aebe5ece31b2a2c00b5"},{"category":"Artwork & Sizing","question":"Can Specific Hex Color Codes Be Matched When Ordering DTF Transfers?","searchKeywords":["color","hex code"],"searchId":"65f87c492b863a1e1dc44132"},{"category":"Artwork & Sizing","question":"Can You Clean My DTF Transfer Artwork Or Remove Background?","searchKeywords":["dtf transfer","remove background","artwork"],"searchId":"65679a7de5ece31b2a2c00b4"},{"category":"Artwork & Sizing","question":"Do I Have to Mirror my Art When Uploading?","searchKeywords":["artwork","mirror","art upload"],"searchId":"65f849b12b863a1e1dc4410e"},{"category":"Artwork & Sizing","question":"Is There Assistance Available if I'm Unable to Convert a File Myself?","searchKeywords":["file type","ordering","artwork"],"searchId":"65f2036deee564b681e112e4"},{"category":"Artwork & Sizing","question":"What File Types Should I Use When Uploading My Artwork?","searchKeywords":["artwork","sizing","uploading"],"searchId":"656799e9e5ece31b2a2c00b1"},{"category":"Artwork & Sizing","question":"What Size DTF Transfers Should I Order For Women's Shirts?","searchKeywords":["dtf transfer size","women's shirts","sizing "],"searchId":"65679c03e5ece31b2a2c00b8"},{"category":"Artwork & Sizing","question":"What Size DTF Transfers Should I Order For Youth Sizes?","searchKeywords":["dtf transfers","youth shirts","size","sizing"],"searchId":"65679bcce5ece31b2a2c00b7"},{"category":"Artwork & Sizing","question":"What Size Transfer Should I Order for a Full Back Print?","searchKeywords":["transfer size","transfer size","dtf transfer size"],"searchId":"65f1f218eee564b681e112bf"},{"category":"Artwork & Sizing","question":"What Size Transfers Should I Order For Adult Shirts? 2XL - 5XL","searchKeywords":["dtf transfers by size","adult shirts"],"searchId":"65679b59e5ece31b2a2c00b6"},{"category":"Artwork & Sizing","question":"What is the Appropriate Size for a Left Side Chest Logo?","searchKeywords":["art size","left chest"],"searchId":"65f84fab2b863a1e1dc4410f"}]},{"category":"Blank Apparel","faqs":[{"category":"Blank Apparel","question":"Blank Apparel Pricing","searchKeywords":["pricing","blank apparel"],"searchId":"6567a127e5ece31b2a2c00cc"},{"category":"Blank Apparel","question":"Can I combine different types of wholesale apparel in one bulk order?","searchKeywords":["blank apparel","bulk discounts"],"searchId":"676dc36b150ec20356b47a6b"},{"category":"Blank Apparel","question":"Can I include different styles, sizes, and colors in my order?","searchKeywords":["blank apparel"],"searchId":"676dc3bd150ec20356b47a6d"},{"category":"Blank Apparel","question":"Do you have a minimum order requirement for blank apparel?","searchKeywords":["blank apparel"],"searchId":"676dc2f4150ec20356b47a69"},{"category":"Blank Apparel","question":"Do you offer bulk wholesale discounts for blank apparel?","searchKeywords":["blank apparel"],"searchId":"676dc315150ec20356b47a6a"},{"category":"Blank Apparel","question":"Do you offer free shipping on blank apparel?","searchKeywords":["blank apparel","shipping"],"searchId":"676dc3d7150ec20356b47a6e"},{"category":"Blank Apparel","question":"Do you provide physical color swatches?","searchKeywords":["blank apparel"],"searchId":"676dc29b150ec20356b47a66"},{"category":"Blank Apparel","question":"How Fast is Your Shipping for Blank Apparel?","searchKeywords":["blanks","ship","shipping","free","fast"],"searchId":"667db6bfb9a35111d2a11dc9"},{"category":"Blank Apparel","question":"How do I match blank apparel items for color?","searchKeywords":["blank apparel"],"searchId":"676dc2b5150ec20356b47a67"},{"category":"Blank Apparel","question":"How do I measure blank apparel?","searchKeywords":["blank apparel"],"searchId":"676dc260150ec20356b47a64"},{"category":"Blank Apparel","question":"What is the difference between sewn tags, tear-away tags, and heat-pressed labels on shirts?","searchKeywords":["blank apparel","tags"],"searchId":"676dc2dc150ec20356b47a68"},{"category":"Blank Apparel","question":"What popular brands of blank apparel do you offer?","searchKeywords":["blank apparel","gildan","hanes","next level","bella canvas"],"searchId":"676dc3a2150ec20356b47a6c"},{"category":"Blank Apparel","question":"When do you update your stock for blank apparel?","searchKeywords":["blank apparel","stock"],"searchId":"676dc27f150ec20356b47a65"},{"category":"Blank Apparel","question":"Where Can I Find a Size Chart or Guide for Clothing Items?","searchKeywords":["blank apparel"],"searchId":"65f4b70eae2e16d430ac27d8"}]},{"category":"Ninja Patches","faqs":[{"category":"Ninja Patches","question":"Are There Minimum Order Quantities When Ordering Patches?","searchKeywords":["patch","minimum order quantity"],"searchId":"65f3291f22cccf6386b06d48"},{"category":"Ninja Patches","question":"Are Your Patches Heat Pressable?","searchKeywords":["patches","heat press","pressing instructions"],"searchId":"65f3336d22cccf6386b06d58"},{"category":"Ninja Patches","question":"Do You Offer Sample Packs For Your Patches?","searchKeywords":["patches","sample packs","samples"],"searchId":"65f329bb22cccf6386b06d4f"},{"category":"Ninja Patches","question":"How Does Pricing Work For Custom Patches?","searchKeywords":["patches","patch price"],"searchId":"65f3300122cccf6386b06d51"},{"category":"Ninja Patches","question":"How Many Washes Will Patches Last After Pressing?","searchKeywords":["patch","washing instructions"],"searchId":"65f3325822cccf6386b06d53"},{"category":"Ninja Patches","question":"How To Press a Patch Using a Heat Press","searchKeywords":["patch","pressing instructions"],"searchId":"65f3329b22cccf6386b06d54"},{"category":"Ninja Patches","question":"How to Apply a Peel & Stick Patch","searchKeywords":["patches","pressing instructions","peel and stick"],"searchId":"65f3333922cccf6386b06d57"},{"category":"Ninja Patches","question":"How to Press a Patch Using a Hat Press","searchKeywords":["patches","hat patches","pressing instructions"],"searchId":"65f332d622cccf6386b06d55"},{"category":"Ninja Patches","question":"How to Press a Patch Using a Household Iron","searchKeywords":["patches","pressing instructions","iron"],"searchId":"65f3330b22cccf6386b06d56"},{"category":"Ninja Patches","question":"What Are Your Size Options For 3D Embroidered Patches?","searchKeywords":["patches","size","3d embroidered"],"searchId":"65f31eb222cccf6386b06d36"},{"category":"Ninja Patches","question":"What Are Your Size Options For Embroidered Patches?","searchKeywords":["patches","embroidered patch","size"],"searchId":"65f31da822cccf6386b06d32"},{"category":"Ninja Patches","question":"What Are Your Size Options For Full Color Printed and Print + Embroidered Patches?","searchKeywords":["patches","full color printed","print + embroidered","size"],"searchId":"65f31df922cccf6386b06d33"},{"category":"Ninja Patches","question":"What Are Your Size Options For PVC Rubber, Genuine Leather, and Faux Leather Patches?","searchKeywords":["patches","silicone","genuine leather","faux leather","size"],"searchId":"65f31e4d22cccf6386b06d34"},{"category":"Ninja Patches","question":"What Are Your Size Options For Woven Patches?","searchKeywords":["patches","woven patches","size"],"searchId":"65f31e8922cccf6386b06d35"},{"category":"Ninja Patches","question":"What Size Patch Should I Get For Garments?","searchKeywords":["patch size","patches"],"searchId":"65f31f4c22cccf6386b06d38"},{"category":"Ninja Patches","question":"What Size Patch Should I Get For a Hat or Beanie?","searchKeywords":["patches","hat patch","beanie patch","patch size"],"searchId":"65f31efb22cccf6386b06d37"},{"category":"Ninja Patches","question":"Will I Get a Virtual Art Proof on My Patch Before Production?","searchKeywords":["proof","patches"],"searchId":"65f31fad22cccf6386b06d39"}]},{"category":"Ninja Printhouse","faqs":[{"category":"Ninja Printhouse","question":"Can I Return a Customized Item Through Ninja Printhouse?","searchKeywords":["returns","printhouse"],"searchId":"65f86ad42b863a1e1dc44123"},{"category":"Ninja Printhouse","question":"Does Ninja Printhouse Offer Names & Numbers?","searchKeywords":["names and numbers","printhouse"],"searchId":"65f869f22b863a1e1dc44122"},{"category":"Ninja Printhouse","question":"Does Ninja Printhouse Offer Print on Demand Services?","searchKeywords":["print on demand","printhouse"],"searchId":"65f86bcd2b863a1e1dc44124"},{"category":"Ninja Printhouse","question":"Does Ninja Printhouse Offer Screen Printing?","searchKeywords":["printhouse","screen printing"],"searchId":"65f869542b863a1e1dc44121"},{"category":"Ninja Printhouse","question":"How Do I Upload my Artwork in the Ninja Printhouse Design Studio?","searchKeywords":["design studio","printhouse"],"searchId":"65f867f02b863a1e1dc44120"},{"category":"Ninja Printhouse","question":"What Products Can You Customize Through Ninja Printhouse?","searchKeywords":["products","custom products","printhouse"],"searchId":"65f86d1d2b863a1e1dc44127"},{"category":"Ninja Printhouse","question":"What is Ninja Printhouse?","searchKeywords":["ninja printhouse"],"searchId":"65f86c562b863a1e1dc44126"}]},{"category":"Ordering","faqs":[{"category":"Ordering","question":"Are There Minimum Quantity Requirements When Placing Orders?","searchKeywords":["ordering","minimum quantity","order quantity"],"searchId":"65679d3ce5ece31b2a2c00ba"},{"category":"Ordering","question":"Can I Cancel My Order?","searchKeywords":["ordering","cancel order","cancel"],"searchId":"65679d8ee5ece31b2a2c00bc"},{"category":"Ordering","question":"Can I get a copy of Ninja Transfers W9?","searchKeywords":[],"searchId":"68792de52d653f33721949ad"},{"category":"Ordering","question":"Do You Offer 3D Puff Print Transfers?","searchKeywords":["puff prints","ordering","dtf transfers"],"searchId":"65f1f6d7eee564b681e112cc"},{"category":"Ordering","question":"Do You Offer Clothing Tags?","searchKeywords":["name tags","templates","ordering"],"searchId":"65f4b5c8ae2e16d430ac27d7"},{"category":"Ordering","question":"Do You Offer Wholesale Apparel Suitable for Printing?","searchKeywords":["blanks","blank apparel","wholesale blank apparel"],"searchId":"65f1f137eee564b681e112be"},{"category":"Ordering","question":"Do You Provide Proofs/Mockups Before Proceeding With the Printing Process?","searchKeywords":["proofs","ordering"],"searchId":"65f1ece4eee564b681e112bb"},{"category":"Ordering","question":"Do You Sell Decals for Vehicles?","searchKeywords":["uv dtf","decals","cars"],"searchId":"65f1f9b6eee564b681e112ce"},{"category":"Ordering","question":"Do You Sell Holographic UV DTF 3D PermaStickers?","searchKeywords":["uv dtf","stickers","ordering"],"searchId":"65f1f933eee564b681e112cd"},{"category":"Ordering","question":"Does Ninja Transfers offer tax exemption?","searchKeywords":["tax exempt","tax","tax exemption"],"searchId":"68ee887c353c2005234af8cb"},{"category":"Ordering","question":"How Can I Check the Status of My Order?","searchKeywords":["order status","ordering"],"searchId":"65f1f65beee564b681e112cb"},{"category":"Ordering","question":"How Can I Order My Product in a Custom Size?","searchKeywords":["custom size","ordering"],"searchId":"65f1ef1beee564b681e112bd"},{"category":"Ordering","question":"How Do I Order Custom Glitter DTF Transfers?","searchKeywords":["glitter transfer","gang sheet","ordering"],"searchId":"65f1f5c2eee564b681e112ca"},{"category":"Ordering","question":"How Do I Place an Order for Custom Embroidery?","searchKeywords":["embroidery","ninja printhouse"],"searchId":"65f4ba1cae2e16d430ac27db"},{"category":"Ordering","question":"How To Order A Free Premium DTF Transfer Sample Pack","searchKeywords":["sample pack","ordering"],"searchId":"65679dc3e5ece31b2a2c00bd"},{"category":"Ordering","question":"How To Order DTF Gang Sheets Online","searchKeywords":["dtf gang sheet","ordering "],"searchId":"65679eade5ece31b2a2c00bf"},{"category":"Ordering","question":"How To Order DTF Transfers By Size Online","searchKeywords":["how to order","dtf transfers by size"],"searchId":"65679e59e5ece31b2a2c00be"},{"category":"Ordering","question":"What Are Your Content Standards for Copyright Material","searchKeywords":["copyright","content standards","ordering"],"searchId":"65f1ff10eee564b681e112d6"},{"category":"Ordering","question":"What If There Is An Issue With My Order?","searchKeywords":["order issue"],"searchId":"65679d65e5ece31b2a2c00bb"},{"category":"Ordering","question":"What Should I Do if My Order is Late?","searchKeywords":["late order","ordering"],"searchId":"65f1ee45eee564b681e112bc"},{"category":"Ordering","question":"Where Is Ninja Transfers Located?","searchKeywords":["ordering location"],"searchId":"65679f83e5ece31b2a2c00c8"}]},{"category":"Pricing","faqs":[{"category":"Pricing","question":"DTF Transfers By Size & DTF Gang Sheet Pricing","searchKeywords":["pricing","dtf transfers","dtf gang sheet"],"searchId":"6567a0a8e5ece31b2a2c00ca"},{"category":"Pricing","question":"Do You Charge Per Color On My Designs?","searchKeywords":["pricing","per color","design"],"searchId":"6567a16fe5ece31b2a2c00cd"},{"category":"Pricing","question":"Wholesale & Bulk Discount Pricing","searchKeywords":["pricing","bulk discount","wholesale"],"searchId":"6567a018e5ece31b2a2c00c9"}]},{"category":"Shipping","faqs":[{"category":"Shipping","question":"Can I Pickup My Order At Your Location?","searchKeywords":["ordering","pick up order"],"searchId":"65679f35e5ece31b2a2c00c7"},{"category":"Shipping","question":"Do You Offer International Shipping","searchKeywords":["international shipping","shipping"],"searchId":"65f1f3e8eee564b681e112c2"},{"category":"Shipping","question":"Do You Ship To Canada?","searchKeywords":["shipping","canada"],"searchId":"65f2001beee564b681e112da"},{"category":"Shipping","question":"How Quickly Can I Receive My Order?","searchKeywords":["shipping options","free shipping"],"searchId":"65679f06e5ece31b2a2c00c6"},{"category":"Shipping","question":"What Are Your Shipping Options?","searchKeywords":["shipping options","shipping"],"searchId":"65679cdbe5ece31b2a2c00b9"}]},{"category":"Tools & Tips","faqs":[{"category":"Tools & Tips","question":"Are DTF transfers durable?","searchKeywords":["durability","durable","dtf durable"],"searchId":"68f67b2bdea383ab921ea292"},{"category":"Tools & Tips","question":"Are DTF transfers kid-safe?","searchKeywords":["kids","dtf safe","dtf transfers safe"],"searchId":"68f67de3dea383ab921ea294"},{"category":"Tools & Tips","question":"Are DTF transfers waterproof?","searchKeywords":["dtf water","waterproof","dtf wash"],"searchId":"68f67ca3dea383ab921ea293"},{"category":"Tools & Tips","question":"Are Your DTF Transfers Lightweight and Breathable?","searchKeywords":["dtf transfers","lightweight","breathable"],"searchId":"6567a1a2e5ece31b2a2c00ce"},{"category":"Tools & Tips","question":"Can DTF transfers go in the dryer?","searchKeywords":["washing instructions","dryer","dtf"],"searchId":"68f67a94dea383ab921ea291"},{"category":"Tools & Tips","question":"Can you press DTF at home?","searchKeywords":["dtf pressing","iron","iron on transfers"],"searchId":"68f68b17dea383ab921ea2a0"},{"category":"Tools & Tips","question":"DTF Transfers: Hot Vs. Cool Peel","searchKeywords":["hot peel","cool peel","dtf transfers"],"searchId":"6567a38fe5ece31b2a2c00d3"},{"category":"Tools & Tips","question":"Do DTF transfers crack?","searchKeywords":["dtf crack","cracking","peeling"],"searchId":"68f682b3dea383ab921ea295"},{"category":"Tools & Tips","question":"How Are DTF Transfers Made?","searchKeywords":["how are dtf transfers made"],"searchId":"6567a33de5ece31b2a2c00d2"},{"category":"Tools & Tips","question":"How It Works: DTF Alignment Ruler Set Tool Kit","searchKeywords":["alignment set","dtf transfers","placement"],"searchId":"6567a6c5e5ece31b2a2c00e2"},{"category":"Tools & Tips","question":"How do I avoid DTF film peeling?","searchKeywords":["dtf pressing","dtf transfer instructions","tutorial"],"searchId":"68f679d6dea383ab921ea290"},{"category":"Tools & Tips","question":"How to press DTF Transfers with a traditional heat press","searchKeywords":["pressing instructions","dtf transfers"],"searchId":"6567a4dbe5ece31b2a2c00db"},{"category":"Tools & Tips","question":"Washing Instructions After Pressing Your DTF Transfers","searchKeywords":["washing instructions","drying instructions","washing","drying"],"searchId":"6567a28ae5ece31b2a2c00d0"},{"category":"Tools & Tips","question":"What Are DTF Transfers?","searchKeywords":["dtf transfers","direct to film transfer"],"searchId":"6567a3c4e5ece31b2a2c00d4"},{"category":"Tools & Tips","question":"What Should I Do if My Transfer is Not Pressing Correctly?","searchKeywords":["pressing","instructions","troubleshooting"],"searchId":"65f1fca8eee564b681e112cf"},{"category":"Tools & Tips","question":"What Types of Fabrics Can DTF Transfers be Pressed Onto?","searchKeywords":["fabric","dtf transfer","pressing"],"searchId":"65f1f3aaeee564b681e112c0"}]},{"category":"Tutorial Videos","faqs":[{"category":"Tutorial Videos","question":"WATCH: How To Build A DTF Transfer Gang Sheet In Ninja Transfers' Gang Sheet Builder","searchKeywords":["tutorial","gang sheet builder"],"searchId":"6567a885e5ece31b2a2c00e7"},{"category":"Tutorial Videos","question":"WATCH: How To Get The Best Results When Pressing DTF Transfers","searchKeywords":["tutorial","video","dtf transfer"],"searchId":"659452159ed3c764cb21a63a"},{"category":"Tutorial Videos","question":"WATCH: How To Upload a DTF Transfer Gang Sheet from Ninja Transfers","searchKeywords":["how to upload","gang sheet","dtf transfer"],"searchId":"6567a815e5ece31b2a2c00e6"},{"category":"Tutorial Videos","question":"WATCH: How to Add Names & Numbers in Ninja Gang Sheet Builder","searchKeywords":["gang sheet builder","names and numbers"],"searchId":"66aa59252504174a54862c9d"},{"category":"Tutorial Videos","question":"WATCH: Step-By-Step Tutorial On Ordering DTF Transfers By Size","searchKeywords":["ordering","dtf transfers by size"],"searchId":"6567a7bfe5ece31b2a2c00e5"},{"category":"Tutorial Videos","question":"WATCH: UV DTF Application Tutorial Video","searchKeywords":["uv dtf","permastickers","pressing instructions "],"searchId":"6567a90ae5ece31b2a2c00e8"}]}];
+
+  function displaySearchFAQs(searchResults) {
+    // Get rid of empty objects.
+    var searchResultsWithoutNull = searchResults.filter(value => Object.keys(value).length !== 0);
+  
+    // If search results are empty; Show not found error message
+    if(searchResultsWithoutNull.length === 0) {
+      document.getElementById("easy-faq-app-search-bar").innerHTML = "<div style='text-align: center; padding-top: 50px; padding-bottom: 50px; margin: auto; max-width: 900px'><p>Oops, your search did not match any FAQs</p></div>";
+      return;
+    }
+
+    // Build categorized FAQs
+    let constructedFaqs = [];
+    searchResultsWithoutNull.map(faqGroup => {
+      let faqGroupConstruct = {};
+      faqGroupConstruct.category = faqGroup[0].category;
+      faqGroupConstruct.faqs = [...faqGroup];
+      constructedFaqs.push(faqGroupConstruct);
+    });
+  
+    // Build page for search results
+    let searchedFaqsHtml = '';
+    
+    searchedFaqsHtml += '<div class="faq-plus-app-container-search"><div class="faq-plus-accordian">';
+    constructedFaqs.map((faqGroup, indexTop) => {
+      searchedFaqsHtml += '<h2 class="faqPlusAppFaqCategory">' + faqGroup.category + '</h2>';
+        faqGroup.faqs.map((faq, index) => {
+          const answerFromDom = document.querySelectorAll('[data-search-id="' + faq.searchId + '"]');
+          if(answerFromDom.length == 0) {
+            return;
+          }
+          const toggleId = faqGroup.category.replace(/[^a-zA-Z0-9]/g,"") + index + indexTop;
+          searchedFaqsHtml += '<div class="faqPlusAppFaq"><input type="checkbox" class="faqPlusAppToggle" id="' + toggleId + '" /><label for="' + toggleId + '" class="faqPlusAppTitle">' + faq.question + '</label><div class="faqPlusAppContent">' + answerFromDom[0].innerHTML + '</div></div>';
+        });
+      });
+    searchedFaqsHtml += '</div></div>';
+
+    document.getElementById("easy-faq-app-search-bar").innerHTML = searchedFaqsHtml;
+
+    return;
+  }
+
+// Case insensitive search
+function easyFaqSearchFaq(ev) {
+
+  var key = ev.target.value;
+  document.getElementById("easy-faq-app-search-bar").innerHTML = null;
+
+  // Show original FAQs if there is nothing in search field.
+  if(!key){
+    document.getElementById("easy-faq-app-default-display").style.display = "inline-block";
+    document.getElementById("faq-plus-app-sidebar").style.display = "inline-block";
+    return;
+  }
+
+  // hide sidebar when search is being performed.
+  document.getElementById("faq-plus-app-sidebar").style.display = "none";
+
+  // Search in question or category name
+  let results = faqsToSearch.map((data) => {
+    return data.faqs.filter((faqs) => {
+      var regex = new RegExp(key, "i");
+      var searchKeywords = "";
+      if(faqs.searchKeywords){
+        searchKeywords = faqs.searchKeywords.join(" ")
+      }
+      return faqs.question.match(regex) || faqs.category.match(regex) || searchKeywords.match(regex);
+    });
+  });
+  
+  // Hide existing faq display
+  document.getElementById("easy-faq-app-default-display").style.display = "none";
+  displaySearchFAQs(results);
+}
+
+</script>
+  
+
+      <script>
+      document.title = "Frequently Asked Questions | Ninja Transfers"
+      </script>
+      
+      <script>
+      if(document.getElementsByTagName("meta") && document.getElementsByTagName("meta")["description"]){
+        document.getElementsByTagName("meta")["description"].content = "Shipping times, pricing tables, tools and tips, tutorial videos, and more. Click here to learn everything you need to know about Ninja Transfers!";
+      } else {
+        var meta = document.createElement("meta");
+        meta.name = "description";
+        meta.content = "Shipping times, pricing tables, tools and tips, tutorial videos, and more. Click here to learn everything you need to know about Ninja Transfers!";
+        if(document.getElementsByTagName("head") && document.getElementsByTagName("head")[0]) {
+          document.getElementsByTagName("head")[0].appendChild(meta);
+        }
+      }
+      </script>
+
+      
+
+    </div>
+
+{% schema %}
+{
+  "name": "SP page faq",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP page faq"
+    }
+  ]
+}
+{% endschema %}

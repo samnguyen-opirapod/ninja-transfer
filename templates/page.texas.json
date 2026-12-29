@@ -1,0 +1,62 @@
+{
+  "layout": "texas",
+  "sections": {
+    "texas-offer": {
+      "type": "texas-offer",
+      "settings": {}
+    },
+    "texas-hero": {
+      "type": "texas-hero",
+      "settings": {}
+    },
+    "texas-offer-mobile": {
+      "type": "texas-offer-mobile",
+      "settings": {}
+    },
+    "texas-feature-grid": {
+      "type": "texas-feature-grid",
+      "settings": {}
+    },
+    "texas-what-is-dtf": {
+      "type": "texas-what-is-dtf",
+      "settings": {}
+    },
+    "texas-process": {
+      "type": "texas-process",
+      "settings": {}
+    },
+    "texas-video": {
+      "type": "texas-video",
+      "settings": {}
+    },
+    "texas-products": {
+      "type": "texas-products",
+      "settings": {}
+    },
+    "texas-fleet": {
+      "type": "texas-fleet",
+      "settings": {}
+    },
+    "texas-reviews": {
+      "type": "texas-reviews",
+      "settings": {}
+    },
+    "texas-closing": {
+      "type": "texas-closing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "texas-offer",
+    "texas-hero",
+    "texas-offer-mobile",
+    "texas-feature-grid",
+    "texas-what-is-dtf",
+    "texas-process",
+    "texas-video",
+    "texas-products",
+    "texas-fleet",
+    "texas-reviews",
+    "texas-closing"
+  ]
+}

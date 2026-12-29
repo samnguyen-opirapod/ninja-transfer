@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "sp-pressing-press-engine-tpm4r3": {
+      "type": "sp-pressing-press-engine-tpm4r3",
+      "settings": {}
+    },
+    "sp-section-anchor-vp3ccg": {
+      "type": "sp-section-anchor-vp3ccg",
+      "settings": {}
+    },
+    "sp-pressing-video-e6cckn": {
+      "type": "sp-pressing-video-e6cckn",
+      "settings": {}
+    },
+    "sp-pressing-steps-nqhjn7": {
+      "type": "sp-pressing-steps-nqhjn7",
+      "settings": {}
+    },
+    "sp-section-anchor-6jxdtp": {
+      "type": "sp-section-anchor-6jxdtp",
+      "settings": {}
+    },
+    "sp-section-anchor-9bflmq": {
+      "type": "sp-section-anchor-9bflmq",
+      "settings": {}
+    },
+    "sp-custom-liquid-bnbni7": {
+      "type": "sp-custom-liquid-bnbni7",
+      "settings": {}
+    },
+    "sp-pressing-instruction-nhpgjw": {
+      "type": "sp-pressing-instruction-nhpgjw",
+      "settings": {}
+    },
+    "sp-pressing-cta-yd7zaq": {
+      "type": "sp-pressing-cta-yd7zaq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-pressing-press-engine-tpm4r3",
+    "sp-section-anchor-vp3ccg",
+    "sp-pressing-video-e6cckn",
+    "sp-pressing-steps-nqhjn7",
+    "sp-section-anchor-6jxdtp",
+    "sp-section-anchor-9bflmq",
+    "sp-custom-liquid-bnbni7",
+    "sp-pressing-instruction-nhpgjw",
+    "sp-pressing-cta-yd7zaq"
+  ]
+}

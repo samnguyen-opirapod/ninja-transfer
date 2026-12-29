@@ -1,0 +1,247 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--19957078523987__trust_stats_bar_8HM8qM)
+{%- endcomment -%}
+<style>
+  .trust-stats-{{ section.id }} {
+    background: #0a0a0a;
+    color: #cbd5e1;
+    padding: 18px 16px;
+    margin-top: 22px;
+    margin-bottom: 22px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__row {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 40px;
+    flex-wrap: wrap;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__value {
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__desc {
+    color: #cbd5e1;
+  }
+  .trust-stats-{{ section.id }} .trust-stats__sep {
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  /* Reviewer count is dynamic — hide it until JS confirms / replaces
+     so the user never sees a stale number flash on first paint. */
+  .trust-stats-{{ section.id }} .trust-stats__rev-count[data-rev-pending] {
+    visibility: hidden;
+  }
+  @media (max-width: 749px) {
+    .trust-stats-{{ section.id }} {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+    .trust-stats-{{ section.id }} .trust-stats__row {
+      gap: 14px 20px;
+      justify-content: center;
+    }
+    .trust-stats-{{ section.id }} .trust-stats__item {
+      font-size: 12px;
+    }
+    .trust-stats-{{ section.id }} .trust-stats__sep {
+      display: none;
+    }
+  }
+</style>
+
+<div class="trust-stats-{{ section.id }}">
+  <div class="trust-stats__row"><div class="trust-stats__item trust-stats__item--live">
+      <span class="trust-stats__icon">🟢</span>
+      <span class="trust-stats__value">1,972</span>
+      <span class="trust-stats__desc">packs shipped this week</span>
+    </div><div class="trust-stats__item trust-stats__item--rating">
+      <span class="trust-stats__icon">⭐</span>
+      <span class="trust-stats__value">4.9</span>
+      <span class="trust-stats__desc">average rating from <span class="trust-stats__rev-count" data-rev-pending="true">20,539</span> reviewers</span>
+    </div><div class="trust-stats__item" ><span class="trust-stats__icon">🏭
+</span><span class="trust-stats__value">Trusted by 1,000,000+</span><span class="trust-stats__desc">print shops & makers</span></div><div class="trust-stats__item" ><span class="trust-stats__icon">📦
+</span><span class="trust-stats__value">24 hour</span><span class="trust-stats__desc">ship time</span></div></div>
+</div>
+
+<script>
+  /* ╔════════════════════════════════════════════════════════════════╗
+     ║  Reviewer count sync                                          ║
+     ║  Reads the live review count out of the Yotpo widget on the   ║
+     ║  page and replaces it inside any Trust Stats Bar text.        ║
+     ║                                                                ║
+     ║  Two ways to use it from the editor:                          ║
+     ║    1. Type {REVIEWER_COUNT} anywhere in a stat's value or      ║
+     ║       description — gets replaced with the comma-formatted    ║
+     ║       live count.                                              ║
+     ║    2. Or just leave a hardcoded number followed by "reviewer" ║
+     ║       / "review" / "reviews" — the digits get swapped for the ║
+     ║       live count automatically (e.g. "20,411 reviewers" →     ║
+     ║       "20,539 reviewers").                                     ║
+     ╚════════════════════════════════════════════════════════════════╝ */
+  (function() {
+    var ATTEMPT_INTERVAL_MS = 500;
+    var MAX_ATTEMPTS = 60; /* ~30s budget to wait for Yotpo to render */
+
+    function formatCount(n) {
+      var clean = String(n || '').replace(/[^\d]/g, '');
+      if (!clean) return '';
+      return Number(clean).toLocaleString('en-US');
+    }
+
+    function extractYotpoCount() {
+      /* Walk individual text nodes inside every Yotpo widget. Reading
+         textContent from a parent container would concatenate digits
+         across nested elements (star counts + rating + etc.) into one
+         giant fake number — that's exactly the bug we're fixing.
+
+         Sanity cap at 10,000,000: real review counts never reach
+         that, but a malformed regex match could. We pick the LARGEST
+         match under the cap, since per-review widgets sometimes show
+         small "5 reviews" / "12 reviews" labels we want to ignore in
+         favor of the bottomline aggregate. */
+      var SANE_MAX = 10000000;
+      var roots = document.querySelectorAll('.yotpo-widget-instance');
+      var best = 0;
+      for (var i = 0; i < roots.length; i++) {
+        var walker = document.createTreeWalker(roots[i], NodeFilter.SHOW_TEXT, null, false);
+        var node;
+        while ((node = walker.nextNode())) {
+          var text = node.textContent;
+          if (!text) continue;
+          var re = /([\d,]+)\s*(reviewers?|reviews?)\b/gi;
+          var m;
+          while ((m = re.exec(text)) !== null) {
+            var raw = String(m[1]).replace(/,/g, '');
+            /* Reject runs longer than 7 digits — beyond what any real
+               store would have, and a strong signal it's mis-parsed
+               concatenated text. */
+            if (raw.length > 7) continue;
+            var n = parseInt(raw, 10);
+            if (!isNaN(n) && n >= 1 && n < SANE_MAX && n > best) {
+              best = n;
+            }
+          }
+        }
+      }
+      return best > 0 ? best : null;
+    }
+
+    function revealPending() {
+      var pending = document.querySelectorAll('.trust-stats__rev-count[data-rev-pending]');
+      for (var i = 0; i < pending.length; i++) {
+        pending[i].removeAttribute('data-rev-pending');
+      }
+    }
+
+    function applySync(liveCount) {
+      var fmt = formatCount(liveCount);
+      if (!fmt) return false;
+
+      /* 1. Preferred path: dedicated <span class="trust-stats__rev-count">.
+            Update its text + reveal it (so the page never flashes
+            the stale hardcoded number on first paint). */
+      var revSpans = document.querySelectorAll('.trust-stats__rev-count');
+      for (var i = 0; i < revSpans.length; i++) {
+        revSpans[i].textContent = fmt;
+        revSpans[i].removeAttribute('data-rev-pending');
+      }
+
+      /* 2. Legacy path: any other .trust-stats__desc / __value text
+            still using {REVIEWER_COUNT} or a literal "N reviewers"
+            number. Skip elements that already contain a dedicated
+            rev-count span (handled in step 1). */
+      var nodes = document.querySelectorAll(
+        '[class*="trust-stats-"] .trust-stats__desc, [class*="trust-stats-"] .trust-stats__value'
+      );
+      for (var j = 0; j < nodes.length; j++) {
+        var el = nodes[j];
+        if (el.querySelector('.trust-stats__rev-count')) continue;
+        var orig = el.dataset.statsOriginal || el.textContent;
+        if (!el.dataset.statsOriginal) el.dataset.statsOriginal = orig;
+        var next = orig;
+        if (next.indexOf('{REVIEWER_COUNT}') !== -1) {
+          next = next.replace(/\{REVIEWER_COUNT\}/g, fmt);
+        }
+        next = next.replace(/[\d,]+(\s+)(reviewers?|reviews?)/i, fmt + '$1$2');
+        if (next !== el.textContent) {
+          el.textContent = next;
+        }
+      }
+      return true;
+    }
+
+    function tryOnce() {
+      var n = extractYotpoCount();
+      if (n == null) return false;
+      return applySync(n);
+    }
+
+    function init() {
+      /* Safety net: if Yotpo never loads (slow/offline/blocked),
+         reveal the hardcoded fallback count after a short window so
+         the user isn't stuck looking at "average rating from   reviewers". */
+      var fallbackTimer = setTimeout(revealPending, 8000);
+      function clearFallback() { clearTimeout(fallbackTimer); }
+
+      if (tryOnce()) { clearFallback(); return; }
+      var attempts = 0;
+      var timer = setInterval(function() {
+        attempts++;
+        if (tryOnce()) { clearFallback(); clearInterval(timer); return; }
+        if (attempts >= MAX_ATTEMPTS) { clearInterval(timer); }
+      }, ATTEMPT_INTERVAL_MS);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "SP trust stats bar",
+  "tag": "section",
+  "class": "section--trust-stats-bar",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP trust stats bar"
+    }
+  ]
+}
+{% endschema %}

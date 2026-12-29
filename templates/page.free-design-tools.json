@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "sp-design-tools-sidebar": {
+      "type": "sp-design-tools-sidebar",
+      "settings": {}
+    },
+    "sp-hub": {
+      "type": "sp-hub",
+      "settings": {}
+    },
+    "sp-custom-liquid-blwkc3": {
+      "type": "sp-custom-liquid-blwkc3",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-design-tools-sidebar",
+    "sp-hub",
+    "sp-custom-liquid-blwkc3"
+  ]
+}

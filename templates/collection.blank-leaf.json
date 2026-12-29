@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "sp-blanks-hero-ldt9b9": {
+      "type": "sp-blanks-hero-ldt9b9",
+      "settings": {}
+    },
+    "ba-product-grid": {
+      "type": "ba-product-grid",
+      "settings": {}
+    },
+    "sp-rich-text-khljdx": {
+      "type": "sp-rich-text-khljdx",
+      "settings": {}
+    },
+    "sp-ss-faq-2-jtgwqk": {
+      "type": "sp-ss-faq-2-jtgwqk",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-blanks-hero-ldt9b9",
+    "ba-product-grid",
+    "sp-rich-text-khljdx",
+    "sp-ss-faq-2-jtgwqk"
+  ]
+}

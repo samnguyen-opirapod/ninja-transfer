@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-custom-liquid-mhagdb": {
+      "type": "sp-custom-liquid-mhagdb",
+      "settings": {}
+    },
+    "sp-main-390d49": {
+      "type": "sp-main-390d49",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-custom-liquid-mhagdb",
+    "sp-main-390d49"
+  ]
+}

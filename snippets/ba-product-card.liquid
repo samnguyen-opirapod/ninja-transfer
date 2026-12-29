@@ -1,0 +1,111 @@
+{%- comment -%}
+  Blank apparel product card.
+  Params: product (required), section_id, colors, patterns (swatch map hashes), uid (unique suffix).
+{%- endcomment -%}
+{%- if product != blank -%}
+
+{%- assign card_uid = uid | default: forloop.index -%}
+{%- assign card_section_id = section_id | default: 'ba' -%}
+{%- assign card_image = product.featured_image -%}
+
+{%- liquid
+  assign color_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'color' or option_name == 'colour'
+      assign color_index = forloop.index0
+    endif
+  endfor
+-%}
+
+{%- assign total_colors = 0 -%}
+{%- assign seen_colors = '' -%}
+{%- if color_index >= 0 -%}
+  {%- for variant in product.variants -%}
+    {%- assign color_value = variant.options[color_index] -%}
+    {%- if color_value != blank -%}
+      {%- assign color_token = '|' | append: color_value | append: '|' -%}
+      {%- unless seen_colors contains color_token -%}
+        {%- assign seen_colors = seen_colors | append: color_token -%}
+        {%- assign total_colors = total_colors | plus: 1 -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<div id="product-item-{{ card_section_id }}-{{ card_uid }}-{{ product.id }}" class="product-item" data-js-product-item data-sku="" data-price="{{ product.price_min }}">
+  <div class="product-item-link-wraper">
+    <a href="{{ product.url }}" class="product-item__image" style="padding-top:100%" data-js-product-item-image>
+      <div class="second-image-box 70"{% if card_image != blank %} data-defimg="{{ card_image | image_url: width: 400 }}"{% endif %}><figure class="lazy-image lazy-image--background lazy-image--fit product-item__image-figure first-img-box product-item__image-figure--top lazy-image--zoom-animation product-item__image-no-slider" data-ratio="1" style="padding-top: 100%" data-crop="true">
+        {%- if card_image != blank -%}
+          {%- assign img_loading = 'lazy' -%}
+          {%- if card_uid contains 's1-' -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+          {{ card_image | image_url: width: 480 | image_tag: widths: '240,360,420,480,640,840,1080', sizes: '(max-width: 359px) calc(100vw - 30px), (max-width: 767px) calc((100vw - 50px) / 2), (max-width: 1023px) calc((100vw - 100px) / 3), (max-width: 1400px) calc((100vw - 120px) / 4), 320px', class: 'img', alt: product.title, loading: img_loading }}
+        {%- endif -%}
+      </figure></div>
+      <div class="bh-qb-wrap">
+        <button class="bh-qb-trigger grt-qv-btn" type="button" data-open-modal="bh-modal-{{ card_section_id }}-{{ card_uid }}-{{ product.id }}" data-vid="{{ product.selected_or_first_available_variant.id }}" data-qb-handle="{{ product.handle }}" aria-label="Quick buy {{ product.title | escape }}">
+          <svg width="14" height="13" viewBox="0 0 14 13" fill="none" aria-hidden="true"><path d="M2 4h10l1 8H1z"/><path d="M4.5 4a2.5 2.5 0 0 1 5 0"/></svg>
+          Quick Buy
+        </button>
+      </div>
+    </a>
+
+    <div class="card__text-wrapper">
+      {%- if color_index >= 0 and total_colors > 0 -%}
+        <div class="bh-swatches" data-total="{{ total_colors }}">
+          {%- assign shown_colors = 0 -%}
+          {%- assign seen_colors = '' -%}
+          {%- for variant in product.variants -%}
+            {%- assign color_value = variant.options[color_index] -%}
+            {%- if color_value == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign color_token = '|' | append: color_value | append: '|' -%}
+            {%- if seen_colors contains color_token -%}{%- continue -%}{%- endif -%}
+            {%- assign seen_colors = seen_colors | append: color_token -%}
+            {%- if shown_colors < 6 -%}
+              {%- assign color_key = color_value | downcase | strip -%}
+              {%- capture swatch_hit -%}{%- render 'ba-swatch-lookup', key: color_key -%}{%- endcapture -%}
+              {%- assign swatch_hit = swatch_hit | strip -%}
+              {%- assign swatch_hit_first = swatch_hit | slice: 0, 1 -%}
+              {%- assign swatch_image = variant.featured_image | default: card_image -%}
+              {%- assign swatch_class = 'bh-sw' -%}
+              {%- assign swatch_style = '' -%}
+              {%- if swatch_hit_first == '#' -%}
+                {%- assign swatch_style = 'background-color:' | append: swatch_hit -%}
+              {%- elsif swatch_hit != '' -%}
+                {%- assign pat_file = swatch_hit | remove_first: 'asset:' -%}
+                {%- capture swatch_style -%}background-image:url({{ pat_file | asset_url }});background-size:cover{%- endcapture -%}
+              {%- elsif color_key contains 'multi' -%}
+                {%- assign swatch_class = 'bh-sw bh-sw-multi' -%}
+              {%- else -%}
+                {%- assign swatch_style = 'background-color:#d9d9d9' -%}
+              {%- endif -%}
+              <span class="{{ swatch_class }}" title="{{ color_value | escape }}" data-color="{{ color_value | escape }}" data-url="{{ product.url }}?variant={{ variant.id }}" data-img="{% if swatch_image != blank %}{{ swatch_image | image_url: width: 600 }}{% endif %}" style="{{ swatch_style }}"></span>
+              {%- assign shown_colors = shown_colors | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign hidden_colors = total_colors | minus: shown_colors -%}
+          {%- if hidden_colors > 0 -%}
+            <span class="bh-sw-more">+{{ hidden_colors }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="product-item__price text-size--small equalize-white-space">
+        <div class="remove-line-height-space" data-js-product-item-price>
+          <div class="bh-price-brand-row">
+            <div class="product-price" data-varies><span class="product-price--original pps" data-js-product-price-original><span class="money">{{ product.price_min | money }}</span></span></div>
+            <div class="bh-card-brand">{%- render 'ba-vendor-logo', product: product -%}</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="product-item__title" href="{{ product.url }}" title="{{ product.title | escape }}">
+        <div class="remove-line-height-space--small" style="margin-top: 0px; margin-bottom: 0px;">
+          <span class="text-animation--underline-thin text-size--large text-weight--bold">{{ product.title }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+{%- endif -%}

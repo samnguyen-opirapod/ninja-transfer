@@ -1,0 +1,837 @@
+{%- comment -%}
+  Subpage section captured from ninjatransfers.com (template--28294917980243__ss_video_grid_socials_3_pATgaD)
+{%- endcomment -%}
+<style data-shopify>@font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  @font-face {
+  font-family: "Josefin Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("{{ 'josefinsans_n4.70f7efd699799949e6d9f99bc20843a2c86a2e0f.woff2' | asset_url }}") format("woff2"),
+       url("{{ 'josefinsans_n4.35d308a1bdf56e5556bc2ac79702c721e4e2e983.woff' | asset_url }}") format("woff");
+}
+
+  
+  .section-{{ section.id }} {
+    border-top: solid #000000 0px;
+    border-bottom: solid #000000 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0rem;
+    margin-right: 0rem;
+    border-radius: 0px;
+    overflow: hidden;
+  }
+  
+  .section-{{ section.id }}-settings {
+    margin: 0 auto;
+    padding-top: 27px;
+    padding-bottom: 27px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .video-social-heading-{{ section.id }} {
+    text-align: center;
+  }
+
+  .video-social-heading-{{ section.id }} * {
+    margin: 0;
+    font-size: 26px;
+    color: #000000;
+    line-height: 130%;
+    text-transform: unset;
+  }
+
+  .video-social-subheading-{{ section.id }} {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .video-social-subheading-{{ section.id }} * {
+    margin: 0;
+    font-size: 16px;
+    color: #000000;
+    line-height: 150%;
+    text-transform: unset;
+  }
+
+  .video-social-slider-{{ section.id }} {
+    margin-top: 36px;
+    margin-left: -1.5rem !important;
+    margin-right: -1.5rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  .video-social-card-{{ section.id }} {
+    border-radius: 8px;
+    border: 0px solid #000000;
+    box-sizing: border-box !important;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .video-social-video-{{ section.id }} {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .video-social-video-{{ section.id }} video,
+  .video-social-video-{{ section.id }} iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none;
+    border: 0px;
+  }
+
+  .video-social-info-{{ section.id }} {
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    font-size: 18px;
+    line-height: 150%;
+    color: #ffffff;
+    text-transform: unset;
+    font-weight: 700;
+    text-decoration: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    padding: 10px;
+  }
+
+  .video-social-btn-prev-{{ section.id }},
+  .video-social-btn-next-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    width: 48px;
+    height: 48px;
+    border: 0px;
+    border: 1px solid #f6f6f6;
+    border-radius: 100px;
+    background: transparent;
+    background: #ffffff;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+    -webkit-appearance: none;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,.15);
+  }
+
+  .video-social-btn-prev-{{ section.id }} {
+    left: 10px;
+  }
+
+  .video-social-btn-next-{{ section.id }} {
+    right: 10px;
+  }
+
+  .video-social-btn-prev-{{ section.id }} .animate-icon,
+  .video-social-btn-next-{{ section.id }} .animate-icon {
+    pointer-events: none;
+    place-items: center;
+    display: grid;
+  }
+
+  .video-social-btn-prev-{{ section.id }} .animate-icon:before,
+  .video-social-btn-next-{{ section.id }} .animate-icon:before {
+    content: "";
+    grid-area: 1 / -1;
+    transition: all .2s ease-in-out;
+    width: 8px;
+    height: 8px;
+    transform: rotate(calc(1 * 45deg));
+    box-sizing: border-box;
+    border-style: solid;
+    border: 0px;
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    position: relative;
+    left: -1px;
+  }
+
+  .video-social-btn-prev-{{ section.id }} .animate-icon:before {
+    left: unset;
+    right: -1px;
+    border-right: 0px;
+    border-top: 0px;
+    border-bottom: 2px solid currentColor;
+    border-left: 2px solid currentColor;
+  }
+
+  .video-social-btn-prev-{{ section.id }} .animate-icon:after,
+  .video-social-btn-next-{{ section.id }} .animate-icon:after {
+    content: "";
+    grid-area: 1 / -1;
+    transition: all .2s ease-in-out;
+    width: 7.7px;
+    height: 1.6px;
+    transform-origin: center;
+    opacity: 0;
+    background: currentColor;
+    transform: scaleX(.5);
+  }
+
+  .video-social-btn-prev-{{ section.id }} span,
+  .video-social-btn-next-{{ section.id }} span {
+    color: #000000;
+  }
+
+  .video-social-btn-prev-{{ section.id }}.swiper-button-disabled,
+  .video-social-btn-next-{{ section.id }}.swiper-button-disabled {
+    opacity: 0;
+  }
+
+  .video-social-action-{{ section.id }} {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    width: 48px;
+    height: 48px;
+    border: 0px solid #ffffff;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+    -webkit-appearance: none;
+    z-index: 2;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,.15);
+  }
+
+  .video-social-action-{{ section.id }} svg {
+    height: 28px;
+    width: 28px;
+  }
+
+  .video-social-action-{{ section.id }} svg path {
+    fill: #ffffff;
+    transition: all 0.3s ease 0s;
+  }
+
+  .video-social-action-{{ section.id }}:hover {
+    transition: all 0.3s ease 0s;
+    border: 0px solid #ffffff;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .video-social-action-{{ section.id }}:hover svg path {
+    fill: #ffffff;
+    transition: all 0.3s ease 0s;
+  }
+
+  .video-social-unmute-{{ section.id }} {
+    display: none !important;
+  }
+
+  .video-social-action-{{ section.id }}.active .video-social-unmute-{{ section.id }} {
+    display: block !important;
+  }
+
+  .video-social-action-{{ section.id }}.active .video-social-mute-{{ section.id }} {
+    display: none !important;
+  }
+  
+  @media(min-width: 1024px) {
+
+    .section-{{ section.id }} {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      margin-left: 0rem;
+      margin-right: 0rem;
+      border-radius: 0px;
+    }
+    
+    .section-{{ section.id }}-settings {
+      padding: 0 5rem;
+      padding-top: 36px;
+      padding-bottom: 36px;
+      padding-left: 5rem;
+      padding-right: 5rem;
+    }
+
+    .video-social-heading-{{ section.id }} {
+      text-align: center;
+    }
+
+    .video-social-heading-{{ section.id }} * {
+      font-size: 28px;
+    }
+
+    .video-social-subheading-{{ section.id }} {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .video-social-subheading-{{ section.id }} * {
+      font-size: 18px;
+    }
+
+    .video-social-slider-{{ section.id }} {
+      margin-top: 24px;
+      margin-left: 0px !important;
+      margin-right: 0px !important;
+      padding-left: 0px !important;
+      padding-right: 0px !important;
+    }
+
+    .video-social-info-{{ section.id }} {
+      text-align: left;
+      font-size: 15px;
+    }
+
+    .video-social-btn-prev-{{ section.id }},
+    .video-social-btn-next-{{ section.id }} {
+      width: 48px;
+      height: 48px;
+      transition: all 0.25s ease 0s;
+    }
+
+    .video-social-btn-prev-{{ section.id }} .animate-icon:before,
+    .video-social-btn-next-{{ section.id }} .animate-icon:before {
+      width: 8px;
+      height: 8px;
+    }
+
+    .video-social-btn-prev-{{ section.id }} .animate-icon:after,
+    .video-social-btn-next-{{ section.id }} .animate-icon:after {
+      width: 7.7px;
+    }
+
+    .video-social-btn-prev-{{ section.id }} {
+      left: 10px !important;
+    }
+  
+    .video-social-btn-next-{{ section.id }} {
+      right: 10px !important;
+    }
+
+    .video-social-btn-prev-{{ section.id }} svg,
+    .video-social-btn-next-{{ section.id }} svg {
+      height: 8px;
+      width: 8px;
+    }
+
+    .video-social-action-{{ section.id }} {
+      width: 48px;
+      height: 48px;
+    }
+
+    .video-social-action-{{ section.id }} svg {
+      height: 28px;
+      width: 28px;
+    }
+  }@media screen and (max-width: 749px) {
+    .section-{{ section.id }} { margin-top: 0 !important; margin-bottom: 0 !important; }
+    .section-{{ section.id }}-settings { padding-top: 16px !important; padding-bottom: 16px !important; }
+    .video-social-slider-{{ section.id }} { margin-top: 16px !important; }
+  }</style>
+  <style>
+    .section-{{ section.id }}-settings {
+      max-width: 90rem;
+    }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    .video-social-video-{{ section.id }} {
+     aspect-ratio: 9.6/14; 
+    }
+  </style>
+
+
+
+  <style>
+    @media(min-width: 1024px) {
+     .video-social-video-{{ section.id }} {
+       aspect-ratio: 9.6/14; 
+      } 
+    }
+  </style>
+
+
+
+  <style>
+    .video-social-btn-prev-{{ section.id }},
+    .video-social-btn-next-{{ section.id }} {
+      display: none;
+    }
+  </style>
+
+
+
+  <style>
+    @media(min-width: 1024px) {
+      .video-social-btn-prev-{{ section.id }},
+      .video-social-btn-next-{{ section.id }} {
+        display: none;
+      }
+    }
+  </style>
+
+
+
+  <style>
+    .video-social-btn-prev-{{ section.id }}:hover,
+    .video-social-btn-next-{{ section.id }}:hover {
+      transition: all 0.3s ease 0s;
+      border: 1px solid #555555;
+      background: #555555;
+    }
+  
+    .video-social-btn-prev-{{ section.id }}:hover span,
+    .video-social-btn-next-{{ section.id }}:hover span{
+      color: #ffffff;
+    }
+  </style>
+
+
+
+<style>
+  .video-social-slider-{{ section.id }}.preview .swiper-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .video-social-slider-{{ section.id }}.preview .video-social-card-{{ section.id }} {
+    width: calc(100% / 4 - (20px * 3 / 4));
+  }
+
+  .video-social-slider-{{ section.id }}.preview .video-social-card-{{ section.id }}:not(:first-child) {
+    margin-left: 20px;
+  } 
+
+  @media(min-width: 1280px) {
+    .video-social-slider-{{ section.id }}.preview .video-social-card-{{ section.id }}:not(:first-child) {
+      margin-left: 20px;
+    } 
+
+    .video-social-slider-{{ section.id }}.preview .video-social-card-{{ section.id }} {
+      width: calc(100% / 6 - (20px * 5));
+    }
+  }
+</style>
+
+
+<div class="section-{{ section.id }} products-{{ section.id }}" style="background-color:#ffffff; background-image: ;">
+    <div class="section-{{ section.id }}-settings">
+        <div class="video-social-heading-{{ section.id }}"><h2>Real Customers, Real Prints</h2></div>
+
+
+      <div class="video-social-slider-{{ section.id }} swiper preview">
+        <div class="swiper-wrapper">
+            <div class="video-social-card-{{ section.id }} swiper-slide">
+              <div class="video-social-action-{{ section.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="video-social-mute-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="video-social-unmute-{{ section.id }}" ><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+              </div>
+              <div class="video-social-video-{{ section.id }}">
+
+
+                    <video playsinline="playsinline" loop="loop" preload="none" id="vid" data-nt-poster="https://ninja-transfers-cdn.imgix.net/preview_images/789c0981f24e42759ea98892209e6301.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004434" loading="lazy" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/789c0981f24e42759ea98892209e6301/789c0981f24e42759ea98892209e6301.HD-1080p-2.5Mbps-46207329.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" loading="lazy" src="https://ninja-transfers-cdn.imgix.net/preview_images/789c0981f24e42759ea98892209e6301.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004434"></video>
+
+
+          
+              </div>
+            </div>
+            <div class="video-social-card-{{ section.id }} swiper-slide">
+              <div class="video-social-action-{{ section.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="video-social-mute-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="video-social-unmute-{{ section.id }}" ><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+              </div>
+              <div class="video-social-video-{{ section.id }}">
+
+
+                    <video playsinline="playsinline" loop="loop" preload="none" id="vid" data-nt-poster="https://ninja-transfers-cdn.imgix.net/preview_images/91755083c68a4bf78f40453b84d3f5ab.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004513" loading="lazy" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/91755083c68a4bf78f40453b84d3f5ab/91755083c68a4bf78f40453b84d3f5ab.HD-1080p-2.5Mbps-46207379.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" loading="lazy" src="https://ninja-transfers-cdn.imgix.net/preview_images/91755083c68a4bf78f40453b84d3f5ab.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004513"></video>
+
+
+          
+              </div>
+            </div>
+            <div class="video-social-card-{{ section.id }} swiper-slide">
+              <div class="video-social-action-{{ section.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="video-social-mute-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="video-social-unmute-{{ section.id }}" ><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+              </div>
+              <div class="video-social-video-{{ section.id }}">
+
+
+                    <video playsinline="playsinline" loop="loop" preload="none" id="vid" data-nt-poster="https://ninja-transfers-cdn.imgix.net/preview_images/a78da0b1ce4b4ef0aa45295eff61a223.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004715" loading="lazy" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/a78da0b1ce4b4ef0aa45295eff61a223/a78da0b1ce4b4ef0aa45295eff61a223.HD-1080p-2.5Mbps-46207490.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" loading="lazy" src="https://ninja-transfers-cdn.imgix.net/preview_images/a78da0b1ce4b4ef0aa45295eff61a223.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004715"></video>
+
+
+          
+              </div>
+            </div>
+            <div class="video-social-card-{{ section.id }} swiper-slide">
+              <div class="video-social-action-{{ section.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="video-social-mute-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="video-social-unmute-{{ section.id }}" ><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+              </div>
+              <div class="video-social-video-{{ section.id }}">
+
+
+                    <video playsinline="playsinline" loop="loop" preload="none" id="vid" data-nt-poster="https://ninja-transfers-cdn.imgix.net/preview_images/e5b52142184444fe8853d846b0fbc135.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004764" loading="lazy" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/e5b52142184444fe8853d846b0fbc135/e5b52142184444fe8853d846b0fbc135.HD-1080p-2.5Mbps-46207513.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" loading="lazy" src="https://ninja-transfers-cdn.imgix.net/preview_images/e5b52142184444fe8853d846b0fbc135.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1745004764"></video>
+
+
+          
+              </div>
+            </div>
+            <div class="video-social-card-{{ section.id }} swiper-slide">
+              <div class="video-social-action-{{ section.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="video-social-mute-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="video-social-unmute-{{ section.id }}" ><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+              </div>
+              <div class="video-social-video-{{ section.id }}">
+
+
+                    <video playsinline="playsinline" loop="loop" preload="none" id="vid" data-nt-poster="https://ninja-transfers-cdn.imgix.net/preview_images/a34228af21144c519edc6e141bb3bc8d.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1746462773" loading="lazy" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/a34228af21144c519edc6e141bb3bc8d/a34228af21144c519edc6e141bb3bc8d.HD-1080p-2.5Mbps-47041624.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" loading="lazy" src="https://ninja-transfers-cdn.imgix.net/preview_images/a34228af21144c519edc6e141bb3bc8d.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1746462773"></video>
+
+
+          
+              </div>
+            </div>
+            <div class="video-social-card-{{ section.id }} swiper-slide">
+              <div class="video-social-action-{{ section.id }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" role="presentation" class="video-social-mute-{{ section.id }}"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" role="presentation" class="video-social-unmute-{{ section.id }}" ><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg>
+              </div>
+              <div class="video-social-video-{{ section.id }}">
+
+
+                    <video playsinline="playsinline" loop="loop" preload="none" id="vid" data-nt-poster="https://ninja-transfers-cdn.imgix.net/preview_images/dca190df722a425ca3476f2bcb902cfd.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1746462901" loading="lazy" muted><source src="https://ninjatransfers.com/cdn/shop/videos/c/vp/dca190df722a425ca3476f2bcb902cfd/dca190df722a425ca3476f2bcb902cfd.HD-1080p-2.5Mbps-47041726.mp4?auto=format,compress&v=0" type="video/mp4"><img alt="" loading="lazy" src="https://ninja-transfers-cdn.imgix.net/preview_images/dca190df722a425ca3476f2bcb902cfd.thumbnail.0000000000_400x.jpg?auto=format,compress&v=1746462901"></video>
+
+
+          
+              </div>
+            </div>
+<script>(function(){var W=window,D=document,Q='video[data-nt-poster]';function put(el){var p=el.getAttribute('data-nt-poster');if(p){el.setAttribute('poster',p);el.removeAttribute('data-nt-poster')} }function all(){var L=D.querySelectorAll(Q);for(var i=0;i<L.length;i++)put(L[i])}var io=W.IntersectionObserver&&(W.__ntPosterIO||(W.__ntPosterIO=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){var t=es[i].target,c=t.closest&&t.closest('.shopify-section')||t.parentNode,L=c.querySelectorAll(Q);W.__ntPosterIO.unobserve(t);put(t);for(var j=0;j<L.length;j++)put(L[j])} },{rootMargin:'800px 0px'})));if(io){var L=D.querySelectorAll(Q);for(var i=0;i<L.length;i++)io.observe(L[i])}if(W.__ntPosterWired)return;W.__ntPosterWired=1;var E=['pointerdown','touchstart','keydown','focusin'];function once(){for(var i=0;i<E.length;i++)D.removeEventListener(E[i],once,true);all()}for(var i=0;i<E.length;i++)D.addEventListener(E[i],once,{capture:true,passive:true});if(D.readyState==='complete')all();else W.addEventListener('load',all)})();</script>
+</div>
+        <button class="video-social-btn-prev-{{ section.id }}">
+          <span class="animate-icon"></span>
+        </button>
+        <button class="video-social-btn-next-{{ section.id }}">
+          <span class="animate-icon"></span>
+        </button>
+      </div>
+<div class="nt-swipe-hint" data-nt-swipe-for=".video-social-slider-{{ section.id }}" aria-hidden="true"><i></i></div>
+  <style>
+    .nt-swipe-hint { display: none; }
+    @media screen and (max-width: 749px) {
+      .nt-swipe-hint { display: block; position: relative; height: 3px; margin: 10px 16px 0; background: #e6e8ec; border-radius: 3px; overflow: hidden; }
+      .nt-swipe-hint i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--nt-w, 30%); transform: translateX(var(--nt-x, 0)); background: #1a1d24; border-radius: 3px; }
+      .nt-swipe-wrap { position: relative; }
+      .nt-swipe-wrap::after { content: ""; position: absolute; top: 0; right: var(--nt-fade-right, 0px); bottom: 0; width: 44px; z-index: 2; pointer-events: none;
+        background: linear-gradient(90deg, rgba(var(--nt-fade-rgb, 255,255,255), 0), rgb(var(--nt-fade-rgb, 255,255,255)) 85%); transition: opacity .2s; }
+      .nt-swipe-wrap.nt-swipe-end::after { opacity: 0; }
+    }
+  </style>
+  <script>
+    (function () {
+      if (window.ntSwipeHint) return;
+      function bind(bar) {
+        if (bar.dataset.ntBound) return;
+        var el = document.querySelector(bar.dataset.ntSwipeFor);
+        if (!el) return;
+        bar.dataset.ntBound = '1';
+        var wrap = el.parentElement.classList.contains('nt-swipe-wrap') ? el.parentElement : null;
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'nt-swipe-wrap';
+          el.parentNode.insertBefore(wrap, el);
+          wrap.appendChild(el);
+        }
+        var thumb = bar.firstElementChild;
+        // Draw the fade at the screen's right edge (rows often bleed past their container) in the row's own background colour.
+        // Measured in a requestAnimationFrame, and again only when the viewport width changes: a phone's URL bar fires
+        // resize on scroll without changing the width, and each re-measure forced a style + layout pass.
+        var fadeW = -1, fadeRaf = 0;
+        function queueFade() { if (!fadeRaf) fadeRaf = requestAnimationFrame(placeFade); }
+        function placeFade() {
+          fadeRaf = 0;
+          if (window.innerWidth === fadeW) return;
+          fadeW = window.innerWidth;
+          var r = wrap.getBoundingClientRect();
+          wrap.style.setProperty('--nt-fade-right', Math.min(0, r.right - document.documentElement.clientWidth) + 'px');
+          var n = wrap, bg = '';
+          while (n && n.nodeType === 1) {
+            var c = getComputedStyle(n).backgroundColor;
+            if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bg = c; break; }
+            n = n.parentElement;
+          }
+          var m = bg.match(/\d+/g);
+          if (m) wrap.style.setProperty('--nt-fade-rgb', m.slice(0, 3).join(','));
+        }
+        queueFade();
+        window.addEventListener('resize', queueFade);
+        // late stylesheets can still move the row or change its colour: measure once more after the page loads
+        if (document.readyState !== 'complete') window.addEventListener('load', function () { fadeW = -1; queueFade(); });
+        function paint(ratio, p) {
+          ratio = Math.max(0.08, Math.min(1, ratio));
+          p = Math.max(0, Math.min(1, p || 0));
+          thumb.style.setProperty('--nt-w', (ratio * 100) + '%');
+          thumb.style.setProperty('--nt-x', (p * (1 - ratio) / ratio * 100) + '%');
+          wrap.classList.toggle('nt-swipe-end', p > 0.98 || ratio >= 1);
+        }
+        function fromScroll() {
+          var max = el.scrollWidth - el.clientWidth;
+          paint(el.clientWidth / el.scrollWidth, max > 0 ? el.scrollLeft / max : 1);
+        }
+        function hook() {
+          var sw = el.swiper;
+          if (sw) {
+            var update = function () {
+              var ratio = sw.virtualSize ? sw.width / sw.virtualSize : 1;
+              paint(ratio, sw.progress);
+            };
+            sw.on('progress', update); sw.on('resize', update); update();
+          } else {
+            el.addEventListener('scroll', fromScroll, { passive: true });
+            window.addEventListener('resize', fromScroll);
+            // the row can bind before the page's stylesheets apply (it is page-wide then and reads as "nothing to
+            // scroll"); repaint whenever its size changes, not only on scroll / window resize
+            if (window.ResizeObserver) new ResizeObserver(fromScroll).observe(el);
+            fromScroll();
+          }
+        }
+        // Swiper may initialise after this runs; wait briefly for it.
+        var tries = 0;
+        (function wait() {
+          if (el.swiper || !el.classList.contains('swiper') || tries++ > 40) hook(); else setTimeout(wait, 100);
+        })();
+      }
+      /* PERF (lab B5, BYS-BOOT-1 item 3): a bar is bound (row wrapped, fade measured) when it comes within 600px
+         of the screen, not inside the page's DOMContentLoaded task. The rows sit below the fold, and the bar only
+         shows on phones (display:none at 750px+, so a desktop bar is never bound, as nothing draws it there).
+         A bar whose row is not on the page yet is let go, so the next ntSwipeHint() call watches it again.
+         Without IntersectionObserver every bar binds at once, as before. */
+      var io = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          e.target.ntSwipeWatch = false;
+          bind(e.target);
+        });
+      }, { rootMargin: '600px 0px' }) : null;
+      function watch(bar) {
+        if (!io) { bind(bar); return; }
+        if (bar.dataset.ntBound || bar.ntSwipeWatch) return;
+        bar.ntSwipeWatch = true;
+        io.observe(bar);
+      }
+      window.ntSwipeHint = function () { document.querySelectorAll('.nt-swipe-hint').forEach(watch); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.ntSwipeHint);
+      else window.ntSwipeHint();
+      window.addEventListener('load', window.ntSwipeHint);
+      document.addEventListener('shopify:section:load', window.ntSwipeHint);
+    })();
+  </script>
+</div>
+</div><style>
+    .nt-ugc-inline { background: none !important; }
+    .nt-ugc-inline .section-{{ section.id }}-settings { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important; }
+    .nt-ugc-inline .video-social-heading-{{ section.id }}, .nt-ugc-inline .video-social-heading-{{ section.id }} * { text-align: left !important; }
+    .nt-ugc-inline .video-social-heading-{{ section.id }} { margin: 0 !important; }
+    .nt-ugc-inline .video-social-heading-{{ section.id }} h2 { margin: 0; font-size: clamp(18px, 1rem + 0.25vw, 20px) !important; line-height: 1.2 !important; font-weight: 700; }
+    /* the row itself scrolls (trackpad, drag, shift+wheel); the section's phone swipe bar (nt-swipe-hint, rendered while
+       "Compact mobile layout" is on, as it is on DTF by size) reads it; snippets/bsv4-ugc-slot.liquid styles that bar and
+       hides the original host (.nt-ugc-moved) on desktop. No arrows, no native scrollbar (Justin 2026-11-11). */
+    .nt-ugc-inline .video-social-slider-{{ section.id }} { position: relative; margin: 10px 0 0 !important; padding: 0 !important; overflow-x: auto !important; overflow-y: hidden !important; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .nt-ugc-inline .video-social-slider-{{ section.id }}::-webkit-scrollbar { display: none; }
+    .nt-ugc-inline .video-social-slider-{{ section.id }} .swiper-wrapper { display: flex; gap: 14px; transform: none !important; }
+    .nt-ugc-inline .video-social-card-{{ section.id }} { flex: 0 0 clamp(150px, 31%, 210px); width: auto !important; margin: 0 !important; scroll-snap-align: start; }
+    .nt-ugc-inline .video-social-btn-prev-{{ section.id }}, .nt-ugc-inline .video-social-btn-next-{{ section.id }} { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(min-width: 768px)').matches) return;
+      var slot = document.querySelector('[data-nt-ugc-slot]');
+      if (!slot || !/^(auto|videos)$/.test(slot.getAttribute('data-nt-ugc-src') || '')) return;
+      var me = document.querySelector('.section-{{ section.id }}.products-{{ section.id }}');
+      if (!slot || !me || slot.contains(me)) return;
+      var home = { parent: me.parentNode, next: me.nextSibling };
+      var row = me.querySelector('.video-social-slider-{{ section.id }}');
+      var host = document.getElementById('shopify-section-{{ section.id }}');
+      function toSlot() {
+        if (slot.contains(me)) return;
+        if (row && row.swiper) row.swiper.destroy(true, true);
+        me.classList.add('nt-ugc-inline');
+        // not a Swiper here: drop the class so the swipe bar binds to the native scroll at once (it waits for Swiper otherwise)
+        if (row) row.classList.remove('swiper');
+        slot.appendChild(me);
+        if (host) host.classList.add('nt-ugc-moved');
+        if (window.__ntUgcAlign) window.__ntUgcAlign(); // top-align with the left column's video card (bsv4-ugc-slot)
+      }
+      // After an upload the column is the design's; the videos go back to this section as it was (Justin 2026-11-12),
+      // with its Swiper (built then: none was made while the row sat in the column)
+      function toHome() {
+        if (!slot.contains(me)) return;
+        me.classList.remove('nt-ugc-inline');
+        if (row) { row.classList.add('swiper'); row.scrollLeft = 0; }
+        if (home.next && home.next.parentNode === home.parent) home.parent.insertBefore(me, home.next); else home.parent.appendChild(me);
+        if (host) host.classList.remove('nt-ugc-moved');
+        if (row && row.ntBoot) row.ntBoot();
+      }
+      toSlot();
+      (window.__ntUgcMovers = window.__ntUgcMovers || []).push({ home: toHome, slot: toSlot });
+      if (window.__ntUgcSync) window.__ntUgcSync();
+    })();
+  </script>
+
+<script>
+  function initScrollingProducts() {
+
+    const sliderEl = document.querySelector('.video-social-slider-{{ section.id }}');
+    sliderEl.classList.remove('preview');
+    // play / pause on each card, once per card (a loop Swiper copies cards, marks and all, so remember them here)
+    const bound = sliderEl.ntBound || (sliderEl.ntBound = new WeakSet());
+    const bindCards = () => document.querySelectorAll('.video-social-card-{{ section.id }}').forEach(el => {
+      if (bound.has(el)) return;
+      bound.add(el);
+      let btn = el.querySelector('.video-social-action-{{ section.id }}');
+      let frame = el.querySelector('iframe');
+      let src;
+      let src2;
+      if(frame) {
+        src = frame.getAttribute("data-src");
+        src2 = frame.getAttribute("data-src2");
+      }
+      let video = el.querySelector('video');
+      if(btn) {
+         btn.addEventListener('click', () => {
+          btn.classList.toggle('active');
+          if(btn.classList.contains('active')) {
+            if(frame) {
+              frame.src = src;
+            }
+            if(video) {
+              video.play();
+              video.muted = false;
+              video.setAttribute("mute", "false"); 
+            }
+          } else {
+            if(frame) {
+              frame.src = src2;
+            }
+            if(video) {
+              video.pause();
+            }
+          }
+        }) 
+      }
+    });
+    // DTF by size desktop: moved under the upload box + perks (see .nt-ugc-inline above) = a native sideways scroller
+    // with the swipe bar under it. No Swiper there; the feedback row calls ntBoot when it goes back to this section
+    // after an upload.
+    const boot = () => {
+      if (sliderEl.closest('.nt-ugc-inline') || sliderEl.swiper) return;
+      new Swiper(".video-social-slider-{{ section.id }}", {
+      speed: 300,
+      spaceBetween: 20,
+      loop: window.innerWidth >= 750,
+      navigation: {
+        nextEl: '.video-social-btn-next-{{ section.id }}',
+        prevEl: '.video-social-btn-prev-{{ section.id }}',
+      },
+      breakpoints: {
+        320: {
+          spaceBetween: 20,
+          slidesPerView: 4
+        },
+        768: {
+          spaceBetween: 20,
+          slidesPerView: 4
+        },
+        1280: {
+          spaceBetween: 20,
+          slidesPerView: 6
+        }
+      }
+      });
+      bindCards();
+    };
+    sliderEl.ntBoot = boot;
+    boot();
+    bindCards();
+  }
+
+  /* PERF (lab B5, BYS-BOOT-1 item 3 + GANG-TBT-3): this section sits below the fold. Its Swiper starts
+     when the section comes within 600px of the screen, not inside the page's DOMContentLoaded task. The
+     observed element is the section's own wrapper, so it still fires if the feedback row above moved it
+     into the by-size column. Without IntersectionObserver it starts at DOMContentLoaded as before.
+     The function is captured now: a second copy of this section redefines the global name. */
+  (function (init) {
+    function start() {
+      var root = document.querySelector('.section-{{ section.id }}.products-{{ section.id }}');
+      if (!root || !('IntersectionObserver' in window)) { init(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { io.disconnect(); init(); return; }
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(root);
+    }
+    document.addEventListener('DOMContentLoaded', start);
+  })(initScrollingProducts);
+  
+  if (Shopify.designMode) {
+     document.addEventListener('shopify:section:unload', initScrollingProducts);
+     document.addEventListener('shopify:section:load', initScrollingProducts);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "SP ss video grid",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP ss video grid"
+    }
+  ]
+}
+{% endschema %}

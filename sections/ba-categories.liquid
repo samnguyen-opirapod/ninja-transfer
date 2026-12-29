@@ -1,0 +1,181 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- liquid
+  assign ba_show_sec = true
+  if template.name == 'collection' or template.name == '404'
+    assign ba_show_sec = false
+    if ba_route == 'ba-home'
+      assign ba_show_sec = true
+    endif
+  endif
+-%}
+{%- if ba_show_sec -%}
+{%- comment -%}
+  Ninja Blank / captured from /collections/blank-apparel (template--19957060403283__blanks_category_grid.html).
+{%- endcomment -%}
+<style>
+  #bcg-ba-categories *,
+  #bcg-ba-categories *::before,
+  #bcg-ba-categories *::after { box-sizing: border-box; }
+
+  #bcg-ba-categories {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 56px 0;
+    background: #ffffff;
+  }
+
+  #bcg-ba-categories .bcg-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Header */
+  #bcg-ba-categories .bcg-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+  #bcg-ba-categories .bcg-view-all::before {
+    content: "|";
+    margin: 0 10px;
+    color: #ccc;
+    font-weight: 400;
+  }
+  #bcg-ba-categories .bcg-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f0f1a;
+    margin: 0;
+  }
+  #bcg-ba-categories .bcg-view-all {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fba500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+  #bcg-ba-categories .bcg-view-all:hover { gap: 8px; opacity: 0.8; }
+
+  /* Grid */
+  #bcg-ba-categories .bcg-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+
+  /* Card */
+  #bcg-ba-categories .bcg-card {
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #efefef;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  #bcg-ba-categories .bcg-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+  #bcg-ba-categories .bcg-card__bg {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  #bcg-ba-categories .bcg-card:hover .bcg-card__bg {
+    transform: scale(1.05);
+  }
+
+  /* Text label */
+  #bcg-ba-categories .bcg-card__label {
+    padding: 10px 12px 12px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+  }
+  #bcg-ba-categories .bcg-card__name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f0f1a;
+    line-height: 1.2;
+  }
+  #bcg-ba-categories .bcg-card__count {
+    font-size: 11px;
+    font-weight: 400;
+    color: #888;
+    margin-top: 2px;
+  }
+  #bcg-ba-categories .bcg-card__price {
+    font-size: 11px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-top: 3px;
+  }
+  #bcg-ba-categories .bcg-card__price span {
+    font-weight: 400;
+    color: #888;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    #bcg-ba-categories .bcg-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    #bcg-ba-categories { padding: 40px 0; }
+    #bcg-ba-categories .bcg-inner { padding: 0 20px; }
+    #bcg-ba-categories .bcg-title { font-size: 22px; }
+    #bcg-ba-categories .bcg-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    #bcg-ba-categories .bcg-card__label { padding: 8px 10px 10px; }
+    #bcg-ba-categories .bcg-card__name { font-size: 12px; }
+  }
+</style>
+
+<div id="bcg-ba-categories">
+  <div class="bcg-inner">
+
+    <div class="bcg-header"><h2 class="bcg-title">Shop by Category</h2><a href="/collections/blank-apparel-categories" class="bcg-view-all">Shop All Categories <span>→</span></a></div><div class="bcg-grid"><a href="/collections/t-shirts" class="bcg-card"><div class="bcg-card__bg" style="background-image:url({{ 'ba-blank-t-shirts-615798.webp' | asset_url }})"></div><div class="bcg-card__label">
+              <span class="bcg-card__name">T-Shirts</span><span class="bcg-card__count">720+ styles</span><span class="bcg-card__price"><span>As low as </span>$1.60</span></div>
+          </a><a href="/collections/hoodies" class="bcg-card"><div class="bcg-card__bg" style="background-image:url({{ 'ba-blank-hoodies-434446.jpg' | asset_url }})"></div><div class="bcg-card__label">
+              <span class="bcg-card__name">Hoodies</span><span class="bcg-card__count">230+ styles</span><span class="bcg-card__price"><span>As low as </span>$7.20</span></div>
+          </a><a href="/collections/hats" class="bcg-card"><div class="bcg-card__bg" style="background-image:url({{ 'ba-blank-hats-300132.png' | asset_url }})"></div><div class="bcg-card__label">
+              <span class="bcg-card__name">Hats</span><span class="bcg-card__count">330+ styles</span><span class="bcg-card__price"><span>As low as </span>$1.39</span></div>
+          </a><a href="/collections/polos" class="bcg-card"><div class="bcg-card__bg" style="background-image:url({{ 'ba-blank-polos-857238.jpg' | asset_url }})"></div><div class="bcg-card__label">
+              <span class="bcg-card__name">Polos</span><span class="bcg-card__count">150+ styles</span><span class="bcg-card__price"><span>As low as </span>$3.36</span></div>
+          </a><a href="/collections/youth-t-shirts" class="bcg-card"><div class="bcg-card__bg" style="background-image:url({{ 'ba-youth-shirt.png' | asset_url }})"></div><div class="bcg-card__label">
+              <span class="bcg-card__name">Youth</span><span class="bcg-card__count">60+ styles</span><span class="bcg-card__price"><span>As low as </span>$3.49</span></div>
+          </a><a href="/collections/bags" class="bcg-card"><div class="bcg-card__bg" style="background-image:url({{ 'ba-blank-bags-512944.png' | asset_url }})"></div><div class="bcg-card__label">
+              <span class="bcg-card__name">Bags</span><span class="bcg-card__count">55+ styles</span><span class="bcg-card__price"><span>As low as </span>$2.49</span></div>
+          </a></div></div>
+</div>
+
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BA Categories",
+  "settings": [],
+  "tag": "div",
+  "presets": [
+    {
+      "name": "BA Categories"
+    }
+  ]
+}
+{% endschema %}

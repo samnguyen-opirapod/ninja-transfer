@@ -1,0 +1,59 @@
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- assign ba_route = ba_route | strip -%}
+{%- if ba_route != 'none' -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- else -%}
+<style>
+  .sp-card-grid .product-item{display:flex;flex-direction:column;background:#fff;border-radius:12px}
+  .sp-card-grid .product-item__image{display:block;position:relative;overflow:hidden;background:#f6f6f6;border-radius:10px}
+  .sp-card-grid .product-item__image .second-image-box,.sp-card-grid .product-item__image .product-item__image-figure{position:absolute;inset:0;padding-top:0!important;width:100%;height:100%;margin:0}
+  .sp-card-grid .product-item__image .product-item__image-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
+  .sp-card-grid .bh-qb-wrap{position:absolute;left:8px;right:8px;bottom:8px;z-index:3}
+  .sp-card-grid .bh-qb-trigger{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;background:rgba(255,255,255,.94);color:#111;border:1px solid #e5e7eb;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+  .sp-card-grid .bh-qb-trigger svg{width:14px;height:13px;stroke:currentColor}
+  .sp-card-grid .card__text-wrapper{padding-top:10px}
+  .sp-card-grid .bh-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:6px}
+  .sp-card-grid .bh-sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+  .sp-card-grid .bh-sw-more{font-size:11px;color:#4b5563;font-weight:600;margin-left:2px}
+  .sp-card-grid .bh-card-price-row{font-weight:700;font-size:14px;margin-bottom:4px;color:#111}
+  .sp-card-grid .bh-card-brand-logo img{height:16px;width:auto;display:block;margin-bottom:4px}
+  .sp-card-grid .bh-card-title{font-size:13px;font-weight:600;line-height:1.35;color:#111;text-decoration:none}
+</style>
+<div class="container container--large container--vertical-space-small sp-card-grid" style="max-width:1400px;margin:0 auto;padding:32px 20px 64px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px;">
+    <h1 class="title heading-size--page-title" style="margin:0;">{{ collection.title | escape }}</h1>
+    <span style="font-size:14px;color:#555;">{{ collection.products_count | default: collection.products.size }} products</span>
+  </div>
+  {%- paginate collection.products by 24 -%}
+    <div class="grid grid--layout grid-4 grid-portable-3 grid-lap-2 grid-tiny-1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
+      {%- for product in collection.products -%}
+        {%- render 'ba-product-card', product: product, section_id: section.id, uid: forloop.index -%}
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:32px;">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="button button--outline">Previous</a>
+        {%- endif -%}
+        <span style="align-self:center;font-size:14px;">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="button button--outline">Next</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "SP Collection Grid",
+  "tag": "div",
+  "class": "sp-collection-grid",
+  "settings": [],
+  "presets": [
+    {
+      "name": "SP Collection Grid"
+    }
+  ]
+}
+{% endschema %}

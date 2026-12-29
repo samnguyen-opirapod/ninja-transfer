@@ -1,0 +1,2319 @@
+  <template data-nt-blanks-late><link rel="stylesheet" href="{{ 'transferBySize.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'bySize.css' | asset_url }}"><style>
+  /* ===== AI toolbar redesign ===== */
+
+  /* Outer wrapper — sized to content and centered horizontally.
+     margin-top gives the "Powered by AI" badge (positioned 8px above
+     the toolbar inside .multiupload-rebuild-tools-inner) clearance from
+     whatever element renders directly above the toolbar (e.g. the
+     "Preview: The image will print as shown above." caption, or the
+     "Choose 3 colors" instruction on spangle). 24px gives enough
+     clearance for the badge (~17px tall) plus visible gap. */
+  .ai-wrap:not(multi-upload-wrapper *) {
+    position: relative;
+    display: block;
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 24px;
+  }
+
+  /* The actual toolbar is the position anchor for the badge so that
+     bg-removal-multi.js (which on dtf-transfers-by-size-v2 injects a
+     ~140px-tall "Background Removal Options" panel as a sibling of
+     the toolbar inside .ai-ring) doesn't push the badge up to the top
+     of the wrapper. The badge always sits above the toolbar itself. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner {
+    position: relative !important;
+  }
+  /* When the BG removal options panel precedes the toolbar but is CLOSED
+     (display:none'd, still the previous sibling), keep the badge-above
+     clearance: the AI badge extends ~17px above the toolbar, so it needs
+     room from whatever renders above. OPEN panel (.is-visible) is excluded
+     on purpose (Owen 2026-07-17 "close up this gap"): nt-ai-toolbar.css
+     fuses the open panel + toolbar into one card (margin-top:0, square
+     seam, badge moved BELOW) and this rule's (0,3,1) was out-specifying
+     that fuse's (0,3,0) — leaving a 22px slice between two square-cut
+     edges. Do not drop the :not(.is-visible). */
+  .ai-ring:not(multi-upload-wrapper *) .nt-bgr-tabs:not(.is-visible) + .multiupload-rebuild-tools-inner {
+    margin-top: 22px !important;
+  }
+
+  /* ===== Universal AI toolbar visibility =====
+     Single source of truth: show Remove Background + Upscale + Edit
+     with AI on EVERY product that has the toolbar markup. Overrides
+     the per-template hide rules in bySize.liquid (e.g.
+     `body.template-product-puff-transfers .multiupload-rebuild-tools-inner .edit-with-ai
+      { display: none !important }`).
+
+     Selector includes `html body` to bump specificity to (0,3,2),
+     beating bySize.liquid's per-template rules at (0,3,1) so this
+     wins regardless of cascade order. */
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai {
+    display: inline-flex !important;
+  }
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options {
+    display: flex !important;
+  }
+  /* Dissolve the .style3 wrapper so the <label class="switch"> inside
+     becomes a direct flex child of .fileupload_bg_options. Without
+     this, the .style3 wrapper (flex: 0 1 auto from existing CSS) gets
+     squeezed below its content width and the label overflows it —
+     e.g. on 3D Puff Transfers the "Remove Background" label is 165px
+     wide but its .style3 wrapper collapsed to 124px, so the label
+     visually overlapped the Upscale group next to it. With .style3
+     gone, the labels size to their own content and lay out cleanly.
+
+     EXCEPTION: `.style3.hidden` is set by __multipleSnippets.liquid
+     when isCustomStickerProduct / isBumperStickerProduct is true — the
+     Remove Background toggle is meant to stay hidden on those products.
+     The `:not(.hidden)` filter respects that. */
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options .style3:not(.hidden) {
+    display: contents !important;
+  }
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options .style3.hidden {
+    display: none !important;
+  }
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options .style3:not(.hidden) label.switch {
+    display: inline-flex !important;
+  }
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options,
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch {
+    display: inline-flex !important;
+  }
+  /* Multi-upload tiles set show-bg-option="false" and show-superres-option="false"
+     on <toggle-options> to hide both switches per-tile. bySize.css line 771-773
+     reads these attrs and applies display:none to .bgRemover / .superRes. Plus
+     bySize.css line 768-770 hides the whole toggle-options when both flags
+     are false. Override here so the switches stay visible on multi-upload. */
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options[show-bg-option="false"] .switch.bgRemover,
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options[show-superres-option="false"] .switch.superRes {
+    display: inline-flex !important;
+  }
+  html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options[show-bg-option="false"][show-superres-option="false"] {
+    display: inline-flex !important;
+  }
+
+  /* ===== Hide the ninja-loader card on multi-upload tiles =====
+     Each uploaded-files-block tile renders a <file-progress class="fileProgress ldl">
+     with the running ninja "Sharpening the katana…" panel. The user wants
+     only the in-place preview-block dot-loader, not this big card. The
+     existing ldl-loader.liquid rule used `>` direct child but the actual
+     DOM nests file-progress deeper in some cases — use descendant. */
+  multi-upload-wrapper file-progress.fileProgress.ldl,
+  uploaded-files-block file-progress.fileProgress.ldl,
+  multi-upload uploaded-files-block file-progress.fileProgress.ldl {
+    display: none !important;
+  }
+
+  /* Center the "Preview: The image will print as shown above." caption
+     and the AI toolbar horizontally relative to the preview-image area
+     above them. The previewText already has text-align:center inline
+     but some templates override it — !important locks it in. */
+  preview-box .previewText,
+  .preview-box .previewText,
+  .split_design.newFilePreview .previewText {
+    text-align: center !important;
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* ===== Hide the AI toolbar entirely on gang sheet templates =====
+     Gang sheets (DTF Gang Sheets / UV DTF Gang Sheets) accept a single
+     pre-laid 22"-wide file — there's no Remove Background / Upscale /
+     Edit with AI flow there. If the toolbar markup ever appears on
+     these templates (e.g. via shared snippets), hide it entirely. */
+  body.template-product-dtf-gang-sheet .ai-wrap:not(multi-upload-wrapper *),
+  body.template-product-uv-gang-sheet .ai-wrap:not(multi-upload-wrapper *),
+  body.template-product-dtf-gang-sheet .multiupload-rebuild-tools-inner,
+  body.template-product-uv-gang-sheet .multiupload-rebuild-tools-inner,
+  body.template-product-dtf-gang-sheet .multiupload-rebuild-tools,
+  body.template-product-uv-gang-sheet .multiupload-rebuild-tools {
+    display: none !important;
+  }
+
+  /* "Powered by AI" badge — pill, overflows the top of the toolbar. */
+  .ai-badge:not(multi-upload-wrapper *) {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #019AFF;
+    color: #fff;
+    font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    box-shadow: 0 3px 9px rgba(1, 154, 255, 0.35);
+    z-index: 3;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .ai-badge:not(multi-upload-wrapper *) svg {
+    width: 8px;
+    height: 8px;
+    fill: currentColor;
+    flex: 0 0 auto;
+  }
+
+  /* Ring is now invisible — keeps the wrapper structure (for the
+     badge's positioning anchor) but no border. Drop shadow lives on
+     the inner toolbar instead. */
+  .ai-ring:not(multi-upload-wrapper *) {
+    position: relative;
+    display: block;
+    padding: 0;
+    border-radius: 12px;
+    background: transparent;
+  }
+
+  /* Inner toolbar — overrides the existing .multiupload-rebuild-tools-inner
+     styles when wrapped inside .ai-ring. Sizes are 25% smaller than spec.
+     Drop shadow replaces the previous blue ring outline.
+
+     min-width gives the bar breathing room when some toggles are hidden
+     per-template (e.g. puff hides Edit with AI + Upscale and only shows
+     Remove Background — without this the bar would collapse to ~185px
+     and the 100px badge would crowd it). */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner {
+    background: #fff !important;
+    border: 1px solid #E2E3E5 !important;
+    border-radius: 12px !important;
+    padding: 7px 7px 7px 13px !important;
+    margin: 0 !important;
+    gap: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 280px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+    flex-direction: row-reverse !important;
+  }
+
+  /* ===== Toggles =====
+     Two structures appear in this theme:
+       (A) Old single-upload form  : .multiupload-rebuild-tools-inner .style3 label.switch [+ img + text + input + .slider]
+       (B) New multi-upload-UI form: .multiupload-rebuild-tools-inner toggle-options .switch.bgRemover / .switch.superRes [+ img + input + text + .slider]
+     The CSS below works on both — selectors join (A) and (B). */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    background: transparent !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #1f1f22 !important;
+    font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  /* Hide the old sparkle image inside each toggle label. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch > span:has(> img),
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch img,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch img,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch > span:has(> img) {
+    display: none !important;
+  }
+  /* Hide the underlying checkbox; the .slider div is the visual track. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch input,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch input.toggleOption,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch input {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  /* The slider track (.slider.round in both structures). 25% smaller. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch .slider,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch .slider {
+    position: relative !important;
+    display: inline-block !important;
+    width: 33px !important;
+    height: 20px !important;
+    border-radius: 999px !important;
+    background: #C5C6C8 !important;
+    flex: 0 0 auto !important;
+    cursor: pointer;
+    transition:
+      background 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+  }
+  /* Wipe any ::before/::after the existing slider CSS may have set. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch .slider::before,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch .slider::before {
+    content: none !important;
+    display: none !important;
+  }
+  /* The thumb — 25% smaller, scaled offsets to match. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch .slider::after,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch .slider::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 2px !important;
+    left: 2px !important;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+  }
+  /* ON state — checkbox checked. Thumb translate also scaled (33-16-4=13). */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch input:checked + .slider,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch input:checked + .slider,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch input.toggleOption:checked + .slider {
+    background: #32D661 !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch input:checked + .slider::after,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch input:checked + .slider::after {
+    transform: translateX(13px) !important;
+  }
+  /* Hover (whole label = tap target). */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch:hover .slider,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch:hover .slider {
+    background: #B6B7BA !important;
+    box-shadow: 0 0 0 4px rgba(1, 154, 255, 0.18) !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch:hover input:checked + .slider,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch:hover input:checked + .slider {
+    background: #28C457 !important;
+    box-shadow: 0 0 0 4px rgba(1, 154, 255, 0.22) !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch:hover .slider::after,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch:hover .slider::after {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch:active .slider,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch:active .slider {
+    transform: scale(0.96) !important;
+  }
+  /* Label color shift on hover. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch:hover,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch:hover {
+    color: #019AFF !important;
+  }
+
+  /* Vertical divider between Remove Background and Upscale groups. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch[for^="superRes"]::before,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch[for^="superRes"]::before,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch.superRes::before,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch.superRes::before {
+    width: 1px !important;
+    height: 20px !important;
+    background: #d6d6d8 !important;
+    margin: 0 4px 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    position: static !important;
+    display: inline-block !important;
+    content: "" !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    top: auto !important;
+    left: auto !important;
+    box-shadow: none !important;
+    font-size: 0 !important;
+  }
+
+  /* ===== "Edit with AI" — dashed grey outline by default, grey pill
+     on hover. Defaults to transparent background with a 1px dashed
+     border (same #E2E3E5 grey as the toolbar's outer border) so it
+     reads as a button affordance. On hover the grey pill appears with
+     drop shadow. Sparkle + "Edit with AI" text remain visible
+     throughout. width: auto + flex: 0 0 auto are critical — bySize
+     mobile CSS sets width: 100% which would stretch the button and
+     squeeze the toggles to one side. ===== */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai {
+    background: transparent !important;
+    color: #1f1f22 !important;
+    font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 7px 12px !important;
+    border-radius: 8px !important;
+    border: 1px dashed #E2E3E5 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    transition:
+      transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      background 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 120ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai:hover {
+    background: #ECECEC !important;
+    transform: translateY(-1px);
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.12),
+      0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 3px rgba(15, 23, 42, 0.12),
+      0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  }
+  /* Hide the sparkle img inside the button — badge above carries the AI
+     signal now. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex > img,
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai img {
+    display: none !important;
+  }
+  /* Edit Image label — hide the original text span entirely (was using
+     font-size:0 which kept it as a 0-width flex item), then inject the
+     new label via ::after and a yellow sparkle icon via ::before. */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex > span {
+    display: none !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px !important;
+    line-height: 1;
+  }
+  /* Yellow AI sparkle icon (3 overlapping 4-pointed stars). Same shape
+     as the "Powered by AI" badge icon but in brand yellow. Fixed 14px
+     so it stays visible regardless of the surrounding font-size (which
+     drops to 11px on mobile). */
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex::before {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    width: 14px !important;
+    height: 14px !important;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFC30B'><path d='M12 2 13.6 9.1 20.5 11 13.6 12.9 12 20 10.4 12.9 3.5 11 10.4 9.1 12 2Z'/><path d='M19 3 19.7 5.3 22 6 19.7 6.7 19 9 18.3 6.7 16 6 18.3 5.3 19 3Z' opacity='.75'/><path d='M5 14 5.6 15.7 7.3 16.3 5.6 16.9 5 18.6 4.4 16.9 2.7 16.3 4.4 15.7 5 14Z' opacity='.55'/></svg>") !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+    background-position: center !important;
+  }
+  .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex::after {
+    content: "Edit with AI";
+    font-size: 11px;
+    font-weight: 700;
+    color: #1f1f22;
+  }
+
+  /* ===== Mobile adjustments — match desktop visuals exactly. =====
+     Only layout differences:
+       - bar spans full container width (vs. fit-content centered on desktop)
+       - justify-content: space-between to spread Remove Background / Upscale /
+         Edit Image groups across the full width — keeps "Upscale" visually
+         centered between the two end groups, matching the desktop look
+       - negative margin-bottom to halve the natural gap below the toolbar
+     All typography, paddings, toggle sizes etc. inherit from the
+     desktop rules above.
+
+     Specificity is bumped via `body .ai-ring …` to override the older
+     mobile rules in mobile-preview-size-guide-tabs.liquid (which set
+     padding: 4px 4px 4px 12px + gap: 8px on the inner toolbar via the
+     `body.template-product-by-size-tabs .multiupload-rebuild-tools-inner`
+     selector). Without the body-class boost here, those win on mobile
+     and the bar looks more cramped than desktop. */
+  @media (max-width: 767px) {
+    .ai-wrap:not(multi-upload-wrapper *) {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      /* No negative margin — caused the toolbar to overlap the next
+         section below (e.g. vinyl-stickers Width/Height inputs sit
+         directly under the toolbar with no intervening element). */
+      margin-bottom: 12px !important;
+    }
+    /* dtf-transfers (template-product-by-size-tabs) mobile — cut the
+       padding between the AI toolbar and the "Buy More & Save w/
+       cumulative discounts" block in half. Default gap was
+       12 (ai-wrap mb) + 1 (border) + 14 (.buyMoreSave pt) ≈ 27px;
+       halve to ~14px. */
+    body.template-product-by-size-tabs .ai-wrap:not(multi-upload-wrapper *) {
+      margin-bottom: 6px !important;
+    }
+    body.template-product-by-size-tabs .buyMoreSave {
+      padding-top: 7px !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      /* 4 visual items (Remove BG, divider, Upscale, Edit with AI)
+         spread to the bar edges via space-between. With reduced font /
+         padding below the items fit a ~360px mobile width with visible
+         gaps between groups instead of crowding each other. */
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 5px 8px 5px 8px !important;
+      gap: 0 !important;
+    }
+    /* Dissolve the toggle-options box so its children (bgRemover and
+       superRes) become flex items of the outer toolbar. toggle-options'
+       own ::before now also participates in the outer flex, where we
+       render the divider.
+
+       Also dissolve the older .fileupload_bg_options + .style3 wrappers
+       used on puff / glitter / spangle / magnets / keychains / stickers
+       so their inner <label class="switch"> elements become flex items
+       too. Without this the entire .fileupload_bg_options shows up as
+       one big block flex item and the layout collapses. */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3:not(.hidden) {
+      display: contents !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3.hidden {
+      display: none !important;
+    }
+    /* Design-note (collapsible textarea) lives inside the toolbar on
+       puff/glitter/spangle but should sit on its OWN row below the
+       toggles, not in the toggle row. Force a full-width line break
+       via flex-basis: 100%. */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .nt-design-note {
+      flex: 0 0 100% !important;
+      width: 100% !important;
+      order: 99 !important;
+      margin-top: 8px !important;
+    }
+    /* Also need to handle the .fileupload_bg_options::before divider
+       that the puff/glitter CSS may render — kill those alt dividers
+       so only one divider source exists (our toggle-options::before
+       OR a fallback ::after on the bgRemover-equivalent label). */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch[for="option_checkbox_upscale"]::before {
+      content: none !important;
+      display: none !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch.bgRemover,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch[for="option_checkbox"] {
+      order: 1 !important;
+    }
+    /* Divider — ONE per toolbar. With `.style3 { display: contents }`
+       each .style3's ::before would render as a flex item, producing
+       multiple dividers on puff / glitter / spangle / magnets /
+       keychains / stickers (each has two .style3 elements). So we use
+       .fileupload_bg_options::before (single occurrence) for the
+       .style3 family, and toggle-options::before for dtf-transfers'
+       multi-upload structure. .style3::before is explicitly killed
+       below to defeat any inherited divider styling. */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options::before,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options::before {
+      content: "" !important;
+      display: block !important;
+      order: 2 !important;
+      width: 1px !important;
+      min-height: 24px !important;
+      align-self: stretch !important;
+      margin: 4px 0 !important;
+      padding: 0 !important;
+      background: #d6d6d8 !important;
+      border: none !important;
+      flex: 0 0 auto !important;
+      box-sizing: border-box !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3::before {
+      content: none !important;
+      display: none !important;
+    }
+    /* When Remove BG is hidden (sticker templates), the divider would
+       sit at the start of the bar with nothing to its left. Detect
+       this via :has() and suppress the divider in that case. */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .fileupload_bg_options:has(> .style3.hidden:first-child)::before,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner:has(.fileupload_bg_options > .style3.hidden:first-child) .fileupload_bg_options::before {
+      content: none !important;
+      display: none !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch.superRes,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch[for="option_checkbox_upscale"] {
+      order: 3 !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai {
+      order: 4 !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch.superRes::before,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch[for^="superRes"]::before,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch[for="option_checkbox_upscale"]::before,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch.bgRemover::after,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch[for="option_checkbox"]::after {
+      content: none !important;
+      display: none !important;
+    }
+    /* Mobile typography — tightened so all 4 items fit a 360–414px
+       viewport with visible gaps between groups instead of crowding.
+       Specifically: label font 10px, switch gap 4px, edit-with-ai
+       button is the most compact: 5px 8px padding, 10px font. */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch {
+      font-size: 10px !important;
+      gap: 4px !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai {
+      font-size: 10px !important;
+      padding: 5px 8px !important;
+      border-radius: 7px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      /* Critical: bySize.liquid mobile sets .edit-with-ai { width: 100% }
+         which stretches the button across the bar and squeezes the
+         toggles to the left side — making spangle / puff / glitter /
+         magnets / keychains / stickers look cramped vs. dtf-transfers
+         (which uses bySizeNew.liquid that doesn't have this rule).
+         Force auto-width so the button sizes to its content and
+         justify-content: space-between can distribute the gaps. */
+      width: auto !important;
+      flex: 0 0 auto !important;
+      justify-content: center !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex {
+      gap: 4px !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex::before {
+      width: 11px !important;
+      height: 11px !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .edit-with-ai .edit-with-aiFlex::after {
+      font-size: 10px !important;
+    }
+    /* Toggle dimensions — 25% smaller than desktop. */
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch .slider,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch .slider {
+      width: 26px !important;
+      height: 16px !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch .slider::after,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch .slider::after {
+      top: 2px !important;
+      left: 2px !important;
+      width: 12px !important;
+      height: 12px !important;
+    }
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner .style3 label.switch input:checked + .slider::after,
+    html body .ai-ring:not(multi-upload-wrapper *) .multiupload-rebuild-tools-inner toggle-options .switch input:checked + .slider::after {
+      transform: translateX(10px) !important;
+    }
+  }
+
+  /* ===== multi-upload-wrapper compact treatment DELETED (Owen 2026-07-01).
+     The popup toolbar must render ONE-FOR-ONE with the base nt-ai-toolbar.css
+     look on every product page (reference: /products/uv-dtf-stickers-decals-by-size,
+     which skips this whole inline restyle). The compact-at-all-viewports block
+     that lived here (and the generic .ai-ring rules in this file, now guarded
+     with :not(multi-upload-wrapper *)) were why the popup looked different on
+     templates that render this restyle. nt-ai-toolbar.css owns the modal. */
+</style><script>
+  (function () {
+    if (window.__ntAIToolbarBound) return;
+    window.__ntAIToolbarBound = true;
+
+    /* See the Liquid comment above: on the 12 older bySize-family templates,
+       move the native "Preview: …" caption ABOVE the preview image and flip
+       its trailing "above" → "below". The caption element is present in the
+       DOM from page load, so the initial wrapAll() pass fixes it before any
+       upload — no flash. The 5 transfer-type templates here also run
+       bg-removal-multi.js's own relocate; both passes are idempotent. */
+    var NT_FIX_CAPTION = false;
+    function ntFixPreviewCaption(scope) {
+      if (!NT_FIX_CAPTION) return;
+      var notes = (scope || document).querySelectorAll('.split_design .previewText');
+      for (var k = 0; k < notes.length; k++) {
+        var note = notes[k];
+        if (note.closest('multi-upload-wrapper')) continue; /* leave the modal alone */
+        var host = note.parentNode;
+        if (!host) continue;
+        /* flip trailing "above" -> "below" in text nodes only (keeps the
+           bold "Preview:" label and any markup untouched). Idempotent. */
+        var walker = document.createTreeWalker(note, NodeFilter.SHOW_TEXT, null);
+        var t;
+        while ((t = walker.nextNode())) {
+          if (/\babove\b/i.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/\babove\b/gi, 'below');
+        }
+        /* relocate above the preview image — only when currently below it. */
+        var fp = null, kids = host.children, i;
+        for (i = 0; i < kids.length; i++) {
+          if (kids[i] === note) continue;
+          if ((kids[i].matches && kids[i].matches('file-preview, .fileupload_hero, #fileupload_hero')) ||
+              (kids[i].querySelector && kids[i].querySelector('file-preview, .fileupload_hero, #fileupload_hero'))) {
+            fp = kids[i];
+            break;
+          }
+        }
+        if (fp) {
+          var noteIdx = Array.prototype.indexOf.call(kids, note);
+          var fpIdx = Array.prototype.indexOf.call(kids, fp);
+          if (noteIdx > fpIdx) host.insertBefore(note, fp);
+        }
+      }
+    }
+
+    var BADGE_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="M12 2 13.6 9.1 20.5 11 13.6 12.9 12 20 10.4 12.9 3.5 11 10.4 9.1 12 2Z" />' +
+        '<path d="M19 3 19.7 5.3 22 6 19.7 6.7 19 9 18.3 6.7 16 6 18.3 5.3 19 3Z" opacity=".75" />' +
+        '<path d="M5 14 5.6 15.7 7.3 16.3 5.6 16.9 5 18.6 4.4 16.9 2.7 16.3 4.4 15.7 5 14Z" opacity=".55" />' +
+      '</svg>';
+
+    function wrapOne(inner) {
+      if (!inner || inner.closest('.ai-ring')) return;
+      var parent = inner.parentNode;
+      if (!parent) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'ai-wrap';
+      var ring = document.createElement('div');
+      ring.className = 'ai-ring';
+      parent.insertBefore(wrap, inner);
+      wrap.appendChild(ring);
+      ring.appendChild(inner);
+      /* Badge goes INSIDE the toolbar (position: absolute via CSS) so it
+         stays anchored to the toolbar itself — even when downstream
+         scripts like bg-removal-multi.js inject extra panels inside
+         .ai-ring as siblings of the toolbar. */
+      var badge = document.createElement('div');
+      badge.className = 'ai-badge';
+      badge.innerHTML = BADGE_SVG + '<span>Powered by AI</span>';
+      inner.appendChild(badge);
+    }
+
+    function wrapAll() {
+      document.querySelectorAll('.multiupload-rebuild-tools-inner').forEach(wrapOne);
+      ntFixPreviewCaption(document);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', wrapAll);
+    } else {
+      wrapAll();
+    }
+
+    /* Re-wrap toolbars added dynamically (multi-upload tiles cloned from
+       templates). childList only — no attribute observation to avoid the
+       infinite-loop class of bugs from the upload-state observer. */
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        if (!added) continue;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType !== 1) continue;
+          if (n.matches && n.matches('.multiupload-rebuild-tools-inner')) {
+            wrapOne(n);
+          }
+          if (n.querySelectorAll) {
+            n.querySelectorAll('.multiupload-rebuild-tools-inner').forEach(wrapOne);
+          }
+        }
+      }
+      /* Re-apply after dynamic re-renders (e.g. the customer swaps the
+         uploaded image, rebuilding the preview + caption). Cheap — there are
+         only a handful of .previewText nodes; no-ops once already fixed. */
+      ntFixPreviewCaption(document);
+    }).observe(document.documentElement, { subtree: true, childList: true });
+  })();
+</script>
+
+</template><style>
+    #uploadBox-upload_box_wznJdp .uploadBox__layout::after {
+      border: 2px dashed #26a6ff;
+      border-radius: 8px;
+      top: 12px;
+      left: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+    }
+    #uploadBox-upload_box_wznJdp .uploadBox__icon img {
+      max-width: 28px !important;
+      margin-bottom: 6px !important;
+    }
+    @media(min-width:750px) {
+      #uploadBox-upload_box_wznJdp .uploadBox__content {
+        text-align: left;
+        width: 50%;
+        max-width: 50%;
+        padding: 16px 1rem 1rem 47px;
+      }
+    }
+  </style>
+    <h3 class="uploadBox__title">Add DTF Transfers to your order</h3>
+  
+  
+    <p class="uploadBox__subTitle">High quality transfers delivered faster with Ninja Transfers.</p>
+  
+
+  <div class="uploadBox__layout">
+    <div class="uploadBox__content">
+      <div class="uploadBox__icon">
+        <img src="https://ninja-transfers-cdn.imgix.net/image_9_89553aea-5c53-4c9d-be87-f468e46ee459.png?auto=format,compress&amp;v=1757090125" style="max-width: 28px;">
+      </div>
+      
+        <h4 class="uploadBox__contentTitle" style="font-size:16px;font-weight:bold;margin-top:0;margin-bottom:10px;">Upload Your Artwork</h4>
+      
+      
+        <p class="uploadBox__contentText" style="font-size:13px;margin-top:0;margin-bottom:0;">Click the button below to add your file(s) or drag into this area</p>
+      
+
+      
+        <div class="uploadBox__contentButton" style="font-size:14px;margin-top:8px;">Upload Your Design</div>
+      
+    </div>
+    
+      <img src="https://ninja-transfers-cdn.imgix.net/blanksUploadImg_3a13d575-e6b8-4a6a-bf42-6c706017f9bd.png?auto=format,compress&v=1769181135" alt="Upload Files" class="uploadBox__image uploadBox__image--desktop" width="" height="" />
+    
+    
+      <img src="https://ninja-transfers-cdn.imgix.net/blanksUploadImg_3a13d575-e6b8-4a6a-bf42-6c706017f9bd.png?auto=format,compress&v=1769181135" alt="Upload Files" class="uploadBox__image uploadBox__image--mobile" width="" height="" />
+    
+
+    <input
+      type="file"
+      id="fileInput"
+      class="drop-zoon__file-input hidden"
+      
+        multiple
+      
+      accept="image/png,image/jpg,image/jpeg,application/postscript,.eps,application/pdf,image/tiff,image/svg+xml,image/webp,image/heic,image/heif,image/avif,image/gif,image/bmp,image/vnd.adobe.photoshop,.heic,.heif,.avif,.jfif"
+    >
+  </div><script src="{{ 'sp-main-2b7787-j10.js' | asset_url }}"></script><div
+    class="bsv4 bsv4-aiedver-v3"
+    data-bsv4-root
+    data-nt-aied-host
+    data-nt-aied-on="1"
+    data-nt-aied-editjs="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-edit.js?auto=format,compress&v=182827080240508641451796944975"
+    data-bsv4-aiedcss="https://ninjatransfers.com/cdn/shop/t/1064/assets/bysize-v4-aied.css?auto=format,compress&v=168704793571087066011789140079"
+  ></div>
+  <script src="{{ 'nt-aied-s1.js' | asset_url }}" defer></script>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('bsv4Aievt_ai_landed')) return;
+        sessionStorage.setItem('bsv4Aievt_ai_landed', '1');
+        var body = JSON.stringify({ f: 'ai-edits', e: 'ai_landed', ver: 'v3', env: (window.Shopify && Shopify.theme && Shopify.theme.role === 'main') ? 'production' : 'staging' });
+        var u = 'https://uszaouez69.execute-api.us-east-1.amazonaws.com/evt';
+        if (navigator.sendBeacon) navigator.sendBeacon(u, body);
+        else fetch(u, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+      } catch (e) { /* counting must never break the page */ }
+    })();
+  </script>
+<script src="{{ 'blanks-dtf-handoff.js' | asset_url }}" type="text/javascript"></script>
+<script>window.__ntBlanksLate && window.__ntBlanksLate.replay();</script></div>
+<style>
+  multi-upload-wrapper * {
+    font-family: "inter" !important;
+  }
+  body .customTabelPopup__overlay-12-2{
+
+z-index: 99999999 !important;
+}
+</style><div id="multiUploadTemplates" class="hidden">
+
+  <template data-multi-id="main">
+    <multi-upload-wrapper class="multiUpload active">
+      <div class="multiUpload__inner__wrapper">
+      <multi-upload class="__multiUpload__inner" tabindex="0">
+        <span class="multiUpload__close">&nbsp;</span>
+        <upload-area>
+          <file-blocks-area total-qty="1"></file-blocks-area>
+
+          <another-upload-multi class="anotherUpload" tabindex="1" newdesign>
+            <div class="secondDropZone" for="secondFile_">
+              <div class="secondDropZone__title">Add another design</div>
+              <div class="secondDropZone__inner">
+                <b>Browse</b>
+                <div class="secondDropZone__text">Drag and drop file(s)</div>
+              </div>
+              
+                <p class="access_old_data">
+                  <a data-link="" href="/customer_authentication/login?return_to=%2Fproducts%2Fdtf-transfers" class="basic__link first__upload">
+                    Login
+                  </a>
+                  to see previous designs
+                </p>
+              
+            </div>
+          </another-upload-multi>
+          <input type="file" id="anotherFileMultiple" class="hidden" multiple accept="image/png,image/jpg,image/jpeg,application/postscript,.eps,application/pdf,image/tiff,image/svg+xml,image/webp,image/heic,image/heif,image/avif,image/gif,image/bmp,image/vnd.adobe.photoshop,.heic,.heif,.avif,.jfif" >
+        </upload-area>
+
+        <other-options>
+          <div class="otherOptions__top">
+            <multi-shipping-bar>
+</multi-shipping-bar>
+
+            <delivery-block>
+              <div class="delivery-block">
+                <div class="del-sh-text">Fastest Delivery <strong>Sat, <date>Jun. 14th</date></strong> if ordered in <strong><time>04h 45m 51s</time></strong></div>
+                <span class="textinfodel" style="display:none">Fastest Delivery <strong>Sat, <date>Jun. 14th</date></strong> if ordered in <strong><time>04h 45m 50s</time></strong></span>
+              </div>
+            </delivery-block>
+
+            
+<prices-table class="pricesTable" already-in-cart="0" current-qty-plus-cart-qty="1" empty-cart-msg="&lt;b&gt;Add [QTY]&lt;/b&gt; of this design or your next upload to reach [NEXT_DISCOUNT] savings" items-msg="Add &lt;b&gt;[QTY]&lt;/b&gt; of this design or your next upload to reach [NEXT_DISCOUNT] savings." max-qty-msg="You&#39;ve beat the video game and reached the &lt;b&gt;Maximum Cumulative Discount!&lt;/b&gt;">
+                <div class="pricesTable__title">
+                  
+                    Buy More & Save w/ <span class="customTabelPlaceWrap__colorChange">Cumulative Discounts</span>
+                  
+                  
+                    <div class="pricesTable__detail" style="display: inline;">
+                      <picture class="tooltip">
+                        <img src="https://ninja-transfers-cdn.imgix.net/info_da70c6e6-1e86-41d3-9035-2bf57d01d406_medium.svg?auto=format,compress&amp;auto=format,compress&v=1678797665" class="infoIcon infoModal grt-infoicon">
+                        <span class="tooltiptext" style="text-align: left; background-color: #000; color: #fff; height: auto; max-height: 112px; padding: 5px;">
+                          <strong>Example:</strong> If you order 5 different designs with 50 pieces each, you will receive the 250 pc cumulative discount (50% off) for all.
+                        </span>
+                      </picture>
+                    </div>
+                  
+                </div>
+                
+                  <div class="pricesTable__subText">
+                    We count every <strong>DTF Transfer & UV DTF Sticker</strong> in your order to ensure you receive the maximum discount per piece.
+                  </div>
+                
+
+                <div class="pricesTable__table">
+                  <div class="pricesTable__tableHeading">
+                    <div class="pricesTable__tableHeading_1">
+                      Total Qty
+                    </div>
+                    <div class="pricesTable__tableHeading_2">
+                      --
+                    </div>
+                    <div class="pricesTable__tableHeading_3">
+                      Discount
+                    </div>
+                  </div>
+
+                  <div class="pricesTable__items">
+                    <div class="pricesTable__table_viewAll view" view-all="View All" view-hide="hide">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="transform: rotate(-90deg);   height: 10px;   width: 10px;">
+        <path d="M2 4l4 4 4-4" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+                    </div>
+                    
+
+
+                        
+                        
+                        
+                        
+                        
+
+                        
+                        
+
+                        <div class="pricesTable__item" index="1" min="1" max="14" off="0" next-off="20" pre-cut="0.19">
+                          <div class="pricesTable__item_1"  current-qty-plus-cart-qty="1" already-in-cart-inner="0">
+                            <dynamic-qty>
+                              1-14
+                            </dynamic-qty>
+                          </div>
+                          <div class="pricesTable__item_2">
+                            <symbol>$</symbol><discount></discount> ea
+                          </div>
+                          <div class="pricesTable__item_3" aa="0% off">
+                            
+                              &nbsp;
+                            
+                          </div>
+                          <div class="pricesTable__item__msg"></div>
+                        </div>
+                      
+                    
+
+
+                        
+                        
+                        
+                        
+                        
+
+                        
+                        
+
+                        <div class="pricesTable__item" index="2" min="15" max="49" off="20" next-off="30" pre-cut="0.19">
+                          <div class="pricesTable__item_1"  current-qty-plus-cart-qty="1" already-in-cart-inner="0">
+                            <dynamic-qty>
+                              15-49
+                            </dynamic-qty>
+                          </div>
+                          <div class="pricesTable__item_2">
+                            <symbol>$</symbol><discount></discount> ea
+                          </div>
+                          <div class="pricesTable__item_3" aa="20% off">
+                            
+                              20% off
+                            
+                          </div>
+                          <div class="pricesTable__item__msg"></div>
+                        </div>
+                      
+                    
+
+
+                        
+                        
+                        
+                        
+                        
+
+                        
+                        
+
+                        <div class="pricesTable__item" index="3" min="50" max="99" off="30" next-off="40" pre-cut="0.19">
+                          <div class="pricesTable__item_1"  current-qty-plus-cart-qty="1" already-in-cart-inner="0">
+                            <dynamic-qty>
+                              50-99
+                            </dynamic-qty>
+                          </div>
+                          <div class="pricesTable__item_2">
+                            <symbol>$</symbol><discount></discount> ea
+                          </div>
+                          <div class="pricesTable__item_3" aa="30% off">
+                            
+                              30% off
+                            
+                          </div>
+                          <div class="pricesTable__item__msg"></div>
+                        </div>
+                      
+                    
+
+
+                        
+                        
+                        
+                        
+                        
+
+                        
+                        
+
+                        <div class="pricesTable__item" index="4" min="100" max="249" off="40" next-off="50" pre-cut="0.19">
+                          <div class="pricesTable__item_1"  current-qty-plus-cart-qty="1" already-in-cart-inner="0">
+                            <dynamic-qty>
+                              100-249
+                            </dynamic-qty>
+                          </div>
+                          <div class="pricesTable__item_2">
+                            <symbol>$</symbol><discount></discount> ea
+                          </div>
+                          <div class="pricesTable__item_3" aa="40% off">
+                            
+                              40% off
+                            
+                          </div>
+                          <div class="pricesTable__item__msg"></div>
+                        </div>
+                      
+                    
+
+
+                        
+                        
+                        
+                        
+                        
+
+                        
+                        
+
+                        <div class="pricesTable__item" index="5" min="250" max="1000000" off="50" next-off="" pre-cut="0.19">
+                          <div class="pricesTable__item_1"  current-qty-plus-cart-qty="1" already-in-cart-inner="0">
+                            <dynamic-qty>
+                              250+
+                            </dynamic-qty>
+                          </div>
+                          <div class="pricesTable__item_2">
+                            <symbol>$</symbol><discount></discount> ea
+                          </div>
+                          <div class="pricesTable__item_3" aa="50% off">
+                            
+                              50% off
+                            
+                          </div>
+                          <div class="pricesTable__item__msg"></div>
+                        </div>
+                      
+                    
+
+                    
+
+                    <div class="pricesTable__selectedBar"></div>
+                  </div>
+                </div><div class="print_perfect">
+                  <img src="{{ 'print_perfect.svg' | asset_url }}" style="width: 30px;">
+                  <p>
+                    <strong>Ninja Guarantee:</strong>&nbsp;<em>Perfect Prints &middot; Free Art Review &middot; No Extra Fees!</em>
+                  </p>
+                </div><discount-properties></discount-properties>
+              </prices-table>
+            
+          </div><footer-block>
+            
+              <precut>
+                <label for="preCutOption_multi" class="precut__row">
+                  <input type="checkbox" id="preCutOption_multi"><span class="precut__label"><strong>Pre-cut my transfers</strong> Save time with individually cut transfers<a class="openmodalbox precut__info" href="javascript://" onclick="event.preventDefault();$('.precut-popup').show();" aria-label="More info about pre-cut"><img src="https://ninja-transfers-cdn.imgix.net/info_da70c6e6-1e86-41d3-9035-2bf57d01d406_medium.svg?auto=format,compress&amp;auto=format,compress&v=1678797665" class="infoIcon infoModal grt-infoicon"></a></span>
+                  <strong class="nodisplay precut-cost">$0.19 each</strong>
+                </label>
+              </precut>
+            
+
+            <proceed-to-checkout class="grt__desktop__footerBlock">
+              <span class="button button--solid button--product button--loader button--move addToCartGroupItemsMultiple">
+                <span class="button__text" data-js-product-add-to-cart-text="">Add to Cart</span>
+                <span class="button__preloader">
+                  <svg class="button__preloader-element" viewBox="25 25 50 50"><circle cx="50" cy="50" r="20" fill="none" stroke-width="4"></circle></svg>
+                </span>
+              </span>
+            </proceed-to-checkout>
+            <div class="multiupload-rewards-slice multiupload-rewards-multi grt__desktop__footerBlock"data-nt-reward="1" data-signed-in="false" data-tier-slug="guest" data-tier-name="" data-tier-pct="10" data-rate="0.10" data-item-or-order="on this item" data-nc-balance="0" data-learn-href="/pages/ninja-rewards"></div>
+          </footer-block>
+        </other-options>
+
+
+      </multi-upload>
+
+          <footer-block class="grt__mobile__footerBlock">
+            <proceed-to-checkout>
+              <span class="button button--solid button--product button--loader button--move addToCartGroupItemsMultiple">
+                <span class="button__text" data-js-product-add-to-cart-text="">Add to Cart</span>
+                <span class="button__preloader">
+                  <svg class="button__preloader-element" viewBox="25 25 50 50">
+                    <circle cx="50" cy="50" r="20" fill="none" stroke-width="4"></circle>
+                  </svg>
+                </span>
+              </span>
+            </proceed-to-checkout>
+            <div class="multiupload-rewards-slice multiupload-rewards-mobile"data-nt-reward="1" data-signed-in="false" data-tier-slug="guest" data-tier-name="" data-tier-pct="10" data-rate="0.10" data-item-or-order="on this item" data-nc-balance="0" data-learn-href="/pages/ninja-rewards"></div>
+          </footer-block>
+      </div>
+    </multi-upload-wrapper>
+    <script>
+    /* v3-look absorption: dead-space scale for the modal preview hero — a mirror
+       of nt-dtf-3col.js applyPreviewMargin()/ensurePreviewObserver() (PREVIEW_PAD
+       44, same formula, same idempotency guard) scoped to the MODAL only
+       (multi-upload preview-box). transform-scales the print box down inside the
+       checkerboard file-preview so ~44px of checker (rulers + caption pill space)
+       frames the design. The layout box is untouched (transform), so nothing
+       reflows. On dtf-transfers BOTH copies run and compute the IDENTICAL
+       transform, so each sees the other's write as already-correct and no-ops —
+       do not change the formula or PAD here without changing it there. jQuery
+       re-executes this script on every modal open; the window guard makes that a
+       cheap re-apply, and the observer binds once. */
+    (function () {
+      if (window.__ntMuPvScale) { window.__ntMuPvScale(); return; }
+      var PAD = 44;
+      function apply() {
+        var blocks = document.querySelectorAll('multi-upload preview-box preview-block');
+        for (var i = 0; i < blocks.length; i++) {
+          var pb = blocks[i];
+          var fp = pb.closest('file-preview');
+          if (!fp) continue;
+          var box = Math.max(fp.clientWidth, fp.clientHeight);
+          var avail = box - 2 * PAD;
+          var natW = pb.offsetWidth, natH = pb.offsetHeight;
+          if (!natW || !natH || avail <= 0) continue;
+          var scale = Math.min(avail / natW, avail / natH, 1);
+          if (scale < 0.2) scale = 0.2;
+          var want = 'scale(' + (Math.round(scale * 1000) / 1000) + ')';
+          if (pb.style.transform === want) continue;
+          pb.style.transformOrigin = 'center center';
+          pb.style.transform = want;
+        }
+      }
+      window.__ntMuPvScale = apply;
+      if (window.MutationObserver) {
+        var t = null;
+        new MutationObserver(function () { clearTimeout(t); t = setTimeout(apply, 120); })
+          .observe(document.body, { attributes: true, childList: true, characterData: true, subtree: true });
+      }
+      apply();
+    })();
+    </script>
+  </template>
+
+  <template data-multi-id="fileBlock">
+    <uploaded-files-block tabindex="1">
+      
+      <item-no>
+        <div class="itemNo__name">Upload 1</div>
+        <div class="itemNo__action">
+          <a href="javascript://">Delete</a>
+        </div>
+      </item-no>
+
+      <div class="previewBlock_and_lineItems">
+        <preview-box>
+          <span class="zoom-text" style="display:none">Hover to Zoom | <a href="javascript://" style="color:#03a3f7" class="zoom_image">Click</a> to enlarge</span><file-preview
+            id="filePreview"
+            show-dimensions
+          >
+            <preview-block class="easyzoom zoom-box">
+              <div class="horizontal_direction" x-is="0">&nbsp;</div>
+              <div class="verticle_direction" y-is="0">&nbsp;</div>
+              <img class="xzoom fileupload_hero" src="https://ninja-transfers-cdn.imgix.net/transparent.png?auto=format,compress&v=1728297951" width="" height="">
+
+            </preview-block>
+            <file-details class="hidden"></file-details>
+            <div class="upload_tools nt-fp-icon nt-fp-icon--trash">
+              <a href="javascript://" removefile>
+                <svg style="pointer-events:none" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m4.015 5.494h-.253c-.413 0-.747-.335-.747-.747s.334-.747.747-.747h5.253v-1c0-.535.474-1 1-1h4c.526 0 1 .465 1 1v1h5.254c.412 0 .746.335.746.747s-.334.747-.746.747h-.254v15.435c0 .591-.448 1.071-1 1.071-2.873 0-11.127 0-14 0-.552 0-1-.48-1-1.071zm14.5 0h-13v15.006h13zm-4.25 2.506c-.414 0-.75.336-.75.75v8.5c0 .414.336.75.75.75s.75-.336.75-.75v-8.5c0-.414-.336-.75-.75-.75zm-4.5 0c-.414 0-.75.336-.75.75v8.5c0 .414.336.75.75.75s.75-.336.75-.75v-8.5c0-.414-.336-.75-.75-.75zm3.75-4v-.5h-3v.5z" fill-rule="nonzero"/></svg>
+              </a>
+            </div>
+            <a href="javascript://" class="zoom_image upload_tools__zoom nt-fp-icon nt-fp-icon--zoom" aria-label="View full image">
+              <svg style="pointer-events:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            </a>
+            <div class="previewText nt-pv-pill">
+              <span class="fw-600">Preview:</span> The image will print as shown above.
+            </div>
+          </file-preview>
+
+          <div class="multiupload-rebuild-tools-inner">
+            
+              <button class="edit-with-ai">
+                <span class="edit-with-aiFlex" onclick="document.querySelector('.customTabelPopup__overlay-ai').style.display = 'grid'">
+                  <img src="https://ninja-transfers-cdn.imgix.net/f496250308654ff1177d427b518129208af23c9d.png?auto=format,compress&v=1772729514">
+                  <span>Edit with AI</span>
+                </span>
+              </button>
+            
+            <toggle-options show-bg-option="false" show-superres-option="false">
+                <label class="switch bgRemover" for="bgRemover_">
+                  <img src="https://ninja-transfers-cdn.imgix.net/editWithAI_c3302daf-3fd0-4731-a169-d7e8f7e5eee7.png?auto=format,compress&amp;v=1766579573" width="" height="" style="height: 28px;">
+                  <input type="checkbox" class="toggleOption" id="bgRemover_">
+                  <div class="slider round"></div><span class="nt-bgr-toggle-label nt-bgr-toggle-label--full">Remove Background</span><span class="nt-bgr-toggle-label nt-bgr-toggle-label--short">Remove BG</span>
+                </label>
+
+                <label class="switch superRes" for="superRes_">
+                  <img src="https://ninja-transfers-cdn.imgix.net/editWithAI_c3302daf-3fd0-4731-a169-d7e8f7e5eee7.png?auto=format,compress&amp;v=1766579573" width="" height="" style="height: 28px;">
+                  <input type="checkbox" class="toggleOption" id="superRes_">
+                  Upscale
+                  <div class="slider round"></div>
+                </label>
+            </toggle-options>
+          </div>
+        </preview-box>
+
+        <line-items>
+          <tab-controls>
+            <input type="radio" name="tabOptionName_" id="tabOptionCustom_" class="hidden tabOptionName" value="custom" checked>
+            <label class="tabLink" for="tabOptionCustom_" tabindex="1">
+              Custom Size
+            </label>
+
+            <input type="radio" name="tabOptionName_" id="tabOptionPopular_" class="hidden tabOptionName" value="popular">
+            <label class="tabLink" for="tabOptionPopular_">
+              Popular Size
+            </label>
+          </tab-controls><div class="mu-size-help">Need help with sizing? Choose a <a href="javascript://" class="mu-size-help__link" onclick="var li=this.closest('line-items'); var r=li&amp;&amp;li.querySelector('input.tabOptionName[value=&quot;popular&quot;]'); if(r){r.click();} return false;">Popular Size</a></div>
+          <div class="popularOptionContent mu-popular-help">
+          </div>
+
+          <sizes-blocks total-items="1" total-qty="1"><div class="widthHeight__customHeader">
+              <div class="widthItem__head">Width (inches)</div>
+              <div class="heightItem__head">Height (inches)</div>
+              <div class="widthHeight__customHeader__grid">
+                <div class="qtyItem__head">Qty</div>
+                <div class="priceItem__head">Price</div>
+                <div class="totalItem__head">Total</div>
+                <div class="actionItem__head">&nbsp;</div>
+              </div>
+            </div><div class="widthHeight__customHeader widthHeight__customHeader--popular">
+              <div class="sizeItem__head">Size</div>
+              <div class="widthHeight__customHeader__grid">
+                <div class="qtyItem__head">Qty</div>
+                <div class="priceItem__head">Price</div>
+                <div class="totalItem__head">Total</div>
+                <div class="actionItem__head">&nbsp;</div>
+              </div>
+            </div>
+            <line-items-custom></line-items-custom>
+            <line-items-popular></line-items-popular>
+
+              <!-- addMoreSize START -->
+    
+      <div class="add-more-block" style="padding: 16px 16px 16px 0px; border-bottom: 1px solid #dddd; margin-bottom: 16px; border-top: 1px solid #ddd;">
+        <a class="addmore_size lnkcolor d-inline-flex" href="javascript:void(0);">
+          <span>
+            <svg version='1.1' id='Layer_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' width='12px' height='12px' viewBox='-3.001 0 18 17' enable-background='new -3.001 0 18 17' xml:space='preserve'>
+              <path fill='none' stroke='#42a9de' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5.999,1v15 M13.498,8.5 H-1.501'/>
+            </svg>
+          </span>
+          <strong>&nbsp;Add another size of this design<custom--size></custom--size><popular--size class="hidden"></popular--size></strong>
+        </a>
+      </div>
+    
+    <!-- addMoreSize END -->
+
+          </sizes-blocks><div class="nt-design-note" data-collapsed="true">
+  <button type="button" class="nt-design-note__header" aria-expanded="false">
+    <span class="nt-design-note__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+    </span><span class="nt-design-note__title">
+      <strong>Add Free design notes (optional)</strong><span class="nt-design-note__sub">Request changes from our designers</span></span>
+    <span class="nt-design-note__chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </span>
+  </button>
+  <div class="nt-design-note__body">
+    <textarea name="properties[Design Notes]" maxlength="300" placeholder="i.e. Keep the white inside of the text. Change the border of the logo to blue."></textarea>
+  </div>
+</div><style>
+    /* Lives as a sibling AFTER .multiupload-rebuild-tools-inner (which
+       stays a single horizontal row with Remove BG | Upscale | Edit-with-AI).
+       Selector intentionally NOT scoped under .multiupload-rebuild-tools-inner
+       since the element is now outside that container. */
+    /* Parent grid + bottom separator. Defined inline here (not in
+       bySize.css) because some templates (spangle, puff, etc.) load
+       transferBySize.css INSTEAD of bySize.css, so external rules
+       wouldn't reach them. Inline `<style>` from this snippet is
+       guaranteed to render anywhere the snippet is rendered. */
+    .designerNote_and_preCut {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: stretch;
+      /* Only horizontal gap — never vertical. When the wrapper drops to
+         1 column on mobile (or when precut-wrapper is empty on puff /
+         glitter-puff), the empty/second grid row still inherits any
+         `row-gap`, which leaks ~20px of dead space below the design-
+         note inside the framed area. `gap: 0 20px` keeps the 20px
+         column-gap between design-note + precut on desktop while
+         collapsing row-gap to 0 when the second cell is empty or
+         wraps. */
+      gap: 0 20px;
+      /* DO NOT force `order` here. On spangle (and other layouts that
+         render `+ Add another size of this design` as a sibling
+         .add-more-block right after this wrapper) the legacy rule
+         `.fileupload_notes_for_designer { order: 1 }` (inlined by the
+         spangle content block in __multipleSnippets.liquid) is what
+         pushes design-note to render AFTER add-more-block visually.
+         That's the intended layout — add-more-block sits above the
+         framed design-note block, with the design-note's own
+         border-bottom acting as the section's lower divider and the
+         add-more-block's border-bottom acting as the upper divider. */
+      /* No border-top — the add-more-block above renders its own
+         border-bottom which serves as this section's top separator
+         (or, when add-more-block is absent, a parent element draws
+         one). Only the container's border-bottom + equal 16px padding
+         top/bottom frames the design-note row visually. */
+      padding: 16px 0 !important;
+      margin: 0 !important;
+      border-bottom: 1px solid #ddd !important;
+    }
+    .designerNote_and_preCut + .add-more-block {
+      border-top: 0 !important;
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+    @media (max-width: 768px) {
+      .designerNote_and_preCut { grid-template-columns: 1fr; }
+    }
+
+    /* FIXED 56px height on both .nt-design-note + <precut> sibling.
+       Using !important to defeat ANY theme rule that's adding padding
+       or sizing. When expanded (data-collapsed="false"), height auto
+       so body can grow below. */
+    .nt-design-note {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 14px !important;
+      border: 1px dashed #d0d0d0;
+      border-radius: 12px;
+      background: #fff;
+      box-sizing: border-box !important;
+      height: 48px !important;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .nt-design-note[data-collapsed="false"] {
+      height: auto !important;
+      padding: 10px 14px !important;
+      justify-content: flex-start;
+    }
+    /* Font-size 13px matches the <precut> sibling so both rows read
+       as the same UI weight. */
+    .nt-design-note__header { display: flex; align-items: center; width: 100%; background: transparent; border: 0; padding: 0; font-family: inherit; font-size: 13px; color: #111; cursor: pointer; gap: 10px; text-align: left; }
+    .nt-design-note__icon { width: 28px; height: 28px; display: grid; place-items: center; background: #f4f4f4; border-radius: 8px; flex-shrink: 0; color: #444; }
+    .nt-design-note__title { flex: 1; line-height: 1.2; min-width: 0; font-size: 13px; }
+    .nt-design-note__title strong { font-weight: 600; }
+    .nt-design-note__sub { color: #777; font-weight: 400; font-size: 13px; }
+    .nt-design-note__chevron { color: #666; flex-shrink: 0; display: inline-flex; }
+    .nt-design-note[data-collapsed="false"] .nt-design-note__chevron { transform: rotate(180deg); transition: transform 0.1s ease; }
+    /* Default state (collapsed): NO transition on max-height so closing
+       is instant. The transition is applied ONLY in the expanded state,
+       so opening animates smoothly but closing snaps shut. Chevron
+       follows the same asymmetric pattern. */
+    .nt-design-note__body { max-height: 0; overflow: hidden; }
+    .nt-design-note[data-collapsed="false"] .nt-design-note__body { max-height: 240px; transition: max-height 0.12s ease-out; }
+    .nt-design-note__body textarea { width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid #d8d8d8; border-radius: 8px; resize: vertical; min-height: 70px; font-family: inherit; font-size: 14px; box-sizing: border-box; line-height: 1.4; }
+    .nt-design-note__body textarea:focus { outline: none; border-color: #42a9de; box-shadow: 0 0 0 3px rgba(66,169,222,0.15); }
+  </style>
+  <script>
+    (function () {
+      if (window.__ntDesignNoteBound) return;
+      window.__ntDesignNoteBound = true;
+      document.addEventListener('click', function (e) {
+        var hdr = e.target.closest('.nt-design-note__header');
+        if (!hdr) return;
+        var box = hdr.closest('.nt-design-note');
+        if (!box) return;
+        var collapsed = box.getAttribute('data-collapsed') !== 'false';
+        box.setAttribute('data-collapsed', collapsed ? 'false' : 'true');
+        hdr.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+      }, false);
+    })();
+  </script>
+        </line-items>
+      </div>
+    </uploaded-files-block>
+  </template>
+
+  <template data-multi-id="custom">
+    <div class="widthHeight__custom" item="1-1" option-selected="custom" dpi-warning="" discount="" qty="1" precut="">
+      <div class="widthHeight__item" by="width" title="">
+        <div class="widthHeight__item_inputWrapper">
+          <button class="widthHeight__value-minus">&minus;</button>
+          <input type="number" name="width__value" class="widthHeight__value" value="0.00" min="0.25" max="22" step="0.5">
+          <button class="widthHeight__value-plus">&plus;</button>
+        </div>
+
+        <div class="widthHeight__item_err hidden">
+          <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M0 0h48v48h-48z" fill="none"/><path d="M24 4c-11.05 0-20 8.95-20 20s8.95 20 20 20 20-8.95 20-20-8.95-20-20-20zm2 30h-4v-12h4v12zm0-16h-4v-4h4v4z"/></svg>
+          <span>22 inch max</span>
+        </div>
+        <div class="widthHeight__item_minErr hidden">
+          <span>0.25 inch min</span>
+        </div>
+      </div>
+
+      <div class="widthHeight__item" by="height" title="">
+        <div class="widthHeight__item_inputWrapper">
+          <button class="widthHeight__value-minus">&minus;</button>
+          <input type="number" name="height__value" class="widthHeight__value" value="0.00" min="0.25" max="22" step="0.5">
+          <button class="widthHeight__value-plus">&plus;</button>
+        </div>
+
+        <div class="widthHeight__item_err hidden">
+          <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M0 0h48v48h-48z" fill="none"/><path d="M24 4c-11.05 0-20 8.95-20 20s8.95 20 20 20 20-8.95 20-20-8.95-20-20-20zm2 30h-4v-12h4v12zm0-16h-4v-4h4v4z"/></svg>
+          <span>22 inch max</span>
+        </div>
+        <div class="widthHeight__item_minErr hidden">
+          <span>0.25 inch min</span>
+        </div>
+      </div>
+
+      <precut-unit-logic title="">
+        <div class="precut-unit-logic__grid">
+          <div class="precut-unit-logic__qty">
+            <div class="qtyStepper">
+              <input type="text" name="quantity" class="customQtyFile__qty" value="1" min="1" autocomplete="off">
+              <button type="button" class="qtyStepper__up" aria-label="Increase quantity" onclick="var i=this.closest('.qtyStepper').querySelector('.customQtyFile__qty'); i.focus(); var mn=parseInt(i.getAttribute('min')||'1'); i.value=(parseInt(i.value||mn)+1); i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); i.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true})); return false;"></button>
+              <button type="button" class="qtyStepper__down" aria-label="Decrease quantity" onclick="var i=this.closest('.qtyStepper').querySelector('.customQtyFile__qty'); i.focus(); var mn=parseInt(i.getAttribute('min')||'1'); i.value=Math.max(mn,(parseInt(i.value||mn)-1)); i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); i.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true})); return false;"></button>
+            </div>
+            <qty-error>1 pc min</qty-error>
+          </div>
+
+          <div class="precut-unit-logic__price">
+            <div class="__originalPrice">—</div>
+            <div class="__discountedPrice">—<span>ea</span></div>
+          </div>
+
+          <div class="precut-unit-logic__total">
+            <div class="__originalPrice">—</div>
+            <div class="__discountedPrice">—</div>
+          </div>
+
+          <div class="precut-unit-logic__discount">
+            <span></span>
+            <div class="del_item">
+              <a class="del_item_cta" href="javascript:void(0)">
+                <svg width="20px" height="20px" enable-background="new 0 0 24 24" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M16.9,15.5l-1.4,1.4L12,13.4l-3.5,3.5 l-1.4-1.4l3.5-3.5L7.1,8.5l1.4-1.4l3.5,3.5l3.5-3.5l1.4,1.4L13.4,12L16.9,15.5z"></path></g></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </precut-unit-logic>
+      <dpi-warning title="">At this size, artwork clarity may be compromised. Opt for a smaller size or enhance quality with our Super Resolution feature for best results.</dpi-warning>
+    </div>
+  </template>
+
+  <template data-multi-id="popular">
+    <div class="widthHeight__custom" item="1-2" option-selected="popular" dpi-warning="" discount="" qty="1" precut="">
+      <div class="widthHeight__item__popular" title="">
+        <div>
+          
+            <select class="popularSizes">
+              <option value="" selected disabled>Select a popular size</option>
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="2^ x 2^"
+                    vid="42283998871635"
+                  >
+                    2" x 2" - Tag Print / Neck Label
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="3^ x 3^"
+                    vid="42283998937171"
+                  >
+                    3" x 3" - Small Tag/Sleeve Icon
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="4^ x 2^"
+                    vid="42283999002707"
+                  >
+                    4" x 2" - Name Label/Small Chest Text
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="4^ x 4^"
+                    vid="42283999068243"
+                  >
+                    4" x 4" - Left-Chest Logo
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="5^ x 3^"
+                    vid="42283999133779"
+                  >
+                    5" x 3" - Small Badge Logo
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="5^ x 5^"
+                    vid="42283999199315"
+                  >
+                    5" x 5" - Small Chest/Youth Print
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="6^ x 6^"
+                    vid="42283999264851"
+                  >
+                    6" x 6" - Std Left-Chest/Youth
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="7^ x 7^"
+                    vid="42283999330387"
+                  >
+                    7" x 7" - Small Front (Adult)
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="8^ x 8^"
+                    vid="42283999395923"
+                  >
+                    8" x 8" - Medium Front Print
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="9^ x 9^"
+                    vid="42283999461459"
+                  >
+                    9" x 9" - Large Chest/Med Front
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="9^ x 11^"
+                    vid="42283999526995"
+                  >
+                    9" x 11" - Vertical Front/Youth
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="10^ x 10^"
+                    vid="42283999592531"
+                  >
+                    10" x 10" - Standard Adult Front
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="11^ x 5^"
+                    vid="42283999658067"
+                  >
+                    11" x 5" - Chest Banner/Sleeve
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="11^ x 11^"
+                    vid="42283999723603"
+                  >
+                    11" x 11" - Adult Full Front
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="11^ x 14^"
+                    vid="42283999789139"
+                  >
+                    11" x 14" - Tall Front/Jersey
+                  </option>
+                
+              
+                
+                  
+
+                  
+
+                  <option
+                    value="12^ x 17^"
+                    vid="42283999854675"
+                  >
+                    12" x 17" - Oversized Front/Hoodie
+                  </option>
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+            </select>
+          
+        </div>
+        <div class="smart-sizing">
+          <span>Smart Sizing Applied</span>
+          <span class="widthHeight__option-toolTip">
+            <img src="https://ninja-transfers-cdn.imgix.net/info_da70c6e6-1e86-41d3-9035-2bf57d01d406_medium.svg?auto=format,compress&amp;auto=format,compress&amp;auto=format,compress&v=1678797665" width="" height="">
+            <div class="widthHeight__option-toolTip__content">
+              <div>
+                We automatically scale your design to the largest dimension of the popular size you choose, ensuring you only pay for the space you need. For example, a 4”×8” upload becomes 1”×2” when you select a 2”×2” size.
+              </div>
+            </div>
+          </span>
+        </div>
+      </div>
+
+      <precut-unit-logic title="">
+        <div class="precut-unit-logic__grid">
+          <div class="precut-unit-logic__qty">
+            <div class="qtyStepper">
+              <input type="text" name="quantity" class="customQtyFile__qty" value="1" min="1" autocomplete="off">
+              <button type="button" class="qtyStepper__up" aria-label="Increase quantity" onclick="var i=this.closest('.qtyStepper').querySelector('.customQtyFile__qty'); i.focus(); var mn=parseInt(i.getAttribute('min')||'1'); i.value=(parseInt(i.value||mn)+1); i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); i.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true})); return false;"></button>
+              <button type="button" class="qtyStepper__down" aria-label="Decrease quantity" onclick="var i=this.closest('.qtyStepper').querySelector('.customQtyFile__qty'); i.focus(); var mn=parseInt(i.getAttribute('min')||'1'); i.value=Math.max(mn,(parseInt(i.value||mn)-1)); i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); i.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true})); return false;"></button>
+            </div>
+            <qty-error>1 pc min</qty-error>
+          </div>
+
+          <div class="precut-unit-logic__price">
+            <div class="__originalPrice">—</div>
+            <div class="__discountedPrice">—<span>ea</span></div>
+          </div>
+
+          <div class="precut-unit-logic__total">
+            <div class="__originalPrice">—</div>
+            <div class="__discountedPrice">—</div>
+          </div>
+
+          <div class="precut-unit-logic__discount">
+            <span></span>
+            <div class="del_item">
+              <a class="del_item_cta" href="javascript:void(0)">
+                <svg width="20px" height="20px" enable-background="new 0 0 24 24" viewBox="0 0 24 24" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g><path d="M12,2C6.5,2,2,6.5,2,12c0,5.5,4.5,10,10,10s10-4.5,10-10C22,6.5,17.5,2,12,2z M16.9,15.5l-1.4,1.4L12,13.4l-3.5,3.5 l-1.4-1.4l3.5-3.5L7.1,8.5l1.4-1.4l3.5,3.5l3.5-3.5l1.4,1.4L13.4,12L16.9,15.5z"></path></g></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </precut-unit-logic>
+      <dpi-warning title="">At this size, artwork clarity may be compromised. Opt for a smaller size or enhance quality with our Super Resolution feature for best results.</dpi-warning>
+    </div>
+  </template>
+
+  <template data-multi-id="fileRemove">
+    <file-remove-wrapper-multi>
+      <file-remove-block class="fileRemoveBlock">
+        <svg class="fileRemoveBlock__close" width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18" stroke="#000" stroke-linecap="round"></path><path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"></path></svg>
+        <div class="fileRemoveBlock__msg">
+          Are you sure you would like to remove this file?
+        </div>
+        <div class="fileRemoveBlock__action">
+          <button type="button" class="button button--solid fileRemoveBlock__removeFile">Remove File</button>
+          <button type="button" class="close button button--solid fileRemoveBlock__cancle" style="background: #999 !important;">Cancel</button>
+        </div>
+      </file-remove-block>
+    </file-remove-wrapper-multi>
+  </template>
+</div>
+
+
+<div class="hidden">
+  <template data-id="precutModal">
+    <div class="customTabelPopup__overlay precut-popup precut_info_block newPrecutModal">
+      <div class="customTabelPopup">
+        <span class="customTabelPopup__close">
+          <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18" stroke="#000" stroke-linecap="round"></path><path d="M18 6L6.00001 18" stroke="#000" stroke-linecap="round"></path></svg>
+        </span>
+        <div class="font18">
+          <strong>What is Pre-cut?</strong>
+        </div>
+        <div class="mrg16">
+          Save time and effort by letting us pre-cut your transfers! Ready to apply right out of the box, these are perfect for fast, hassle free application.
+        </div>
+        <div class="row mrg24 dFlex">
+          <div class="col-sm-6">
+            <div>
+              <img src="https://ninja-transfers-cdn.imgix.net/un-precut.jpg?auto=format,compress&amp;auto=format,compress&v=1734979380" alt="image" width="" height="">
+            </div>
+            <div class="mrg24">
+              <strong>Not Pre-cut</strong>
+            </div>
+            <div class="mrg8 opacity3">
+              Time saved: 0
+            </div>
+            <div class="opacity3 font12 mrg4">
+              Based on 75 transfers
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="w3_bg">
+              <img src="https://ninja-transfers-cdn.imgix.net/precut.jpg?auto=format,compress&amp;auto=format,compress&v=1734979400" alt="image" width="" height="">
+            </div>
+            <div class="mrg24">
+              <strong>Pre-cut</strong>
+            </div>
+            <div class="mrg8">
+              Time saved: <strong class="lnkcolor">1 Hour</strong>
+            </div>
+            <div class="font12 mrg4">
+              Based on 75 transfers
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
+
+
+</div></product-page><script src="{{ 'component-product-image-zoom.js' | asset_url }}" defer></script><script src="{{ 'section-main-product.js' | asset_url }}" defer></script><script>
+    document.body.classList.add('has-bg-style--primary');
+  </script>
+
+</div>
+
+<script>
+  $( document )
+  .on(`click`, `video-popup .video-popup__container .video-popup__play`, function( e ) {
+    try {
+      e.stopImmediatePropagation();
+      const getVideoHTML = $( this ).closest( `video-popup` ).find( `template` ).html();
+      const isIframeAvailable = $( this ).closest( `video-popup` ).find( `iframe` ).length;
+
+      if ( isIframeAvailable == 0 ) {
+        $( this ).closest( `video-popup` )
+          .find( `.video-popup__container` )
+          .append( `${ getVideoHTML }` );
+      }
+    } catch ( err ) {
+      //console.log( `ERROR video-popup .video-popup__container .video-popup__play`, err.message );
+    }
+  })
+
+  
+  ;
+</script>
+
+<script src="{{ 'main-product.js' | asset_url }}"></script>
+
+<style>
+  .css-slider-viewport.processing {
+    opacity: 0;
+  }
+</style>
+
+
+  <style>
+    .filepond--drop-label {
+      background-color: #e6f6ff;
+      border: 2px dashed #46aae3;
+      border-radius: 12px;
+      margin-left: auto;
+      margin-right: auto;
+      font-family: var(--font-body-family);
+      font-size: 18px !important;
+      cursor: pointer;
+      position: relative;
+    }
+    .filepond--drop-label:hover {
+      box-shadow: 0 0 10px #46aae3;
+    }
+    .filepond--drop-label::before {
+      display: none;
+    }
+    .filepond--drop-label::after {
+      display: none;
+    }
+    .filepond--drop-label > label .label__d_n_d {
+      display: block;
+      text-align: center;
+      width: 100%;
+      margin-bottom: 18px;
+      color: #000;
+      font-weight: bold;
+    }
+    .filepond--drop-label > label .label__or {
+      display: block;
+      margin-bottom: 20px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .filepond--drop-label > label .label__files {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      text-align: center;
+      color: gray;
+    }
+    .filepond--drop-label > label b {
+      border: 1px solid #46aae3;
+      background-color: #46aae3;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 30px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      margin-top: 30px;
+      position: relative;
+      cursor: pointer;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .filepond--drop-label > label b:hover {
+      background-color: #005192;
+      color: #fff;
+      box-shadow: 0 0 10px #46aae3;
+    }
+    .filepond--drop-label > label b:hover svg {
+      stroke: #fff;
+    }
+    .customUploaderWrapper__content__svg {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      stroke: #fff;
+      display: inline-block;
+      margin-top: 0;
+    }
+
+    .shopify-block.shopify-app-block [data-upload-field] .cl-upload--wrapper,
+    .upload-container .cl-upload--wrapper {
+      display: grid;
+    }
+    .shopify-block.shopify-app-block [data-upload-field] .cl-upload--label {
+      display: none !important;
+    }
+    
+
+    @media (max-width: 768px) {
+      .product.changeLayout .cl-upload--wrapper {
+        grid-template-columns: auto;
+      }
+      .filepond--drop-label > label .label__d_n_d {
+        display: none;
+      }
+    }
+    .product.changeLayout .cl-upload--wrapper .cl-upload--input-fields .cl-upload--input-field {
+      display: block;
+    }
+  </style>
+
+
+<style>
+  
+  
+</style>
+
+
+
+<script>
+  $(function(){
+    $('[data-block="appendtobottom"]').each(function() {
+      var _cpopup = $(this);
+      $("body").append(_cpopup.clone(true))
+      _cpopup.remove();
+    })
+  })
+</script>
+
+
+
+<style>
+  .gs--button{text-align: center; padding: var(--button-padding); display: block; border-style: solid; border-radius: var(--border-radius-buttons); font-weight: var(--font-weight-body-primary-bold);
+    cursor: pointer; border-width: var(--border-width-buttons); color: #fff; transition: all 175ms linear; height:3.125rem; text-transform:uppercase; border-color:transparent; justify-content: center;}
+</style>
+<script>
+  var _isload = 0;
+  var _ccalled = 0;
+  function setVariantIMG() {
+    setTimeout(function() {
+      $(".product-variant__item input:checked").eq(0).trigger("click");
+      if(_isload != 1) {
+        console.log("_ccalled: ",_ccalled++);
+        setVariantIMG();
+      }
+    },300)
+  }
+
+  $(function() {
+    setTimeout(function() {
+      /**  Move **/
+      var _pricetable = $(".customTabelPopup__overlay").clone(true);
+      $(".customTabelPopup__overlay").remove();
+      $("body").append(_pricetable)
+      /**  ./Move **/
+
+      
+    }, 50);
+
+    
+  })
+  .on(`click`, `.customTabelPopup__close`, function( e ) {
+    try {
+      e.stopImmediatePropagation();
+      $( `.customTabelPopup__overlay` ).fadeOut();
+      $( `.product.container.container--large` ).css( `z-index`, `unset` );
+      $( `body` ).removeAttr( `style` );
+    } catch ( err ) {
+      console.log( `ERROR .customTabelPopup__close`, err.message );
+    }
+  })
+</script>
+

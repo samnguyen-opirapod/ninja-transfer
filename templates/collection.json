@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "ba-hero": {
+      "type": "ba-hero",
+      "settings": {}
+    },
+    "sp-blanks-hero-ldt9b9": {
+      "type": "sp-blanks-hero-ldt9b9",
+      "settings": {}
+    },
+    "sp-blanks-hero-8tjgct": {
+      "type": "sp-blanks-hero-8tjgct",
+      "settings": {}
+    },
+    "sp-nb-brands-hero": {
+      "type": "sp-nb-brands-hero",
+      "settings": {}
+    },
+    "sp-nb-brands-new": {
+      "type": "sp-nb-brands-new",
+      "settings": {}
+    },
+    "sp-nb-brands-all": {
+      "type": "sp-nb-brands-all",
+      "settings": {}
+    },
+    "sp-blanks-hero-cat": {
+      "type": "sp-blanks-hero-cat",
+      "settings": {}
+    },
+    "sp-nbc-grouped": {
+      "type": "sp-nbc-grouped",
+      "settings": {}
+    },
+    "ba-product-grid": {
+      "type": "ba-product-grid",
+      "settings": {}
+    },
+    "ba-brands": {
+      "type": "ba-brands",
+      "settings": {}
+    },
+    "ba-categories": {
+      "type": "ba-categories",
+      "settings": {}
+    },
+    "ba-rich-text": {
+      "type": "ba-rich-text",
+      "settings": {}
+    },
+    "ba-faq": {
+      "type": "ba-faq",
+      "settings": {}
+    },
+    "sp-rich-text-khljdx": {
+      "type": "sp-rich-text-khljdx",
+      "settings": {}
+    },
+    "sp-ss-faq-2-jtgwqk": {
+      "type": "sp-ss-faq-2-jtgwqk",
+      "settings": {}
+    },
+    "sp-collection-grid": {
+      "type": "sp-collection-grid",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ba-hero",
+    "sp-blanks-hero-ldt9b9",
+    "sp-blanks-hero-8tjgct",
+    "sp-nb-brands-hero",
+    "sp-nb-brands-new",
+    "sp-nb-brands-all",
+    "sp-blanks-hero-cat",
+    "sp-nbc-grouped",
+    "ba-product-grid",
+    "ba-brands",
+    "ba-categories",
+    "ba-rich-text",
+    "ba-faq",
+    "sp-rich-text-khljdx",
+    "sp-ss-faq-2-jtgwqk",
+    "sp-collection-grid"
+  ]
+}

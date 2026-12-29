@@ -1,0 +1,28 @@
+{
+  "type": "custom.texas-header",
+  "name": "Texas Header",
+  "sections": {
+    "texas-announcement": {
+      "type": "texas-announcement",
+      "settings": {}
+    },
+    "texas-mobile-rotating-bar": {
+      "type": "texas-mobile-rotating-bar",
+      "settings": {}
+    },
+    "texas-header": {
+      "type": "texas-header",
+      "settings": {}
+    },
+    "texas-nav": {
+      "type": "texas-nav",
+      "settings": {}
+    }
+  },
+  "order": [
+    "texas-announcement",
+    "texas-mobile-rotating-bar",
+    "texas-header",
+    "texas-nav"
+  ]
+}

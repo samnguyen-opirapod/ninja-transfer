@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "ba-hero": {
+      "type": "ba-hero",
+      "settings": {}
+    },
+    "ba-product-grid": {
+      "type": "ba-product-grid",
+      "settings": {}
+    },
+    "ba-brands": {
+      "type": "ba-brands",
+      "settings": {}
+    },
+    "ba-categories": {
+      "type": "ba-categories",
+      "settings": {}
+    },
+    "ba-rich-text": {
+      "type": "ba-rich-text",
+      "settings": {}
+    },
+    "ba-faq": {
+      "type": "ba-faq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ba-hero",
+    "ba-product-grid",
+    "ba-brands",
+    "ba-categories",
+    "ba-rich-text",
+    "ba-faq"
+  ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign is_blanks_col = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories'
+    assign is_blanks_col = true
+  endif
+  assign is_blanks_shell = is_blanks_col
+  if ba_route == 'ba-product'
+    assign is_blanks_shell = true
+  endif
+-%}
+<html id="html" lang="{{ request.locale.iso_code | default: 'en' }}" dir="ltr" class="js">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{% if is_blanks_shell %}#fba500{% else %}#019aff{% endif %}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    <script src="{{ 'jquery.min.js' | asset_url }}"></script>
+    <script>
+      window.imageReveal = window.imageReveal || { observe: function(el){ if (el && el.classList) { el.classList.add('lazyloaded', 'lazy-image--revealed'); } } };
+      window.rbi = window.rbi || [];
+      window.rbiSetSize = window.rbiSetSize || function(){};
+      window.ntHeroLoop = window.ntHeroLoop || function(){};
+      window.debounce = window.debounce || function(fn, wait){ var t; return function(){ var a=arguments, c=this; clearTimeout(t); t=setTimeout(function(){ fn.apply(c, a); }, wait||150); }; };
+      window.__NT_FAL_PROXY_URL = {{ settings.fal_proxy_url | default: '' | json }};
+    </script>
+    <script src="{{ 'nt-fal-bridge.js' | asset_url }}" defer></script>
+    {%- render 'nt-geo-head' -%}
+    {{ content_for_header }}
+    {%- render 'ninja-styles' -%}
+    {%- unless is_blanks_col -%}
+      {{ 'styles.css' | asset_url | stylesheet_tag }}
+      {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+      {{ 'component-modal.css' | asset_url | stylesheet_tag }}
+      {{ 'component-popup.css' | asset_url | stylesheet_tag }}
+      {{ 'component-cart.css' | asset_url | stylesheet_tag }}
+      {{ 'component-sidebar.css' | asset_url | stylesheet_tag }}
+      {{ 'dtf-upsell-popup.css' | asset_url | stylesheet_tag }}
+      {%- render 'fr-head-styles' -%}
+    {%- endunless -%}
+    {%- if is_blanks_shell -%}
+      {%- render 'ba-styles' -%}
+    {%- endif -%}
+    <style>
+      .lazy-image img[src], .lazy-image.lazy-image--to-reveal img[src], video-background-element.lazy-image video { opacity: 1 !important; }
+      .lazy-image::before, .lazy-image::after { display: none !important; }
+    </style>
+  </head>
+  <body{% if is_blanks_col %} id="wholesale-blank-apparel-bulk-pricing-amp-next-day-shipping" class="nt-mobile-fast smart-sizing- template-collection template-collection-blanks-home no-touchevents"{% else %} class="template-{{ template.name }}{% if template.suffix != blank %} template-{{ template.name }}-{{ template.suffix }}{% endif %}"{% endif %}>
+    {%- render 'nt-countdown-boot' -%}
+    {% sections 'header-group' %}
+    <main id="main" class="main-content">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+    {%- render 'ninja-scripts' -%}
+    {%- unless is_blanks_col -%}
+      {{ 'nt-marquee.js' | asset_url | script_tag }}
+      {{ 'what-is-dtf.js' | asset_url | script_tag }}
+      {{ 'nt-countdown-shim.js' | asset_url | script_tag }}
+      {{ 'product-select.js' | asset_url | script_tag }}
+      {{ 'component-modal.js' | asset_url | script_tag }}
+      {{ 'nt-favorites.js' | asset_url | script_tag }}
+      {{ 'nt-blank-card.js' | asset_url | script_tag }}
+      {{ 'nt-anim-offscreen.js' | asset_url | script_tag }}
+      {{ 'component-quantity-selector.js' | asset_url | script_tag }}
+      {{ 'dtf-upsell-popup.js' | asset_url | script_tag }}
+    {%- endunless -%}
+    {%- if ba_route == 'ba-home' or ba_route == 'ba-leaf' -%}{%- render 'ba-scripts' -%}{%- endif -%}
+  </body>
+</html>

@@ -1,0 +1,39 @@
+{%- comment -%}__chrome_guard{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign ba_is_blanks_chrome = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories' or ba_route == 'ba-product' or ba_route == 'ba-supplies'
+    assign ba_is_blanks_chrome = true
+  endif
+-%}
+{%- if ba_is_blanks_chrome == true -%}
+{%- comment -%}
+  Ninja Blank / footer family — shared markup with the Texas page.
+{%- endcomment -%}
+<style>@media screen and (max-width: 749px) { #shopify-section-ba-delivery-heading { display: none !important; } }</style><div class="container   container--fullwidth ">
+  <div style="background-color: black; color: white; text-align: center; padding-top: 70px; padding-bottom: 10px;">
+  <h4 style="font-size: 38px; font-weight: 600; margin: 0;">Ninja Fast Delivery from Both Coasts</h4>
+</div>
+</div>
+
+
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NT Delivery Head",
+  "settings": [],
+  "tag": "div",
+  "class": "shopify-section-group-footer-group",
+  "presets": [
+    {
+      "name": "NT Delivery Head"
+    }
+  ]
+}
+{% endschema %}

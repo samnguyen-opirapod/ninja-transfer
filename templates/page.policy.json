@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "sp-policy": {
+      "type": "sp-policy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-policy"
+  ]
+}

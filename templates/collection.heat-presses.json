@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "sp-banner-3fe631": {
+      "type": "sp-banner-3fe631",
+      "settings": {}
+    },
+    "ba-product-grid": {
+      "type": "ba-product-grid",
+      "settings": {}
+    },
+    "sp-nthp-supplies": {
+      "type": "sp-nthp-supplies",
+      "settings": {}
+    },
+    "sp-ss-faq-5-pgh6x6": {
+      "type": "sp-ss-faq-5-pgh6x6",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-banner-3fe631",
+    "ba-product-grid",
+    "sp-nthp-supplies",
+    "sp-ss-faq-5-pgh6x6"
+  ]
+}

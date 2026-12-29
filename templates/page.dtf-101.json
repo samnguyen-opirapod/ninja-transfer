@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "sp-custom-liquid-krhccq": {
+      "type": "sp-custom-liquid-krhccq",
+      "settings": {}
+    },
+    "sp-main-327141": {
+      "type": "sp-main-327141",
+      "settings": {}
+    },
+    "sp-slider-list-adgfw9": {
+      "type": "sp-slider-list-adgfw9",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-custom-liquid-krhccq",
+    "sp-main-327141",
+    "sp-slider-list-adgfw9"
+  ]
+}

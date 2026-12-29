@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "sp-main": {
+      "type": "sp-main",
+      "settings": {}
+    },
+    "sp-ss-delivery-timer-gnnvjd": {
+      "type": "sp-ss-delivery-timer-gnnvjd",
+      "settings": {}
+    },
+    "sp-1729109794b96910dd": {
+      "type": "sp-1729109794b96910dd",
+      "settings": {}
+    },
+    "sp-182b897c-36bd-4159-8101-be4189eb": {
+      "type": "sp-182b897c-36bd-4159-8101-be4189eb",
+      "settings": {}
+    },
+    "sp-blocks-9xpitp": {
+      "type": "sp-blocks-9xpitp",
+      "settings": {}
+    },
+    "sp-ss-video-grid-5-ru6dye": {
+      "type": "sp-ss-video-grid-5-ru6dye",
+      "settings": {}
+    },
+    "sp-ss-video-with-text-fkzttn": {
+      "type": "sp-ss-video-with-text-fkzttn",
+      "settings": {}
+    },
+    "sp-ss-video-grid-socials-3-patgad": {
+      "type": "sp-ss-video-grid-socials-3-patgad",
+      "settings": {}
+    },
+    "sp-text-columns-images-mz9jgj": {
+      "type": "sp-text-columns-images-mz9jgj",
+      "settings": {}
+    },
+    "sp-custom-liquid-fqvq7p": {
+      "type": "sp-custom-liquid-fqvq7p",
+      "settings": {}
+    },
+    "sp-1761679131fa37f70f": {
+      "type": "sp-1761679131fa37f70f",
+      "settings": {}
+    },
+    "sp-17089768476ca6d730": {
+      "type": "sp-17089768476ca6d730",
+      "settings": {}
+    },
+    "sp-custom-liquid-vrgvjp": {
+      "type": "sp-custom-liquid-vrgvjp",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-main",
+    "sp-ss-delivery-timer-gnnvjd",
+    "sp-1729109794b96910dd",
+    "sp-182b897c-36bd-4159-8101-be4189eb",
+    "sp-blocks-9xpitp",
+    "sp-ss-video-grid-5-ru6dye",
+    "sp-ss-video-with-text-fkzttn",
+    "sp-ss-video-grid-socials-3-patgad",
+    "sp-text-columns-images-mz9jgj",
+    "sp-custom-liquid-fqvq7p",
+    "sp-1761679131fa37f70f",
+    "sp-17089768476ca6d730",
+    "sp-custom-liquid-vrgvjp"
+  ]
+}

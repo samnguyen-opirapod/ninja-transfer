@@ -1,0 +1,67 @@
+{%- comment -%}
+  Collection page. The live /collections/blank-apparel markup could not be mirrored
+  (the store rate-limited the crawl), so this section renders the store's real
+  products with the cloned typography/colour system instead of fabricated HTML.
+{%- endcomment -%}
+<main id="main" class="main-content ninja-collection">
+  <header class="ninja-collection__head">
+    <nav class="ninja-collection__crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ collection.title }}</span>
+    </nav>
+    <h1 class="ninja-collection__title">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="ninja-collection__description rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by 24 -%}
+    {%- if collection.products.size == 0 -%}
+      <p class="ninja-collection__empty">No products found in this collection.</p>
+    {%- else -%}
+      <ul class="ninja-product-grid" role="list">
+        {%- for product in collection.products -%}
+          <li class="ninja-product-card">
+            <a class="ninja-product-card__link" href="{{ product.url }}">
+              <span class="ninja-product-card__media">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image
+                    | image_url: width: 720
+                    | image_tag: loading: 'lazy', widths: '240,360,480,720', alt: product.title }}
+                {%- else -%}
+                  <span class="ninja-product-card__placeholder">{{ product.title | slice: 0 }}</span>
+                {%- endif -%}
+              </span>
+              <span class="ninja-product-card__title">{{ product.title }}</span>
+              <span class="ninja-product-card__price">
+                {%- if product.compare_at_price > product.price -%}
+                  <s>{{ product.compare_at_price | money }}</s>
+                {%- endif -%}
+                {{ product.price | money }}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="ninja-collection__pagination" aria-label="Pagination">
+        {{ paginate | default_pagination }}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</main>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection grid"
+    }
+  ]
+}
+{% endschema %}

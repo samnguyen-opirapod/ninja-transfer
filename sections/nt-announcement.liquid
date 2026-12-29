@@ -1,0 +1,1072 @@
+{%- comment -%}__chrome_guard{%- endcomment -%}
+{%- capture ba_route -%}{%- render 'ba-route-detect', ba_tpl: template.name, ba_suf: template.suffix, ba_ch: collection.handle, ba_rp: request.path -%}{%- endcapture -%}
+{%- liquid
+  assign ba_route = ba_route | strip
+  assign ba_is_blanks_chrome = false
+  if ba_route == 'ba-home' or ba_route == 'ba-leaf' or ba_route == 'ba-brands' or ba_route == 'ba-categories' or ba_route == 'ba-product' or ba_route == 'ba-supplies'
+    assign ba_is_blanks_chrome = true
+  endif
+-%}
+{%- if ba_is_blanks_chrome == false -%}
+{%- comment -%}
+  Ninja Transfers /fr — captured from https://ninjatransfers.com/fr (sections--19957079965779__announcement)
+{%- endcomment -%}
+<div style="display:none;" data-time="hari_time">
+  
+
+The current Eastern Standard Time (EST) is: 2026-12-18 09:35:32 | Hours:09 | day: 5 | Week : Friday | IsVisible: true
+</div><link href="{{ 'section-announcement-bar.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+<script src="{{ 'section-announcement-bar.js' | asset_url }}" defer></script><announcement-bar id="announcement-{{ section.id }}" class="announcemen-wrapper noappmodule" style="display:block" data-js-inert>
+    <div class="container--large">
+      <div class="announcement-bar twocoloum">
+
+<div class="announcement-bar__content">
+            <div class="announcement-bar__sitebuttons">
+              
+				
+
+
+                
+
+                
+
+                  <style>
+                    .blank-apparel_desktop li:first-child a {
+                      padding-left: 0 !important;
+                    }
+                    .blank-apparel_desktop .submenu li a {
+                      padding: .7rem 1.25rem !important;
+                    }
+                  </style>
+<template>
+                
+                  
+{% if section.settings.show_tab_1 %}<a href="{{ section.settings.tab_1_url }}" class="announcement-bar__sitebuttonsLink active  _pageload " data-ga-cta="brand-tab" data-ga-location="brand_tabs" data-ga-label="Brand Tabs: Ninja Transfers" tab="1" aria-label="Ninja Transfers DTF Transfers">{% if section.settings.tab_1_logo != blank %}<img src="{{ section.settings.tab_1_logo | image_url: width: 200 }}" height="20" style="height:20px;width:auto" alt="{{ section.settings.tab_1_label | escape }}">{% elsif section.settings.tab_1_label != blank %}<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap">{{ section.settings.tab_1_label | escape }}</span>{% else %}
+                    <img src="{{ 'Ninja_Transfers_White.svg' | asset_url }}" width="50" height="20" class="announcement-bar__sitebuttonsImg_inactive" alt="">
+                    <img src="{{ 'Ninja_Transfers_Black.svg' | asset_url }}" width="50" height="20" class="announcement-bar__sitebuttonsImg_active" alt="">
+                  {% endif %}</a>{% endif %}
+                
+
+                
+{% if section.settings.show_tab_2 %}<a href="{{ section.settings.tab_2_url }}" class="announcement-bar__sitebuttonsLink " data-ga-cta="brand-tab" data-ga-location="brand_tabs" data-ga-label="Brand Tabs: Ninja Blanks" tab="2" aria-label="Ninja Blanks Wholesale Blank Apparel">{% if section.settings.tab_2_logo != blank %}<img src="{{ section.settings.tab_2_logo | image_url: width: 200 }}" height="20" style="height:20px;width:auto" alt="{{ section.settings.tab_2_label | escape }}">{% elsif section.settings.tab_2_label != blank %}<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap">{{ section.settings.tab_2_label | escape }}</span>{% else %}
+                    <img src="{{ 'Ninja_Blanks_White.svg' | asset_url }}" width="34" height="20" class="announcement-bar__sitebuttonsImg_inactive" alt="">
+                    <img src="{{ 'Ninja_Blanks_Black.svg' | asset_url }}" width="34" height="20" class="announcement-bar__sitebuttonsImg_active" alt="">
+                  {% endif %}</a>{% endif %}
+                
+
+                
+                  
+{% if section.settings.show_tab_3 %}<a href="{{ section.settings.tab_3_url }}" class="announcement-bar__sitebuttonsLink " data-ga-cta="patches-link" data-ga-location="announcement_tab" data-ga-label="Ninja Patches" tab="3" aria-label="Ninja Patches, Custom Patches for Apparel">{% if section.settings.tab_3_logo != blank %}<img src="{{ section.settings.tab_3_logo | image_url: width: 200 }}" height="20" style="height:20px;width:auto" alt="{{ section.settings.tab_3_label | escape }}">{% elsif section.settings.tab_3_label != blank %}<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap">{{ section.settings.tab_3_label | escape }}</span>{% else %}
+                      <img src="{{ 'Ninja_Patches_White.svg' | asset_url }}" width="38" height="20" class="announcement-bar__sitebuttonsImg_inactive" alt="">
+                      <img src="{{ 'Ninja_Patches_Black.svg' | asset_url }}" width="38" height="20" class="announcement-bar__sitebuttonsImg_active" alt="">
+                    {% endif %}</a>{% endif %}
+                  
+                
+
+                
+                  
+{% if section.settings.show_tab_4 %}<a href="{{ section.settings.tab_4_url }}" class="announcement-bar__sitebuttonsLink " tab="4" aria-label="Ninja Printhouse, Custom Shirts">{% if section.settings.tab_4_logo != blank %}<img src="{{ section.settings.tab_4_logo | image_url: width: 200 }}" height="20" style="height:20px;width:auto" alt="{{ section.settings.tab_4_label | escape }}">{% elsif section.settings.tab_4_label != blank %}<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap">{{ section.settings.tab_4_label | escape }}</span>{% else %}
+                      <img src="{{ 'Ninja_Printhouse_White.svg' | asset_url }}" width="54" height="20" class="announcement-bar__sitebuttonsImg_inactive" alt="">
+                      <img src="{{ 'Ninja_Printhouse_Black.svg' | asset_url }}" width="54" height="20" class="announcement-bar__sitebuttonsImg_active" alt="">
+                    {% endif %}</a>{% endif %}
+                  
+                
+
+                
+                  
+{% if section.settings.show_tab_5 %}<a href="{{ section.settings.tab_5_url }}" class="announcement-bar__sitebuttonsLink " tab="5" aria-label="Ninja Print on Demand">{% if section.settings.tab_5_logo != blank %}<img src="{{ section.settings.tab_5_logo | image_url: width: 200 }}" height="20" style="height:20px;width:auto" alt="{{ section.settings.tab_5_label | escape }}">{% elsif section.settings.tab_5_label != blank %}<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap">{{ section.settings.tab_5_label | escape }}</span>{% else %}
+                      <img src="{{ 'ninja_pod_22_fixed.svg' | asset_url }}" width="20" height="20" class="announcement-bar__sitebuttonsImg_inactive" alt="">
+                      <img src="{{ 'ninja_pod_33_fixed.svg' | asset_url }}" width="20" height="20" class="announcement-bar__sitebuttonsImg_active" alt="">
+                    {% endif %}</a>{% endif %}
+                  
+                
+                
+				
+</template>
+              <script>
+                (function () {
+                  var s = document.currentScript, t = s && s.previousElementSibling;
+                  if (!t || t.tagName !== 'TEMPLATE') return;
+                  var mq = window.matchMedia ? matchMedia('(max-width: 749px)') : null;
+                  function build() {
+                    if (t.parentNode) t.parentNode.replaceChild(document.importNode(t.content, true), t);
+                    if (s.parentNode) s.parentNode.removeChild(s);
+                    try { if (typeof window.siteTabsResizer === 'function') window.siteTabsResizer(); } catch (e) {}
+                  }
+                  if (!mq || !mq.matches) { build(); return; }
+                  /* PERF (lab B5, GANG-TBT-3): its own task after DOMContentLoaded, so this style read does
+                     not add to the one long DOMContentLoaded task. */
+                  document.addEventListener('DOMContentLoaded', function () {
+                    setTimeout(function () {
+                      var sec = t.closest && t.closest('.shopify-section');
+                      if (sec && getComputedStyle(sec).display !== 'none') build();
+                    }, 0);
+                  });
+                  var widen = function (e) { if (!e.matches) build(); };
+                  if (mq.addEventListener) mq.addEventListener('change', widen); else if (mq.addListener) mq.addListener(widen);
+                })();
+              </script>
+            </div>{% if section.settings.show_ship_to %}<div class="announcement-bar__geo-zip">
+                <nt-geo-zip variant="chip"></nt-geo-zip>
+              </div>{% endif %}
+              <link href="{{ 'nt-geo-ui.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
+              <script src="{{ 'nt-geo-ui.js' | asset_url }}" defer></script><style>
+              @media (min-width: 767px) {
+                .announcement-bar.twocoloum {
+                    /*grid-template-columns: 87% 13%;*/
+                  grid-template-columns: 100%;
+                }
+              }
+              .announcement-bar__sitebuttons {
+                display: flex;
+                align-items: center;
+                gap: 0px;
+                margin-right: 10px;
+              }
+              .announcement-bar__sitebuttonsLink {
+                display: grid;
+                min-height: 42px;
+                padding: 3px 12px;
+                align-items: center;
+                position: relative;
+                border-right: 1px solid #8080809c;
+              }
+              .announcement-bar__sitebuttonsLink::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: -6px;
+                width: 100%;
+                height: calc(100% + 7px);
+                background-color: transparent;
+                z-index: 0;
+                transition: 0.2s all ease-in-out;
+              }
+              .announcement-bar__sitebuttonsLink:nth-last-child(1) {
+                border-right-color: transparent;
+              }
+              .announcement-bar__sitebuttonsLink img {
+                position: relative;
+                z-index: 1;
+                /* image-rendering: pixelated; */
+                image-rendering: smooth;
+                height: 30px;
+                width: auto; /* width/height attrs reserve the box (CLS); auto keeps the shape at the 21-30px heights below */
+              }
+              @media (max-width: 600px) {
+                announcement-bar .container--large {
+                  padding-left: 12px;
+                  padding-right: 12px;
+                }
+                .announcement-bar__sitebuttons {
+                  width: 100%;
+                  margin-right: 0;
+                }
+                .announcement-bar__sitebuttonsLink {
+                  width: calc(33.333333% - 0px);
+                }
+                .announcement-bar__sitebuttonsLink img {
+                  margin: auto;
+                }
+              }
+              @media (max-width: 512px) {
+                .announcement-bar__sitebuttonsLink img {
+                  image-rendering: pixelated;
+                  height: 28px;
+                }
+              }
+              @media (max-width: 460px) {
+                .announcement-bar__sitebuttonsLink {
+                  padding: 3px 6px;
+                }
+                .announcement-bar__sitebuttonsLink img {
+                  height: 21px;
+                }
+              }
+              .announcement-bar__sitebuttonsLink .announcement-bar__sitebuttonsImg_active {
+                display: none;
+              }
+              .announcement-bar__sitebuttonsLink.active {
+                /* background-color: #fff; */
+              }
+              .announcement-bar__sitebuttonsLink:hover::after {
+                background-color: #646464d1;
+              }
+              .announcement-bar__sitebuttonsLink.active .announcement-bar__sitebuttonsImg_inactive {
+                display: none;
+              }
+              .announcement-bar__sitebuttonsLink.active .announcement-bar__sitebuttonsImg_active {
+                display: block;
+              }
+              .announcement-bar__sitebuttonsLink.active::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: -6px;
+                width: 100%;
+                height: calc(100% + 7px);
+                background-color: #fff;
+                z-index: 0;
+              }
+              @media (max-width: 500px) {
+                announcement-bar .container--large {
+                  padding-left: 0;
+                  padding-right: 0;
+                }
+              }
+            </style>
+           
+          
+
+              <custom-annoucement-bar-wrapper>
+                <custom-annoucement-bar>
+                  <div class="contentMsg is-active">
+                    
+                    <div class="element--hide-on-small __desk"> 
+                    </div>
+                    <div class="element--hide-on-desk __mob">
+                    </div> 
+                  </div>
+                  
+                  
+                  
+                </custom-annoucement-bar>
+              </custom-annoucement-bar-wrapper>
+
+            
+
+            <style>
+              .contentMsg {
+                width: 100%;
+                text-align: right;
+              }
+              /* Blanks message (Justin 2026-09-24): the block stays on the right, but its
+                 lines left-align against each other, so a second line starts under the first
+                 instead of hugging the right edge. A line break typed into the Message field
+                 in the Customizer becomes a real break (newline_to_br above). */
+              .contentMsg--blanks .contentMsg__text {
+                display: inline-block;
+                text-align: left;
+              }
+              .custom-annoucement-bar-spacer {
+                background-color: #000;
+                height: 29px;
+              }
+              @media (min-width: 1199px) {
+                  .custom-annoucement-bar-spacer  {
+                      display: none;
+                  }
+              }
+              .contentMsg__mobile ~ .custom-annoucement-bar-spacer {
+                display: none;
+              }
+              .announcement-bar__slider {
+                display: none;
+              }
+              custom-annoucement-bar-wrapper {
+                width: 100%; 
+              }
+              @media (max-width: 1198px) {
+                custom-annoucement-bar-wrapper {
+                  display: none;
+                }
+              }
+              custom-annoucement-bar-wrapper custom-annoucement-bar {
+                display: flex;
+                width: 100%;
+                flex-wrap: nowrap;
+                transition: 0.3s all ease-in-out;
+              }
+              
+              custom-annoucement-bar-wrapper custom-annoucement-bar .secondMsg a {
+                text-decoration: underline;
+              }
+              .contentMsg__mobile custom-annoucement-bar {
+                position: relative;
+                display: block;
+                padding: 10px;
+              }
+              @media (max-width: 768px) {
+                .contentMsg__mobile custom-annoucement-bar {
+                  padding: 14px 0;
+                  font-size: 12px;
+                }
+              }
+               
+              .contentMsg__mobile custom-annoucement-bar .secondMsg a {
+                color: #fff;
+                text-decoration: underline;
+              }
+               
+              /* Desktop bar */
+              custom-annoucement-bar-wrapper custom-annoucement-bar {
+                position: relative; /* ensure absolutely-positioned children anchor here */
+              }
+
+              /* All message blocks are stacked and hidden by default */
+              custom-annoucement-bar-wrapper custom-annoucement-bar .contentMsg,
+              custom-annoucement-bar-wrapper custom-annoucement-bar .secondMsg,
+              custom-annoucement-bar-wrapper custom-annoucement-bar .thirdMsg,
+              custom-annoucement-bar-wrapper custom-annoucement-bar .forthMsg {
+                min-width: 100%;
+                text-align: right;
+                transition: 0.6s opacity ease-in-out, 0.6s visibility ease-in-out;
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                opacity: 0;
+                visibility: hidden;
+                display: block !important;
+              }
+
+              custom-annoucement-bar-wrapper custom-annoucement-bar .forthMsg .element--hide-on-small {
+                display: flex;
+                align-items: center;
+                justify-content: end;
+                gap: 6px;
+              }
+              custom-annoucement-bar-wrapper custom-annoucement-bar .forthMsg img {
+                max-width: 32px;
+              }
+
+              /* Show only the active one */
+              custom-annoucement-bar-wrapper custom-annoucement-bar .is-active {
+                opacity: 1;
+                visibility: visible;
+              }
+
+              /* Mobile bar */
+              .contentMsg__mobile custom-annoucement-bar {
+                position: relative;
+                display: block;
+                padding: 10px;
+              }
+
+              @media (max-width: 768px) {
+                .contentMsg__mobile custom-annoucement-bar {
+                  padding: 14px 0;
+                  font-size: 12px;
+                }
+              }
+
+              /* Stack + hide by default on mobile too */
+              .contentMsg__mobile custom-annoucement-bar .contentMsg,
+              .contentMsg__mobile custom-annoucement-bar .secondMsg,
+              .contentMsg__mobile custom-annoucement-bar .thirdMsg,
+              .contentMsg__mobile custom-annoucement-bar .forthMsg {
+                position: absolute;
+                top: 50%;
+                text-align: center;
+                width: 100%;
+                transform: translateY(-50%);
+                transition: 0.6s opacity ease-in-out, 0.6s visibility ease-in-out;
+                opacity: 0;
+                visibility: hidden;
+                display: block !important;
+              }
+
+              .contentMsg__mobile custom-annoucement-bar .forthMsg .element--hide-on-desk {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+              }
+              .contentMsg__mobile custom-annoucement-bar .forthMsg img {
+                max-width: 32px;
+              }
+
+              /* Show only the active one (mobile) */
+              .contentMsg__mobile custom-annoucement-bar .is-active {
+                opacity: 1;
+                visibility: visible;
+              }
+
+              /* keep your existing styles (colors, link underline, spacers, etc.) */
+              /* IMPORTANT: remove the old `.moveNext` visibility rules so they don't conflict */
+
+            </style>
+          
+
+          
+            <style>
+              .announcement__thinBg {
+                background-color: #019aff;
+              }
+            </style>
+          
+<div class="announcement-bar__slider" data-js-slider>
+            
+              
+<style>
+  #site-header{padding-top:0;}
+</style>
+<script>
+  /* PERF/INP 2026-11-05: patch-in-place writer for the 1 s countdown loops
+     (this shim, the announcement-bar copier _coundown, mobile-rotating-bar).
+     They used to rebuild every target with innerHTML every second, waking every
+     document-wide MutationObserver on the page. When the new HTML has the same
+     structure as what is already there, only the changed digits are written
+     (the text node of .countdown-number / .mrb-timer / .mrb-date spans). Anything
+     else (first paint, geo rebuild, copy change, a node replaced by another
+     script) falls back to the old full innerHTML write, so output is identical.
+     Observers that watch subtree + characterData (bysize-v4 integrations.js)
+     still see every tick. */
+  window.__ntPatchHtml = window.__ntPatchHtml || function (el, html) {
+    if (!el) return;
+    html = html == null ? '' : String(html);
+    var re = /(<span class="(?:countdown-number|mrb-timer|mrb-date)">)([^<]*)(<\/span>)/g;
+    var nums = [];
+    var skel = html.replace(re, function (m, a, b, c) { nums.push(b); return a + '\u0000' + c; });
+    var spans = el.__ntSpans;
+    var ok = !!spans && el.__ntSkel === skel && spans.length === nums.length &&
+      el.firstChild === el.__ntFirst && el.childNodes.length === el.__ntLen;
+    for (var i = 0; ok && i < nums.length; i++) {
+      if (nums[i].indexOf('&') !== -1 || !el.contains(spans[i])) ok = false;
+    }
+    if (ok) {
+      for (var j = 0; j < nums.length; j++) {
+        /* TBT 2026-11-13: change the span's text node in place (.data) instead
+           of textContent, which swaps the node (a childList mutation). Each
+           childList change re-runs the page-wide :has() rules in
+           bysize-v4.css (whole-document style recalc every second at 4x CPU);
+           a characterData change does not. Same text, same moment. */
+        var t = spans[j].firstChild;
+        if (t && t.nodeType === 3 && !t.nextSibling) {
+          if (t.data !== nums[j]) t.data = nums[j];
+        } else if (spans[j].textContent !== nums[j]) {
+          spans[j].textContent = nums[j];
+        }
+      }
+      return;
+    }
+    el.innerHTML = html;
+    el.__ntSkel = skel;
+    el.__ntSpans = Array.prototype.slice.call(el.querySelectorAll('.countdown-number, .mrb-timer, .mrb-date'));
+    el.__ntFirst = el.firstChild;
+    el.__ntLen = el.childNodes.length;
+  };
+  /* TBT 2026-11-16 (round 2): same in-place rule for the plain-text mirrors of
+     the timer/date (precut-v3-injector.js bms-v2 column, nt-bms-redux.liquid,
+     __productCountDown.liquid's 2 s poll). Write only when the text differs,
+     and change the existing text node's .data (characterData) rather than
+     swapping it (childList), so an unchanged tick touches nothing and a real
+     change does not re-run the page-wide :has() rules. */
+  window.__ntPatchText = window.__ntPatchText || function (el, s) {
+    if (!el) return;
+    s = s == null ? '' : String(s);
+    var t = el.firstChild;
+    if (t && t.nodeType === 3 && !t.nextSibling) {
+      if (t.data !== s) t.data = s;
+    } else if (el.textContent !== s) {
+      el.textContent = s;
+    }
+  };
+</script><div class="headerCountdown"></div>
+<div class="headerCountdown_mobile"></div><script>
+  (window.__ntCountdownQ = window.__ntCountdownQ || []).push({
+    Mon: { desk: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,    mob: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,    prod: `Fastest Delivery Option <strong>[DATE]</strong> if ordered in <strong>[TIMER]</strong>` },
+    Tue: { desk: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,   mob: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,   prod: `Fastest Delivery Option <strong>[DATE]</strong> if ordered in <strong>[TIMER]</strong>` },
+    Wed: { desk: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`, mob: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`, prod: `Fastest Delivery Option <strong>[DATE]</strong> if ordered in <strong>[TIMER]</strong>` },
+    Thu: { desk: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,  mob: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,  prod: `Fastest Delivery Option <strong>[DATE]</strong> if ordered in <strong>[TIMER]</strong>` },
+    Fri: { desk: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,    mob: `<div class="delivery-info-block">
+<div class="grt-msg-box">
+<div class="first-line">Fastest Delivery Option <strong>[DATE]</strong> if ordered in:</div>
+<div class="second-line">
+<strong>Free Shipping</strong> 
+ on Orders $75+</div>
+</div>
+<div class="grt-time-box">[TIMER]</div>
+</div>`,    prod: `Fastest Delivery Option <strong>[DATE]</strong> if ordered in <strong>[TIMER]</strong>` }
+  });
+</script>
+<script src="{{ 'nt-countdown-shim.js' | asset_url }}" defer></script>
+<style>
+  .countdown-part{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;margin:0 1px;font-weight:700;}
+  .countdown-number{display:block;font-size:18px;line-height:1}
+  .countdown-unit{display:block;font-size:10px;line-height:1;margin-top:2px;}
+</style>
+                
+            
+          </div></div>
+        
+      </div>
+    </div>
+
+    
+      <div class="announcement__thinBg">&nbsp;</div>
+      <style>
+        .announcement__thinBg {
+          height: 5px;
+          margin-bottom: -1px;
+        }
+        @media (max-width: 600px) {
+          .announcement__thinBg {
+            margin-bottom: -2px;
+          }
+        }
+      </style>
+    
+    
+<style>
+        .contentMsg__mobile {
+          text-align: center;
+          background-color: #000;
+          color: #fff;
+          padding: 6px;
+          letter-spacing: normal;
+          line-height: 120%;
+          display: none;
+        }
+        @media (max-width: 1180px) {
+          .contentMsg {
+            display: none;
+          }
+          .contentMsg__mobile {
+            display: block;
+          }
+        }
+      </style>
+    
+  </announcement-bar>
+
+  <style data-shopify>
+#announcement-{{ section.id }} .announcement-bar, #announcement-{{ section.id }} a, #announcement-{{ section.id }} .localization-form__item-text {
+        color: #ffffff;
+      }
+      #announcement-{{ section.id }} svg *, #announcement-{{ section.id }} .localization-form__item-symbol * {
+        fill: #ffffff !important;
+      }#announcement-{{ section.id }},#announcement-{{ section.id }} .announcement-bar__content-nav {
+        background: #111111;
+        border-bottom: 1px solid #fff;
+      }</style>
+<style>
+  #shopify-section-{{ section.id }} {
+    position: relative;
+  }
+</style><script>
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    $(function () { window.__ntabBlanksNav = $.get("\/?view=blanks_nav"); });
+  }
+</script><template id="ntab-panels-{{ section.id }}" data-nb-r></template>
+<script>
+  (function () {
+    var tpl = document.getElementById('ntab-panels-{{ section.id }}');
+    if (!tpl) return;
+    var mouse = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+    var types = mouse ? ['mousemove', 'focusin', 'pointerdown'] : ['mouseover', 'focusin', 'pointerdown'];
+    function off() { for (var i = 0; i < types.length; i++) document.removeEventListener(types[i], on, true); }
+    function listen() { for (var i = 0; i < types.length; i++) document.addEventListener(types[i], on, { capture: true, passive: true }); }
+    /* An empty template (data-nb-r, "Store panels fetched" at the top) is filled first. Its scripts are re-created so
+       they run when the panels are built, like the ones the page used to carry. After a failed request it listens
+       again 3 s later. */
+    var req = null;
+    function fill() {
+      if (req) return req;
+      /* root: the home page, for pages whose own URL can't answer (404 pages render as /404, so the flag is lost) */
+      function get(root) {
+        var u = new URL(root ? '/' : location.href, location.href);
+        var pv = new URL(location.href).searchParams.get('preview_theme_id');
+        if (root && pv) u.searchParams.set('preview_theme_id', pv);
+        u.hash = '';
+        u.searchParams.set('section_id', "{{ section.id }}");
+        u.searchParams.set('nt_menu', 'ann');
+        return fetch(u.toString(), { credentials: 'same-origin' }).then(function (r) {
+          if (!r.ok) throw new Error('panels ' + r.status);
+          return r.text();
+        }).then(function (html) {
+          var el = new DOMParser().parseFromString(html, 'text/html').getElementById('ntab-panels-{{ section.id }}');
+          return el && !el.hasAttribute('data-nb-r') ? el : null;
+        });
+      }
+      req = get(false).then(function (el) { return el || get(true); }).then(function (src) {
+        if (!src) throw new Error('panels missing');
+        var ss = src.content.querySelectorAll('script');
+        for (var i = 0; i < ss.length; i++) {
+          var n = document.createElement('script');
+          n.text = ss[i].text;
+          ss[i].parentNode.replaceChild(n, ss[i]);
+        }
+        tpl.content.appendChild(src.content);
+        tpl.removeAttribute('data-nb-r');
+      });
+      req.catch(function () { req = null; setTimeout(listen, 3000); });
+      return req;
+    }
+    function build() {
+      if (!tpl.parentNode) return;
+      off();
+      if (tpl.hasAttribute('data-nb-r')) { fill().then(build, function () {}); return; }
+      var frag = document.importNode(tpl.content, true);
+      var els = frag.querySelectorAll('div, section');
+      for (var i = 0; i < els.length; i++) els[i].classList.add('w3_bg');
+      tpl.parentNode.replaceChild(frag, tpl);
+      /* The panel scripts bind their hover handlers in $(document).ready, which jQuery runs one task later.
+         Then place each panel under its tab, and open the one whose tab the pointer is already on. */
+      setTimeout(function () { setTimeout(function () {
+        try { if (typeof window.siteTabsResizer === 'function') window.siteTabsResizer(); } catch (e) {}
+        var h = document.querySelector('#shopify-section-{{ section.id }} .announcement-bar__sitebuttonsLink:hover');
+        if (h && window.jQuery) window.jQuery(h).trigger('mouseenter');
+      }, 0); }, 0);
+    }
+    function on(e) {
+      /* on a mouse device any movement warms the panels (the user may be on the way to the tabs); keyboard, touch
+         and pen build them only when they reach this bar */
+      if (e.type === 'mousemove') {
+        var sec = document.getElementById('shopify-section-{{ section.id }}');
+        if (sec && sec.getClientRects().length) build(); else document.removeEventListener('mousemove', on, true);
+        return;
+      }
+      var t = e.target;
+      if (t && t.closest && t.closest('#shopify-section-{{ section.id }}')) build();
+    }
+    listen();
+    if (mouse) {
+      var idle = function () {
+        var sec = document.getElementById('shopify-section-{{ section.id }}');
+        if (sec && sec.getClientRects().length) build();
+      };
+      /* built at the load event itself (not ~1 s later), so a pointer that goes straight to a store tab right after
+         load finds the panels ready */
+      if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+    }
+  })();
+</script>
+
+<style>
+  @media(min-width:768px){
+    .localization-form__item.header-login-block{white-space:nowrap; margin-right:0;}
+  }
+</style>
+
+
+
+  <script> 
+                
+                  var isproductPage = 1000;
+                  function _coundown() {
+                    const getCountDownHTML = $( `.headerCountdown` ).html();
+                    let getCountDownHTML_mobile = '';
+                    const isCustomBar = $( `custom-annoucement-bar-wrapper` );
+                    if ( isCustomBar.length > 0 ) {
+                      getCountDownHTML_mobile = $( `.headerCountdown_mobile` ).html();
+                    } else {
+                      getCountDownHTML_mobile = $( `.headerCountdown_mobile` ).html();
+                    }
+                    // console.log("getCountDownHTML_mobile",getCountDownHTML,getCountDownHTML_mobile)
+                    const getCountDownProductNODE = $( `#delivery-block .textinfodel` ).html();
+                    // PERF/INP 2026-11-05: patch digits in place instead of re-parsing every
+                    // copy each second (helper lives in snippets/countdown.liquid). This copier
+                    // is still what DELIVERS the visible bar line (US shim + CA static hosts):
+                    // do not remove it. Falls back to the original jQuery .html() writes.
+                    // sel may be a selector string or a jQuery collection.
+                    const __put = function ( sel, html ) {
+                      if ( html === undefined ) return; // jQuery .html(undefined) was a no-op (source missing)
+                      if ( typeof window.__ntPatchHtml === 'function' ) {
+                        $( sel ).each( function () { window.__ntPatchHtml( this, html ); } );
+                      } else {
+                        $( sel ).html( html );
+                      }
+                    };
+                    __put( `custom-annoucement-bar .contentMsg .__desk`, getCountDownHTML );
+                    __put( `custom-annoucement-bar .contentMsg .__mob`, getCountDownHTML_mobile );
+                    // $('#id') returns only the FIRST #delivery-block (the id is duplicated in
+                    // several snippets); keep writing only inside that one, as before.
+                    // TBT 2026-11-16: show #delivery-block once, not every tick. On the
+                    // precut-v3 PDPs (BYO etc.) precut-v3-injector.js deliberately hides
+                    // this block, and the per-second .show() fought it (inline style
+                    // flipping none -> '' -> none every second). Same element, same
+                    // .find() target as before.
+                    const $db = $( `#delivery-block` );
+                    if ( $db.length && !$db[0].__ntShown ) { $db.show(); $db[0].__ntShown = true; }
+                    __put( $db.find( `.del-sh-text` ), getCountDownProductNODE );
+                    __put( `.multiupload-popup-right .delivery_info`, getCountDownProductNODE );
+                    __put( `delivery-block .delivery-block .del-sh-text`, getCountDownProductNODE );
+                    if ( $( `#delivery-block`) ) {
+                      isproductPage = 1000
+                    } else {
+                      isproductPage = 5000
+                    }
+                  }
+                  copyCountdownData_desktop = `.contentMsg`;
+                  copyCountdownData_mobile = `.contentMsg__mobile`;
+                  $(document).ready(function () {if ( typeof _coundown === 'function' ) {
+                      setInterval(() => {_coundown();},isproductPage);
+                    }
+                  });
+                </script>
+
+
+<style>
+  .container--large_onetab,
+  .container--large_thirdtab,
+  .container--large_fourtab,
+  .container--large_fivetab,
+  .container--large_sixtab {
+    max-width: 650px;
+    transform: unset;
+    padding: 0;
+  }
+  .container--large_forhover {
+    transform: unset;
+    padding: 0;
+    max-width: min(1000px, calc(100vw - 40px));
+  }
+  .container--large_onetab {
+    max-width: min(774px, calc(100vw - 40px));
+  }
+  .container--large_thirdtab {
+    max-width: min(840px, calc(100vw - 40px));
+  }
+  .container--large_thirdtab .hoverData,
+  .container--large_fourtab .hoverData,
+  .container--large_fivetab .hoverData,
+  .container--large_sixtab .hoverData,
+  .container--large_forhover .hoverData {
+    margin-left: 0;
+  }
+</style>
+<script>
+  $(function () {
+    var interval = 6000;
+    var isMobile = window.matchMedia('(max-width: 767px)').matches;
+
+    // Coerce Liquid outputs to real booleans (use | json in Liquid for safety)
+    var enable2ndMsg__      = false;
+    var enable2ndMsgMob__   = false;
+    var enable3rdMsg__      = false;       // desktop only
+    var enable3rdMsgDesk__  = false;       // mobile only
+
+    var enable4thMsg__      = false;
+    var enable4thMsgDesk__  = false;
+
+    $('custom-annoucement-bar').each(function () {
+      var $bar = $(this);
+
+      // Always include first message
+      var selectors = ['.contentMsg'];
+
+      if (isMobile) {
+        if (enable2ndMsgMob__)  selectors.push('.secondMsg');
+        if (enable3rdMsg__) selectors.push('.thirdMsg'); // per your mapping: Desk flag = mobile only
+        if (enable4thMsg__) selectors.push('.forthMsg');
+      } else {
+        if (enable2ndMsg__) selectors.push('.secondMsg');
+        if (enable3rdMsgDesk__) selectors.push('.thirdMsg');
+        if (enable4thMsgDesk__) selectors.push('.forthMsg');
+      }
+
+      var $msgs = $bar.children(selectors.join(', '));
+      if (!$msgs.length) return;
+
+      // Initialize
+      $msgs.removeClass('is-active').eq(0).addClass('is-active');
+
+      // If only one message, no rotation needed
+      if ($msgs.length < 2) return;
+
+      // Rotate
+      setInterval(function () {
+        var $active = $msgs.filter('.is-active');
+        var idx = $msgs.index($active);
+        var nextIdx = (idx + 1) % $msgs.length;
+
+        $active.removeClass('is-active');
+        $msgs.eq(nextIdx).addClass('is-active');
+      }, interval);
+    });
+  });
+</script>
+
+<script>
+  
+  $(document).ready(function () {
+    siteTabsResizer();
+  });
+  let siteTabResizeTimer;
+
+  $(window).on('resize', function () {
+    clearTimeout( siteTabResizeTimer );
+    siteTabResizeTimer = setTimeout(function () {
+      siteTabsResizer();
+    }, 300);
+  });
+
+  function siteTabsResizer() {
+    try {
+      if ( $( `.announcement-bar__sitebuttonsLink[tab="1"]` ).length > 0 ) {
+        const getTabLeft__1 = $( `.announcement-bar__sitebuttonsLink[tab="1"]` ).offset().left;
+        $( `.container--large_onetab` ).css( `left`, `calc(${ getTabLeft__1 }px` );
+      }
+
+      if ( $( `.announcement-bar__sitebuttonsLink[tab="2"]` ).length > 0 ) {
+        const getTabLeft__2 = $( `.announcement-bar__sitebuttonsLink[tab="2"]` ).offset().left;
+        $( `.container--large_forhover` ).css( `left`, `calc(${ getTabLeft__2 }px` );
+      }
+
+      if ( $( `.announcement-bar__sitebuttonsLink[tab="3"]` ).length > 0 ) {
+        const getTabLeft__3 = $( `.announcement-bar__sitebuttonsLink[tab="3"]` ).offset().left;
+        $( `.container--large_thirdtab` ).css( `left`, `calc(${ getTabLeft__3 }px` );
+      }
+
+      if ( $( `.announcement-bar__sitebuttonsLink[tab="4"]` ).length > 0 ) {
+        const getTabLeft__4 = $( `.announcement-bar__sitebuttonsLink[tab="4"]` ).offset().left;
+        $( `.container--large_fourtab` ).css( `left`, `calc(${ getTabLeft__4 }px` );
+      }
+
+      if ( $( `.announcement-bar__sitebuttonsLink[tab="5"]` ).length > 0 ) {
+        const getTabLeft__5 = $( `.announcement-bar__sitebuttonsLink[tab="5"]` ).offset().left;
+        $( `.container--large_fivetab` ).css( `left`, `calc(${ getTabLeft__5 }px` );
+      }
+
+      if ( $( `.announcement-bar__sitebuttonsLink[tab="6"]` ).length > 0 ) {
+        const getTabLeft__6 = $( `.announcement-bar__sitebuttonsLink[tab="6"]` ).offset().left;
+        $( `.container--large_sixtab` ).css( `left`, `calc(${ getTabLeft__6 }px` );
+      }
+    } catch ( err ) {
+      console.log( `ERROR siteTabsResizer()`, err.message );
+    }
+  }
+</script>
+
+
+
+
+<style>
+  .site-nav.style--classic .site-nav-container nav ul.link-list:nth-child(1),#site-header.blankmode .transfer-logo-block,#site-header .logo-img,sidebar-drawer#site-menu-sidebar mobile-navigation .blank-apparel_mobile,sidebar-drawer#site-menu-sidebar.blankmode mobile-navigation [data-meteor-platform],#site-header .blank-apparel_desktop,#site-header.blankmode #meteor-desktop-nav{display:none !important;}
+  sidebar-drawer#site-menu-sidebar.blankmode mobile-navigation .blank-apparel_mobile,#site-header .transfer-logo-block,#site-header.blankmode .blank-logo-block,#site-header.blankmode .blank-apparel_desktop{display:block !important;}
+  #site-header.blankmode .header__bottom{padding-bottom:0;}
+  .delivery-info-block{display:flex;justify-content:flex-end;align-items:center;gap:16px;width:fit-content;text-align:left;justify-self:flex-end; margin-left: auto;}
+  .grt-msg-box{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .grt-time-box{display:flex;align-items:center;justify-content:flex-end;white-space:nowrap;font-weight:600;}
+  .grt-time-box time{display:flex;align-items:center;gap:0px;line-height:1;}
+  .countdown-part{display:flex;align-items:center;line-height:1;}
+  .countdown-number{display:inline-flex;align-items:center;}
+  .countdown-unit{display:inline-flex;align-items:center;}
+  /*.grt-countdonw-dot{display:inline-flex;align-items:center;font-size:20px;line-height:1;margin:0 2px;}*/
+  custom-annoucement-bar .d-none.grt-announce{display:inline-flex !important; margin-bottom:0;}
+  .buyMoreSave .d-none.grt-product{display:inline-flex !important;}.first-line{font-size:13.5px;font-weight:700;line-height:1.2;}
+  .second-line{font-size:12px;line-height:1.2;}
+  @media(max-width:768px){
+    .grt-msg-box{text-align:left;}
+    .delivery-info-block{width:98%;margin:auto;gap:4px;}
+    .contentMsg__mobile custom-annoucement-bar .contentMsg{transform:none;position:static;}
+    .contentMsg__mobile custom-annoucement-bar{padding:2px 0;}
+    .first-line{font-size:11px;font-weight:700;line-height:1.2;}
+    .second-line{font-size:9px;line-height:16px;}
+  }
+  @media(max-width:1198px){
+    .contentMsg__mobile,
+    .custom-annoucement-bar-spacer,
+    .headerCountdown,
+    .headerCountdown_mobile{display:none !important;}
+  }
+</style>
+
+
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NT FR Announcement",
+  "tag": "div",
+  "class": "shopify-section-group-header-group mount-announcement-bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_tab_1",
+      "label": "Show Tab 1 (Transfers)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tab_1_url",
+      "label": "Tab 1 (Transfers) URL",
+      "default": "/"
+    },
+    {
+      "type": "text",
+      "id": "tab_1_label",
+      "label": "Tab 1 (Transfers) custom label"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_1_logo",
+      "label": "Tab 1 (Transfers) custom logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tab_2",
+      "label": "Show Tab 2 (Blanks)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tab_2_url",
+      "label": "Tab 2 (Blanks) URL",
+      "default": "/collections/blank-apparel"
+    },
+    {
+      "type": "text",
+      "id": "tab_2_label",
+      "label": "Tab 2 (Blanks) custom label"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_2_logo",
+      "label": "Tab 2 (Blanks) custom logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tab_3",
+      "label": "Show Tab 3 (Patches)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tab_3_url",
+      "label": "Tab 3 (Patches) URL",
+      "default": "https://ninjapatches.com/"
+    },
+    {
+      "type": "text",
+      "id": "tab_3_label",
+      "label": "Tab 3 (Patches) custom label"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_3_logo",
+      "label": "Tab 3 (Patches) custom logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tab_4",
+      "label": "Show Tab 4 (Printhouse)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tab_4_url",
+      "label": "Tab 4 (Printhouse) URL",
+      "default": "https://www.ninjaprinthouse.com/"
+    },
+    {
+      "type": "text",
+      "id": "tab_4_label",
+      "label": "Tab 4 (Printhouse) custom label"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_4_logo",
+      "label": "Tab 4 (Printhouse) custom logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tab_5",
+      "label": "Show Tab 5 (POD)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tab_5_url",
+      "label": "Tab 5 (POD) URL",
+      "default": "https://ninjaprintondemand.com/"
+    },
+    {
+      "type": "text",
+      "id": "tab_5_label",
+      "label": "Tab 5 (POD) custom label"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab_5_logo",
+      "label": "Tab 5 (POD) custom logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ship_to",
+      "label": "Show Ship-to selector",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "NT FR Announcement"
+    }
+  ]
+}
+{% endschema %}

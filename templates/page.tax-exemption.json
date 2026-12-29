@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "sp-rich-text-aknkbi": {
+      "type": "sp-rich-text-aknkbi",
+      "settings": {}
+    },
+    "sp-176791066868839781": {
+      "type": "sp-176791066868839781",
+      "settings": {}
+    },
+    "sp-custom-liquid-htawqr-405174": {
+      "type": "sp-custom-liquid-htawqr-405174",
+      "settings": {}
+    },
+    "sp-ss-faq-9-etyqti": {
+      "type": "sp-ss-faq-9-etyqti",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-rich-text-aknkbi",
+    "sp-176791066868839781",
+    "sp-custom-liquid-htawqr-405174",
+    "sp-ss-faq-9-etyqti"
+  ]
+}

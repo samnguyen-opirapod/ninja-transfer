@@ -1,0 +1,32 @@
+<main id="main" class="main-content ninja-simple">
+  <h1>Cart</h1>
+  {%- if cart.item_count == 0 -%}
+    <p>Your cart is empty.</p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate>
+      <ul class="ninja-cart" role="list">
+        {%- for item in cart.items -%}
+          <li class="ninja-cart__row">
+            <a href="{{ item.url }}">{{ item.product.title }}</a>
+            <span>{{ item.quantity }} × {{ item.final_price | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="ninja-cart__total">Total: {{ cart.total_price | money }}</p>
+      <button type="submit" name="update" class="ninja-button">Update cart</button>
+      <button type="submit" name="checkout" class="ninja-button">Checkout</button>
+    </form>
+  {%- endif -%}
+</main>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Cart"
+    }
+  ]
+}
+{% endschema %}

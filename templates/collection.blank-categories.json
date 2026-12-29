@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "sp-blanks-hero-cat": {
+      "type": "sp-blanks-hero-cat",
+      "settings": {}
+    },
+    "sp-nbc-grouped": {
+      "type": "sp-nbc-grouped",
+      "settings": {}
+    }
+  },
+  "order": [
+    "sp-blanks-hero-cat",
+    "sp-nbc-grouped"
+  ]
+}
