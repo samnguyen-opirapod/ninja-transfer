@@ -75,7 +75,7 @@
         }
       } catch (e) { /* storage blocked - fall through to the default */ }
       if (choice !== 'legacy' && choice !== 'new') {
-        choice = "new";
+        choice = "legacy";
         reason = "default";
       }
       document.documentElement.setAttribute('data-gsb-builder', choice);
@@ -92,6 +92,20 @@
         --gs--button-bg: #3eaeff;
         --gs--button-fg: #ffffff;
     }
+    #gs-builder-btn.gs--button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 54px;
+        background: var(--gs--button-bg, #3eaeff);
+        color: var(--gs--button-fg, #ffffff);
+        border: 0;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
 </style>
 
 
@@ -102,10 +116,10 @@
 <div class="gs--wrapper">
     
     <button type="button" class="gs--button" id="gs-builder-btn"
-         data-shop="transferss.myshopify.com"
-         data-product="6984172011603"
+         data-shop="{{ shop.permanent_domain }}"
+         data-product="{{ product.id }}"
          data-type="gang-sheet"
-         data-domain="ninjatransfers.com">
+         data-domain="{{ request.host }}">
         
             Build your own Gang Sheet
         
@@ -114,170 +128,10 @@
 
 
 
-    <input type="hidden" id="gs-default-variant" value="45253166039123">
-
-
-
-    <input type="hidden" class="gs-variant" data-id="45253166039123" value="1 Foot">
-
-    <input type="hidden" class="gs-variant" data-id="45253166006355" value="1 Foot">
-
-    <input type="hidden" class="gs-variant" data-id="45253165973587" value="1 Foot">
-
-    <input type="hidden" class="gs-variant" data-id="45253165940819" value="1 Foot">
-
-    <input type="hidden" class="gs-variant" data-id="45253165908051" value="1 Foot">
-
-    <input type="hidden" class="gs-variant" data-id="42439211155539" value="2 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211122771" value="2 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42154438590547" value="2 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41169746034771" value="2 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="40774372163667" value="2 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211221075" value="2 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211188307" value="2 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438819923" value="2 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41528719179859" value="2 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41528719147091" value="2 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211352147" value="5 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211319379" value="5 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42154438852691" value="5 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719245395" value="5 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719212627" value="5 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211286611" value="5 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211253843" value="5 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438623315" value="5 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41169746067539" value="5 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="40774372196435" value="5 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211417683" value="7 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211384915" value="7 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438656083" value="7 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41169746100307" value="7 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="40774372229203" value="7 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211483219" value="7 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211450451" value="7 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42154438885459" value="7 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719310931" value="7 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719278163" value="7 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211548755" value="10 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211515987" value="10 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438688851" value="10 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41169746133075" value="10 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="40774372261971" value="10 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211614291" value="10 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211581523" value="10 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42154438918227" value="10 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719376467" value="10 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719343699" value="10 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211745363" value="15 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211712595" value="15 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438721619" value="15 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41391065923667" value="15 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41391065890899" value="15 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211679827" value="15 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211647059" value="15 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42154438950995" value="15 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719442003" value="15 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41528719409235" value="15 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211876435" value="20 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211843667" value="20 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438754387" value="20 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41169746165843" value="20 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="40789399601235" value="20 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211810899" value="20 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211778131" value="20 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42254171734099" value="20 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42254171701331" value="20 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42254171668563" value="20 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42439211941971" value="30 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42439211909203" value="30 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42154438787155" value="30 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42109543022675" value="30 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42109542989907" value="30 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475715667" value="40 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475682899" value="40 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475650131" value="40 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475617363" value="40 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475584595" value="40 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475879507" value="50 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475846739" value="50 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475813971" value="50 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475781203" value="50 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="44612475748435" value="50 Feet">
-
+    <input type="hidden" id="gs-default-variant" value="{{ product.selected_or_first_available_variant.id }}">
+{%- for v in product.variants -%}
+  <input type="hidden" class="gs-variant" data-id="{{ v.id }}" value="{{ v.title | escape }}">
+{%- endfor -%}
 
 <script src="{{ 'sp-main-18801e-j3.js' | asset_url }}"></script>
 
