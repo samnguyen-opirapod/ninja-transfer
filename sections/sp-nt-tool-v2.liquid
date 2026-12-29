@@ -539,7 +539,18 @@
       i.src = u;
     });
   }
-  function decode(url) { var i = new Image(); i.crossOrigin = 'anonymous'; i.src = url; return i.decode().then(function () { return i; }); }
+  function decode(url) {
+    var load = function (useCors) {
+      return new Promise(function (resolve, reject) {
+        var i = new Image();
+        if (useCors) i.crossOrigin = 'anonymous';
+        i.onload = function () { resolve(i); };
+        i.onerror = reject;
+        i.src = url;
+      });
+    };
+    return load(true).catch(function () { return load(false); });
+  }
 
   function start(file) {
     if (!file.__nttStill && (/^image\/(gif|webp|avif)$/.test(file.type) || /\.(gif|webp|avif)$/i.test(file.name || ''))) {
@@ -594,13 +605,25 @@
       });
       return;
     }
-    var run = put(upName, file).then(function (original) {
-      try { window.NTDesignSync && window.NTDesignSync.saveUpload(file, original); } catch (e) {}
-      if (gen !== st.gen) throw 'stale';
-      st.srcUrl = original + '?fm=png';
-      if (!procImg.getAttribute('src')) procImg.src = original + '?fm=png&w=800';
-      return TOOL === 'upscale' ? doUpscale(original, upName) : doRemove(original, upName);
-    });
+    var run;
+    if (window.NTFalClient && window.NTFalClient.isConfigured() && (TOOL === 'bg' || TOOL === 'upscale')) {
+      st.srcUrl = procImg.getAttribute('src') || URL.createObjectURL(file);
+      if (!procImg.getAttribute('src')) procImg.src = st.srcUrl;
+      var falFn = TOOL === 'upscale' ? window.NTFalClient.upscale : window.NTFalClient.removeBg;
+      run = falFn(file).then(function (res) {
+        if (gen !== st.gen) throw 'stale';
+        if (!res || !res.url) throw new Error('Image processing failed.');
+        return res.url;
+      });
+    } else {
+      run = put(upName, file).then(function (original) {
+        try { window.NTDesignSync && window.NTDesignSync.saveUpload(file, original); } catch (e) {}
+        if (gen !== st.gen) throw 'stale';
+        st.srcUrl = original + '?fm=png';
+        if (!procImg.getAttribute('src')) procImg.src = original + '?fm=png&w=800';
+        return TOOL === 'upscale' ? doUpscale(original, upName) : doRemove(original, upName);
+      });
+    }
     run.then(function (url) {
       if (gen !== st.gen) return;
       st.resultUrl = url;
@@ -610,10 +633,10 @@
         done(imgs[0], imgs[1]);
       });
     }).catch(function (e) {
-      if (e === 'stale' || gen !== st.gen) return;
+      if (e === 'stale' || (e && (e.isStale || e.name === 'AbortError')) || gen !== st.gen) return;
       clearInterval(barT);
       show('empty');
-      err.textContent = 'Your file could not be processed. Choose it again to retry.'; err.hidden = false;
+      err.textContent = (e && e.message) ? e.message : 'Your file could not be processed. Choose it again to retry.'; err.hidden = false;
     });
   }
 
@@ -785,16 +808,20 @@
     if (!st.resultUrl) return;
     var stem = safeStem(st.name) + (TOOL === 'upscale' ? '-upscaled' : TOOL === 'bg' ? '-no-bg' : '-' + TOOL);
     var save = function (blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = stem + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); };
+    var directDl = function () {
+      var u = new URL(st.resultUrl);
+      if (u.hostname.indexOf('imgix.net') > -1 && !u.searchParams.has('fm')) u.searchParams.set('fm', 'png');
+      fetch(u.href).then(function (r) { if (!r.ok) throw new Error('dl'); return r.blob(); }).then(save).catch(function () { window.open(st.resultUrl, '_blank', 'noopener'); });
+    };
     if (st.bg !== 'none') {
       decode(st.resultUrl).then(function (img) {
         var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
         var x = c.getContext('2d'); x.fillStyle = st.bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0);
-        c.toBlob(save, 'image/png');
-      });
+        c.toBlob(function (b) { if (b) save(b); else directDl(); }, 'image/png');
+      }).catch(directDl);
       return;
     }
-    var u = new URL(st.resultUrl); if (!u.searchParams.has('fm')) u.searchParams.set('fm', 'png');
-    fetch(u.href).then(function (r) { return r.blob(); }).then(save);
+    directDl();
   });
 
   /* Save to My Account: the same uploads saveData call the old widgets used; signed out → log in first */
@@ -810,7 +837,7 @@
   /* Other Ordering Options = the shared nt-oo modal (opens from [data-nt-oo-file]) */
   q('[data-ntt-oo]').addEventListener('click', function (e) { e.preventDefault(); });
 
-  function reset() { st.gen++; clearInterval(barT); st.resultUrl = ''; err.hidden = true; show('empty'); }
+  function reset() { st.gen++; clearInterval(barT); if (window.NTFalClient && window.NTFalClient.abort) window.NTFalClient.abort(TOOL === 'upscale' ? 'upscale' : 'remove-bg'); st.resultUrl = ''; err.hidden = true; show('empty'); }
   q('[data-ntt-again]').addEventListener('click', reset);
   q('[data-ntt-cancel]').addEventListener('click', reset);
   q('[data-ntt-cancel2]').addEventListener('click', reset);
