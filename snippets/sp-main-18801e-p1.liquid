@@ -290,16 +290,40 @@
 ><script type="application/json" class="new-gang-sheet-cta-variants">
     [{"id":45253166039123},{"id":45253166006355},{"id":45253165973587},{"id":45253165940819},{"id":45253165908051},{"id":42439211155539},{"id":42439211122771},{"id":42154438590547},{"id":41169746034771},{"id":40774372163667},{"id":42439211221075},{"id":42439211188307},{"id":42154438819923},{"id":41528719179859},{"id":41528719147091},{"id":42439211352147},{"id":42439211319379},{"id":42154438852691},{"id":41528719245395},{"id":41528719212627},{"id":42439211286611},{"id":42439211253843},{"id":42154438623315},{"id":41169746067539},{"id":40774372196435},{"id":42439211417683},{"id":42439211384915},{"id":42154438656083},{"id":41169746100307},{"id":40774372229203},{"id":42439211483219},{"id":42439211450451},{"id":42154438885459},{"id":41528719310931},{"id":41528719278163},{"id":42439211548755},{"id":42439211515987},{"id":42154438688851},{"id":41169746133075},{"id":40774372261971},{"id":42439211614291},{"id":42439211581523},{"id":42154438918227},{"id":41528719376467},{"id":41528719343699},{"id":42439211745363},{"id":42439211712595},{"id":42154438721619},{"id":41391065923667},{"id":41391065890899},{"id":42439211679827},{"id":42439211647059},{"id":42154438950995},{"id":41528719442003},{"id":41528719409235},{"id":42439211876435},{"id":42439211843667},{"id":42154438754387},{"id":41169746165843},{"id":40789399601235},{"id":42439211810899},{"id":42439211778131},{"id":42254171734099},{"id":42254171701331},{"id":42254171668563},{"id":42439211941971},{"id":42439211909203},{"id":42154438787155},{"id":42109543022675},{"id":42109542989907},{"id":44612475715667},{"id":44612475682899},{"id":44612475650131},{"id":44612475617363},{"id":44612475584595},{"id":44612475879507},{"id":44612475846739},{"id":44612475813971},{"id":44612475781203},{"id":44612475748435}]
   </script>
-  <a
-    class="gs--button w3_bg"
-    data-gsb-new-cta
-    href="/apps/ninja-gang-sheet"
-  >
-    Build your own Gang Sheet
-  </a><p class="gs-cta-nudge" data-gsb-nudge hidden>Please select a size to continue.</p></div>
+  {%- if product -%}
+    {%- form 'product', product, id: 'product-form-gang-sheet', class: 'form product-form nt-drip-gsb-form', novalidate: 'novalidate' -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-gsb-variant-input>
+      <button
+        type="submit"
+        name="add"
+        class="gs--button w3_bg product-form__submit"
+        style="width:100%;border:0;cursor:pointer;"
+        data-gsb-drip-submit
+      >
+        Build your own Gang Sheet
+      </button>
+    {%- endform -%}
+    <style>
+      .nt-drip-gsb-form { width: 100%; margin: 0; }
+      .nt-drip-gsb-form .gsb-btn,
+      .nt-drip-gsb-form .build-a-gang-sheet-btn,
+      .nt-drip-gsb-form button[class*="gang-sheet"],
+      .nt-drip-gsb-form button[id*="gang-sheet"] {
+        width: 100% !important;
+        min-height: 52px;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        font-size: 16px !important;
+      }
+    </style>
+  {%- else -%}
+    <a class="gs--button w3_bg" href="/products/build-your-own-gang-sheet">
+      Build your own Gang Sheet
+    </a>
+  {%- endif -%}
+  <p class="gs-cta-nudge" data-gsb-nudge hidden>Please select a size to continue.</p></div>
 
 <link href="{{ 'new-gang-sheet-cta.css' | asset_url }}" rel="stylesheet" type="text/css" media="all" />
-<script src="{{ 'new-gang-sheet-cta.js' | asset_url }}" defer></script>
 
 
 
