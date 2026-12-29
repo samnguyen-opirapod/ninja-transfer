@@ -8,10 +8,6 @@
       "type": "nt-dynamic-pdp",
       "settings": {}
     },
-    "sp-collapsible-content-mrkdd7": {
-      "type": "sp-collapsible-content-mrkdd7",
-      "settings": {}
-    },
     "sp-blanks-pdp-printhouse-cta": {
       "type": "sp-blanks-pdp-printhouse-cta",
       "settings": {}
@@ -48,7 +44,6 @@
   "order": [
     "sp-blanks-pdp-trust-banner",
     "sp-main-2b7787",
-    "sp-collapsible-content-mrkdd7",
     "sp-blanks-pdp-printhouse-cta",
     "sp-2c0fc785-9637-49e6-b634-221f2783",
     "sp-172911031588b503d6",
