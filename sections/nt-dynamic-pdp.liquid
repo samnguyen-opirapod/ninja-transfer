@@ -1,0 +1,455 @@
+{%- comment -%}
+  Dynamic Shopify Liquid PDP for Blank Apparel & Standard Products.
+  Renders live product title, vendor, media gallery, variant swatches/selectors,
+  quantity breaks, and native Shopify /cart/add form with zero hardcoded IDs.
+{%- endcomment -%}
+{%- assign cur = product.selected_or_first_available_variant -%}
+
+<style>
+  .nt-dpdp {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #0f172a;
+  }
+  .nt-dpdp__crumbs {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 18px;
+  }
+  .nt-dpdp__crumbs a { color: #0284c7; text-decoration: none; }
+  .nt-dpdp__crumbs a:hover { text-decoration: underline; }
+  .nt-dpdp__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .nt-dpdp__grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+  .nt-dpdp__stage {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    padding: 20px;
+  }
+  .nt-dpdp__stage img {
+    max-width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+  }
+  .nt-dpdp__thumbs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .nt-dpdp__thumb {
+    width: 68px;
+    height: 68px;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    padding: 4px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .nt-dpdp__thumb.is-active { border-color: #019aff; }
+  .nt-dpdp__thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .nt-dpdp__vendor {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #0284c7;
+    margin-bottom: 6px;
+  }
+  .nt-dpdp__title {
+    margin: 0 0 12px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .nt-dpdp__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .nt-dpdp__price {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .nt-dpdp__compare {
+    font-size: 16px;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+  .nt-dpdp__stock {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+  }
+  .nt-dpdp__stock.is-out { background: #fee2e2; color: #991b1b; }
+  .nt-dpdp__opt { margin-bottom: 18px; }
+  .nt-dpdp__opt-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+  }
+  .nt-dpdp__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nt-dpdp__pill {
+    min-width: 44px;
+    padding: 8px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .12s, background .12s;
+  }
+  .nt-dpdp__pill:hover { border-color: #019aff; }
+  .nt-dpdp__pill.is-active {
+    border-color: #019aff;
+    background: #eff6ff;
+    color: #0369a1;
+  }
+  .nt-dpdp__buy {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    margin: 22px 0 14px;
+  }
+  .nt-dpdp__qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .nt-dpdp__qty button {
+    width: 38px;
+    height: 48px;
+    border: 0;
+    background: #f8fafc;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #0f172a;
+  }
+  .nt-dpdp__qty input {
+    width: 58px;
+    height: 48px;
+    border: 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .nt-dpdp__atc {
+    flex: 1;
+    min-height: 50px;
+    border: 0;
+    border-radius: 10px;
+    background: #019aff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .nt-dpdp__atc:hover { background: #0284c7; }
+  .nt-dpdp__atc:disabled { background: #94a3b8; cursor: not-allowed; }
+  .nt-dpdp__status {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: none;
+  }
+  .nt-dpdp__status.is-ok { display: block; background: #dcfce7; color: #166534; }
+  .nt-dpdp__status.is-err { display: block; background: #fee2e2; color: #991b1b; }
+  .nt-dpdp__trust {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    color: #334155;
+  }
+  .nt-dpdp__desc {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #334155;
+  }
+</style>
+
+<section class="nt-dpdp" data-nt-dpdp>
+  <div class="nt-dpdp__crumbs">
+    <a href="/">Home</a> &rsaquo;
+    {%- if collection -%}
+      <a href="{{ collection.url }}">{{ collection.title | escape }}</a> &rsaquo;
+    {%- else -%}
+      <a href="/collections/all">Shop</a> &rsaquo;
+    {%- endif -%}
+    <span>{{ product.title | escape }}</span>
+  </div>
+
+  <div class="nt-dpdp__grid">
+    <div>
+      <div class="nt-dpdp__stage">
+        {%- assign main_img = cur.featured_image | default: product.featured_image -%}
+        {%- if main_img -%}
+          <img id="nt-dpdp-main-img-{{ section.id }}" src="{{ main_img | image_url: width: 1000 }}" alt="{{ product.title | escape }}">
+        {%- else -%}
+          <div style="color:#94a3b8;font-size:14px;">No product image</div>
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="nt-dpdp__thumbs">
+          {%- for img in product.images -%}
+            <button type="button" class="nt-dpdp__thumb{% if forloop.first %} is-active{% endif %}" data-dpdp-thumb="{{ img | image_url: width: 1000 }}">
+              <img src="{{ img | image_url: width: 160 }}" alt="{{ img.alt | default: product.title | escape }}" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div>
+      {%- if product.vendor != blank -%}
+        <div class="nt-dpdp__vendor">{{ product.vendor | escape }}</div>
+      {%- endif -%}
+      <h1 class="nt-dpdp__title">{{ product.title | escape }}</h1>
+
+      <div class="nt-dpdp__price-row">
+        <span class="nt-dpdp__price" data-dpdp-price>{{ cur.price | money }}</span>
+        <span class="nt-dpdp__compare" data-dpdp-compare{% unless cur.compare_at_price > cur.price %} style="display:none"{% endunless %}>
+          {%- if cur.compare_at_price > cur.price -%}{{ cur.compare_at_price | money }}{%- endif -%}
+        </span>
+        <span class="nt-dpdp__stock{% unless cur.available %} is-out{% endunless %}" data-dpdp-stock>
+          {%- if cur.available -%}In Stock{%- else -%}Sold Out{%- endif -%}
+        </span>
+      </div>
+
+      {%- form 'product', product, id: 'nt-dpdp-form', class: 'nt-dpdp__form' -%}
+        <input type="hidden" name="id" value="{{ cur.id }}" data-dpdp-variant-id>
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="nt-dpdp__opt" data-dpdp-opt-idx="{{ forloop.index0 }}">
+              <span class="nt-dpdp__opt-label">{{ option.name | escape }}: <strong data-dpdp-opt-val>{{ option.selected_value | escape }}</strong></span>
+              <div class="nt-dpdp__pills">
+                {%- for value in option.values -%}
+                  <button
+                    type="button"
+                    class="nt-dpdp__pill{% if option.selected_value == value %} is-active{% endif %}"
+                    data-dpdp-opt="{{ forloop.parentloop.index0 }}"
+                    data-dpdp-val="{{ value | escape }}"
+                  >{{ value | escape }}</button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="nt-dpdp__buy">
+          <div class="nt-dpdp__qty">
+            <button type="button" data-dpdp-qty-dec aria-label="Decrease quantity">&minus;</button>
+            <input type="number" name="quantity" value="1" min="1" max="9999" data-dpdp-qty aria-label="Quantity">
+            <button type="button" data-dpdp-qty-inc aria-label="Increase quantity">+</button>
+          </div>
+          <button type="submit" name="add" class="nt-dpdp__atc" data-dpdp-atc{% unless cur.available %} disabled{% endunless %}>
+            {%- if cur.available -%}Add to Cart — {{ cur.price | money }}{%- else -%}Sold Out{%- endif -%}
+          </button>
+        </div>
+
+        <p class="nt-dpdp__status" data-dpdp-status role="status" aria-live="polite"></p>
+      {%- endform -%}
+
+      <div class="nt-dpdp__trust">
+        <div>No Minimums</div>
+        <div>Fast Shipping</div>
+        <div>Free Shipping $75+</div>
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="nt-dpdp__desc rte">{{ product.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script type="application/json" data-dpdp-variants>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+<script>
+(function () {
+  var sec = document.currentScript && document.currentScript.closest('.shopify-section');
+  var root = sec && sec.querySelector('[data-nt-dpdp]');
+  if (!root || root.__dpdpInit) return;
+  root.__dpdpInit = true;
+
+  var variants = [];
+  try { variants = JSON.parse(root.querySelector('[data-dpdp-variants]').textContent || '[]'); } catch (e) {}
+  var varInput = root.querySelector('[data-dpdp-variant-id]');
+  var priceEl = root.querySelector('[data-dpdp-price]');
+  var cmpEl = root.querySelector('[data-dpdp-compare]');
+  var stockEl = root.querySelector('[data-dpdp-stock]');
+  var atcBtn = root.querySelector('[data-dpdp-atc]');
+  var qtyEl = root.querySelector('[data-dpdp-qty]');
+  var statusEl = root.querySelector('[data-dpdp-status]');
+  var mainImg = root.querySelector('[id^="nt-dpdp-main-img-"]');
+  var form = root.querySelector('form[action*="/cart/add"]');
+
+  function fmtMoney(cents) {
+    return '$' + ((Number(cents) || 0) / 100).toFixed(2);
+  }
+
+  var selected = [];
+  root.querySelectorAll('[data-dpdp-opt-idx]').forEach(function (group) {
+    var idx = Number(group.getAttribute('data-dpdp-opt-idx'));
+    var act = group.querySelector('.nt-dpdp__pill.is-active');
+    selected[idx] = act ? act.getAttribute('data-dpdp-val') : '';
+  });
+
+  function currentVariant() {
+    if (!variants.length) return null;
+    if (!selected.length) return variants[0];
+    return variants.find(function (v) {
+      return selected.every(function (val, i) { return !val || v.options[i] === val; });
+    }) || variants[0];
+  }
+
+  function syncUI() {
+    var v = currentVariant();
+    if (!v) return;
+    var q = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+    varInput.value = v.id;
+    priceEl.textContent = fmtMoney(v.price);
+    if (v.compare_at_price && v.compare_at_price > v.price) {
+      cmpEl.textContent = fmtMoney(v.compare_at_price);
+      cmpEl.style.display = '';
+    } else {
+      cmpEl.style.display = 'none';
+    }
+    stockEl.textContent = v.available ? 'In Stock' : 'Sold Out';
+    stockEl.classList.toggle('is-out', !v.available);
+    atcBtn.disabled = !v.available;
+    atcBtn.textContent = v.available ? ('Add to Cart — ' + fmtMoney(v.price * q)) : 'Sold Out';
+    if (v.featured_image && v.featured_image.src && mainImg) {
+      mainImg.src = v.featured_image.src;
+    }
+  }
+
+  root.querySelectorAll('[data-dpdp-opt]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var idx = Number(btn.getAttribute('data-dpdp-opt'));
+      var val = btn.getAttribute('data-dpdp-val');
+      selected[idx] = val;
+      var group = btn.closest('[data-dpdp-opt-idx]');
+      group.querySelectorAll('.nt-dpdp__pill').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      var lbl = group.querySelector('[data-dpdp-opt-val]');
+      if (lbl) lbl.textContent = val;
+      syncUI();
+    });
+  });
+
+  root.querySelectorAll('[data-dpdp-thumb]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (mainImg) mainImg.src = t.getAttribute('data-dpdp-thumb');
+      root.querySelectorAll('[data-dpdp-thumb]').forEach(function (b) { b.classList.toggle('is-active', b === t); });
+    });
+  });
+
+  root.querySelector('[data-dpdp-qty-dec]').addEventListener('click', function () {
+    qtyEl.value = Math.max(1, (parseInt(qtyEl.value, 10) || 1) - 1);
+    syncUI();
+  });
+  root.querySelector('[data-dpdp-qty-inc]').addEventListener('click', function () {
+    qtyEl.value = Math.max(1, (parseInt(qtyEl.value, 10) || 1) + 1);
+    syncUI();
+  });
+  qtyEl.addEventListener('input', syncUI);
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = currentVariant();
+      if (!v || !v.available) return;
+      var q = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      atcBtn.disabled = true;
+      atcBtn.textContent = 'Adding...';
+      statusEl.className = 'nt-dpdp__status';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ id: v.id, quantity: q })
+      })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.description || d.message || 'Could not add to cart'); return d; }); })
+        .then(function () {
+          statusEl.className = 'nt-dpdp__status is-ok';
+          statusEl.innerHTML = 'Added to cart! <a href="/cart" style="color:inherit;text-decoration:underline;margin-left:6px;">View Cart &rarr;</a>';
+          fetch('/cart.js').then(function (r) { return r.json(); }).then(function (c) {
+            document.querySelectorAll('[data-header-cart-count], .cart-count, .ntph-cart__count').forEach(function (el) { el.textContent = c.item_count; });
+          }).catch(function () {});
+        })
+        .catch(function (err) {
+          statusEl.className = 'nt-dpdp__status is-err';
+          statusEl.textContent = (err && err.message) || 'Could not add item to cart.';
+        })
+        .finally(function () {
+          syncUI();
+        });
+    });
+  }
+
+  syncUI();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Dynamic Product Main",
+  "tag": "div",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Dynamic Product Main"
+    }
+  ]
+}
+{% endschema %}

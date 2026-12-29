@@ -1,5 +1,9 @@
 {
   "sections": {
+    "sp-dc1bca36-df96-4817-97f1-76fb9951": {
+      "type": "sp-dc1bca36-df96-4817-97f1-76fb9951",
+      "settings": {}
+    },
     "sp-ss-video-with-text-6ptqub": {
       "type": "sp-ss-video-with-text-6ptqub",
       "settings": {}
@@ -10,6 +14,7 @@
     }
   },
   "order": [
+    "sp-dc1bca36-df96-4817-97f1-76fb9951",
     "sp-ss-video-with-text-6ptqub",
     "sp-ss-video-with-text-rgmtnl"
   ]

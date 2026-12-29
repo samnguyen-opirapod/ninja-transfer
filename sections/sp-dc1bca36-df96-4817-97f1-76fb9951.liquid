@@ -4,9 +4,20 @@
 <div class="container--large container--vertical-space-small remove-empty-space">
 
   <div class="contact-form">
-    <div class="contact-form__the-form"><h2 class="heading-size--xsmall text-font--heading gutter-bottom--small">Feel free to reach out to us with any questions you may have.</h2><form method="post" action="/contact#contact-{{ section.id }}" id="contact-{{ section.id }}" accept-charset="UTF-8" class="isolate"><input type="hidden" name="form_type" value="contact" /><input type="hidden" name="utf8" value="✓" /><div class="contact-form__row">
+    <div class="contact-form__the-form"><h2 class="heading-size--xsmall text-font--heading gutter-bottom--small">Feel free to reach out to us with any questions you may have.</h2>
+      {%- form 'contact', id: 'contact-form-main', class: 'isolate' -%}
+        {%- if form.posted_successfully? -%}
+          <div style="padding:12px 16px;margin-bottom:16px;border-radius:8px;background:#dcfce7;color:#166534;font-weight:600;">
+            Thanks for contacting us! We'll get back to you as soon as possible.
+          </div>
+        {%- elsif form.errors -%}
+          <div style="padding:12px 16px;margin-bottom:16px;border-radius:8px;background:#fee2e2;color:#991b1b;font-weight:600;">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+        <div class="contact-form__row">
           <label class="visually-hidden" for="contact-{{ section.id }}-name">Name</label>
-          <input class="field__input" autocomplete="name" type="text" id="contact-{{ section.id }}-name" name="contact[Name]" value="" placeholder="Name">
+          <input class="field__input" autocomplete="name" type="text" id="contact-{{ section.id }}-name" name="contact[Name]" value="{{ form.name | escape }}" placeholder="Name">
         </div>
 
         <div class="contact-form__row">
@@ -19,23 +30,23 @@
             name="contact[email]"
             spellcheck="false"
             autocapitalize="off"
-            value=""
+            value="{{ form.email | escape }}"
             aria-required="true"
-            
+            required
             placeholder="Email"
           >
         </div><div class="contact-form__row">
             <label class="visually-hidden" for="contact-{{ section.id }}-subject">Subject</label>
-            <input type="text" id="contact-{{ section.id }}-subject" class="field__input" autocomplete="tel" name="contact[Subject]"  value="" placeholder="Subject">
+            <input type="text" id="contact-{{ section.id }}-subject" class="field__input" name="contact[Subject]" value="" placeholder="Subject">
           </div><div class="contact-form__row">
           <label class="visually-hidden" for="contact-{{ section.id }}-body">Message</label>
           <textarea
             rows="10"
             id="contact-{{ section.id }}-body"
             class="text-area field__input"
-            name="contact[Message]"
+            name="contact[body]"
             placeholder="Message"
-          ></textarea>
+          >{{ form.body }}</textarea>
         </div>
 
         <div class="contact-form__row">
@@ -46,11 +57,13 @@
     <span class="button__icon" role="img" aria-hidden="true"><svg width="21" height="9" viewBox="0 0 21 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.354 4.854a.5.5 0 0 0 0-.708L17.172.964a.5.5 0 1 0-.707.708L19.293 4.5l-2.828 2.828a.5.5 0 1 0 .707.708l3.182-3.182ZM0 5h20V4H0v1Z" fill="#000"/></svg></span>
     <span class="button__text text-weight-- text-size--">Submit</span>
 
-</button></div></form></div><div class="contact-form__info"><h3 class="heading-size--xsmall text-font--heading gutter-bottom--small">Contact Info</h3><div class="element--has-border gutter--regular element--border-radius rte">
-          <p>We're on standby 24/7 to answer any questions or concerns.</p><p>Find us on Live Chat</p><p>Phone: <a href="tel:1-888-356-3665" title="tel:1-888-356-3665">1-888-356-3665</a></p>
+</button></div>
+      {%- endform -%}
+    </div><div class="contact-form__info"><h3 class="heading-size--xsmall text-font--heading gutter-bottom--small">Contact Info</h3><div class="element--has-border gutter--regular element--border-radius rte">
+          <p>We're on standby 24/7 to answer any questions or concerns.</p><p>Find us on Live Chat</p><p>Phone:&nbsp;<a href="tel:1-888-356-3665" title="tel:1-888-356-3665">1-888-356-3665</a></p>
         </div>
       </div><div class="contact-form__info"><h3 class="heading-size--xsmall text-font--heading gutter-bottom--small">Helpful Links</h3><div class="element--has-border gutter--regular element--border-radius rte">
-          <p><a href="/a/faq" title="/a/faq">FAQs</a></p><p><a href="/pages/shipping-policy" title="Shipping Policy">Shipping Policy</a></p><p><a href="/pages/refund-policy" title="Refund Policy">Refund & Reprint Policy</a></p>
+          <p><a href="/pages/faq" title="FAQs">FAQs</a></p><p><a href="/pages/shipping-policy" title="Shipping Policy">Shipping Policy</a></p><p><a href="/pages/refund-policy" title="Refund Policy">Refund &amp; Reprint Policy</a></p>
         </div>
       </div></div>
 

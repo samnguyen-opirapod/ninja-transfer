@@ -55,9 +55,52 @@
 
         <section id="generative-ai-images"></section>
       </dialog>
-      <script src="{{ 'generative-ai-image-modal.js' | asset_url }}" type="text/javascript"></script>
+      <script>
+      (function () {
+        var form = document.querySelector('#generative-ai-dialog > form');
+        var input = document.getElementById('AISearchInput');
+        var loader = document.getElementById('generative-ai-dialog-loader');
+        var imagesEl = document.getElementById('generative-ai-images');
+        if (!form || !input || !imagesEl || form.__ntFalGenBound) return;
+        form.__ntFalGenBound = true;
+        function handleFalGenerate(e) {
+          if (!(window.NTFalClient && window.NTFalClient.isConfigured())) return;
+          if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+          var prompt = String(input.value || '').trim();
+          if (!prompt) return;
+          imagesEl.innerHTML = '';
+          if (loader) loader.classList.add('show');
+          window.NTFalClient.generate(prompt, 'square_hd')
+            .then(function (data) {
+              var list = (data && Array.isArray(data.images) && data.images.length)
+                ? data.images
+                : (data && data.url ? [data.url] : []);
+              list.forEach(function (u, idx) {
+                var fig = document.createElement('figure');
+                fig.dataset.url = u;
+                fig.dataset.fileName = 'ai-design-' + Date.now() + '-' + (idx + 1) + '.png';
+                var img = document.createElement('img');
+                img.src = u;
+                img.alt = prompt;
+                fig.appendChild(img);
+                imagesEl.appendChild(fig);
+              });
+            })
+            .catch(function (err) {
+              console.warn('NTFalClient.generate failed:', err);
+            })
+            .finally(function () {
+              if (loader) loader.classList.remove('show');
+            });
+        }
+        form.addEventListener('submit', handleFalGenerate, true);
+        if (window.jQuery) {
+          window.jQuery(form).on('submit', handleFalGenerate);
+        }
+      })();
+      </script>
     </div><div class="ai-chat-pop dtf-ai-page__host" data-dtf-ai-page>
-      <div class="ai-chat ai-chat--chat" data-ai-batch="4" data-ai-panel data-ai-showcase="https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-1-sunset.webp?auto=format,compress&v=177667226116064541311796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-2-ninja-badge.webp?auto=format,compress&v=158118657588465750741796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-3-ninja-crew.webp?auto=format,compress&v=36576322596527063101796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-4-wolves.webp?auto=format,compress&v=145282211839577538561796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-5-tiger-flames.webp?auto=format,compress&v=138332907012161388951796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-6-tiger-peony.webp?auto=format,compress&v=19008099625467173811796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-7-night-drive.webp?auto=format,compress&v=14128410558824636211796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-8-night-drive-2.webp?auto=format,compress&v=58707692016772930541796753732" data-ai-instance="aipage"><div class="ai-chat-pophead"><span class="ai-chat-pophead__title">Create with AI</span><button type="button" class="ai-chat-startover" data-ai-startover><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3 3 3 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start Over</button></div>
+      <div class="ai-chat ai-chat--chat" data-ai-batch="1" data-ai-panel data-ai-showcase="https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-1-sunset.webp?auto=format,compress&v=177667226116064541311796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-2-ninja-badge.webp?auto=format,compress&v=158118657588465750741796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-3-ninja-crew.webp?auto=format,compress&v=36576322596527063101796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-4-wolves.webp?auto=format,compress&v=145282211839577538561796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-5-tiger-flames.webp?auto=format,compress&v=138332907012161388951796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-6-tiger-peony.webp?auto=format,compress&v=19008099625467173811796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-7-night-drive.webp?auto=format,compress&v=14128410558824636211796753732|https://ninjatransfers.com/cdn/shop/t/1064/assets/cwai-showcase-8-night-drive-2.webp?auto=format,compress&v=58707692016772930541796753732" data-ai-instance="aipage"><div class="ai-chat-pophead"><span class="ai-chat-pophead__title">Create with AI</span><button type="button" class="ai-chat-startover" data-ai-startover><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3 3 3 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Start Over</button></div>
   <div class="ai-chat-composer">
     <div class="ai-pop-error" data-ai-error></div>
     <div class="ai-chat-input-wrap">

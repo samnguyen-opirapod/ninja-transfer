@@ -2126,7 +2126,7 @@ Household Iron</option>
            (b) a Sample Pack is already in the current cart.
          (a) is computed server-side in Liquid; (b) is queried client-side
          from /cart.js so AJAX-added items count too. */
-      var SAMPLES_PRODUCT_ID = 6922214080595;
+      var SAMPLES_PRODUCT_ID = {{ product.id | default: 6922214080595 }};
       var SAMPLES_ALREADY_FULFILLED = false;
       var SAMPLES_BUYER_TAG = false;
       var BUTTON_SELECTOR = '.product__cart-functions .add-to-cart[data-main-product-add-to-cart]';
