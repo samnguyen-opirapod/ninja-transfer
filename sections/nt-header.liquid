@@ -261,12 +261,10 @@
             
             </a>{% endif %}
 
-{% if section.settings.show_cart %}<a
+{% if section.settings.show_cart %}<a href="{{ routes.cart_url }}"
         class="no-js-hidden area--cart icon-button icon-button--text-tooltip"
-          data-js-sidebar-handle aria-expanded="false" aria-controls="site-cart-sidebar" role="button"
-        tabindex="0"
       ><span class="visually-hidden">Open cart</span><span class="button__icon" role="img" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="currentColor"><path d="M66.6,13c-.9-1.1-2.2-1.7-3.5-1.7H15.7v-.4c-.6-2.8-3.1-4.8-5.9-4.8h-4.9c-1.5,0-2.7,1.2-2.7,2.7s1.2,2.7,2.7,2.7h4.9c.3,0,.5.2.5.4l6.5,33.1c.7,3.7,4,6.4,7.7,6.4h30.7c1.5,0,2.7-1.2,2.7-2.7s-1.2-2.7-2.7-2.7h-30.7c-1.2,0-2.2-.8-2.4-2l-.6-3.2h33.6c4.2,0,7.9-3,8.8-7.1l3.6-16.8c.3-1.4,0-2.7-.9-3.8Z"/><path d="M25.9,55.8c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/><path d="M52.1,55.8c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/></svg></span>
-<span class="icon-button__text ">Cart</span><span data-header-cart-count data-count="0" aria-hidden="true" class="icon-button__label">0</span>
+<span class="icon-button__text ">Cart</span><span data-header-cart-count data-count="0" aria-hidden="true" class="icon-button__label">{{ cart.item_count }}</span>
       </a>{% endif %}
       <script>
         (function () {
@@ -308,7 +306,7 @@
         >
           <span class="button__icon" role="img" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M286.154-97.694q-29.153 0-49.576-20.422-20.423-20.423-20.423-49.577 0-29.153 20.423-49.576 20.423-20.423 49.576-20.423 29.154 0 49.577 20.423t20.423 49.576q0 29.154-20.423 49.577-20.423 20.422-49.577 20.422Zm387.692 0q-29.154 0-49.577-20.422-20.423-20.423-20.423-49.577 0-29.153 20.423-49.576 20.423-20.423 49.577-20.423 29.153 0 49.576 20.423 20.423 20.423 20.423 49.576 0 29.154-20.423 49.577-20.423 20.422-49.576 20.422Zm-462-692.305h555.383q24.538 0 37.115 20.884 12.577 20.885 1.192 42.654L677.384-494.309q-9.847 17.308-26.039 26.962-16.192 9.653-35.499 9.653H324l-46.308 84.616q-3.077 4.616-.192 10.001t8.654 5.385h457.691v59.998H286.154q-39.999 0-60.115-34.499-20.115-34.5-1.423-68.884l57.078-102.616-145.539-306.308H60.001v-59.998h113.845l38 80Z"/></svg></span>
           <span data-header-cart-total data-count="0" aria-hidden="true"><span class=money>$0.00</span></span>&nbsp;
-          (<span data-header-cart-count aria-hidden="true">0</span>)
+          (<span data-header-cart-count aria-hidden="true">{{ cart.item_count }}</span>)
         </a>
       </noscript>
 

@@ -1,31 +1,378 @@
-<main id="main" class="main-content ninja-simple">
-  <h1>Cart</h1>
-  {%- if cart.item_count == 0 -%}
-    <p>Your cart is empty.</p>
-  {%- else -%}
+<style>
+  .nt-cart-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 20px 64px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #0f172a;
+  }
+  .nt-cart-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .nt-cart-continue {
+    font-size: 14px;
+    font-weight: 600;
+    color: #019aff;
+    text-decoration: none;
+  }
+  .nt-cart-continue:hover { text-decoration: underline; }
+  .nt-cart-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .nt-cart-grid { grid-template-columns: 1fr; }
+  }
+  .nt-cart-items {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .nt-cart-item {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 18px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: start;
+  }
+  .nt-cart-item:last-child { border-bottom: 0; }
+  @media (max-width: 600px) {
+    .nt-cart-item { grid-template-columns: 76px 1fr; }
+  }
+  .nt-cart-thumb {
+    width: 96px;
+    height: 96px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nt-cart-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .nt-cart-item-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .nt-cart-item-title:hover { color: #019aff; }
+  .nt-cart-variant {
+    font-size: 13.5px;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+  .nt-cart-props {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: 12.5px;
+    color: #334155;
+  }
+  .nt-cart-props li { margin: 3px 0; }
+  .nt-cart-props a { color: #019aff; font-weight: 600; text-decoration: underline; }
+  .nt-cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .nt-cart-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .nt-cart-qty a, .nt-cart-qty button {
+    width: 32px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 16px;
+    background: #f8fafc;
+    border: 0;
+    cursor: pointer;
+  }
+  .nt-cart-qty input {
+    width: 46px;
+    height: 34px;
+    border: 0;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #fff;
+  }
+  .nt-cart-remove {
+    font-size: 12.5px;
+    color: #dc2626;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .nt-cart-remove:hover { text-decoration: underline; }
+  .nt-cart-price {
+    text-align: right;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .nt-cart-unit {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .nt-cart-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    position: sticky;
+    top: 24px;
+  }
+  .nt-cart-ship-bar {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .nt-cart-ship-bar.is-free { background: #dcfce7; color: #166534; }
+  .nt-cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .nt-cart-row.is-total {
+    font-size: 19px;
+    font-weight: 800;
+    padding-top: 12px;
+    border-top: 1px solid #cbd5e1;
+    margin-top: 12px;
+  }
+  .nt-cart-note {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    min-height: 68px;
+    margin: 6px 0 14px;
+    font-family: inherit;
+    background: #fff;
+  }
+  .nt-cart-checkout-btn {
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 10px;
+    background: #019aff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .nt-cart-checkout-btn:hover { background: #0284c7; }
+  .nt-cart-update-btn {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .nt-cart-empty {
+    text-align: center;
+    padding: 56px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+  }
+  .nt-cart-empty h2 { font-size: 22px; font-weight: 800; margin: 0 0 10px; }
+  .nt-cart-empty p { font-size: 15px; color: #475569; margin: 0 0 22px; }
+  .nt-cart-empty-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .nt-cart-empty-btns a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+  .nt-cart-btn-primary { background: #019aff; color: #fff; }
+  .nt-cart-btn-dark { background: #0f172a; color: #fff; }
+</style>
+
+<div class="nt-cart-wrap">
+  <div class="nt-cart-title">
+    <span>Shopping Cart ({{ cart.item_count }} item{% if cart.item_count != 1 %}s{% endif %})</span>
+    <a href="/" class="nt-cart-continue">&larr; Continue Shopping</a>
+  </div>
+
+  {%- if cart.item_count > 0 -%}
     <form action="{{ routes.cart_url }}" method="post" novalidate>
-      <ul class="ninja-cart" role="list">
-        {%- for item in cart.items -%}
-          <li class="ninja-cart__row">
-            <a href="{{ item.url }}">{{ item.product.title }}</a>
-            <span>{{ item.quantity }} × {{ item.final_price | money }}</span>
-          </li>
-        {%- endfor -%}
-      </ul>
-      <p class="ninja-cart__total">Total: {{ cart.total_price | money }}</p>
-      <button type="submit" name="update" class="ninja-button">Update cart</button>
-      <button type="submit" name="checkout" class="ninja-button">Checkout</button>
+      <div class="nt-cart-grid">
+        <div class="nt-cart-items">
+          {%- for item in cart.items -%}
+            {%- assign preview_src = '' -%}
+            {%- if item.image -%}
+              {%- assign preview_src = item.image | image_url: width: 240 -%}
+            {%- endif -%}
+            {%- for p in item.properties -%}
+              {%- assign p_val = p.last | to_s -%}
+              {%- if p.first == '_Preview' or p.first == 'Preview' or p.first == 'Artwork File' -%}
+                {%- if p_val contains 'http' or p_val contains '/uploads/' -%}
+                  {%- assign preview_src = p_val -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            <div class="nt-cart-item">
+              <div class="nt-cart-thumb">
+                {%- if preview_src != blank -%}
+                  <img src="{{ preview_src }}" alt="{{ item.product.title | escape }}" loading="lazy">
+                {%- else -%}
+                  <span style="font-size:28px;">🎨</span>
+                {%- endif -%}
+              </div>
+
+              <div>
+                <a href="{{ item.url }}" class="nt-cart-item-title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="nt-cart-variant">{{ item.variant.title | escape }}</div>
+                {%- endunless -%}
+
+                {%- if item.properties.size > 0 -%}
+                  <ul class="nt-cart-props">
+                    {%- for p in item.properties -%}
+                      {%- assign first_char = p.first | slice: 0 -%}
+                      {%- if p.last != blank and first_char != '_' -%}
+                        <li>
+                          <strong>{{ p.first | escape }}:</strong>
+                          {%- if p.last contains '/uploads/' or p.last contains 'http://' or p.last contains 'https://' -%}
+                            <a href="{{ p.last }}" target="_blank" rel="noopener">View uploaded file</a>
+                          {%- else -%}
+                            {{ p.last | escape }}
+                          {%- endif -%}
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                <div class="nt-cart-actions">
+                  {%- assign prev_qty = item.quantity | minus: 1 -%}
+                  {%- assign next_qty = item.quantity | plus: 1 -%}
+                  <div class="nt-cart-qty">
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ prev_qty }}" aria-label="Decrease quantity">&minus;</a>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ next_qty }}" aria-label="Increase quantity">+</a>
+                  </div>
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0" class="nt-cart-remove">Remove</a>
+                </div>
+              </div>
+
+              <div class="nt-cart-price">
+                {{ item.final_line_price | money }}
+                {%- if item.quantity > 1 -%}
+                  <span class="nt-cart-unit">{{ item.final_price | money }} each</span>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <aside class="nt-cart-summary">
+          {%- assign free_threshold = 7500 -%}
+          {%- if cart.total_price >= free_threshold -%}
+            <div class="nt-cart-ship-bar is-free">&#10003; You unlocked Free Shipping!</div>
+          {%- else -%}
+            {%- assign remaining = free_threshold | minus: cart.total_price -%}
+            <div class="nt-cart-ship-bar">Add {{ remaining | money }} more for Free Shipping ($75+)</div>
+          {%- endif -%}
+
+          <div class="nt-cart-row">
+            <span>Items ({{ cart.item_count }})</span>
+            <span>{{ cart.items_subtotal_price | money }}</span>
+          </div>
+          <div class="nt-cart-row" style="color:#64748b;font-size:13.5px;">
+            <span>Shipping &amp; Taxes</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="nt-cart-row is-total">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <label for="nt-cart-note" style="display:block;font-size:13px;font-weight:700;margin-top:12px;">Order Note (optional)</label>
+          <textarea id="nt-cart-note" name="note" class="nt-cart-note" placeholder="Special instructions for printing or delivery...">{{ cart.note }}</textarea>
+
+          <button type="submit" name="checkout" class="nt-cart-checkout-btn">Proceed to Checkout</button>
+          <button type="submit" name="update" class="nt-cart-update-btn">Update Quantities</button>
+        </aside>
+      </div>
     </form>
+  {%- else -%}
+    <div class="nt-cart-empty">
+      <h2>Your cart is currently empty</h2>
+      <p>Upload your artwork, build a custom DTF Gang Sheet, or browse wholesale blank apparel to get started.</p>
+      <div class="nt-cart-empty-btns">
+        <a href="/products/build-your-own-gang-sheet" class="nt-cart-btn-primary">Build a Gang Sheet</a>
+        <a href="/products/dtf-transfers" class="nt-cart-btn-dark">Order DTF Transfers by Size</a>
+      </div>
+    </div>
   {%- endif -%}
-</main>
+</div>
 
 {% schema %}
 {
-  "name": "Cart",
+  "name": "Main Cart",
+  "tag": "section",
   "settings": [],
   "presets": [
     {
-      "name": "Cart"
+      "name": "Main Cart"
     }
   ]
 }
