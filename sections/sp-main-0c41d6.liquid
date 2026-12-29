@@ -144,7 +144,7 @@
   <product-page
     id="product-{{ section.id }}"
     class="grid grid--layout grid--gap-xlarge grid-2 grid-lap-1 grid--no-stretch main-product"
-    data-collection="" data-id="6995407700051"
+    data-collection="" data-id="{{ product.id }}"
     data-availability="true"
   >
       <div class=" element--is-sticky">
@@ -3083,7 +3083,7 @@ __ntPut( `.buyMoreSave fastest-deliver-placeholder time`, $(time_node).text() );
         }
       } catch (e) { /* storage blocked - fall through to the default */ }
       if (choice !== 'legacy' && choice !== 'new') {
-        choice = "new";
+        choice = "legacy";
         reason = "default";
       }
       document.documentElement.setAttribute('data-gsb-builder', choice);
@@ -3100,6 +3100,7 @@ __ntPut( `.buyMoreSave fastest-deliver-placeholder time`, $(time_node).text() );
         --gs--button-bg: #3eaeff;
         --gs--button-fg: #ffffff;
     }
+    #gs-builder-btn.gs--button { display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;background:var(--gs--button-bg,#3eaeff);color:var(--gs--button-fg,#fff);border:0;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer; }
 </style>
 
 
@@ -3110,10 +3111,10 @@ __ntPut( `.buyMoreSave fastest-deliver-placeholder time`, $(time_node).text() );
 <div class="gs--wrapper">
     
     <button type="button" class="gs--button" id="gs-builder-btn"
-         data-shop="transferss.myshopify.com"
-         data-product="6995407700051"
+         data-shop="{{ shop.permanent_domain }}"
+         data-product="{{ product.id }}"
          data-type="gang-sheet"
-         data-domain="ninjatransfers.com">
+         data-domain="{{ request.host }}">
         
             Build your own Gang Sheet
         
@@ -3122,40 +3123,10 @@ __ntPut( `.buyMoreSave fastest-deliver-placeholder time`, $(time_node).text() );
 
 
 
-    <input type="hidden" id="gs-default-variant" value="40824874205267">
-
-
-
-    <input type="hidden" class="gs-variant" data-id="40824874205267" value="6 Inches">
-
-    <input type="hidden" class="gs-variant" data-id="40814210023507" value="1 Foot">
-
-    <input type="hidden" class="gs-variant" data-id="41635749265491" value="1 Foot Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="40814483603539" value="2 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41635749298259" value="2 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="40814210056275" value="5 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41635749331027" value="5 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="40814210121811" value="10 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="41635749363795" value="10 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="41635749396563" value="15 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42637661044819" value="15 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="40814210252883" value="20 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="42254173339731" value="20 Feet Add-on">
-
-    <input type="hidden" class="gs-variant" data-id="42109544988755" value="30 Feet">
-
-    <input type="hidden" class="gs-variant" data-id="68216503828563" value="40 Feet">
-
+    <input type="hidden" id="gs-default-variant" value="{{ product.selected_or_first_available_variant.id }}">
+{%- for v in product.variants -%}
+  <input type="hidden" class="gs-variant" data-id="{{ v.id }}" value="{{ v.title | escape }}">
+{%- endfor -%}
 
 <script>
     window.variantsData = [{"id":40824874205267,"title":"6 Inches","option1":"6 Inches","option2":null,"option3":null,"sku":"00810140105813","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 6 Inches","public_title":"6 Inches","options":["6 Inches"],"price":1099,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00810140105813","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":40814210023507,"title":"1 Foot","option1":"1 Foot","option2":null,"option3":null,"sku":"00810140105516","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 1 Foot","public_title":"1 Foot","options":["1 Foot"],"price":1899,"weight":20,"compare_at_price":null,"inventory_management":null,"barcode":"00810140105516","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":41635749265491,"title":"1 Foot Add-on","option1":"1 Foot Add-on","option2":null,"option3":null,"sku":"00840400569819","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 1 Foot Add-on","public_title":"1 Foot Add-on","options":["1 Foot Add-on"],"price":920,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400569819","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":40814483603539,"title":"2 Feet","option1":"2 Feet","option2":null,"option3":null,"sku":"00810140105530","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 2 Feet","public_title":"2 Feet","options":["2 Feet"],"price":2999,"weight":40,"compare_at_price":null,"inventory_management":null,"barcode":"00810140105530","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":41635749298259,"title":"2 Feet Add-on","option1":"2 Feet Add-on","option2":null,"option3":null,"sku":"00840400569826","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 2 Feet Add-on","public_title":"2 Feet Add-on","options":["2 Feet Add-on"],"price":1840,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400569826","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":40814210056275,"title":"5 Feet","option1":"5 Feet","option2":null,"option3":null,"sku":"00810140105554","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 5 Feet","public_title":"5 Feet","options":["5 Feet"],"price":6999,"weight":100,"compare_at_price":null,"inventory_management":null,"barcode":"00810140105554","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":41635749331027,"title":"5 Feet Add-on","option1":"5 Feet Add-on","option2":null,"option3":null,"sku":"00840400569833","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 5 Feet Add-on","public_title":"5 Feet Add-on","options":["5 Feet Add-on"],"price":4600,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400569833","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":40814210121811,"title":"10 Feet","option1":"10 Feet","option2":null,"option3":null,"sku":"00810140105523","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 10 Feet","public_title":"10 Feet","options":["10 Feet"],"price":13599,"weight":200,"compare_at_price":null,"inventory_management":null,"barcode":"00810140105523","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":41635749363795,"title":"10 Feet Add-on","option1":"10 Feet Add-on","option2":null,"option3":null,"sku":"00840400569840","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 10 Feet Add-on","public_title":"10 Feet Add-on","options":["10 Feet Add-on"],"price":9200,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400569840","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":41635749396563,"title":"15 Feet Add-on","option1":"15 Feet Add-on","option2":null,"option3":null,"sku":"00840400569857","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 15 Feet Add-on","public_title":"15 Feet Add-on","options":["15 Feet Add-on"],"price":13799,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400569857","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":42637661044819,"title":"15 Feet","option1":"15 Feet","option2":null,"option3":null,"sku":"00840400525501","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 15 Feet","public_title":"15 Feet","options":["15 Feet"],"price":14999,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400525501","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":40814210252883,"title":"20 Feet","option1":"20 Feet","option2":null,"option3":null,"sku":"00810140105547","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 20 Feet","public_title":"20 Feet","options":["20 Feet"],"price":18399,"weight":399,"compare_at_price":null,"inventory_management":null,"barcode":"00810140105547","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":42254173339731,"title":"20 Feet Add-on","option1":"20 Feet Add-on","option2":null,"option3":null,"sku":"00840400571652","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 20 Feet Add-on","public_title":"20 Feet Add-on","options":["20 Feet Add-on"],"price":18399,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":"00840400571652","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":42109544988755,"title":"30 Feet","option1":"30 Feet","option2":null,"option3":null,"sku":"00840400571195","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 30 Feet","public_title":"30 Feet","options":["30 Feet"],"price":24499,"weight":454,"compare_at_price":null,"inventory_management":null,"barcode":"00840400571195","requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} },{"id":68216503828563,"title":"40 Feet","option1":"40 Feet","option2":null,"option3":null,"sku":"40feetuvbuilder","requires_shipping":true,"taxable":true,"featured_image":null,"available":true,"name":"UV DTF Gang Sheet Builder - 40 Feet","public_title":"40 Feet","options":["40 Feet"],"price":27599,"weight":10,"compare_at_price":null,"inventory_management":null,"barcode":null,"requires_selling_plan":false,"selling_plan_allocations":[],"quantity_rule":{"min":1,"max":null,"increment":1} }];

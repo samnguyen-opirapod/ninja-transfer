@@ -834,7 +834,7 @@
                     ><option data-sq="42545888854099" data-sq-content="null"
                           selected="selected"
                           
-                          value="42545888854099"
+                          value="{{ product.selected_or_first_available_variant.id }}"
                         >
                           Default Title
                           
@@ -1258,7 +1258,7 @@ Household Iron</option>
                 id="add-to-cart-{{ section.id }}" class="product-form"  data-ajax-cart data-js-product-form 
               ><form method="post" action="/cart/add" id="product-form-{{ section.id }}" accept-charset="UTF-8" class="form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" />
                   <template>
-                    <input type="hidden" name="id" value="42545888854099">
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                   </template>
                   <script>
                     document.getElementById('add-to-cart-{{ section.id }}').querySelector('form').append(document.getElementById('add-to-cart-{{ section.id }}').querySelector('template').content.cloneNode(true));
@@ -1303,7 +1303,7 @@ Household Iron</option>
                   </div>
 
                   
-<input type="hidden" name="product-id" value="6922214080595" /><input type="hidden" name="section-id" value="{{ section.id }}" /></form><script>
+<input type="hidden" name="product-id" value="{{ product.id }}" /><input type="hidden" name="section-id" value="{{ section.id }}" /></form><script>
                   
                   $( document )
                   .ready(function() {
@@ -1378,7 +1378,7 @@ Household Iron</option>
                 </script>
 
               </product-form>
-              <div class="nodisplay text-center error_msg prd_6922214080595">Only 1 sample pack per customer</div><form method="post" action="/cart/add" id="product-form-installment" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="42545888854099"><input type="hidden" name="product-id" value="6922214080595" /><input type="hidden" name="section-id" value="{{ section.id }}" /></form><script>
+              <div class="nodisplay text-center error_msg prd_6922214080595">Only 1 sample pack per customer</div><form method="post" action="/cart/add" id="product-form-installment" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data"><input type="hidden" name="form_type" value="product" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><input type="hidden" name="product-id" value="{{ product.id }}" /><input type="hidden" name="section-id" value="{{ section.id }}" /></form><script>
                 (function () { var t = document.querySelector('shopify-payment-terms'), r = t && t.shadowRoot && t.shadowRoot.querySelector('*'); if (r) r.setAttribute('style', 'text-align: center;'); })();
               </script>
           
