@@ -16,6 +16,7 @@
         "disabled": false,
         "settings": {}
       }
-    }
+    },
+    "fal_proxy_url": "https://ninja-fal-ai-proxy.ninja-fal-ai-proxy.workers.dev"
   }
 }
