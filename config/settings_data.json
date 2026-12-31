@@ -17,6 +17,8 @@
         "settings": {}
       }
     },
-    "fal_proxy_url": "https://ninja-fal-ai-proxy.ninja-fal-ai-proxy.workers.dev"
+    "fal_proxy_url": "https://ninja-fal-ai-proxy.ninja-fal-ai-proxy.workers.dev",
+    "fal_turnstile_site_key": "0x4AAAAAAHK9Slc4_kpTirq6",
+    "fal_require_login": false
   }
 }

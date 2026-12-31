@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Ninja Transfers & Blanks",
+    "theme_version": "1.0.0",
+    "theme_author": "Opirapod",
+    "theme_documentation_url": "https://opirapod.com",
+    "theme_support_url": "https://opirapod.com/pages/contact"
+  },
+  {
+    "name": "Fal.ai Proxy",
+    "settings": [
+      {
+        "type": "text",
+        "id": "fal_proxy_url",
+        "label": "Cloudflare Worker Proxy URL",
+        "info": "Public proxy endpoint (no API secrets stored in theme)."
+      },
+      {
+        "type": "text",
+        "id": "fal_turnstile_site_key",
+        "label": "Cloudflare Turnstile Site Key",
+        "info": "Public site key used to verify real human requests before calling fal.ai."
+      },
+      {
+        "type": "checkbox",
+        "id": "fal_require_login",
+        "label": "Require customer login for AI tools",
+        "default": false,
+        "info": "Optional extra protection: when enabled, guests must sign in to use Background Remover, Upscaler, and AI Image Generator."
+      }
+    ]
+  }
+]
